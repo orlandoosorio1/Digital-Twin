@@ -85,6 +85,23 @@
       "at": "2026-11-29T21:18:42.239Z",
       "milestone": "M03",
       "iteration": 0
+    },
+    {
+      "decision": "accept",
+      "quote": "I accept M03 and authorize M04 planning.",
+      "reference": "Director message in this project conversation after the M03 API walkthrough and next-steps review.",
+      "at": "2026-11-29T21:55:36.027Z",
+      "milestone": "M03",
+      "iteration": 1
+    },
+    {
+      "decision": "advance",
+      "quote": "I accept M03 and authorize M04 planning.",
+      "reference": "Same Director message, separate authorization to plan M04.",
+      "at": "2026-11-29T21:55:36.027Z",
+      "milestone": "M03",
+      "iteration": 1,
+      "next": "M04"
     }
   ],
   "validations": [
@@ -734,6 +751,16 @@
         "T10"
       ],
       "at": "2026-11-29T21:07:18.215Z"
+    },
+    {
+      "id": "M03",
+      "tasks": [
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "at": "2026-11-29T21:55:36.027Z"
     }
   ],
   "milestone": "M03",
@@ -951,7 +978,7 @@
       "note": "Independent review complete."
     }
   },
-  "phase": "awaiting_human_acceptance",
+  "phase": "milestone_closure",
   "defects": {
     "M03-D1": {
       "id": "M03-D1",
@@ -964,6 +991,7 @@
   },
   "iteration": 1,
   "lead_status": "M03 revision 1 submitted for Director acceptance, T11–T14 and API portions of V08–V10. Local renewal-demo API available on 127.0.0.1:8000; QA and regression databases stopped. No open defects.",
-  "seq": 547,
-  "last_update": "2026-11-29T21:34:55.457Z"
+  "seq": 550,
+  "last_update": "2026-11-29T21:55:36.027Z",
+  "advance_to": "M04"
 }
