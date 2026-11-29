@@ -1,0 +1,145 @@
+"use client";
+
+import { useEffect, useReducer, useRef, useState } from "react";
+import { api, type Case, type EvidenceTarget, type OpenEvidence, type TrainingPath } from "@/lib/api";
+import { initialWorkspace, workspaceReducer, type WorkspaceState } from "@/lib/workspace";
+import { PortfolioPanel } from "@/features/portfolio/PortfolioPanel";
+import { PortfolioScene } from "@/features/scene/PortfolioScene";
+import { AssignmentWorklist } from "@/features/assignments/AssignmentWorklist";
+import { EvidenceDrawer } from "@/features/evidence/EvidenceDrawer";
+import { ComparisonPanel, restoreComparison, useComparison } from "@/features/comparison";
+import { CaseOverview } from "./case-overview";
+
+function BlockedCase({ blockers, onEvidence }: {blockers: Case["blockers"]; onEvidence: OpenEvidence}) {
+  return <section className="panel" aria-label="Evidence needed">
+    <h2>Evidence needed</h2>
+    {blockers.map(blocker => {
+      const sources = new Map<string, string>();
+      for (const term of blocker.candidates) {
+        sources.set(term.anchor, `Candidate term · ${term.termId}`);
+        sources.set(term.signatureAnchor, `Signature · ${term.instrumentId}`);
+      }
+      for (const id of blocker.evidenceIds) {
+        if (!sources.has(id)) sources.set(id, `Source · ${id.replace(/^ev:/, "").replaceAll(":", " / ")}`);
+      }
+      return <div className="case-blocker" key={blocker.key}>
+        <output>{blocker.reason.replaceAll("_", " ")} · {blocker.question} ({blocker.ownerId})</output>
+        {blocker.candidates.length > 0 && <ul aria-label="Candidate terms">
+          {blocker.candidates.map(term => <li key={term.termId}>{term.termId} · {term.value} {term.unit.replaceAll("_", " ")}</li>)}
+        </ul>}
+        <div className="source-actions">{Array.from(sources, ([id, label]) =>
+          <button type="button" className="text-action" key={id}
+            onClick={event => onEvidence({evidenceId: id}, event.currentTarget)}>{label}</button>)}</div>
+      </div>;
+    })}
+  </section>;
+}
+
+function CaseView({ initial }: { initial: WorkspaceState }) {
+  const [state, dispatch] = useReducer(workspaceReducer, initial);
+  const controls = useComparison(state, dispatch);
+  const [review, setReview] = useState<{
+    scenarioId: string; revision: number; trigger: HTMLElement; initialSeatId?: string;
+  } | null>(null);
+  const reviewRegion = useRef<HTMLElement>(null);
+  const [path, setPath] = useState<TrainingPath | null>(null);
+  const [citation, setCitation] = useState<{ target: EvidenceTarget; trigger: HTMLElement; revision: number } | null>(null);
+  const { renewal, portfolio, committed, selectedAppId } = state;
+  const application = portfolio.applications.find(app => app.id === selectedAppId);
+  const signed = committed?.signed;
+  const reviewedScenario = review?.revision === state.revision ?
+    [signed, committed?.hypothetical].find(scenario => scenario?.scenarioId === review.scenarioId) : null;
+  useEffect(() => {
+    if (reviewedScenario) reviewRegion.current?.focus();
+  }, [reviewedScenario, review]);
+  const disputedHosts = path && signed && signed.inputs.requestedSeats === state.draft?.requestedSeats ?
+    signed.assignments.filter(seat => seat.conflict && seat.ownerId === path.ownerId &&
+      seat.assertionIds.some(id => id.startsWith("roster:"))) : [];
+  function selectApp(appId: string) {
+    if (appId === selectedAppId) return;
+    setPath(null);
+    setCitation(null);
+    dispatch({type: "select", appId});
+  }
+  function openEvidence(target: EvidenceTarget, trigger: HTMLElement) {
+    setCitation({target, trigger, revision: state.revision});
+  }
+  return <>
+    <CaseOverview renewal={renewal} signed={selectedAppId === renewal.appId ? committed?.signed : undefined} />
+    <div className="decision-grid">
+      <div className="portfolio-column" id="portfolio">
+        <PortfolioScene portfolio={portfolio} selectedAppId={selectedAppId} onSelect={selectApp} path={path} />
+        <PortfolioPanel portfolio={portfolio} selectedAppId={selectedAppId} caseAppId={renewal.appId}
+          onSelect={selectApp} onEvidence={openEvidence} onPathChange={setPath} />
+        {disputedHosts.length > 0 && signed && <section className="panel" aria-label="Training hosts needing review">
+          <h2>Training host review</h2>
+          {disputedHosts.map(seat => <button key={seat.seatId} type="button" className="text-action"
+            onClick={event => setReview({scenarioId: signed.scenarioId, revision: state.revision,
+              trigger: event.currentTarget, initialSeatId: seat.seatId})}>Inspect conflicting records for {seat.seatId}</button>)}
+        </section>}
+      </div>
+      <div className="decision-column">
+        {selectedAppId !== renewal.appId && application ? <section className="panel app-context" aria-label="Application details">
+          <p className="section-label">Selected application</p><h2>{application.name}</h2>
+          <dl><dt>Vendor</dt><dd>{portfolio.vendors.find(vendor => vendor.id === application.vendorId)?.name}</dd>
+            <dt>Category</dt><dd>{application.kind.replaceAll("-", " ")}</dd>
+            <dt>Application owner</dt><dd>{application.ownerId}</dd></dl>
+          <div className="source-actions">{application.evidenceIds.map(id => <button key={id} className="text-action"
+            onClick={event => openEvidence({evidenceId: id}, event.currentTarget)}>{id.startsWith("ev:ownership:") ? "Ownership record" : "Application record"}</button>)}</div>
+        </section> : renewal.status === "blocked" ? <BlockedCase blockers={renewal.blockers} onEvidence={openEvidence} />
+        : <ComparisonPanel state={state} controls={controls} onEvidence={openEvidence}
+          onReview={(scenario, trigger) => setReview({scenarioId: scenario.scenarioId, revision: state.revision, trigger})} />}
+      </div>
+    </div>
+    {review && reviewedScenario && <section ref={reviewRegion} className="worklist-container" tabIndex={-1} aria-label="Conferencing seat review">
+      <AssignmentWorklist key={`${reviewedScenario.scenarioId}/${review.initialSeatId ?? ""}`} ds={renewal.ds}
+        scenario={reviewedScenario} initialSeatId={review.initialSeatId} onEvidence={openEvidence}
+        onClose={() => { setReview(null); review.trigger.focus(); }} />
+    </section>}
+    {citation?.revision === state.revision && <EvidenceDrawer ds={renewal.ds} target={citation.target}
+      trigger={citation.trigger} onClose={() => setCitation(null)} />}
+  </>;
+}
+
+export function Workspace() {
+  const [loaded, setLoaded] = useState<WorkspaceState | null>(null);
+  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    function reopen() { setError(""); setLoaded(null); setAttempt(value => value + 1); }
+    window.addEventListener("popstate", reopen);
+    return () => window.removeEventListener("popstate", reopen);
+  }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    async function open() {
+      const restored = await restoreComparison(new URLSearchParams(window.location.search), signal);
+      if (restored) { if (!signal.aborted) setLoaded(restored); return; }
+      const renewal = await api.case(signal);
+      const [portfolio, signed] = await Promise.all([
+        api.portfolio(renewal.ds, signal),
+        renewal.status === "supported" && renewal.defaultRequestedSeats !== null
+          ? api.createScenario(renewal.ds, { contractId: renewal.contractId, windowId: renewal.windowId, requestedSeats: renewal.defaultRequestedSeats }, signal)
+          : null,
+      ]);
+      if (!signal.aborted) setLoaded(initialWorkspace(renewal, portfolio, signed));
+    }
+    open().catch((reason: Error) => { if (!signal.aborted) setError(reason.message); });
+    return () => controller.abort();
+  }, [attempt]);
+
+  return <>
+    <a className="skip" href="#workspace">Skip to decision</a>
+    <header className="topbar"><div className="topbar-inner">
+      <span className="brand"><span className="brand-mark" aria-hidden="true">◉</span> Portfolio workspace</span>
+      <span className="workspace-status"><i aria-hidden="true" /> Synthetic portfolio</span>
+    </div></header>
+    <main id="workspace" className="workspace" tabIndex={-1}>
+      {loaded ? <CaseView initial={loaded} /> : error ? <section className="panel" role="alert"><h1>Unable to open the renewal</h1><p>{error}</p>
+        <div className="source-actions"><button onClick={() => { setError(""); setAttempt(value => value + 1); }}>Retry</button>
+          <a href="/">Open current case</a></div></section> :
+        <output>Opening the renewal case…</output>}
+    </main>
+  </>;
+}

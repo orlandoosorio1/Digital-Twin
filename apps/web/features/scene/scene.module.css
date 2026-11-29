@@ -1,0 +1,44 @@
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid #234044;
+  color: #e6f6ee;
+  background: radial-gradient(ellipse at 28% 60%, #153d40 0%, #122d36 44%, #101e2c 100%);
+}
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .4rem .75rem;
+  padding: 1.15rem 1.3rem 0;
+}
+.header h2 { margin: 0; color: #f4faf8; font-size: 1.25rem; }
+.header span { font: 500 .68rem var(--mono); color: #b8ced1; }
+.stage { width: 100%; height: clamp(220px, 24vw, 310px); position: relative; }
+.stage canvas { display: block; touch-action: pan-y; }
+.notice { min-height: 100%; display: grid; place-content: center; margin: 0; padding: 1.5rem; font-size: .9rem; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.2rem; padding: 0 1.3rem 1.05rem; font-size: .7rem; color: #c1d4d4; }
+.legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.legend i { display: inline-block; }
+.sunKey { background: #f5cb84; width: .5rem; height: .5rem; border-radius: 50%; box-shadow: 0 0 5px #f5cb8470; }
+.planetKey { border: 1px solid #b1e7dc; width: .5rem; height: .5rem; border-radius: 50%; }
+.lineKey { width: 1rem; height: 0; border-bottom: 1px dashed #a8c9ca; }
+.overlay { pointer-events: none; position: absolute; inset: 0; overflow: hidden; }
+.pin { position: absolute; left: 0; top: 0; display: block; width: 0; height: 0; visibility: hidden; }
+.label {
+  position: absolute;
+  top: .9rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: #effaf6;
+  text-shadow: 0 1px 4px #0a1923, 0 0 8px #0a1923;
+  font-weight: 600;
+  font-size: clamp(.66rem, .85vw, .78rem);
+}
+.sunLabel { font: 500 clamp(.62rem, .8vw, .71rem) var(--mono); color: #c7d9d8; top: -3rem; }
+.lowerLabel { top: 1.65rem; }
+.edgeLabel { display: block; position: absolute; left: 50%; top: -1.8rem; transform: translateX(-50%); white-space: nowrap; color: #c9ffeb; border-radius: .3rem; background: #163735ed; padding: .16rem .35rem; font: 500 .63rem var(--mono); }

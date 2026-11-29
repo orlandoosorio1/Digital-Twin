@@ -1,0 +1,31 @@
+.panel { padding: clamp(16px, 2vw, 28px); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.panel header, .pager, .sources { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; }
+.panel header { justify-content: space-between; margin-bottom: 1rem; }
+.panel h2 { margin: 0; }
+.panel button { font: inherit; }
+.close, .pager button, .sources button { color: var(--teal); border: 1px solid var(--line); background: var(--surface); padding: .4rem .7rem; border-radius: 5px; }
+.filters { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: .75rem; }
+.filters label { display: grid; gap: .3rem; font-size: .8rem; color: var(--muted); }
+.filters select, .filters input { min-width: 0; padding: .5rem; border: 1px solid #879c92; border-radius: 5px; background: white; color: var(--ink); }
+.count { margin: 1.1rem 0 .45rem; font: .78rem var(--mono); color: var(--muted); }
+.rows { padding: 0; margin: 0; list-style: none; }
+.rows li { border-bottom: 1px solid var(--line); }
+.seat { width: 100%; display: grid; grid-template-columns: 4rem minmax(0,1fr) auto 1rem; gap: .6rem; align-items: center; text-align: left; border: 0; background: transparent; color: var(--ink); padding: .85rem .5rem; }
+.seat:hover, .seat[aria-expanded=true] { background: #edf4ef; }
+.seat strong, .seat small { font-family: var(--mono); }
+.seat small { color: var(--muted); }
+.detail { background: #f5f7f3; padding: 1.1rem; }
+.detail dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(7rem,1fr)); gap: .6rem 1rem; margin: 0; }
+.detail dd { margin: .15rem 0 0; text-transform: capitalize; }
+.detail dt { color: var(--muted); font-size: .76rem; }
+.question { border-inline-start: 3px solid var(--teal); padding-inline-start: .7rem; margin: 1rem 0; }
+.detail h3 { font-size: .9rem; margin: 1rem 0 .55rem; }
+.sources { gap: .4rem; }
+.sources button { font-size: .8rem; }
+.pager { justify-content: flex-end; margin-top: .75rem; }
+.pager :disabled { color: var(--muted); opacity: .6; }
+@media (max-width: 620px) {
+  .filters { grid-template-columns: 1fr 1fr; }
+  .filters label:last-child { grid-column: 1 / -1; }
+  .seat { grid-template-columns: 3em minmax(0,1fr) auto 1em; gap: .3em; font-size: .82rem; }
+}

@@ -1,6 +1,6 @@
 # Enterprise technology portfolio prototype
 
-Release 1 asks how many conferencing licenses procurement can release while preserving client training access. The local prototype calculates a recommendation from fictional records in Neo4j. Its HTTP API saves comparisons and connects individual seat decisions to the original evidence.
+Release 1 asks how many conferencing licenses procurement can release while preserving client training access. The browser workspace reads a saved decision from the local API. Select a seat, contract term or application dependency to inspect the fictional records behind it.
 
 | Location | Purpose |
 |---|---|
@@ -13,6 +13,29 @@ Release 1 asks how many conferencing licenses procurement can release while pres
 | [M01 report](tracking/milestone-reports/M01.md) and [renewal source pack](fixtures/renewal-v1/README.md) | Data foundation verification, source documents and row/contract-clause locators |
 | [M02 report](tracking/milestone-reports/M02.md) | Signed renewal recommendation, hypothetical comparisons and verification results |
 | [M03 report](tracking/milestone-reports/M03.md) | Saved scenarios, evidence API, training path, owner worklist and live HTTP verification |
+| [M04 report](tracking/milestone-reports/M04.md) | Local browser workspace, comparison examples, 3D and keyboard journeys, and verification |
+
+## Open the renewal workspace
+
+With Docker Desktop running and Node 24 installed, run these commands from the repository root. The first install downloads the locked web dependencies. Keep the last command running while using the workspace.
+
+```powershell
+docker compose -p renewal-demo up --build -d api
+npm.cmd --prefix apps/web ci
+npm.cmd --prefix apps/web run build
+npm.cmd --prefix apps/web start
+```
+
+Open the [local renewal workspace](http://127.0.0.1:3000). Start at the supported 126 seats. Enter 120, inspect the six-seat review gap and open S121 to read the conflicting records. Compare the signed minimum with a hypothetical minimum of 140. Select Client Academy in the portfolio to trace its dependency on Meridian Meet. The application list supports the same investigation by keyboard.
+
+The web and API servers bind to loopback. If you change the API port, set `RENEWAL_API_ORIGIN` to the corresponding loopback URL before building the web app. Ctrl+C stops the web process. To run the browser checks, leave both servers running and open another terminal at the repository root. These commands use installed Chrome. For Playwright's bundled Chromium, install it with the Playwright CLI and omit the channel setting.
+
+```powershell
+npm.cmd --prefix apps/web run lint
+npm.cmd --prefix apps/web run typecheck
+$env:PLAYWRIGHT_CHANNEL = 'chrome'
+node apps/web/node_modules/@playwright/test/cli.js test -c tests/e2e/playwright.config.cjs
+```
 
 ## Explore a saved renewal through the API
 

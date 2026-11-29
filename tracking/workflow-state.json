@@ -102,6 +102,14 @@
       "milestone": "M03",
       "iteration": 1,
       "next": "M04"
+    },
+    {
+      "decision": "plan",
+      "quote": "I approve M04 plan revision 1 for implementation of T15–T20.",
+      "reference": "Director message in this project conversation approving revision 1 after M03 publication.",
+      "at": "2026-11-29T22:14:03.976Z",
+      "milestone": "M04",
+      "iteration": 0
     }
   ],
   "validations": [
@@ -626,6 +634,87 @@
       "at": "2026-11-29T21:34:55.457Z",
       "milestone": "M03",
       "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "npm.cmd --prefix apps/web ci --no-audit --no-fund; npm.cmd --prefix apps/web run build",
+      "details": "127 installed packages on Windows. Production bundle, generated OpenAPI check and strict TypeScript passed.",
+      "at": "2026-11-29T22:40:28.206Z",
+      "milestone": "M04",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "npm.cmd --prefix apps/web run lint; npm.cmd --prefix apps/web run typecheck",
+      "details": "Both exited zero, including React and JSX accessibility lint.",
+      "at": "2026-11-29T22:40:28.206Z",
+      "milestone": "M04",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m04-api-check run --build --rm -v ./db/migrations:/migrations:ro -v ./fixtures:/fixtures:ro -v ./tests:/tests:ro runtime python -m unittest discover -s /tests/api -v",
+      "details": "11 of 11 accepted API tests passed.",
+      "at": "2026-11-29T22:40:28.206Z",
+      "milestone": "M04",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "Local Chrome production probe: projected label bounds, picking, timings and WebGL_lose_context",
+      "details": "All five labels visible and non-overlapping at 1440, 390 and 320 pixels. Actual graphics context loss preserved selection via the list. No browser errors. Timings and device profile in M04 report.",
+      "at": "2026-11-29T22:40:28.206Z",
+      "milestone": "M04",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "PLAYWRIGHT_CHANNEL=chrome node apps/web/node_modules/@playwright/test/cli.js test -c tests/e2e/playwright.config.cjs",
+      "details": "All 18 passed twice, including final clean build after semantic status changes, production process on 127.0.0.1:3000.",
+      "at": "2026-11-29T22:40:43.302Z",
+      "milestone": "M04",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "npm.cmd --prefix apps/web run build; npm.cmd --prefix apps/web run lint; npm.cmd --prefix apps/web run typecheck",
+      "details": "Corrected build and generated contract, accessible interface lint and strict TypeScript passed.",
+      "at": "2026-11-29T22:45:55.953Z",
+      "milestone": "M04",
+      "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "PLAYWRIGHT_CHANNEL=chrome node apps/web/node_modules/@playwright/test/cli.js test -c tests/e2e/playwright.config.cjs",
+      "details": "Expanded production run: 20 passed, zero failed. Corrected original/variant ratios and blocked-case original documents passed with the other release journeys.",
+      "at": "2026-11-29T22:46:51.442Z",
+      "milestone": "M04",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "PLAYWRIGHT_CHANNEL=chrome node apps/web/node_modules/@playwright/test/cli.js test -c tests/e2e/playwright.config.cjs --grep 'M04-D1|M04-D2|signed-120|real Academy planet'",
+      "details": "All five post-review production tests passed in 11.8 seconds.",
+      "at": "2026-11-29T22:48:34.478Z",
+      "milestone": "M04",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "scripts/python.cmd -B scripts/verify_foundation.py; scripts/python.cmd scripts/workflow/workflow.py --dir tracking verify; git diff --check",
+      "details": "Foundation checks passed across 50 workspace text files. Verified plan hash, schemas, links, credential markers, workflow through event 697 and whitespace.",
+      "at": "2026-11-29T22:48:34.478Z",
+      "milestone": "M04",
+      "iteration": 1
     }
   ],
   "reviews": [
@@ -684,6 +773,22 @@
       "at": "2026-11-29T21:33:34.510Z",
       "milestone": "M03",
       "iteration": 1
+    },
+    {
+      "reviewer": "/root/m04_review",
+      "findings": "Overview lacks required activity and coverage percentages; blocked case ignores blocker evidence and candidate terms.",
+      "result": "changes_requested",
+      "at": "2026-11-29T22:42:32.375Z",
+      "milestone": "M04",
+      "iteration": 0
+    },
+    {
+      "reviewer": "/root/m04_review_final",
+      "findings": "Independently checked section 4 requirements, original and variant stored ratios, blocked owner question and three genuine clause links, exact document bytes and focus return, with zero proposals. Three focused Chrome tests passed. No remaining blockers.",
+      "result": "passed",
+      "at": "2026-11-29T22:47:50.379Z",
+      "milestone": "M04",
+      "iteration": 1
     }
   ],
   "revisions": [
@@ -714,6 +819,15 @@
       "reason": "Allow verified evidence lookup using the saved scenario and its public fact ID.",
       "tasks": [
         "T12"
+      ],
+      "from_phase": "defect_remediation"
+    },
+    {
+      "milestone": "M04",
+      "at": "2026-11-29T22:42:32.375Z",
+      "reason": "Expose the two required ratio facts and source drill-down for blocked renewal cases.",
+      "tasks": [
+        "T15"
       ],
       "from_phase": "defect_remediation"
     }
@@ -774,7 +888,9 @@
         "T11"
       ],
       "stage": "work",
-      "status": "queued"
+      "status": "validated",
+      "updated_at": "2026-11-29T22:45:55.953Z",
+      "note": "Integrated correction passed three previously failing checks."
     },
     "T16": {
       "id": "T16",
@@ -784,7 +900,9 @@
         "T15"
       ],
       "stage": "work",
-      "status": "queued"
+      "status": "validated",
+      "updated_at": "2026-11-29T22:26:43.445Z",
+      "note": "Lead inspected API guards and ran all nine focused comparison tests in real Chrome. All seven oracle rows, two-result reopen and late pair passed. Keyboard citation checks also passed."
     },
     "T17": {
       "id": "T17",
@@ -795,7 +913,9 @@
         "T15"
       ],
       "stage": "work",
-      "status": "queued"
+      "status": "validated",
+      "updated_at": "2026-11-29T22:24:34.196Z",
+      "note": "Lead inspected original-link scope, excerpt markup, cancellation and dialog cleanup, opened a real runbook source and verified keyboard focus restored in integrated Chrome."
     },
     "T18": {
       "id": "T18",
@@ -806,7 +926,9 @@
         "T15"
       ],
       "stage": "work",
-      "status": "queued"
+      "status": "validated",
+      "updated_at": "2026-11-29T22:24:34.197Z",
+      "note": "Lead traced client training via Client Academy and named-host access to Meet, confirmed April/October and P091 and opened its cited runbook through the integrated view in Chrome."
     },
     "T19": {
       "id": "T19",
@@ -816,7 +938,9 @@
         "T18"
       ],
       "stage": "work",
-      "status": "queued"
+      "status": "validated",
+      "updated_at": "2026-11-29T22:40:43.302Z",
+      "note": "Real Chrome canvas and 320, 390 and 1440 px label placement verified."
     },
     "T20": {
       "id": "T20",
@@ -828,14 +952,242 @@
         "T17"
       ],
       "stage": "work",
-      "status": "queued"
+      "status": "validated",
+      "updated_at": "2026-11-29T22:40:43.302Z",
+      "note": "Conflicting records, owner, missing coverage, stable paging and protected exclusion verified."
     }
   },
-  "agents": {},
-  "phase": "awaiting_plan_approval",
-  "defects": {},
-  "iteration": 0,
-  "lead_status": "M04 plan revision 1 prepared for Director approval. Baseline comparison passed for all six task IDs and dependency lists after narrowing the check to numbered rows to exclude the table header. Foundation checks passed. No implementation assignments started.",
-  "seq": 556,
-  "last_update": "2026-11-29T21:58:34.038Z"
+  "agents": {
+    "/root/m04_shell": {
+      "id": "/root/m04_shell",
+      "mode": "worker",
+      "role": "Frontend Engineer",
+      "task": "T15",
+      "responsibility": "Build and verify typed shell, proxy, generated types and selection reducer.",
+      "files": [
+        "apps/web/app/",
+        "apps/web/lib/",
+        "apps/web/scripts/",
+        "apps/web/package.json",
+        "apps/web/package-lock.json",
+        "apps/web/next.config.ts",
+        "apps/web/tsconfig.json"
+      ],
+      "dependencies": [
+        "T11"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T22:14:03.976Z",
+      "updated_at": "2026-11-29T22:21:13.698Z",
+      "iteration": 0,
+      "note": "Assigned implementation delivered and verified."
+    },
+    "/root/m04_qa": {
+      "id": "/root/m04_qa",
+      "mode": "worker",
+      "role": "QA Engineer",
+      "task": "T15",
+      "responsibility": "Independently verify the approved browser journeys and stale-response behavior.",
+      "files": [
+        "tests/e2e/"
+      ],
+      "dependencies": [
+        "T11"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T22:14:03.976Z",
+      "updated_at": "2026-11-29T22:40:43.302Z",
+      "iteration": 0,
+      "note": "Independent browser checks delivered and verified."
+    },
+    "/root/m04_compare": {
+      "id": "/root/m04_compare",
+      "mode": "worker",
+      "role": "Frontend Engineer",
+      "task": "T16",
+      "responsibility": "Compare signed and hypothetical proposals and load saved URL state.",
+      "files": [
+        "apps/web/features/comparison/"
+      ],
+      "dependencies": [
+        "T15"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T22:21:13.698Z",
+      "updated_at": "2026-11-29T22:26:43.445Z",
+      "iteration": 0,
+      "note": "Assigned implementation delivered and verified."
+    },
+    "/root/m04_evidence": {
+      "id": "/root/m04_evidence",
+      "mode": "worker",
+      "role": "Frontend Engineer",
+      "task": "T17",
+      "responsibility": "Open exact original clauses and CSV rows in accessible evidence drawer.",
+      "files": [
+        "apps/web/features/evidence/"
+      ],
+      "dependencies": [
+        "T12",
+        "T15"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T22:21:13.698Z",
+      "updated_at": "2026-11-29T22:24:34.196Z",
+      "iteration": 0,
+      "note": "Assigned implementation delivered and verified."
+    },
+    "/root/m04_portfolio": {
+      "id": "/root/m04_portfolio",
+      "mode": "worker",
+      "role": "Frontend Engineer",
+      "task": "T18",
+      "responsibility": "Navigate apps and active directed dependency path by keyboard.",
+      "files": [
+        "apps/web/features/portfolio/"
+      ],
+      "dependencies": [
+        "T13",
+        "T15"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T22:21:13.698Z",
+      "updated_at": "2026-11-29T22:24:34.197Z",
+      "iteration": 0,
+      "note": "Assigned implementation delivered and verified."
+    },
+    "/root/m04_scene": {
+      "id": "/root/m04_scene",
+      "mode": "worker",
+      "role": "Graphics Engineer",
+      "task": "T19",
+      "responsibility": "Render selectable 3D portfolio and directed dependency with reduced motion and list fallback.",
+      "files": [
+        "apps/web/features/scene/"
+      ],
+      "dependencies": [
+        "T18"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T22:24:34.197Z",
+      "updated_at": "2026-11-29T22:40:43.302Z",
+      "iteration": 0,
+      "note": "Delivery and lead checks complete."
+    },
+    "/root/m04_worklist": {
+      "id": "/root/m04_worklist",
+      "mode": "worker",
+      "role": "Frontend Engineer",
+      "task": "T20",
+      "responsibility": "Implement scoped owner worklist with filters, pagination and row evidence.",
+      "files": [
+        "apps/web/features/assignments/"
+      ],
+      "dependencies": [
+        "T14",
+        "T16",
+        "T17"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T22:26:43.445Z",
+      "updated_at": "2026-11-29T22:40:43.302Z",
+      "iteration": 0,
+      "note": "Delivery and lead checks complete."
+    },
+    "/root/m04_review": {
+      "id": "/root/m04_review",
+      "mode": "reviewer",
+      "role": "Independent Code Reviewer",
+      "task": "T20",
+      "responsibility": "Read-only review of integrated T15-T20, scope, race and source correctness, accessibility and independent results.",
+      "files": [],
+      "dependencies": [
+        "T14",
+        "T16",
+        "T17"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T22:40:43.302Z",
+      "updated_at": "2026-11-29T22:42:32.375Z",
+      "iteration": 0,
+      "note": "First independent review closed."
+    },
+    "/root/m04_casefix": {
+      "id": "/root/m04_casefix",
+      "mode": "worker",
+      "role": "Frontend Engineer",
+      "task": "T15",
+      "responsibility": "Show ratio facts and drill down into blocked-case evidence and term candidates.",
+      "files": [
+        "apps/web/app/case-overview.tsx",
+        "apps/web/app/workspace.tsx",
+        "apps/web/app/globals.css"
+      ],
+      "dependencies": [
+        "T11"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T22:42:32.375Z",
+      "updated_at": "2026-11-29T22:45:55.953Z",
+      "iteration": 1,
+      "note": "Correction verified."
+    },
+    "/root/m04_caseqa": {
+      "id": "/root/m04_caseqa",
+      "mode": "worker",
+      "role": "QA Engineer",
+      "task": "T15",
+      "responsibility": "Add independent original and variant ratio and blocked citation assertions and confirm red on original build.",
+      "files": [
+        "tests/e2e/comparison.spec.cjs"
+      ],
+      "dependencies": [
+        "T11"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T22:42:32.375Z",
+      "updated_at": "2026-11-29T22:45:55.953Z",
+      "iteration": 1,
+      "note": "Independent regressions verified."
+    },
+    "/root/m04_review_final": {
+      "id": "/root/m04_review_final",
+      "mode": "reviewer",
+      "role": "Independent Code Reviewer",
+      "task": "T15",
+      "responsibility": "Fresh read-only review of corrected milestone, including both T15 findings, independent regression evidence and acceptance readiness.",
+      "files": [],
+      "dependencies": [
+        "T11"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T22:46:51.442Z",
+      "updated_at": "2026-11-29T22:47:50.379Z",
+      "iteration": 1,
+      "note": "Read-only review complete."
+    }
+  },
+  "phase": "awaiting_human_acceptance",
+  "defects": {
+    "M04-D1": {
+      "id": "M04-D1",
+      "description": "Overview omits certified ratio denominators or percentages for confirmed usage and coverage.",
+      "blocking": true,
+      "status": "resolved",
+      "updated_at": "2026-11-29T22:45:55.953Z",
+      "resolution": "Lead verified saved ratio formatting, original and changed dataset ratios. Original and variant Chrome regressions turned green on corrected production build."
+    },
+    "M04-D2": {
+      "id": "M04-D2",
+      "description": "Blocked question has no control to open the available source evidence and candidate terms.",
+      "blocking": true,
+      "status": "resolved",
+      "updated_at": "2026-11-29T22:45:55.953Z",
+      "resolution": "Lead inspected scoped source/term/signature anchors and original-file behavior. Chrome blocked case opened three genuine clauses and preserved focus; no proposal posted."
+    }
+  },
+  "iteration": 1,
+  "lead_status": "M04 revision 1, T15-T20, submitted for Director acceptance. Local production workspace on 127.0.0.1:3000 and API on 8000. 20 browser checks and 11 API regressions passed, fresh independent review passed, no open defects.",
+  "seq": 701,
+  "last_update": "2026-11-29T22:48:34.478Z"
 }
