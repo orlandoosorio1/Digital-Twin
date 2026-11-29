@@ -1,0 +1,683 @@
+{
+  "schema_version": 1,
+  "project": "enterprise-twin-workspace",
+  "simulated": false,
+  "approvals": [
+    {
+      "decision": "plan",
+      "quote": "You are authorized to perform Phase 00 only.",
+      "reference": "Technical Director, Phase 00 request §§4, 21, 23. Scope and foundation deliverables specified directly.",
+      "at": "2026-11-24T19:24:37.000Z",
+      "milestone": "M00",
+      "iteration": 0
+    },
+    {
+      "decision": "accept",
+      "quote": "I accept M00 revision 1 and authorize planning for M01 — Enterprise Data Foundation. Present the plan for my approval before implementation.",
+      "reference": "Technical Director message accepting M00 revision 1 and authorizing M01 planning in this project conversation.",
+      "at": "2026-11-24T20:28:18.524Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "decision": "advance",
+      "quote": "I accept M00 revision 1 and authorize planning for M01 — Enterprise Data Foundation. Present the plan for my approval before implementation.",
+      "reference": "Technical Director message accepting M00 revision 1 and authorizing M01 planning in this project conversation.",
+      "at": "2026-11-24T20:28:18.524Z",
+      "milestone": "M00",
+      "iteration": 1,
+      "next": "M01"
+    },
+    {
+      "decision": "plan",
+      "quote": "I approve M01 plan revision 1 for implementation of T01–T05.",
+      "reference": "Director message approving tracking/milestone-plans/M01.md revision 1 for T01–T05.",
+      "at": "2026-11-24T20:32:01.665Z",
+      "milestone": "M01",
+      "iteration": 0
+    }
+  ],
+  "validations": [
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": ".\\scripts\\python.cmd scripts/verify_foundation.py",
+      "details": "All 41 files scanned. Digests, mapping, schema, links and credential-marker checks passed.",
+      "at": "2026-11-24T19:33:30.098Z",
+      "milestone": "M00",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": ".\\scripts\\python.cmd -B -m unittest discover -s scripts/workflow -v",
+      "details": "10 tests passed on disposable states.",
+      "at": "2026-11-24T19:33:30.098Z",
+      "milestone": "M00",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": ".\\scripts\\python.cmd -B -m unittest discover -s scripts/monitor -v",
+      "details": "5 tests passed with labeled synthetic inputs.",
+      "at": "2026-11-24T19:33:30.098Z",
+      "milestone": "M00",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": ".\\scripts\\python.cmd scripts/workflow/workflow.py --dir tracking verify",
+      "details": "Replay matches saved state.",
+      "at": "2026-11-24T19:33:30.098Z",
+      "milestone": "M00",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": ".\\scripts\\python.cmd scripts/monitor/monitor.py --once",
+      "details": "Actual M00 reported activity rendered.",
+      "at": "2026-11-24T19:33:30.098Z",
+      "milestone": "M00",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "codex.cmd --strict-config app-server --print-startup-config | Out-Null; exit $LASTEXITCODE",
+      "details": "CLI strict startup-config exit 0.",
+      "at": "2026-11-24T19:33:30.098Z",
+      "milestone": "M00",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "git fsck --full",
+      "details": "Git object integrity passed for unborn main.",
+      "at": "2026-11-24T19:33:30.098Z",
+      "milestone": "M00",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "git diff --check",
+      "details": "Git whitespace exit 0. Untracked files checked separately.",
+      "at": "2026-11-24T19:33:30.098Z",
+      "milestone": "M00",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "git diff --cached --check",
+      "details": "Index whitespace exit 0. Index is empty.",
+      "at": "2026-11-24T19:33:30.098Z",
+      "milestone": "M00",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": ".\\scripts\\python.cmd scripts/verify_foundation.py",
+      "details": "42 workspace files verified, including Windows launcher and LF regressions.",
+      "at": "2026-11-24T19:37:17.048Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": ".\\scripts\\python.cmd -B -m unittest discover -s scripts/workflow -v",
+      "details": "12 tests passed, with automated and final prior failures carried across revisions.",
+      "at": "2026-11-24T19:37:17.048Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": ".\\scripts\\python.cmd -B -m unittest discover -s scripts/monitor -v",
+      "details": "5 synthetic monitor tests passed.",
+      "at": "2026-11-24T19:37:17.048Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": ".\\scripts\\python.cmd scripts/workflow/workflow.py --dir tracking verify",
+      "details": "Replay matches snapshot.",
+      "at": "2026-11-24T19:37:17.048Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": ".\\scripts\\python.cmd scripts/monitor/monitor.py --once",
+      "details": "Real journal rendered.",
+      "at": "2026-11-24T19:37:17.048Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "codex.cmd --strict-config app-server --print-startup-config | Out-Null; exit $LASTEXITCODE",
+      "details": "Strict CLI startup succeeded.",
+      "at": "2026-11-24T19:37:17.048Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "git fsck --full",
+      "details": "Git fsck passed for unborn branch.",
+      "at": "2026-11-24T19:37:17.048Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "git diff --check",
+      "details": "Working tree whitespace exit 0.",
+      "at": "2026-11-24T19:37:17.048Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "git diff --cached --check",
+      "details": "Index whitespace exit 0.",
+      "at": "2026-11-24T19:37:17.048Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": ".\\scripts\\python.cmd scripts/verify_foundation.py",
+      "details": "Final file inventory, schemas, TOMLs, LF and launcher checks passed.",
+      "at": "2026-11-24T19:38:34.919Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": ".\\scripts\\python.cmd -B -m unittest discover -s scripts/workflow -v",
+      "details": "12/12 workflow tests passed.",
+      "at": "2026-11-24T19:38:34.919Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": ".\\scripts\\python.cmd -B -m unittest discover -s scripts/monitor -v",
+      "details": "5/5 monitor tests passed.",
+      "at": "2026-11-24T19:38:34.919Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": ".\\scripts\\python.cmd scripts/workflow/workflow.py --dir tracking verify",
+      "details": "Journal and snapshot matched.",
+      "at": "2026-11-24T19:38:34.919Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": ".\\scripts\\python.cmd scripts/monitor/monitor.py --once",
+      "details": "Real final-validation snapshot rendered.",
+      "at": "2026-11-24T19:38:34.919Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "codex.cmd --strict-config app-server --print-startup-config | Out-Null; exit $LASTEXITCODE",
+      "details": "Strict config exit 0.",
+      "at": "2026-11-24T19:38:34.919Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "git fsck --full",
+      "details": "Git integrity exit 0.",
+      "at": "2026-11-24T19:38:34.920Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "git diff --check",
+      "details": "Whitespace exit 0.",
+      "at": "2026-11-24T19:38:34.920Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "git diff --cached --check",
+      "details": "Index whitespace exit 0.",
+      "at": "2026-11-24T19:38:34.920Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m01qa20261124 run --rm -v ./tests/schema:/checks:ro -v ./db/migrations:/migrations:ro runtime python -m unittest discover -s /checks -v",
+      "details": "7/7 passed on integrated Neo4j Community.",
+      "at": "2026-11-24T20:47:05.840Z",
+      "milestone": "M01",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m01qa20261124 run --build --rm -v ./tests:/tests:ro -v ./fixtures:/fixtures:ro -v ./db/migrations:/migrations:ro runtime python -m unittest discover -s /tests/integration -v",
+      "details": "4/4 passed including six corrupt variants, synchronized concurrent first import and partial-write rollback.",
+      "at": "2026-11-24T20:47:05.840Z",
+      "milestone": "M01",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p renewal-demo run --build --rm seed",
+      "details": "Empty demo volume created=true, 1020 nodes and 2009 edges.",
+      "at": "2026-11-24T20:47:05.840Z",
+      "milestone": "M01",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p renewal-demo run --rm seed",
+      "details": "Repeated import created=false with same digest and counts.",
+      "at": "2026-11-24T20:47:05.840Z",
+      "milestone": "M01",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "git check-attr eol -- fixtures/renewal-v1/manifest.json tests/oracles/renewal-v1.json db/migrations/001_domain_identity.cypher",
+      "details": "LF attributes verified for frozen sources, oracle and migration.",
+      "at": "2026-11-24T20:47:05.840Z",
+      "milestone": "M01",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": ".\\scripts\\python.cmd scripts\\verify_foundation.py",
+      "details": "Schema, baseline, links and governance hygiene passed.",
+      "at": "2026-11-24T20:47:05.840Z",
+      "milestone": "M01",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "git fsck --full; if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}; git diff --check; exit $LASTEXITCODE",
+      "details": "Unborn main integrity and whitespace checks passed.",
+      "at": "2026-11-24T20:47:05.840Z",
+      "milestone": "M01",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "docker compose -p m01qa20261124 run --build --rm -v ./tests:/tests:ro -v ./fixtures:/fixtures:ro -v ./db/migrations:/migrations:ro runtime python -m unittest discover -s /tests/integration -v",
+      "details": "Post-review live integration suite 4/4 including corruption, rollback, provenance and concurrency.",
+      "at": "2026-11-24T20:51:00.999Z",
+      "milestone": "M01",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "docker compose -p m01qa20261124 run --rm -v ./tests/schema:/checks:ro -v ./db/migrations:/migrations:ro runtime python -m unittest discover -s /checks -v",
+      "details": "Post-review schema/migration suite 7/7.",
+      "at": "2026-11-24T20:51:00.999Z",
+      "milestone": "M01",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": ".\\scripts\\python.cmd scripts\\verify_foundation.py",
+      "details": "44 governance files, plan SHA-256, JSON schemas and all relative links checked.",
+      "at": "2026-11-24T20:51:00.999Z",
+      "milestone": "M01",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "git fsck --full; if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}; git diff --check; exit $LASTEXITCODE",
+      "details": "Unborn main, fsck and whitespace checks passed.",
+      "at": "2026-11-24T20:51:00.999Z",
+      "milestone": "M01",
+      "iteration": 0
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "/root/foundation_review",
+      "findings": "Protect LF baseline bytes across Windows checkouts. Carry failed checks across revisions until each affected check is rerun successfully.",
+      "result": "changes_requested",
+      "at": "2026-11-24T19:35:08.951Z",
+      "milestone": "M00",
+      "iteration": 0
+    },
+    {
+      "reviewer": "/root/revision_review",
+      "findings": "Verified all three corrections against the integrated revision, including command/stage/iteration matching and human approval history. No remaining blocking findings.",
+      "result": "passed",
+      "at": "2026-11-24T19:38:02.011Z",
+      "milestone": "M00",
+      "iteration": 1
+    },
+    {
+      "reviewer": "/root/m01_final_review",
+      "findings": "Checked 506 original excerpts, directed training path, 90/57/3 and 96/24/30 exact seat sets, S121, seven oracle scenarios, hashes, DDL and importer concurrency/rollback. Relied on lead live runs for actual DB test execution. No acceptance blockers.",
+      "result": "passed",
+      "at": "2026-11-24T20:49:16.973Z",
+      "milestone": "M01",
+      "iteration": 0
+    }
+  ],
+  "revisions": [
+    {
+      "milestone": "M00",
+      "at": "2026-11-24T19:35:08.951Z",
+      "reason": "Correct M00-D1 Windows exit status, M00-D2 baseline checkout EOL and M00-D3 cross-revision failed check tracking. Re-review the integrated revision.",
+      "tasks": [
+        "F01",
+        "F02",
+        "F05"
+      ],
+      "from_phase": "defect_remediation"
+    }
+  ],
+  "closed_milestones": [
+    {
+      "id": "M00",
+      "tasks": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05"
+      ],
+      "at": "2026-11-24T20:28:18.524Z"
+    }
+  ],
+  "milestone": "M01",
+  "scope": "Enterprise Data Foundation, T01–T05 as defined in the Release 1 baseline. Plan approval required before implementation.",
+  "tasks": {
+    "T01": {
+      "id": "T01",
+      "title": "Author the renewal evidence pack",
+      "acceptance": "A reviewer can locate the amount, minimum, training dependency and both S121 assertions directly in the files.",
+      "dependencies": [],
+      "stage": "work",
+      "status": "validated",
+      "updated_at": "2026-11-24T20:35:31.101Z",
+      "note": "Confirmed stable identities, 16 original documents and all declared clause hashes, expected counts, clauses and roster conflict. Dataset 8f6838ffd7abf12fe2006b1145c6cb2fdf6a5df42a8b97f311e65a0193823b62."
+    },
+    "T02": {
+      "id": "T02",
+      "title": "Freeze independent expectations",
+      "acceptance": "Reviewer reconciles all §4 rows, assignment ID ranges, clauses and owner against source files. Runtime package excludes oracles.",
+      "dependencies": [
+        "T01"
+      ],
+      "stage": "work",
+      "status": "validated",
+      "updated_at": "2026-11-24T20:37:59.277Z",
+      "note": "Lead reconciled seven priced cases, exact seat groups, all 19 cited anchors, four rubrics and runtime image exclusion. Frozen oracle SHA256 0ed4fed9a6feb062626246817e488ed965560aed37d8b216d18a7b995e30ac29."
+    },
+    "T03": {
+      "id": "T03",
+      "title": "Bootstrap a reproducible decision runtime",
+      "acceptance": "Clean build opens a driver session to the healthy Community database.",
+      "dependencies": [],
+      "stage": "work",
+      "status": "validated",
+      "updated_at": "2026-11-24T20:36:02.662Z",
+      "note": "Reviewed digest pins, lock/build boundary and ran docker compose -p m01verify run --rm runtime. Healthy graph returned ready=1, Python 3.12.16, driver 6.4.1, Neo4j Community 5.26.34."
+    },
+    "T04": {
+      "id": "T04",
+      "title": "Install the graph schema",
+      "acceptance": "Apply twice. Uniqueness violations fail, schema version and indexes can be inspected.",
+      "dependencies": [
+        "T03"
+      ],
+      "stage": "work",
+      "status": "validated",
+      "updated_at": "2026-11-24T20:40:29.714Z",
+      "note": "Integrated checked-in schema/runner/models. Independently reran all 7 tests live against Neo4j Community 5.26.34."
+    },
+    "T05": {
+      "id": "T05",
+      "title": "Publish a valid immutable seed",
+      "acceptance": "V01 passes, corrupted anchors and broken references fail with the offending ID.",
+      "dependencies": [
+        "T01",
+        "T04"
+      ],
+      "stage": "work",
+      "status": "validated",
+      "updated_at": "2026-11-24T20:47:05.840Z",
+      "note": "V01 and source-level V09 passed. Read-only graph checks match oracle, terms, counts and required paths."
+    }
+  },
+  "agents": {
+    "/root/m01_evidence": {
+      "id": "/root/m01_evidence",
+      "mode": "research",
+      "role": "Enterprise Technology Analyst",
+      "task": "T01",
+      "responsibility": "Review T01/T02 fixture fidelity and oracle independence for the M01 plan.",
+      "files": [],
+      "dependencies": [],
+      "status": "closed",
+      "started_at": "2026-11-24T20:28:27.865Z",
+      "updated_at": "2026-11-24T20:29:14.713Z",
+      "iteration": 0,
+      "note": "Planning assignment complete."
+    },
+    "/root/m01_runtime": {
+      "id": "/root/m01_runtime",
+      "mode": "research",
+      "role": "Software Architect",
+      "task": "T03",
+      "responsibility": "Review runtime and schema planning, T03-T05 dependencies and V01 negative controls.",
+      "files": [],
+      "dependencies": [],
+      "status": "closed",
+      "started_at": "2026-11-24T20:28:27.865Z",
+      "updated_at": "2026-11-24T20:29:14.713Z",
+      "iteration": 0,
+      "note": "Planning assignment complete."
+    },
+    "/root/m01_sources": {
+      "id": "/root/m01_sources",
+      "mode": "worker",
+      "role": "Data Engineer",
+      "task": "T01",
+      "responsibility": "Author original sources, stable IDs and reproducible manifest.",
+      "files": [
+        "fixtures/renewal-v1/"
+      ],
+      "dependencies": [],
+      "status": "closed",
+      "started_at": "2026-11-24T20:32:01.665Z",
+      "updated_at": "2026-11-24T20:35:31.101Z",
+      "iteration": 0,
+      "note": "Confirmed stable identities, 16 original documents and all declared clause hashes, expected counts, clauses and roster conflict. Dataset 8f6838ffd7abf12fe2006b1145c6cb2fdf6a5df42a8b97f311e65a0193823b62."
+    },
+    "/root/m01_stack": {
+      "id": "/root/m01_stack",
+      "mode": "worker",
+      "role": "DevOps Engineer",
+      "task": "T03",
+      "responsibility": "Build pinned and isolated runtime and run a driver query in Compose.",
+      "files": [
+        "compose.yaml",
+        "services/api/Dockerfile",
+        "services/api/requirements.lock",
+        "services/api/runtime/",
+        "services/api/.dockerignore"
+      ],
+      "dependencies": [],
+      "status": "closed",
+      "started_at": "2026-11-24T20:32:01.665Z",
+      "updated_at": "2026-11-24T20:36:02.662Z",
+      "iteration": 0,
+      "note": "Reviewed digest pins, lock/build boundary and ran docker compose -p m01verify run --rm runtime. Healthy graph returned ready=1, Python 3.12.16, driver 6.4.1, Neo4j Community 5.26.34."
+    },
+    "/root/m01_oracle": {
+      "id": "/root/m01_oracle",
+      "mode": "worker",
+      "role": "QA Engineer",
+      "task": "T02",
+      "responsibility": "Independently author literal expected results, source IDs, seat sets and four semantic rubrics.",
+      "files": [
+        "tests/oracles/"
+      ],
+      "dependencies": [
+        "T01"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-24T20:35:31.101Z",
+      "updated_at": "2026-11-24T20:37:59.277Z",
+      "iteration": 0,
+      "note": "Lead reconciled seven priced cases, exact seat groups, all 19 cited anchors, four rubrics and runtime image exclusion. Frozen oracle SHA256 0ed4fed9a6feb062626246817e488ed965560aed37d8b216d18a7b995e30ac29."
+    },
+    "/root/m01_schema": {
+      "id": "/root/m01_schema",
+      "mode": "worker",
+      "role": "Knowledge Graph Engineer",
+      "task": "T04",
+      "responsibility": "Implement and verify checksummed schema migration runner and import-domain models.",
+      "files": [
+        "db/migrations/",
+        "services/api/runtime/migrate.py",
+        "services/api/runtime/models.py",
+        "tests/schema/"
+      ],
+      "dependencies": [
+        "T03"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-24T20:36:02.662Z",
+      "updated_at": "2026-11-24T20:40:29.714Z",
+      "iteration": 0,
+      "note": "Integrated checked-in schema/runner/models. Independently reran all 7 tests live against Neo4j Community 5.26.34."
+    },
+    "/root/m01_extract": {
+      "id": "/root/m01_extract",
+      "mode": "worker",
+      "role": "Data Engineer",
+      "task": "T05",
+      "responsibility": "Validate original files, bind clauses and rows, and assemble all canonical graph facts.",
+      "files": [
+        "services/api/runtime/sources.py",
+        "services/api/runtime/extract.py"
+      ],
+      "dependencies": [
+        "T01",
+        "T04"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-24T20:40:29.714Z",
+      "updated_at": "2026-11-24T20:47:05.840Z",
+      "iteration": 0,
+      "note": "Lead checked integrated seed and suite against the agreed source digest and live graphs. Assignment complete."
+    },
+    "/root/m01_publish": {
+      "id": "/root/m01_publish",
+      "mode": "worker",
+      "role": "Data Engineer",
+      "task": "T05",
+      "responsibility": "Build idempotent atomic Neo4j publication and seed CLI.",
+      "files": [
+        "services/api/runtime/seed.py"
+      ],
+      "dependencies": [
+        "T01",
+        "T04"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-24T20:40:29.714Z",
+      "updated_at": "2026-11-24T20:47:05.840Z",
+      "iteration": 0,
+      "note": "Lead checked integrated seed and suite against the agreed source digest and live graphs. Assignment complete."
+    },
+    "/root/m01_import_qa": {
+      "id": "/root/m01_import_qa",
+      "mode": "worker",
+      "role": "QA Engineer",
+      "task": "T05",
+      "responsibility": "Author independent V01 and source-level V09 integration tests with disposable files and isolated graph scope.",
+      "files": [
+        "tests/integration/"
+      ],
+      "dependencies": [
+        "T01",
+        "T04"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-24T20:40:29.714Z",
+      "updated_at": "2026-11-24T20:47:05.840Z",
+      "iteration": 0,
+      "note": "Lead checked integrated seed and suite against the agreed source digest and live graphs. Assignment complete."
+    },
+    "/root/m01_final_review": {
+      "id": "/root/m01_final_review",
+      "mode": "reviewer",
+      "role": "Independent Code Reviewer",
+      "task": "T05",
+      "responsibility": "Review integrated M01 end-to-end against revision 1 and original T01–T05, focusing on source credibility, schema/ingest and live acceptance evidence.",
+      "files": [],
+      "dependencies": [
+        "T01",
+        "T04"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-24T20:47:05.840Z",
+      "updated_at": "2026-11-24T20:49:16.973Z",
+      "iteration": 0,
+      "note": "Lead reconciled independent findings against integrated artifacts and live QA results."
+    }
+  },
+  "phase": "awaiting_human_acceptance",
+  "defects": {},
+  "iteration": 0,
+  "lead_status": "M01 T01–T05 verified and submitted for Director acceptance. Local renewal-demo graph available; test databases stopped. M02 awaits separate authorization.",
+  "seq": 266,
+  "last_update": "2026-11-24T20:51:00.999Z"
+}

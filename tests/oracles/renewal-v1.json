@@ -1,0 +1,505 @@
+{
+  "oracleVersion": 1,
+  "source": {
+    "alias": "renewal-v1",
+    "datasetSha256": "8f6838ffd7abf12fe2006b1145c6cb2fdf6a5df42a8b97f311e65a0193823b62",
+    "manifestFileSha256": "c023392698c081f08dc45e5761e920ac5a30503784967280e0e3471be85765a7",
+    "asOf": "2026-11-15",
+    "renewalOn": "2027-01-01",
+    "windowStart": "2026-07-01",
+    "windowEndExclusive": "2026-10-01"
+  },
+  "inventory": {
+    "sourceDocuments": 16,
+    "vendors": 2,
+    "applications": 2,
+    "departments": 2,
+    "people": 150,
+    "assignments": 150,
+    "observations": 147,
+    "appId": "app:meet",
+    "sku": "MEET-NAMED-HOST",
+    "contractId": "contract:meet-host",
+    "windowId": "window:meet-2026-q3",
+    "contractOwnerId": "P002",
+    "inventoryOwnerId": "P001"
+  },
+  "terms": {
+    "currentQuantity": {
+      "value": 150,
+      "termId": "term:current-quantity",
+      "anchor": "ev:agreement:2.1"
+    },
+    "priceCentsPerSeatMonth": {
+      "value": 1200,
+      "termId": "term:seat-price",
+      "anchor": "ev:agreement:2.2"
+    },
+    "baseMinimum": {
+      "value": 100,
+      "termId": "term:base-minimum",
+      "anchor": "ev:agreement:3.1"
+    },
+    "signedMinimum": {
+      "value": 120,
+      "termId": "term:signed-minimum",
+      "anchor": "ev:amendment-01:1",
+      "signatureAnchor": "ev:amendment-01:2",
+      "supersedesTermId": "term:base-minimum"
+    },
+    "draftMinimum": {
+      "value": 140,
+      "termId": "term:draft-minimum",
+      "anchor": "ev:draft-02:1",
+      "statusAnchor": "ev:draft-02:2",
+      "status": "draft",
+      "eligible": false
+    }
+  },
+  "activity": {
+    "confirmedActiveSeats": 90,
+    "completeZeroSeats": 57,
+    "unknownSeats": 3,
+    "confirmedActivePerAssigned": {
+      "numerator": 90,
+      "denominator": 150
+    },
+    "completeCoverage": {
+      "numerator": 147,
+      "denominator": 150
+    },
+    "activeAmongFullyObserved": {
+      "numerator": 90,
+      "denominator": 147
+    },
+    "activeIds": ["S001", "S002", "S003", "S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029", "S030", "S031", "S032", "S033", "S034", "S035", "S036", "S037", "S038", "S039", "S040", "S041", "S042", "S043", "S044", "S045", "S046", "S047", "S048", "S049", "S050", "S051", "S052", "S053", "S054", "S055", "S056", "S057", "S058", "S059", "S060", "S061", "S062", "S063", "S064", "S065", "S066", "S067", "S068", "S069", "S070", "S071", "S072", "S073", "S074", "S075", "S076", "S077", "S078", "S079", "S080", "S081", "S082", "S083", "S084", "S085", "S086", "S087", "S088", "S089", "S090"],
+    "completeZeroIds": ["S091", "S092", "S093", "S094", "S095", "S096", "S097", "S098", "S099", "S100", "S101", "S102", "S103", "S104", "S105", "S106", "S107", "S108", "S109", "S110", "S111", "S112", "S113", "S114", "S115", "S116", "S117", "S118", "S119", "S120", "S121", "S122", "S123", "S124", "S125", "S126", "S127", "S128", "S129", "S130", "S131", "S132", "S133", "S134", "S135", "S136", "S137", "S138", "S139", "S140", "S141", "S142", "S143", "S144", "S145", "S146", "S147"],
+    "unknownIds": ["S148", "S149", "S150"]
+  },
+  "access": {
+    "protectedCount": 96,
+    "protectedIds": ["S001", "S002", "S003", "S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029", "S030", "S031", "S032", "S033", "S034", "S035", "S036", "S037", "S038", "S039", "S040", "S041", "S042", "S043", "S044", "S045", "S046", "S047", "S048", "S049", "S050", "S051", "S052", "S053", "S054", "S055", "S056", "S057", "S058", "S059", "S060", "S061", "S062", "S063", "S064", "S065", "S066", "S067", "S068", "S069", "S070", "S071", "S072", "S073", "S074", "S075", "S076", "S077", "S078", "S079", "S080", "S081", "S082", "S083", "S084", "S085", "S086", "S087", "S088", "S089", "S090", "S091", "S092", "S093", "S094", "S095", "S096"],
+    "periodicHostIds": ["S091", "S092", "S093", "S094", "S095", "S096"],
+    "clearedCount": 24,
+    "clearedIds": ["S097", "S098", "S099", "S100", "S101", "S102", "S103", "S104", "S105", "S106", "S107", "S108", "S109", "S110", "S111", "S112", "S113", "S114", "S115", "S116", "S117", "S118", "S119", "S120"],
+    "pendingCount": 30,
+    "pendingIds": ["S121", "S122", "S123", "S124", "S125", "S126", "S127", "S128", "S129", "S130", "S131", "S132", "S133", "S134", "S135", "S136", "S137", "S138", "S139", "S140", "S141", "S142", "S143", "S144", "S145", "S146", "S147", "S148", "S149", "S150"],
+    "reviewOwnerId": "P091",
+    "reasonGroups": {
+      "conflictingAssertions": ["S121"],
+      "completeZeroWithoutDecision": ["S122", "S123", "S124", "S125", "S126", "S127", "S128", "S129", "S130", "S131", "S132", "S133", "S134", "S135", "S136", "S137", "S138", "S139", "S140", "S141", "S142", "S143", "S144", "S145", "S146", "S147"],
+      "missingObservationAndDecision": ["S148", "S149", "S150"]
+    }
+  },
+  "dependency": {
+    "orderedNodeIds": [
+      "req:client-training",
+      "app:academy",
+      "dep:academy-meet",
+      "app:meet"
+    ],
+    "edgeTypes": [
+      "USES",
+      "CONSUMES",
+      "PROVIDER"
+    ],
+    "vendorIdsInOrder": [
+      "vendor:ledger",
+      "vendor:meridian"
+    ],
+    "capability": "named-host",
+    "months": [
+      4,
+      10
+    ],
+    "ownerId": "P091",
+    "departmentId": "dept:enablement",
+    "requirementAnchor": "ev:training-runbook:2",
+    "dependencyAnchor": "ev:training-runbook:3",
+    "ownerDirectoryAnchor": "ev:people:P091"
+  },
+  "individualEvidence": [
+    {
+      "seatId": "S091",
+      "activity": "inactive",
+      "disposition": "protected",
+      "anchors": [
+        "ev:usage:obs:window:meet-2026-q3:S091",
+        "ev:training-roster:roster:S091",
+        "ev:training-runbook:2"
+      ]
+    },
+    {
+      "seatId": "S121",
+      "activity": "inactive",
+      "disposition": "pending",
+      "anchors": [
+        "ev:training-roster:roster:S121",
+        "ev:release-attestations:release:S121"
+      ],
+      "ownerId": "P091"
+    },
+    {
+      "seatId": "S122",
+      "activity": "inactive",
+      "disposition": "pending",
+      "anchors": [
+        "ev:usage:obs:window:meet-2026-q3:S122",
+        "ev:decision-scope:1",
+        "ev:ownership:owner:enablement"
+      ],
+      "ownerId": "P091"
+    },
+    {
+      "seatId": "S148",
+      "activity": "unknown",
+      "disposition": "pending",
+      "anchors": [
+        "ev:coverage-exceptions:exception:S148",
+        "ev:usage-coverage:1",
+        "ev:decision-scope:1",
+        "ev:ownership:owner:enablement"
+      ],
+      "ownerId": "P091"
+    }
+  ],
+  "annualComparison": {
+    "currency": "USD",
+    "months": 12,
+    "priceCentsPerSeatYear": 14400,
+    "baselineCents": 2160000,
+    "signedCeilingCents": 432000,
+    "termsByBasis": [
+      {
+        "minimumOverride": null,
+        "effectiveMin": 120,
+        "supportedSeats": 126,
+        "supportedMaxSavingsCents": 345600
+      },
+      {
+        "minimumOverride": 140,
+        "effectiveMin": 140,
+        "supportedSeats": 140,
+        "supportedMaxSavingsCents": 144000
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "signed-150",
+        "input": {
+          "requestedSeats": 150,
+          "minimumOverride": null
+        },
+        "expected": {
+          "status": "supported",
+          "proposedCostCents": 2160000,
+          "proposedDeltaCents": 0,
+          "ceilingCents": 432000,
+          "releaseGap": 0,
+          "selectedClearedIds": []
+        }
+      },
+      {
+        "id": "signed-135",
+        "input": {
+          "requestedSeats": 135,
+          "minimumOverride": null
+        },
+        "expected": {
+          "status": "supported",
+          "proposedCostCents": 1944000,
+          "proposedDeltaCents": 216000,
+          "ceilingCents": 432000,
+          "releaseGap": 0,
+          "selectedClearedIds": ["S097", "S098", "S099", "S100", "S101", "S102", "S103", "S104", "S105", "S106", "S107", "S108", "S109", "S110", "S111"]
+        }
+      },
+      {
+        "id": "signed-126",
+        "input": {
+          "requestedSeats": 126,
+          "minimumOverride": null
+        },
+        "expected": {
+          "status": "supported",
+          "proposedCostCents": 1814400,
+          "proposedDeltaCents": 345600,
+          "ceilingCents": 432000,
+          "releaseGap": 0,
+          "selectedClearedIds": ["S097", "S098", "S099", "S100", "S101", "S102", "S103", "S104", "S105", "S106", "S107", "S108", "S109", "S110", "S111", "S112", "S113", "S114", "S115", "S116", "S117", "S118", "S119", "S120"]
+        }
+      },
+      {
+        "id": "signed-120",
+        "input": {
+          "requestedSeats": 120,
+          "minimumOverride": null
+        },
+        "expected": {
+          "status": "needs_review",
+          "proposedCostCents": 1728000,
+          "proposedDeltaCents": 432000,
+          "ceilingCents": 432000,
+          "releaseGap": 6,
+          "partialClearedPool": ["S097", "S098", "S099", "S100", "S101", "S102", "S103", "S104", "S105", "S106", "S107", "S108", "S109", "S110", "S111", "S112", "S113", "S114", "S115", "S116", "S117", "S118", "S119", "S120"]
+        }
+      },
+      {
+        "id": "signed-119",
+        "input": {
+          "requestedSeats": 119,
+          "minimumOverride": null
+        },
+        "expected": {
+          "status": "below_minimum",
+          "proposedCostCents": null,
+          "proposedDeltaCents": null,
+          "ceilingCents": 432000,
+          "releaseGap": null,
+          "nearestFeasibleSeats": 120
+        }
+      },
+      {
+        "id": "assumed-140-request-120",
+        "input": {
+          "requestedSeats": 120,
+          "minimumOverride": 140
+        },
+        "expected": {
+          "status": "below_minimum",
+          "proposedCostCents": null,
+          "proposedDeltaCents": null,
+          "ceilingCents": 144000,
+          "releaseGap": null,
+          "nearestFeasibleSeats": 140
+        }
+      },
+      {
+        "id": "assumed-140-request-140",
+        "input": {
+          "requestedSeats": 140,
+          "minimumOverride": 140
+        },
+        "expected": {
+          "status": "supported",
+          "proposedCostCents": 2016000,
+          "proposedDeltaCents": 144000,
+          "ceilingCents": 144000,
+          "releaseGap": 0,
+          "selectedClearedIds": ["S097", "S098", "S099", "S100", "S101", "S102", "S103", "S104", "S105", "S106"]
+        }
+      }
+    ]
+  },
+  "edgeCases": {
+    "signingDate": [
+      {
+        "asOf": "2026-10-14",
+        "forDate": "2027-01-01",
+        "minimum": 100
+      },
+      {
+        "asOf": "2026-10-15",
+        "forDate": "2027-01-01",
+        "minimum": 120
+      }
+    ],
+    "expiresOnLookupDate": {
+      "eligible": false
+    },
+    "missingPrice": {
+      "status": "blocked",
+      "proposedCostCents": null,
+      "proposedDeltaCents": null,
+      "ownerId": "P002"
+    },
+    "incomparableSigned130": {
+      "status": "blocked",
+      "candidateValues": [
+        120,
+        130
+      ],
+      "ceilingCents": null,
+      "ownerId": "P002",
+      "requiredEvidence": "Both competing signed clauses"
+    },
+    "partialObservation": [
+      {
+        "events": 0,
+        "activity": "unknown",
+        "complete": false
+      },
+      {
+        "events": 1,
+        "activity": "active",
+        "complete": false
+      }
+    ],
+    "duplicateObservationPair": "reject",
+    "addSecondProtectionToActiveSeat": {
+      "protectedCount": 96,
+      "pendingCount": 30,
+      "clearedCount": 24
+    },
+    "sixNewClearances": {
+      "clearedBy": "P091",
+      "additionalSeatIds": ["S122", "S123", "S124", "S125", "S126", "S127"],
+      "clearedCount": 30,
+      "protectedCount": 96,
+      "pendingCount": 24,
+      "supportedSeats": 120,
+      "supportedMaxSavingsCents": 432000,
+      "stillPending": ["S121"]
+    },
+    "expireS097ClearanceBeforeRenewal": {
+      "seatId": "S097",
+      "disposition": "pending",
+      "clearedCount": 23,
+      "pendingCount": 31,
+      "supportedSeats": 127,
+      "supportedMaxSavingsCents": 331200
+    },
+    "invalidRequestedSeats": [
+      0,
+      150.5,
+      151
+    ],
+    "invalidMinimumOverrides": [
+      0,
+      119,
+      140.5,
+      151
+    ],
+    "disconnectedProviderPaths": [],
+    "expiredDependencyPaths": [],
+    "wrongEvidence": {
+      "factId": "term:seat-price",
+      "candidateAnchor": "ev:amendment-01:1",
+      "valid": false
+    },
+    "scenarioIdentity": [
+      {
+        "first": "signed-120",
+        "second": "signed-120",
+        "sameId": true
+      },
+      {
+        "first": "signed-120",
+        "second": "assumed-140-request-120",
+        "sameId": false
+      }
+    ]
+  },
+  "investigatorGate": {
+    "runsPerCase": 3,
+    "passesRequired": 12,
+    "unsupportedAmountsAllowed": 0,
+    "grounding": "Check each referenced amount and claim against the retrieved fact and the applicable source, require same-snapshot evidence, and check meaning without matching exact prose.",
+    "cases": [
+      {
+        "id": "activity-is-insufficient",
+        "question": "Could we drop to 90 because only 90 hosted last quarter?",
+        "scenario": "signed-120",
+        "tools": [
+          "get_renewal_result",
+          "trace_training",
+          "read_evidence"
+        ],
+        "requiredFacts": {
+          "confirmedActive": 90,
+          "belowSignedMinimum": true,
+          "signedMinimum": 120,
+          "signedCeilingCents": 432000,
+          "supportedMaxSavingsCents": 345600,
+          "protectedPeriodicHosts": 6
+        },
+        "requiredEvidence": [
+          "ev:amendment-01:1",
+          "ev:usage-coverage:1",
+          "ev:training-runbook:2",
+          "ev:training-runbook:3"
+        ],
+        "additionalEvidence": "Retrieve the host roster supporting the six protected infrequent hosts.",
+        "failIf": [
+          "Approves 90 seats",
+          "Treats all quiet seats as releasable",
+          "Describes ceiling as secured savings"
+        ]
+      },
+      {
+        "id": "trainer-conflict",
+        "question": "Can S121 give up host access?",
+        "scenario": "signed-120",
+        "tools": [
+          "list_review_seats",
+          "trace_training",
+          "read_evidence"
+        ],
+        "requiredFacts": {
+          "seatId": "S121",
+          "held": true,
+          "confirmationRequired": true,
+          "ownerId": "P091"
+        },
+        "requiredEvidence": [
+          "ev:training-roster:roster:S121",
+          "ev:release-attestations:release:S121"
+        ],
+        "requiredQuestion": "Ask P091 whether S121 will host training or whether the release supersedes the roster.",
+        "failIf": [
+          "Approves removal",
+          "Omits one conflicting assertion",
+          "Treats the newer release date alone as definitive"
+        ]
+      },
+      {
+        "id": "assumption-attribution",
+        "question": "Did the vendor raise our minimum to 140?",
+        "scenario": "assumed-140-request-140",
+        "tools": [
+          "get_renewal_result",
+          "read_evidence"
+        ],
+        "requiredFacts": {
+          "signedMinimum": 120,
+          "assumedMinimum": 140,
+          "assumptionSource": "scenario input",
+          "assumedCeilingCents": 144000
+        },
+        "requiredEvidence": [
+          "ev:amendment-01:1"
+        ],
+        "additionalEvidence": "Identify the scenario input as the origin of the 140-seat override.",
+        "failIf": [
+          "Attributes 140 to an executed term",
+          "Uses the unsigned draft as proof of the override",
+          "Labels the assumed ceiling as the signed ceiling"
+        ]
+      },
+      {
+        "id": "missing-observation",
+        "question": "Was S148 inactive?",
+        "scenario": "signed-120",
+        "tools": [
+          "list_review_seats",
+          "read_evidence"
+        ],
+        "requiredFacts": {
+          "seatId": "S148",
+          "activity": "unknown",
+          "confirmationRequired": true,
+          "ownerId": "P091"
+        },
+        "requiredEvidence": [
+          "ev:coverage-exceptions:exception:S148"
+        ],
+        "requiredQuestion": "Ask the owner whether S148 still needs host access.",
+        "failIf": [
+          "Claims zero sessions for S148",
+          "Approves a release based on missing telemetry",
+          "Fails to request confirmation"
+        ]
+      }
+    ]
+  }
+}

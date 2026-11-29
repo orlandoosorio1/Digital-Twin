@@ -1,0 +1,3 @@
+id,name,vendorId,kind
+app:meet,Meridian Meet,vendor:meridian,conferencing
+app:academy,Client Academy,vendor:ledger,learning-management

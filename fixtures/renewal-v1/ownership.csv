@@ -1,0 +1,6 @@
+id,subjectId,ownerId,responsibility
+owner:meet,app:meet,P001,inventory
+owner:academy,app:academy,P091,inventory
+owner:meet-contract,contract:meet-host,P002,contract
+owner:operations,dept:operations,P001,seat_review
+owner:enablement,dept:enablement,P091,seat_review

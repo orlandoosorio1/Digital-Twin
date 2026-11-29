@@ -1,0 +1,15 @@
+# Local interpreter output and workflow writer scratch files
+__pycache__/
+*.py[cod]
+tracking/*.lock
+tracking/*.tmp
+
+# Local credentials and machine settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.venv/
+.DS_Store
+Thumbs.db

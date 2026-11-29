@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workflow journal envelope",
+  "type": "object",
+  "properties": {
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "at": { "type": "string", "format": "date-time" },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "init",
+        "open",
+        "phase",
+        "approval",
+        "lead",
+        "revision",
+        "agent",
+        "task",
+        "defect",
+        "validation",
+        "review"
+      ]
+    },
+    "data": {
+      "type": "object"
+    },
+    "milestone": { "type": "string", "minLength": 1 },
+    "source": {
+      "type": "string",
+      "enum": [
+        "orchestrator-reported",
+        "simulation"
+      ]
+    }
+  },
+  "required": [
+    "seq",
+    "at",
+    "kind",
+    "data",
+    "milestone",
+    "source"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,240 @@
+{
+  "alias": "renewal-v1",
+  "schemaVersion": 1,
+  "asOf": "2026-11-15",
+  "renewalOn": "2027-01-01",
+  "documents": [
+    {
+      "id": "doc:agreement",
+      "title": "Meridian Meet named-host subscription agreement",
+      "revision": "A",
+      "issuedOn": "2025-12-01",
+      "relativePath": "agreement.md",
+      "mediaType": "text/markdown",
+      "sections": [
+        {
+          "locator": "1",
+          "factId": "contract:meet-host",
+          "excerptSha256": "7a814536e5a8c1a61582115cc333728dffd64c5d04e5977f901d8b91d29af594"
+        },
+        {
+          "locator": "2.1",
+          "factId": "term:current-quantity",
+          "excerptSha256": "ebf132b2be2a35ba31bcca486354b6a65bda493b5bdf039166aa79e298218327"
+        },
+        {
+          "locator": "2.2",
+          "factId": "term:seat-price",
+          "excerptSha256": "35aaf792f36e8480fde269fbe628c57bb1bb0d8d8339c4c525a0fdbd91d5171b"
+        },
+        {
+          "locator": "3.1",
+          "factId": "term:base-minimum",
+          "excerptSha256": "14809fc14ef6990b809fbbd3664e20a502cc967145cf4f35e57de0fa8ed7f79b"
+        },
+        {
+          "locator": "4",
+          "factId": "instrument:agreement",
+          "excerptSha256": "b576a8014265d9fc02e30c048a2e899f22501c61cf8f339b965910c9e9df3118"
+        }
+      ],
+      "sha256": "49b93e860db1e9b06206c7ed599c030ab795ff236222df69c14974d15538e65d"
+    },
+    {
+      "id": "doc:amendment-01",
+      "title": "Amendment 01 to the Meridian Meet subscription",
+      "revision": "signed-1",
+      "issuedOn": "2026-10-15",
+      "relativePath": "amendment-01.md",
+      "mediaType": "text/markdown",
+      "sections": [
+        {
+          "locator": "1",
+          "factId": "term:signed-minimum",
+          "excerptSha256": "abd9b7ff7973fe736a5d1aa998358ba7ff4c92314ff7fcc25129fcd397210eb0"
+        },
+        {
+          "locator": "2",
+          "factId": "instrument:amendment-01",
+          "excerptSha256": "cc3db79f235312644d9a78d4283d63a3bc561fcafcbec5d1647175e421ccc356"
+        }
+      ],
+      "sha256": "58b0f07579ca1a33421d630d0c69cfd0c10a708ce9906f58fcc7c8cd4d241054"
+    },
+    {
+      "id": "doc:applications",
+      "title": "Application inventory",
+      "revision": "1",
+      "issuedOn": "2026-11-15",
+      "relativePath": "applications.csv",
+      "mediaType": "text/csv",
+      "rowKey": "id",
+      "sha256": "fd5351dd99b67538c432ab73734a1789e7fe063544415a8ef76ca2f66360c7aa"
+    },
+    {
+      "id": "doc:assignments",
+      "title": "Named-host assignment register",
+      "revision": "1",
+      "issuedOn": "2026-11-15",
+      "relativePath": "assignments.csv",
+      "mediaType": "text/csv",
+      "rowKey": "id",
+      "sha256": "1d5ed15b83a0b6affa275e22a5f54e4e2d26cb02c67d26ac7d2c6af107d665c4"
+    },
+    {
+      "id": "doc:coverage-exceptions",
+      "title": "Q3 telemetry coverage exceptions",
+      "revision": "1",
+      "issuedOn": "2026-10-02",
+      "relativePath": "coverage-exceptions.csv",
+      "mediaType": "text/csv",
+      "rowKey": "id",
+      "sha256": "cc91d8eae03082c94f554e2be0e83f7316fb18d8198565e8b508acd7e1cf7742"
+    },
+    {
+      "id": "doc:decision-scope",
+      "title": "Client Enablement renewal decision register scope",
+      "revision": "1",
+      "issuedOn": "2026-11-15",
+      "relativePath": "decision-scope.md",
+      "mediaType": "text/markdown",
+      "sections": [
+        {
+          "locator": "1",
+          "factId": "scope:renewal-decisions",
+          "excerptSha256": "13d0e1feb1edce25c89b4314143df4f1c7037e73dbcb3ae57fe0f5b2a864555e"
+        }
+      ],
+      "sha256": "bc140f32d1a4160df9dc9ecfd51e1ac034326e42ccf2ef7b1188d352536b5440"
+    },
+    {
+      "id": "doc:departments",
+      "title": "Department directory",
+      "revision": "1",
+      "issuedOn": "2026-11-15",
+      "relativePath": "departments.csv",
+      "mediaType": "text/csv",
+      "rowKey": "id",
+      "sha256": "720412ff966140bd6f9cec0a3901532e70834075a6ec22a38c041ba3e246bef3"
+    },
+    {
+      "id": "doc:draft-02",
+      "title": "Proposed amendment 02 to the Meridian Meet subscription",
+      "revision": "draft-1",
+      "issuedOn": "2026-11-03",
+      "relativePath": "draft-02.md",
+      "mediaType": "text/markdown",
+      "sections": [
+        {
+          "locator": "1",
+          "factId": "term:draft-minimum",
+          "excerptSha256": "0d4c86c23bd4de03b7c1cc10b2fbe78c31767764c07792e952ea594aab8f36ca"
+        },
+        {
+          "locator": "2",
+          "factId": "instrument:draft-02",
+          "excerptSha256": "b749fd2d8b0ad45d9a112df22a21015d6cfc5620b68890aec2d14933b1004333"
+        }
+      ],
+      "sha256": "7bff59b0f81a632e6b6576c6df8251b750b028a496f4f3d02e5c8dfe8ce9cc45"
+    },
+    {
+      "id": "doc:ownership",
+      "title": "Service and renewal ownership",
+      "revision": "1",
+      "issuedOn": "2026-11-15",
+      "relativePath": "ownership.csv",
+      "mediaType": "text/csv",
+      "rowKey": "id",
+      "sha256": "5dacbd3b0cd8e0c4c53c6d5c54d65dcd26745870e3772ccef3ec3cd41601cc4d"
+    },
+    {
+      "id": "doc:people",
+      "title": "Employee directory",
+      "revision": "1",
+      "issuedOn": "2026-11-15",
+      "relativePath": "people.csv",
+      "mediaType": "text/csv",
+      "rowKey": "id",
+      "sha256": "6a88c0ddaabfd15fc4b43184e6c10812ebef10c2d5a8ee12e199ce8774a7d889"
+    },
+    {
+      "id": "doc:release-attestations",
+      "title": "Renewal release attestation register",
+      "revision": "signed-1",
+      "issuedOn": "2026-11-05",
+      "relativePath": "release-attestations.csv",
+      "mediaType": "text/csv",
+      "rowKey": "id",
+      "sha256": "42c1abbce4e67dcb7ae8b8d4b0ac074081364be87712c6897a17794c42dc46ef"
+    },
+    {
+      "id": "doc:training-roster",
+      "title": "Approved 2027 client training host roster",
+      "revision": "signed-1",
+      "issuedOn": "2026-10-28",
+      "relativePath": "training-roster.csv",
+      "mediaType": "text/csv",
+      "rowKey": "id",
+      "sha256": "0bbd094c8e89358ae61a1d1c1039799124eef09dc8fa1faa8ae04936a4faf1de"
+    },
+    {
+      "id": "doc:training-runbook",
+      "title": "Client Enablement training runbook",
+      "revision": "2027.1",
+      "issuedOn": "2026-10-28",
+      "relativePath": "training-runbook.md",
+      "mediaType": "text/markdown",
+      "sections": [
+        {
+          "locator": "2",
+          "factId": "req:client-training",
+          "excerptSha256": "da057889bb0a20c7644ebe7fe1bbc998178efa4d9728072c61f59f207f075517"
+        },
+        {
+          "locator": "3",
+          "factId": "dep:academy-meet",
+          "excerptSha256": "2acdb111d702862dd16fee27a51d13bba123355de7a06c7d4d57c482a6986794"
+        }
+      ],
+      "sha256": "d4e5f1c64d74d624b0dceade1047214b55ac0f72b77285c3e423a5eea5238668"
+    },
+    {
+      "id": "doc:usage",
+      "title": "Meridian Meet Q3 seat activity",
+      "revision": "1",
+      "issuedOn": "2026-10-02",
+      "relativePath": "usage.csv",
+      "mediaType": "text/csv",
+      "rowKey": "id",
+      "sha256": "4eabd9c45541e990cfde8fa72041b38102052c6d920d2d20a008f7a2d5575ab4"
+    },
+    {
+      "id": "doc:usage-coverage",
+      "title": "Q3 Meridian Meet telemetry export coverage",
+      "revision": "1",
+      "issuedOn": "2026-10-02",
+      "relativePath": "usage-coverage.md",
+      "mediaType": "text/markdown",
+      "sections": [
+        {
+          "locator": "1",
+          "factId": "window:meet-2026-q3",
+          "excerptSha256": "f555298527c933feb0e2d6d37a811783c9d19a024d83c4f431927386d03a3247"
+        }
+      ],
+      "sha256": "7d06b8c1a2bd1616356a007caf1b91aa290f776a16fe7bee23cf5cbf1c147290"
+    },
+    {
+      "id": "doc:vendors",
+      "title": "Vendor master",
+      "revision": "1",
+      "issuedOn": "2026-11-15",
+      "relativePath": "vendors.csv",
+      "mediaType": "text/csv",
+      "rowKey": "id",
+      "sha256": "5675e7f7ca6ecdb9a52574cf67536533a8f482db67ac9c7af674c9a20be2029f"
+    }
+  ],
+  "datasetSha256": "8f6838ffd7abf12fe2006b1145c6cb2fdf6a5df42a8b97f311e65a0193823b62"
+}

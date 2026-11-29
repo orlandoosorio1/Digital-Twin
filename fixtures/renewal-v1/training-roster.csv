@@ -1,0 +1,8 @@
+id,assignmentId,assertedBy,requirementId,disposition,assertedOn,validFrom,validTo,rationale
+roster:S091,S091,P091,req:client-training,required,2026-10-28,2027-01-01,2028-01-01,Designated named host for April and October client training
+roster:S092,S092,P091,req:client-training,required,2026-10-28,2027-01-01,2028-01-01,Designated named host for April and October client training
+roster:S093,S093,P091,req:client-training,required,2026-10-28,2027-01-01,2028-01-01,Designated named host for April and October client training
+roster:S094,S094,P091,req:client-training,required,2026-10-28,2027-01-01,2028-01-01,Designated named host for April and October client training
+roster:S095,S095,P091,req:client-training,required,2026-10-28,2027-01-01,2028-01-01,Designated named host for April and October client training
+roster:S096,S096,P091,req:client-training,required,2026-10-28,2027-01-01,2028-01-01,Designated named host for April and October client training
+roster:S121,S121,P091,req:client-training,required,2026-10-28,2027-01-01,2028-01-01,Designated named host for April and October client training
