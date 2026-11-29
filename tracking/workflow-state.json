@@ -77,6 +77,14 @@
       "milestone": "M02",
       "iteration": 1,
       "next": "M03"
+    },
+    {
+      "decision": "plan",
+      "quote": "I approve M03 plan revision 1 for implementation of T11–T14.",
+      "reference": "Director message approving M03 revision 1 in this project conversation.",
+      "at": "2026-11-29T21:18:42.239Z",
+      "milestone": "M03",
+      "iteration": 0
     }
   ],
   "validations": [
@@ -529,6 +537,78 @@
       "at": "2026-11-29T20:45:09.345Z",
       "milestone": "M02",
       "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m03qa run --build --rm -v ./db/migrations:/migrations:ro -v ./fixtures:/fixtures:ro -v ./tests:/tests:ro runtime python -m unittest discover -s /tests/api -v",
+      "details": "10/10 independent HTTP tests passed, including snapshot differences, idempotence, engine version change, pagination, corruption and exported OpenAPI.",
+      "at": "2026-11-29T21:28:04.887Z",
+      "milestone": "M03",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m03reg run --build --rm -v ./db/migrations:/migrations:ro -v ./fixtures:/fixtures:ro -v ./tests:/tests:ro runtime python -m unittest discover -s /tests/schema -v",
+      "details": "7/7 schema checks.",
+      "at": "2026-11-29T21:28:04.887Z",
+      "milestone": "M03",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m03reg run --build --rm -v ./db/migrations:/migrations:ro -v ./fixtures:/fixtures:ro -v ./tests:/tests:ro runtime python -m unittest discover -s /tests/integration -v",
+      "details": "4/4 source import checks.",
+      "at": "2026-11-29T21:28:04.887Z",
+      "milestone": "M03",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m03reg run --build --rm -v ./db/migrations:/migrations:ro -v ./fixtures:/fixtures:ro -v ./tests:/tests:ro runtime python -m unittest discover -s /tests/decision -v",
+      "details": "22/22 decision regressions.",
+      "at": "2026-11-29T21:28:04.887Z",
+      "milestone": "M03",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m03qa run --build --rm -v ./db/migrations:/migrations:ro -v ./fixtures:/fixtures:ro -v ./tests:/tests:ro runtime python -m unittest discover -s /tests/api -v",
+      "details": "Corrected revision 1: 11/11 live tests including saved fact attribution and OpenAPI drift (15.450s).",
+      "at": "2026-11-29T21:32:11.710Z",
+      "milestone": "M03",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "docker compose -p m03qa run --build --rm -v ./db/migrations:/migrations:ro -v ./fixtures:/fixtures:ro -v ./tests:/tests:ro runtime python -m unittest discover -s /tests/api -v",
+      "details": "11/11 post-review live tests passed in 7.682s; separate live restart/version probe retrieved identical prior citation and original agreement excerpt.",
+      "at": "2026-11-29T21:34:55.457Z",
+      "milestone": "M03",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "scripts\\python.cmd scripts\\verify_foundation.py",
+      "details": "48 workspace text files, baseline digest, mappings, links and credential markers passed; original sources/oracle unchanged.",
+      "at": "2026-11-29T21:34:55.457Z",
+      "milestone": "M03",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "scripts\\python.cmd scripts\\workflow\\workflow.py --dir tracking verify",
+      "details": "Replay verified at event 542 before submission.",
+      "at": "2026-11-29T21:34:55.457Z",
+      "milestone": "M03",
+      "iteration": 1
     }
   ],
   "reviews": [
@@ -571,6 +651,22 @@
       "at": "2026-11-29T20:43:21.882Z",
       "milestone": "M02",
       "iteration": 1
+    },
+    {
+      "reviewer": "/root/m03_review",
+      "findings": "Saved fact:renewalPrice cites ev:agreement:2.2 but evidence fact checking recognizes source term IDs only. Expose scenario-scoped citation validation and test the positive and swapped cases.",
+      "result": "changes_requested",
+      "at": "2026-11-29T21:29:34.789Z",
+      "milestone": "M03",
+      "iteration": 0
+    },
+    {
+      "reviewer": "/root/m03_review_final",
+      "findings": "Traced saved-source lookup and README case to dataset-scoped persisted result; inspected OpenAPI, valid and unrelated citations, cross-snapshot and assumption tests. Engine-change GET and citation checks use same reader. No remaining acceptance blockers. Live Docker runs performed by lead.",
+      "result": "passed",
+      "at": "2026-11-29T21:33:34.510Z",
+      "milestone": "M03",
+      "iteration": 1
     }
   ],
   "revisions": [
@@ -592,6 +688,15 @@
       "tasks": [
         "T09",
         "T10"
+      ],
+      "from_phase": "defect_remediation"
+    },
+    {
+      "milestone": "M03",
+      "at": "2026-11-29T21:29:34.789Z",
+      "reason": "Allow verified evidence lookup using the saved scenario and its public fact ID.",
+      "tasks": [
+        "T12"
       ],
       "from_phase": "defect_remediation"
     }
@@ -642,7 +747,9 @@
         "T10"
       ],
       "stage": "work",
-      "status": "queued"
+      "status": "validated",
+      "updated_at": "2026-11-29T21:23:45.626Z",
+      "note": "Inspected MERGE claim, persisted envelope and links. Live signed/hypothetical, concurrent POST and immutable GET checks passed."
     },
     "T12": {
       "id": "T12",
@@ -652,7 +759,9 @@
         "T05"
       ],
       "stage": "work",
-      "status": "queued"
+      "status": "validated",
+      "updated_at": "2026-11-29T21:32:11.710Z",
+      "note": "Public HTTP saved price fact opens original clause 2.2 on rebuilt demo. Expanded tests passed."
     },
     "T13": {
       "id": "T13",
@@ -662,7 +771,9 @@
         "T05"
       ],
       "stage": "work",
-      "status": "queued"
+      "status": "validated",
+      "updated_at": "2026-11-29T21:23:45.626Z",
+      "note": "Reviewed graph read and verified exact forward path, owner and empty disconnected provider over HTTP."
     },
     "T14": {
       "id": "T14",
@@ -672,14 +783,187 @@
         "T11"
       ],
       "stage": "work",
-      "status": "queued"
+      "status": "validated",
+      "updated_at": "2026-11-29T21:28:04.887Z",
+      "note": "Paged all 30, combined filters, preserved archived row reasons and sources."
     }
   },
-  "agents": {},
-  "phase": "awaiting_plan_approval",
-  "defects": {},
-  "iteration": 0,
-  "lead_status": "M03 plan revision 1 submitted at tracking/milestone-plans/M03.md. T11-T14 await Director approval for implementation.",
-  "seq": 426,
-  "last_update": "2026-11-29T21:14:33.570Z"
+  "agents": {
+    "/root/m03_scenario": {
+      "id": "/root/m03_scenario",
+      "mode": "worker",
+      "role": "Backend Engineer",
+      "task": "T11",
+      "responsibility": "Implement case bootstrap and immutable scenario routes plus typed facts.",
+      "files": [
+        "services/api/runtime/scenarios.py",
+        "services/api/runtime/scenario_models.py"
+      ],
+      "dependencies": [
+        "T10"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T21:18:42.239Z",
+      "updated_at": "2026-11-29T21:23:45.626Z",
+      "iteration": 0,
+      "note": "Inspected MERGE claim, persisted envelope and links. Live signed/hypothetical, concurrent POST and immutable GET checks passed."
+    },
+    "/root/m03_evidence": {
+      "id": "/root/m03_evidence",
+      "mode": "worker",
+      "role": "Data Engineer",
+      "task": "T12",
+      "responsibility": "Implement original evidence and document routes and resolver.",
+      "files": [
+        "services/api/runtime/evidence.py"
+      ],
+      "dependencies": [
+        "T05"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T21:18:42.239Z",
+      "updated_at": "2026-11-29T21:23:45.626Z",
+      "iteration": 0,
+      "note": "Inspected resolver; checked original bytes, signed clause and S121 row on live graph/HTTP. Separate QA suite follows."
+    },
+    "/root/m03_topology": {
+      "id": "/root/m03_topology",
+      "mode": "worker",
+      "role": "Knowledge Graph Engineer",
+      "task": "T13",
+      "responsibility": "Implement portfolio and directed dependency path API.",
+      "files": [
+        "services/api/runtime/topology.py"
+      ],
+      "dependencies": [
+        "T05"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T21:18:42.239Z",
+      "updated_at": "2026-11-29T21:23:45.626Z",
+      "iteration": 0,
+      "note": "Reviewed graph read and verified exact forward path, owner and empty disconnected provider over HTTP."
+    },
+    "/root/m03_qa": {
+      "id": "/root/m03_qa",
+      "mode": "worker",
+      "role": "QA Engineer",
+      "task": "T12",
+      "responsibility": "Independent HTTP tests across T11–T14; frozen oracle, concurrency, history, evidence, variants and pagination.",
+      "files": [
+        "tests/api/"
+      ],
+      "dependencies": [
+        "T05"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T21:21:30.745Z",
+      "updated_at": "2026-11-29T21:28:04.887Z",
+      "iteration": 0,
+      "note": "Completed and verified."
+    },
+    "/root/m03_worklist": {
+      "id": "/root/m03_worklist",
+      "mode": "worker",
+      "role": "Backend Engineer",
+      "task": "T14",
+      "responsibility": "Expose stable filtered pages from stored scenario assessments.",
+      "files": [
+        "services/api/runtime/worklist.py"
+      ],
+      "dependencies": [
+        "T11"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T21:23:45.626Z",
+      "updated_at": "2026-11-29T21:28:04.887Z",
+      "iteration": 0,
+      "note": "Completed and verified."
+    },
+    "/root/m03_review": {
+      "id": "/root/m03_review",
+      "mode": "reviewer",
+      "role": "Independent Code Reviewer",
+      "task": "T14",
+      "responsibility": "Review integrated implementation against T11–T14 and V08–V10. Inspect historical/scoped data, original evidence and business correctness.",
+      "files": [],
+      "dependencies": [
+        "T11"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T21:28:04.887Z",
+      "updated_at": "2026-11-29T21:29:34.789Z",
+      "iteration": 0,
+      "note": "First independent review complete."
+    },
+    "/root/m03_citation": {
+      "id": "/root/m03_citation",
+      "mode": "worker",
+      "role": "Data Engineer",
+      "task": "T12",
+      "responsibility": "Add scenario-scoped verification of an anchor against a saved fact while retaining source-entity checking.",
+      "files": [
+        "services/api/runtime/evidence.py",
+        "services/api/runtime/saved_results.py",
+        "services/api/runtime/scenarios.py"
+      ],
+      "dependencies": [
+        "T05"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T21:29:34.789Z",
+      "updated_at": "2026-11-29T21:31:34.742Z",
+      "iteration": 1,
+      "note": "Integrated scenario-bound saved-fact lookup and separate positive/negative HTTP regression; red on original, green on corrected image."
+    },
+    "/root/m03_citation_qa": {
+      "id": "/root/m03_citation_qa",
+      "mode": "worker",
+      "role": "QA Engineer",
+      "task": "T12",
+      "responsibility": "Verify original saved scenario citation, unrelated anchor and isolation over HTTP.",
+      "files": [
+        "tests/api/test_renewal_api.py"
+      ],
+      "dependencies": [
+        "T05"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T21:29:34.789Z",
+      "updated_at": "2026-11-29T21:31:34.742Z",
+      "iteration": 1,
+      "note": "Integrated scenario-bound saved-fact lookup and separate positive/negative HTTP regression; red on original, green on corrected image."
+    },
+    "/root/m03_review_final": {
+      "id": "/root/m03_review_final",
+      "mode": "reviewer",
+      "role": "Independent Code Reviewer",
+      "task": "T14",
+      "responsibility": "Fresh review of M03 revision 1, M03-D1 and integrated acceptance evidence.",
+      "files": [],
+      "dependencies": [
+        "T11"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T21:32:11.710Z",
+      "updated_at": "2026-11-29T21:33:34.510Z",
+      "iteration": 1,
+      "note": "Independent review complete."
+    }
+  },
+  "phase": "awaiting_human_acceptance",
+  "defects": {
+    "M03-D1": {
+      "id": "M03-D1",
+      "description": "Saved scenario fact IDs and source entity IDs occupy different namespaces. Saved fact-to-citation pairs lack a scenario-aware drill-down.",
+      "blocking": true,
+      "status": "resolved",
+      "updated_at": "2026-11-29T21:31:34.742Z",
+      "resolution": "Test validated that immutable saved fact and source match, rejects wrong anchor/scope, and supports legacy source lookup."
+    }
+  },
+  "iteration": 1,
+  "lead_status": "M03 revision 1 submitted for Director acceptance, T11–T14 and API portions of V08–V10. Local renewal-demo API available on 127.0.0.1:8000; QA and regression databases stopped. No open defects.",
+  "seq": 547,
+  "last_update": "2026-11-29T21:34:55.457Z"
 }

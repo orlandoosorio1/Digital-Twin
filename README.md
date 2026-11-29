@@ -1,6 +1,6 @@
 # Enterprise technology portfolio prototype
 
-Release 1 asks how many conferencing licenses procurement can release while preserving client training access. The local command-line prototype calculates a recommendation from fictional contracts, usage records and owner decisions stored in Neo4j.
+Release 1 asks how many conferencing licenses procurement can release while preserving client training access. The local prototype calculates a recommendation from fictional records in Neo4j. Its HTTP API saves comparisons and connects individual seat decisions to the original evidence.
 
 | Location | Purpose |
 |---|---|
@@ -12,6 +12,62 @@ Release 1 asks how many conferencing licenses procurement can release while pres
 | [M00 report](tracking/milestone-reports/M00.md) | Delivered scope, checks, limitations and manual review |
 | [M01 report](tracking/milestone-reports/M01.md) and [renewal source pack](fixtures/renewal-v1/README.md) | Data foundation verification, source documents and row/contract-clause locators |
 | [M02 report](tracking/milestone-reports/M02.md) | Signed renewal recommendation, hypothetical comparisons and verification results |
+| [M03 report](tracking/milestone-reports/M03.md) | Saved scenarios, evidence API, training path, owner worklist and live HTTP verification |
+
+## Explore a saved renewal through the API
+
+With Docker Desktop running, start the local service from the repository root. Compose seeds the graph and binds the API to this computer at port 8000. Set `RENEWAL_API_PORT` before startup if you need a different port. The API description is at `/openapi.json` and the interactive endpoint reference is at `/docs`.
+
+```powershell
+docker compose -p renewal-demo up --build -d api
+$api = 'http://127.0.0.1:8000/api/v1'
+$case = Invoke-RestMethod "$api/cases/conferencing-renewal"
+$dataset = "$api/datasets/" + $case.ds
+$proposal = @{contractId=$case.contractId; windowId=$case.windowId; requestedSeats=120}
+$signed = Invoke-RestMethod "$dataset/scenarios" -Method Post -ContentType 'application/json' -Body ($proposal | ConvertTo-Json)
+$signed.facts.releaseGap
+```
+
+The signed proposal needs six further clearances. Save a hypothetical 140-seat minimum, then reopen the first proposal using its original URL. Each result includes projected annual amounts in integer cents, the applied terms and the source references behind each fact.
+
+```powershell
+$proposal.minimumOverride = 140
+$proposal.requestedSeats = 140
+$assumed = Invoke-RestMethod "$dataset/scenarios" -Method Post -ContentType 'application/json' -Body ($proposal | ConvertTo-Json)
+$assumed.facts.ceilingCents
+$savedUrl = "$dataset/scenarios/" + $signed.scenarioId
+$reopened = Invoke-RestMethod $savedUrl
+$reopened.facts.signedCeilingCents
+```
+
+To verify a saved fact, pass its scenario ID and fact ID along with its evidence ID. This example opens the agreement section that establishes the renewal price.
+
+```powershell
+$priceFact = $signed.facts.renewalPrice
+$priceAnchor = $signed.terms.renewalPrice.anchor
+$priceSource = Invoke-RestMethod ("$dataset/evidence/" + $priceAnchor + '?scenarioId=' + $signed.scenarioId + '&factId=' + $priceFact.id)
+$priceSource.excerpt
+```
+
+Inspect the disputed seat, open the original roster and trace the training dependency. The worklist supports `group`, `reason` and `assignmentId` filters. To continue a page, send its `nextCursor` with the same scenario and filters.
+
+```powershell
+$review = Invoke-RestMethod "$savedUrl/assignments?group=pending&assignmentId=S121"
+$review.items | Select-Object seatId, ownerId, question, evidenceIds
+$roster = Invoke-RestMethod "$dataset/evidence/ev:training-roster:roster:S121"
+$roster.excerpt
+(Invoke-WebRequest -UseBasicParsing ("http://127.0.0.1:8000" + $roster.documentUrl)).Content
+(Invoke-RestMethod "$dataset/requirements/req:client-training/paths?providerAppId=app:meet").paths
+```
+
+To pause the local service, run `docker compose -p renewal-demo stop`. Its named volume retains the saved scenarios.
+
+To verify the HTTP contract in an isolated test project, run the following from the repository root. The test process starts its own local server, mounts the frozen oracle read-only and compares the served schema to [openapi.json](services/api/openapi.json).
+
+```powershell
+docker compose -p renewal-api-check run --build --rm -v ./db/migrations:/migrations:ro -v ./fixtures:/fixtures:ro -v ./tests:/tests:ro runtime python -m unittest discover -s /tests/api -v
+docker compose -p renewal-api-check stop
+```
 
 ## Load and inspect the data foundation
 

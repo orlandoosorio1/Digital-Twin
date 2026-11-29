@@ -32,9 +32,22 @@ services:
       - ./fixtures/renewal-v1:/fixtures/renewal-v1:ro
       - ./db/migrations:/migrations:ro
 
+  api:
+    extends: runtime
+    networks: [graph, local-api]
+    command: ["python", "-m", "uvicorn", "runtime.http_api:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:${RENEWAL_API_PORT:-8000}:8000"
+    volumes:
+      - ./fixtures:/fixtures:ro
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+
 volumes:
   graph-data:
 
 networks:
+  local-api: {}
   graph:
     internal: true

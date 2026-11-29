@@ -1,0 +1,1707 @@
+{
+  "components": {
+    "schemas": {
+      "AssignmentPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ScenarioSeat"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total",
+          "items",
+          "nextCursor"
+        ],
+        "title": "AssignmentPage",
+        "type": "object"
+      },
+      "Blocker": {
+        "properties": {
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/Term"
+            },
+            "title": "Candidates",
+            "type": "array"
+          },
+          "evidenceIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidenceids",
+            "type": "array"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "ownerId": {
+            "title": "Ownerid",
+            "type": "string"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "reason",
+          "ownerId",
+          "question",
+          "evidenceIds",
+          "candidates"
+        ],
+        "title": "Blocker",
+        "type": "object"
+      },
+      "Case": {
+        "properties": {
+          "alias": {
+            "title": "Alias",
+            "type": "string"
+          },
+          "appId": {
+            "title": "Appid",
+            "type": "string"
+          },
+          "asOf": {
+            "title": "Asof",
+            "type": "string"
+          },
+          "basis": {
+            "const": "signed",
+            "title": "Basis",
+            "type": "string"
+          },
+          "blockers": {
+            "items": {
+              "$ref": "#/components/schemas/Blocker"
+            },
+            "title": "Blockers",
+            "type": "array"
+          },
+          "contractId": {
+            "title": "Contractid",
+            "type": "string"
+          },
+          "currency": {
+            "const": "USD",
+            "title": "Currency",
+            "type": "string"
+          },
+          "defaultRequestedSeats": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Defaultrequestedseats"
+          },
+          "ds": {
+            "title": "Ds",
+            "type": "string"
+          },
+          "ownerId": {
+            "title": "Ownerid",
+            "type": "string"
+          },
+          "renewalOn": {
+            "title": "Renewalon",
+            "type": "string"
+          },
+          "signedMin": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signedmin"
+          },
+          "sku": {
+            "title": "Sku",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "supported",
+              "blocked"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "window": {
+            "$ref": "#/components/schemas/UsageWindow"
+          },
+          "windowId": {
+            "title": "Windowid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ds",
+          "alias",
+          "asOf",
+          "renewalOn",
+          "currency",
+          "contractId",
+          "appId",
+          "windowId",
+          "window",
+          "sku",
+          "ownerId",
+          "basis",
+          "defaultRequestedSeats",
+          "signedMin",
+          "status",
+          "blockers"
+        ],
+        "title": "Case",
+        "type": "object"
+      },
+      "Dependency": {
+        "properties": {
+          "capability": {
+            "title": "Capability",
+            "type": "string"
+          },
+          "consumerAppId": {
+            "title": "Consumerappid",
+            "type": "string"
+          },
+          "evidenceIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidenceids",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "providerAppId": {
+            "title": "Providerappid",
+            "type": "string"
+          },
+          "purpose": {
+            "title": "Purpose",
+            "type": "string"
+          },
+          "validFrom": {
+            "format": "date",
+            "title": "Validfrom",
+            "type": "string"
+          },
+          "validTo": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Validto"
+          }
+        },
+        "required": [
+          "id",
+          "consumerAppId",
+          "providerAppId",
+          "capability",
+          "purpose",
+          "validFrom",
+          "validTo",
+          "evidenceIds"
+        ],
+        "title": "Dependency",
+        "type": "object"
+      },
+      "EvidenceDetail": {
+        "properties": {
+          "context": {
+            "title": "Context",
+            "type": "string"
+          },
+          "documentId": {
+            "title": "Documentid",
+            "type": "string"
+          },
+          "documentUrl": {
+            "title": "Documenturl",
+            "type": "string"
+          },
+          "ds": {
+            "title": "Ds",
+            "type": "string"
+          },
+          "evidenceId": {
+            "title": "Evidenceid",
+            "type": "string"
+          },
+          "excerpt": {
+            "title": "Excerpt",
+            "type": "string"
+          },
+          "excerptSha256": {
+            "title": "Excerptsha256",
+            "type": "string"
+          },
+          "factIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Factids",
+            "type": "array"
+          },
+          "headers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Headers",
+            "type": "array"
+          },
+          "locator": {
+            "title": "Locator",
+            "type": "string"
+          },
+          "locatorKind": {
+            "enum": [
+              "row",
+              "clause"
+            ],
+            "title": "Locatorkind",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "string"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ds",
+          "evidenceId",
+          "documentId",
+          "title",
+          "revision",
+          "sha256",
+          "locatorKind",
+          "locator",
+          "excerpt",
+          "excerptSha256",
+          "context",
+          "headers",
+          "factIds",
+          "documentUrl"
+        ],
+        "title": "EvidenceDetail",
+        "type": "object"
+      },
+      "Fact": {
+        "properties": {
+          "basis": {
+            "enum": [
+              "observed",
+              "signed",
+              "assumed",
+              "proposal"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "evidenceIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidenceids",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "inputRefs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Inputrefs",
+            "type": "array"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "$ref": "#/components/schemas/Ratio"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "id",
+          "value",
+          "unit",
+          "basis",
+          "evidenceIds",
+          "inputRefs"
+        ],
+        "title": "Fact",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "PathEdge": {
+        "properties": {
+          "evidenceIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidenceids",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "sourceId": {
+            "title": "Sourceid",
+            "type": "string"
+          },
+          "targetId": {
+            "title": "Targetid",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "USES",
+              "CONSUMES",
+              "PROVIDER"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "sourceId",
+          "targetId",
+          "evidenceIds"
+        ],
+        "title": "PathEdge",
+        "type": "object"
+      },
+      "Portfolio": {
+        "properties": {
+          "applications": {
+            "items": {
+              "$ref": "#/components/schemas/PortfolioApplication"
+            },
+            "title": "Applications",
+            "type": "array"
+          },
+          "dependencies": {
+            "items": {
+              "$ref": "#/components/schemas/Dependency"
+            },
+            "title": "Dependencies",
+            "type": "array"
+          },
+          "ds": {
+            "title": "Ds",
+            "type": "string"
+          },
+          "renewalOn": {
+            "format": "date",
+            "title": "Renewalon",
+            "type": "string"
+          },
+          "vendors": {
+            "items": {
+              "$ref": "#/components/schemas/Vendor"
+            },
+            "title": "Vendors",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ds",
+          "renewalOn",
+          "vendors",
+          "applications",
+          "dependencies"
+        ],
+        "title": "Portfolio",
+        "type": "object"
+      },
+      "PortfolioApplication": {
+        "properties": {
+          "caseId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Caseid"
+          },
+          "evidenceIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidenceids",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "ownerId": {
+            "title": "Ownerid",
+            "type": "string"
+          },
+          "vendorId": {
+            "title": "Vendorid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "vendorId",
+          "ownerId",
+          "caseId",
+          "evidenceIds"
+        ],
+        "title": "PortfolioApplication",
+        "type": "object"
+      },
+      "Ratio": {
+        "properties": {
+          "denominator": {
+            "title": "Denominator",
+            "type": "integer"
+          },
+          "numerator": {
+            "title": "Numerator",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "numerator",
+          "denominator"
+        ],
+        "title": "Ratio",
+        "type": "object"
+      },
+      "RequirementPaths": {
+        "properties": {
+          "ds": {
+            "title": "Ds",
+            "type": "string"
+          },
+          "paths": {
+            "items": {
+              "$ref": "#/components/schemas/TrainingPath"
+            },
+            "title": "Paths",
+            "type": "array"
+          },
+          "renewalOn": {
+            "format": "date",
+            "title": "Renewalon",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ds",
+          "renewalOn",
+          "paths"
+        ],
+        "title": "RequirementPaths",
+        "type": "object"
+      },
+      "ScenarioInputs": {
+        "additionalProperties": false,
+        "properties": {
+          "appId": {
+            "title": "Appid",
+            "type": "string"
+          },
+          "asOf": {
+            "title": "Asof",
+            "type": "string"
+          },
+          "contractId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Contractid",
+            "type": "string"
+          },
+          "minimumOverride": {
+            "anyOf": [
+              {
+                "maximum": 150.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimumoverride"
+          },
+          "renewalOn": {
+            "title": "Renewalon",
+            "type": "string"
+          },
+          "requestedSeats": {
+            "maximum": 150.0,
+            "minimum": 1.0,
+            "title": "Requestedseats",
+            "type": "integer"
+          },
+          "sku": {
+            "title": "Sku",
+            "type": "string"
+          },
+          "windowId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Windowid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contractId",
+          "windowId",
+          "requestedSeats",
+          "appId",
+          "sku",
+          "asOf",
+          "renewalOn"
+        ],
+        "title": "ScenarioInputs",
+        "type": "object"
+      },
+      "ScenarioRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "contractId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Contractid",
+            "type": "string"
+          },
+          "minimumOverride": {
+            "anyOf": [
+              {
+                "maximum": 150.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimumoverride"
+          },
+          "requestedSeats": {
+            "maximum": 150.0,
+            "minimum": 1.0,
+            "title": "Requestedseats",
+            "type": "integer"
+          },
+          "windowId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Windowid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contractId",
+          "windowId",
+          "requestedSeats"
+        ],
+        "title": "ScenarioRequest",
+        "type": "object"
+      },
+      "ScenarioResult": {
+        "properties": {
+          "assignments": {
+            "items": {
+              "$ref": "#/components/schemas/ScenarioSeat"
+            },
+            "title": "Assignments",
+            "type": "array"
+          },
+          "basis": {
+            "enum": [
+              "signed",
+              "assumed"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "blockers": {
+            "items": {
+              "$ref": "#/components/schemas/Blocker"
+            },
+            "title": "Blockers",
+            "type": "array"
+          },
+          "currency": {
+            "const": "USD",
+            "title": "Currency",
+            "type": "string"
+          },
+          "ds": {
+            "title": "Ds",
+            "type": "string"
+          },
+          "engineVersion": {
+            "title": "Engineversion",
+            "type": "string"
+          },
+          "facts": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Fact"
+            },
+            "title": "Facts",
+            "type": "object"
+          },
+          "inputs": {
+            "$ref": "#/components/schemas/ScenarioInputs"
+          },
+          "partialClearedPool": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Partialclearedpool",
+            "type": "array"
+          },
+          "scenarioId": {
+            "title": "Scenarioid",
+            "type": "string"
+          },
+          "selectedClearedIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Selectedclearedids",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "supported",
+              "needs_review",
+              "below_minimum",
+              "blocked"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "terms": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Term"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Terms",
+            "type": "object"
+          },
+          "window": {
+            "$ref": "#/components/schemas/UsageWindow"
+          }
+        },
+        "required": [
+          "scenarioId",
+          "engineVersion",
+          "ds",
+          "inputs",
+          "window",
+          "currency",
+          "status",
+          "basis",
+          "facts",
+          "terms",
+          "selectedClearedIds",
+          "partialClearedPool",
+          "blockers",
+          "assignments"
+        ],
+        "title": "ScenarioResult",
+        "type": "object"
+      },
+      "ScenarioSeat": {
+        "properties": {
+          "activity": {
+            "enum": [
+              "active",
+              "inactive",
+              "unknown"
+            ],
+            "title": "Activity",
+            "type": "string"
+          },
+          "assertionIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Assertionids",
+            "type": "array"
+          },
+          "conflict": {
+            "title": "Conflict",
+            "type": "boolean"
+          },
+          "coverage": {
+            "enum": [
+              "complete",
+              "partial",
+              "missing"
+            ],
+            "title": "Coverage",
+            "type": "string"
+          },
+          "disposition": {
+            "enum": [
+              "protected",
+              "cleared",
+              "pending"
+            ],
+            "title": "Disposition",
+            "type": "string"
+          },
+          "events": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Events"
+          },
+          "evidenceIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidenceids",
+            "type": "array"
+          },
+          "observationId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observationid"
+          },
+          "ownerId": {
+            "title": "Ownerid",
+            "type": "string"
+          },
+          "personId": {
+            "title": "Personid",
+            "type": "string"
+          },
+          "question": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "seatId": {
+            "title": "Seatid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "seatId",
+          "personId",
+          "ownerId",
+          "activity",
+          "coverage",
+          "events",
+          "observationId",
+          "disposition",
+          "reason",
+          "conflict",
+          "question",
+          "assertionIds",
+          "evidenceIds"
+        ],
+        "title": "ScenarioSeat",
+        "type": "object"
+      },
+      "Term": {
+        "properties": {
+          "anchor": {
+            "title": "Anchor",
+            "type": "string"
+          },
+          "document": {
+            "title": "Document",
+            "type": "string"
+          },
+          "instrumentId": {
+            "title": "Instrumentid",
+            "type": "string"
+          },
+          "signatureAnchor": {
+            "title": "Signatureanchor",
+            "type": "string"
+          },
+          "termId": {
+            "title": "Termid",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "termId",
+          "value",
+          "unit",
+          "anchor",
+          "document",
+          "instrumentId",
+          "signatureAnchor"
+        ],
+        "title": "Term",
+        "type": "object"
+      },
+      "TrainingPath": {
+        "properties": {
+          "cadence": {
+            "title": "Cadence",
+            "type": "string"
+          },
+          "capability": {
+            "title": "Capability",
+            "type": "string"
+          },
+          "departmentId": {
+            "title": "Departmentid",
+            "type": "string"
+          },
+          "departmentName": {
+            "title": "Departmentname",
+            "type": "string"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/PathEdge"
+            },
+            "title": "Edges",
+            "type": "array"
+          },
+          "orderedNodeIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Orderednodeids",
+            "type": "array"
+          },
+          "ownerEvidenceIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Ownerevidenceids",
+            "type": "array"
+          },
+          "ownerId": {
+            "title": "Ownerid",
+            "type": "string"
+          },
+          "ownerName": {
+            "title": "Ownername",
+            "type": "string"
+          },
+          "purpose": {
+            "title": "Purpose",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "validFrom": {
+            "format": "date",
+            "title": "Validfrom",
+            "type": "string"
+          },
+          "validTo": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Validto"
+          },
+          "vendorIdsInOrder": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Vendoridsinorder",
+            "type": "array"
+          }
+        },
+        "required": [
+          "orderedNodeIds",
+          "edges",
+          "vendorIdsInOrder",
+          "title",
+          "cadence",
+          "capability",
+          "purpose",
+          "validFrom",
+          "validTo",
+          "ownerId",
+          "ownerName",
+          "departmentId",
+          "departmentName",
+          "ownerEvidenceIds"
+        ],
+        "title": "TrainingPath",
+        "type": "object"
+      },
+      "UsageWindow": {
+        "properties": {
+          "endExclusive": {
+            "title": "Endexclusive",
+            "type": "string"
+          },
+          "evidenceIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidenceids",
+            "type": "array"
+          },
+          "exportStatus": {
+            "title": "Exportstatus",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "metric": {
+            "title": "Metric",
+            "type": "string"
+          },
+          "start": {
+            "title": "Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "start",
+          "endExclusive",
+          "metric",
+          "exportStatus",
+          "evidenceIds"
+        ],
+        "title": "UsageWindow",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "Vendor": {
+        "properties": {
+          "evidenceIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidenceids",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "evidenceIds"
+        ],
+        "title": "Vendor",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Conferencing renewal API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/cases/conferencing-renewal": {
+      "get": {
+        "operationId": "bootstrap_case_api_v1_cases_conferencing_renewal_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "alias",
+            "required": false,
+            "schema": {
+              "default": "renewal-v1",
+              "maxLength": 128,
+              "title": "Alias",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Case"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Bootstrap Case"
+      }
+    },
+    "/api/v1/datasets/{ds}/documents/{document_id}": {
+      "get": {
+        "operationId": "original_document_api_v1_datasets__ds__documents__document_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ds",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Ds",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "document_id",
+            "required": true,
+            "schema": {
+              "title": "Document Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/csv": {},
+              "text/markdown": {}
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Original Document"
+      }
+    },
+    "/api/v1/datasets/{ds}/evidence/{evidence_id}": {
+      "get": {
+        "description": "Follow an original source citation or verify a saved fact using scenarioId and factId together.",
+        "operationId": "evidence_detail_api_v1_datasets__ds__evidence__evidence_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ds",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Ds",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "evidence_id",
+            "required": true,
+            "schema": {
+              "title": "Evidence Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Source entity ID, or the saved fact's id when scenarioId is present.",
+            "in": "query",
+            "name": "factId",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Source entity ID, or the saved fact's id when scenarioId is present.",
+              "title": "Factid"
+            }
+          },
+          {
+            "description": "Scope factId to the immutable facts of this saved scenario.",
+            "in": "query",
+            "name": "scenarioId",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Scope factId to the immutable facts of this saved scenario.",
+              "title": "Scenarioid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidenceDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Evidence Detail"
+      }
+    },
+    "/api/v1/datasets/{ds}/portfolio": {
+      "get": {
+        "operationId": "get_portfolio_api_v1_datasets__ds__portfolio_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ds",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Ds",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Portfolio"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Portfolio"
+      }
+    },
+    "/api/v1/datasets/{ds}/requirements/{id}/paths": {
+      "get": {
+        "description": "Filter by the selected provider while retaining the consumer-to-provider direction.",
+        "operationId": "get_requirement_paths_api_v1_datasets__ds__requirements__id__paths_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ds",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Ds",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "providerAppId",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Providerappid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequirementPaths"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Requirement Paths"
+      }
+    },
+    "/api/v1/datasets/{ds}/scenarios": {
+      "post": {
+        "operationId": "create_scenario_api_v1_datasets__ds__scenarios_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ds",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Ds",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScenarioRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Scenario"
+      }
+    },
+    "/api/v1/datasets/{ds}/scenarios/{scenario_id}": {
+      "get": {
+        "operationId": "get_scenario_api_v1_datasets__ds__scenarios__scenario_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ds",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Ds",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "scenario_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Scenario Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Scenario"
+      }
+    },
+    "/api/v1/datasets/{ds}/scenarios/{scenario_id}/assignments": {
+      "get": {
+        "operationId": "get_assignments_api_v1_datasets__ds__scenarios__scenario_id__assignments_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ds",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Ds",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "scenario_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Scenario Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "group",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "pending",
+                    "cleared",
+                    "protected"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Group"
+            }
+          },
+          {
+            "in": "query",
+            "name": "reason",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 128,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Reason"
+            }
+          },
+          {
+            "in": "query",
+            "name": "assignmentId",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 128,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Assignmentid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 96,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Assignments"
+      }
+    }
+  }
+}
