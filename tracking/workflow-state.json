@@ -35,6 +35,39 @@
       "at": "2026-11-24T20:32:01.665Z",
       "milestone": "M01",
       "iteration": 0
+    },
+    {
+      "decision": "accept",
+      "quote": "I accept M01 — Enterprise Data Foundation and authorize planning for M02. Present the M02 plan for my approval before implementation.",
+      "reference": "Technical Director message of 2026-11-29 in this project conversation accepting M01 and authorizing M02 planning.",
+      "at": "2026-11-29T20:24:03.613Z",
+      "milestone": "M01",
+      "iteration": 0
+    },
+    {
+      "decision": "advance",
+      "quote": "I accept M01 — Enterprise Data Foundation and authorize planning for M02. Present the M02 plan for my approval before implementation.",
+      "reference": "Technical Director message of 2026-11-29 in this project conversation accepting M01 and authorizing M02 planning.",
+      "at": "2026-11-29T20:24:03.613Z",
+      "milestone": "M01",
+      "iteration": 0,
+      "next": "M02"
+    },
+    {
+      "decision": "plan",
+      "quote": "I approve M02 plan revision 1 for implementation of T06–T10.",
+      "reference": "Technical Director's approval of tracking/milestone-plans/M02.md revision 1 in the project conversation.",
+      "at": "2026-11-29T20:29:13.558Z",
+      "milestone": "M02",
+      "iteration": 0
+    },
+    {
+      "decision": "accept",
+      "quote": "Accept M02.",
+      "reference": "Technical Director message in this project conversation accepting M02 after the revision 1 handoff.",
+      "at": "2026-11-29T21:07:18.215Z",
+      "milestone": "M02",
+      "iteration": 1
     }
   ],
   "validations": [
@@ -379,6 +412,114 @@
       "at": "2026-11-24T20:51:00.999Z",
       "milestone": "M01",
       "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m02qa20261129 run --build --rm -v ./db/migrations:/migrations:ro -v ./fixtures:/fixtures:ro -v ./tests:/tests:ro runtime python -m unittest discover -s /tests/decision -v",
+      "details": "21/21 independent decision and CLI tests passed in rebuilt image, 26.053 seconds.",
+      "at": "2026-11-29T20:38:21.670Z",
+      "milestone": "M02",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m02qa20261129 run --build --rm -v ./db/migrations:/migrations:ro -v ./tests/schema:/checks:ro runtime python -m unittest discover -s /checks -v",
+      "details": "7/7 M01 regression checks passed.",
+      "at": "2026-11-29T20:38:21.670Z",
+      "milestone": "M02",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m02qa20261129 run --rm -v ./db/migrations:/migrations:ro -v ./fixtures:/fixtures:ro -v ./tests:/tests:ro runtime python -m unittest discover -s /tests/integration -v",
+      "details": "4/4 M01 importer and provenance regressions passed.",
+      "at": "2026-11-29T20:38:21.670Z",
+      "milestone": "M02",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m02demo20261129 run --build --rm runtime python -m runtime.recommend --dataset 8f6838ffd7abf12fe2006b1145c6cb2fdf6a5df42a8b97f311e65a0193823b62 --summary",
+      "details": "Fresh isolated graph: 126 seats, $18,144; $3,456 savings; $4,320 signed ceiling; six-release gap. Separately reconciled six cited clauses/rows.",
+      "at": "2026-11-29T20:38:21.670Z",
+      "milestone": "M02",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m02qa20261129 run --build --rm -v ./db/migrations:/migrations:ro -v ./fixtures:/fixtures:ro -v ./tests:/tests:ro runtime python -m unittest discover -s /tests/decision -v",
+      "details": "Corrected image passed 22/22, 28.124 s, including new inventory-mismatch public CLI regression.",
+      "at": "2026-11-29T20:42:27.857Z",
+      "milestone": "M02",
+      "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "scripts\\python.cmd scripts\\verify_foundation.py",
+      "details": "46 text files and immutable Release 1 baseline passed after fixing draft report link to name the actual test file.",
+      "at": "2026-11-29T20:42:27.857Z",
+      "milestone": "M02",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "docker compose -p m02qa20261129 run --build --rm -v ./db/migrations:/migrations:ro -v ./fixtures:/fixtures:ro -v ./tests:/tests:ro runtime python -m unittest discover -s /tests/decision -v",
+      "details": "Post-review 22/22 passed (31.165 seconds).",
+      "at": "2026-11-29T20:45:09.345Z",
+      "milestone": "M02",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "docker compose -p m02qa20261129 run --build --rm -v ./db/migrations:/migrations:ro -v ./tests/schema:/checks:ro runtime python -m unittest discover -s /checks -v",
+      "details": "Post-review 7/7 passed.",
+      "at": "2026-11-29T20:45:09.345Z",
+      "milestone": "M02",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "docker compose -p m02qa20261129 run --rm -v ./db/migrations:/migrations:ro -v ./fixtures:/fixtures:ro -v ./tests:/tests:ro runtime python -m unittest discover -s /tests/integration -v",
+      "details": "Post-review 4/4 passed.",
+      "at": "2026-11-29T20:45:09.345Z",
+      "milestone": "M02",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "docker compose -p m02demo20261129 run --build --rm runtime python -m runtime.recommend --dataset 8f6838ffd7abf12fe2006b1145c6cb2fdf6a5df42a8b97f311e65a0193823b62 --summary",
+      "details": "Separate fresh-seeded demo image rebuilt with correction; 126 seats at $18,144, $3,456 savings, six further clearances to signed floor.",
+      "at": "2026-11-29T20:45:09.345Z",
+      "milestone": "M02",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "scripts\\python.cmd scripts\\verify_foundation.py",
+      "details": "46 files, including final report, validated. Original plan digest, mapping, links and credential-marker checks passed.",
+      "at": "2026-11-29T20:45:09.345Z",
+      "milestone": "M02",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "scripts\\python.cmd scripts\\workflow\\workflow.py --dir tracking verify",
+      "details": "Verified replay at final validation event 408.",
+      "at": "2026-11-29T20:45:09.345Z",
+      "milestone": "M02",
+      "iteration": 1
     }
   ],
   "reviews": [
@@ -405,6 +546,22 @@
       "at": "2026-11-24T20:49:16.973Z",
       "milestone": "M01",
       "iteration": 0
+    },
+    {
+      "reviewer": "/root/m02_review",
+      "findings": "T09 validates the proposal against assignedCount before honoring inventory mismatch. With 150 purchased, 149 assigned, a request for 150 must return blocked and P001; seven original cases otherwise aligned.",
+      "result": "changes_requested",
+      "at": "2026-11-29T20:39:36.666Z",
+      "milestone": "M02",
+      "iteration": 0
+    },
+    {
+      "reviewer": "/root/m02_review_final",
+      "findings": "Confirmed both corrected 150/149 pricing paths preserve P001 and null proposed cost; all eight invalid-flag probes rejected and three independent pricing tests passed. Reviewed graph, CLI and source-variant integration; relied on lead for live Docker checks.",
+      "result": "passed",
+      "at": "2026-11-29T20:43:21.882Z",
+      "milestone": "M02",
+      "iteration": 1
     }
   ],
   "revisions": [
@@ -416,6 +573,16 @@
         "F01",
         "F02",
         "F05"
+      ],
+      "from_phase": "defect_remediation"
+    },
+    {
+      "milestone": "M02",
+      "at": "2026-11-29T20:39:36.666Z",
+      "reason": "Correct validation bounds on a blocked inventory discrepancy and verify the actual public CLI returns the owner question.",
+      "tasks": [
+        "T09",
+        "T10"
       ],
       "from_phase": "defect_remediation"
     }
@@ -431,253 +598,296 @@
         "F05"
       ],
       "at": "2026-11-24T20:28:18.524Z"
+    },
+    {
+      "id": "M01",
+      "tasks": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ],
+      "at": "2026-11-29T20:24:03.613Z"
+    },
+    {
+      "id": "M02",
+      "tasks": [
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "at": "2026-11-29T21:07:18.215Z"
     }
   ],
-  "milestone": "M01",
-  "scope": "Enterprise Data Foundation, T01–T05 as defined in the Release 1 baseline. Plan approval required before implementation.",
+  "milestone": "M02",
+  "scope": "Conferencing renewal decision engine and verified CLI, T06-T10 in the Release 1 baseline. Planning authorized.",
   "tasks": {
-    "T01": {
-      "id": "T01",
-      "title": "Author the renewal evidence pack",
-      "acceptance": "A reviewer can locate the amount, minimum, training dependency and both S121 assertions directly in the files.",
-      "dependencies": [],
-      "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-24T20:35:31.101Z",
-      "note": "Confirmed stable identities, 16 original documents and all declared clause hashes, expected counts, clauses and roster conflict. Dataset 8f6838ffd7abf12fe2006b1145c6cb2fdf6a5df42a8b97f311e65a0193823b62."
-    },
-    "T02": {
-      "id": "T02",
-      "title": "Freeze independent expectations",
-      "acceptance": "Reviewer reconciles all §4 rows, assignment ID ranges, clauses and owner against source files. Runtime package excludes oracles.",
+    "T06": {
+      "id": "T06",
+      "title": "Resolve effective terms",
+      "acceptance": "V02 and V03 pass including retained base price and competing signed terms.",
       "dependencies": [
-        "T01"
+        "T02",
+        "T05"
       ],
       "stage": "work",
       "status": "validated",
-      "updated_at": "2026-11-24T20:37:59.277Z",
-      "note": "Lead reconciled seven priced cases, exact seat groups, all 19 cited anchors, four rubrics and runtime image exclusion. Frozen oracle SHA256 0ed4fed9a6feb062626246817e488ed965560aed37d8b216d18a7b995e30ac29."
+      "updated_at": "2026-11-29T20:32:28.618Z",
+      "note": "Inspected scoped query and blockers; independent live T06 tests 4/4 and signed date probe passed."
     },
-    "T03": {
-      "id": "T03",
-      "title": "Bootstrap a reproducible decision runtime",
-      "acceptance": "Clean build opens a driver session to the healthy Community database.",
-      "dependencies": [],
-      "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-24T20:36:02.662Z",
-      "note": "Reviewed digest pins, lock/build boundary and ran docker compose -p m01verify run --rm runtime. Healthy graph returned ready=1, Python 3.12.16, driver 6.4.1, Neo4j Community 5.26.34."
-    },
-    "T04": {
-      "id": "T04",
-      "title": "Install the graph schema",
-      "acceptance": "Apply twice. Uniqueness violations fail, schema version and indexes can be inspected.",
+    "T07": {
+      "id": "T07",
+      "title": "Measure seat activity and coverage",
+      "acceptance": "V04 passes with 90/57/3 and explicit handling of partial telemetry.",
       "dependencies": [
-        "T03"
+        "T02",
+        "T05"
       ],
       "stage": "work",
       "status": "validated",
-      "updated_at": "2026-11-24T20:40:29.714Z",
-      "note": "Integrated checked-in schema/runner/models. Independently reran all 7 tests live against Neo4j Community 5.26.34."
+      "updated_at": "2026-11-29T20:32:28.618Z",
+      "note": "Inspected per-seat coverage and provenance; independent live T07 tests 3/3; original 90/57/3, 147 fully observed."
     },
-    "T05": {
-      "id": "T05",
-      "title": "Publish a valid immutable seed",
-      "acceptance": "V01 passes, corrupted anchors and broken references fail with the offending ID.",
+    "T08": {
+      "id": "T08",
+      "title": "Classify access for renewal",
+      "acceptance": "V05 passes. Reclassification on the V07 source variant yields 30 cleared seats.",
       "dependencies": [
-        "T01",
-        "T04"
+        "T07"
       ],
       "stage": "work",
       "status": "validated",
-      "updated_at": "2026-11-24T20:47:05.840Z",
-      "note": "V01 and source-level V09 passed. Read-only graph checks match oracle, terms, counts and required paths."
+      "updated_at": "2026-11-29T20:34:29.100Z",
+      "note": "Inspected cutoff, authority and per-seat provenance; 5/5 independent Neo4j access tests passed including revised 30 clears and S121 hold."
+    },
+    "T09": {
+      "id": "T09",
+      "title": "Price the proposed renewal",
+      "acceptance": "V06 and V07 pass, including infeasible and blocked states.",
+      "dependencies": [
+        "T06",
+        "T08"
+      ],
+      "stage": "work",
+      "status": "validated",
+      "updated_at": "2026-11-29T20:41:24.856Z",
+      "note": "Inspected correction and observed exact CLI regression fail on old image then pass on rebuilt image."
+    },
+    "T10": {
+      "id": "T10",
+      "title": "Verify the recommendation end to end",
+      "acceptance": "From fresh seed a golden test asserts 126, $18,144, $3,456, $4,320, the six-release gap at 120 and signed §1. **First demonstrable milestone.**",
+      "dependencies": [
+        "T09"
+      ],
+      "stage": "work",
+      "status": "validated",
+      "updated_at": "2026-11-29T20:42:27.857Z",
+      "note": "Corrected integrated CLI meets original and new regression cases."
     }
   },
   "agents": {
-    "/root/m01_evidence": {
-      "id": "/root/m01_evidence",
-      "mode": "research",
-      "role": "Enterprise Technology Analyst",
-      "task": "T01",
-      "responsibility": "Review T01/T02 fixture fidelity and oracle independence for the M01 plan.",
-      "files": [],
-      "dependencies": [],
+    "/root/m02_terms": {
+      "id": "/root/m02_terms",
+      "mode": "worker",
+      "role": "Backend Engineer",
+      "task": "T06",
+      "responsibility": "Resolve and reconcile scoped signed terms with citations and blockers.",
+      "files": [
+        "services/api/runtime/terms.py"
+      ],
+      "dependencies": [
+        "T02",
+        "T05"
+      ],
       "status": "closed",
-      "started_at": "2026-11-24T20:28:27.865Z",
-      "updated_at": "2026-11-24T20:29:14.713Z",
+      "started_at": "2026-11-29T20:29:13.558Z",
+      "updated_at": "2026-11-29T20:32:28.618Z",
       "iteration": 0,
-      "note": "Planning assignment complete."
+      "note": "Inspected scoped query and blockers; independent live T06 tests 4/4 and signed date probe passed."
     },
-    "/root/m01_runtime": {
-      "id": "/root/m01_runtime",
-      "mode": "research",
-      "role": "Software Architect",
-      "task": "T03",
-      "responsibility": "Review runtime and schema planning, T03-T05 dependencies and V01 negative controls.",
-      "files": [],
-      "dependencies": [],
-      "status": "closed",
-      "started_at": "2026-11-24T20:28:27.865Z",
-      "updated_at": "2026-11-24T20:29:14.713Z",
-      "iteration": 0,
-      "note": "Planning assignment complete."
-    },
-    "/root/m01_sources": {
-      "id": "/root/m01_sources",
+    "/root/m02_activity": {
+      "id": "/root/m02_activity",
       "mode": "worker",
       "role": "Data Engineer",
-      "task": "T01",
-      "responsibility": "Author original sources, stable IDs and reproducible manifest.",
+      "task": "T07",
+      "responsibility": "Aggregate assignment observations and coverage.",
       "files": [
-        "fixtures/renewal-v1/"
+        "services/api/runtime/activity.py"
       ],
-      "dependencies": [],
-      "status": "closed",
-      "started_at": "2026-11-24T20:32:01.665Z",
-      "updated_at": "2026-11-24T20:35:31.101Z",
-      "iteration": 0,
-      "note": "Confirmed stable identities, 16 original documents and all declared clause hashes, expected counts, clauses and roster conflict. Dataset 8f6838ffd7abf12fe2006b1145c6cb2fdf6a5df42a8b97f311e65a0193823b62."
-    },
-    "/root/m01_stack": {
-      "id": "/root/m01_stack",
-      "mode": "worker",
-      "role": "DevOps Engineer",
-      "task": "T03",
-      "responsibility": "Build pinned and isolated runtime and run a driver query in Compose.",
-      "files": [
-        "compose.yaml",
-        "services/api/Dockerfile",
-        "services/api/requirements.lock",
-        "services/api/runtime/",
-        "services/api/.dockerignore"
+      "dependencies": [
+        "T02",
+        "T05"
       ],
-      "dependencies": [],
       "status": "closed",
-      "started_at": "2026-11-24T20:32:01.665Z",
-      "updated_at": "2026-11-24T20:36:02.662Z",
+      "started_at": "2026-11-29T20:29:13.558Z",
+      "updated_at": "2026-11-29T20:32:28.618Z",
       "iteration": 0,
-      "note": "Reviewed digest pins, lock/build boundary and ran docker compose -p m01verify run --rm runtime. Healthy graph returned ready=1, Python 3.12.16, driver 6.4.1, Neo4j Community 5.26.34."
+      "note": "Inspected per-seat coverage and provenance; independent live T07 tests 3/3; original 90/57/3, 147 fully observed."
     },
-    "/root/m01_oracle": {
-      "id": "/root/m01_oracle",
+    "/root/m02_qa": {
+      "id": "/root/m02_qa",
       "mode": "worker",
       "role": "QA Engineer",
-      "task": "T02",
-      "responsibility": "Independently author literal expected results, source IDs, seat sets and four semantic rubrics.",
+      "task": "T06",
+      "responsibility": "Independent V02–V07 and graph-to-CLI tests across T06–T10.",
       "files": [
-        "tests/oracles/"
+        "tests/decision/"
       ],
       "dependencies": [
-        "T01"
+        "T02",
+        "T05"
       ],
       "status": "closed",
-      "started_at": "2026-11-24T20:35:31.101Z",
-      "updated_at": "2026-11-24T20:37:59.277Z",
+      "started_at": "2026-11-29T20:29:13.558Z",
+      "updated_at": "2026-11-29T20:38:21.670Z",
       "iteration": 0,
-      "note": "Lead reconciled seven priced cases, exact seat groups, all 19 cited anchors, four rubrics and runtime image exclusion. Frozen oracle SHA256 0ed4fed9a6feb062626246817e488ed965560aed37d8b216d18a7b995e30ac29."
+      "note": "Independent QA implementation assignment complete."
     },
-    "/root/m01_schema": {
-      "id": "/root/m01_schema",
+    "/root/m02_access": {
+      "id": "/root/m02_access",
       "mode": "worker",
-      "role": "Knowledge Graph Engineer",
-      "task": "T04",
-      "responsibility": "Implement and verify checksummed schema migration runner and import-domain models.",
+      "role": "Backend Engineer",
+      "task": "T08",
+      "responsibility": "Classify per-seat renewal access with owner, reason and evidence.",
       "files": [
-        "db/migrations/",
-        "services/api/runtime/migrate.py",
-        "services/api/runtime/models.py",
-        "tests/schema/"
+        "services/api/runtime/access.py"
       ],
       "dependencies": [
-        "T03"
+        "T07"
       ],
       "status": "closed",
-      "started_at": "2026-11-24T20:36:02.662Z",
-      "updated_at": "2026-11-24T20:40:29.714Z",
+      "started_at": "2026-11-29T20:32:28.618Z",
+      "updated_at": "2026-11-29T20:34:29.100Z",
       "iteration": 0,
-      "note": "Integrated checked-in schema/runner/models. Independently reran all 7 tests live against Neo4j Community 5.26.34."
+      "note": "Inspected cutoff, authority and per-seat provenance; 5/5 independent Neo4j access tests passed including revised 30 clears and S121 hold."
     },
-    "/root/m01_extract": {
-      "id": "/root/m01_extract",
+    "/root/m02_pricing": {
+      "id": "/root/m02_pricing",
       "mode": "worker",
-      "role": "Data Engineer",
-      "task": "T05",
-      "responsibility": "Validate original files, bind clauses and rows, and assemble all canonical graph facts.",
+      "role": "Backend Engineer",
+      "task": "T09",
+      "responsibility": "Calculate signed and assumed renewal outcomes, gaps and integer-cent costs.",
       "files": [
-        "services/api/runtime/sources.py",
-        "services/api/runtime/extract.py"
+        "services/api/runtime/pricing.py"
       ],
       "dependencies": [
-        "T01",
-        "T04"
+        "T06",
+        "T08"
       ],
       "status": "closed",
-      "started_at": "2026-11-24T20:40:29.714Z",
-      "updated_at": "2026-11-24T20:47:05.840Z",
+      "started_at": "2026-11-29T20:34:29.100Z",
+      "updated_at": "2026-11-29T20:35:55.185Z",
       "iteration": 0,
-      "note": "Lead checked integrated seed and suite against the agreed source digest and live graphs. Assignment complete."
+      "note": "Inspected calculator, ran three independent pure pricing tests locally: all seven comparisons, quantities, overrides and changed release pools passed."
     },
-    "/root/m01_publish": {
-      "id": "/root/m01_publish",
+    "/root/m02_cli": {
+      "id": "/root/m02_cli",
       "mode": "worker",
-      "role": "Data Engineer",
-      "task": "T05",
-      "responsibility": "Build idempotent atomic Neo4j publication and seed CLI.",
+      "role": "Backend Engineer",
+      "task": "T10",
+      "responsibility": "Expose the read-only graph recommendation and human-readable demo command.",
       "files": [
-        "services/api/runtime/seed.py"
+        "services/api/runtime/recommend.py"
       ],
       "dependencies": [
-        "T01",
-        "T04"
+        "T09"
       ],
       "status": "closed",
-      "started_at": "2026-11-24T20:40:29.714Z",
-      "updated_at": "2026-11-24T20:47:05.840Z",
+      "started_at": "2026-11-29T20:35:55.185Z",
+      "updated_at": "2026-11-29T20:38:21.670Z",
       "iteration": 0,
-      "note": "Lead checked integrated seed and suite against the agreed source digest and live graphs. Assignment complete."
+      "note": "CLI assignment complete."
     },
-    "/root/m01_import_qa": {
-      "id": "/root/m01_import_qa",
-      "mode": "worker",
-      "role": "QA Engineer",
-      "task": "T05",
-      "responsibility": "Author independent V01 and source-level V09 integration tests with disposable files and isolated graph scope.",
-      "files": [
-        "tests/integration/"
-      ],
-      "dependencies": [
-        "T01",
-        "T04"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-24T20:40:29.714Z",
-      "updated_at": "2026-11-24T20:47:05.840Z",
-      "iteration": 0,
-      "note": "Lead checked integrated seed and suite against the agreed source digest and live graphs. Assignment complete."
-    },
-    "/root/m01_final_review": {
-      "id": "/root/m01_final_review",
+    "/root/m02_review": {
+      "id": "/root/m02_review",
       "mode": "reviewer",
       "role": "Independent Code Reviewer",
-      "task": "T05",
-      "responsibility": "Review integrated M01 end-to-end against revision 1 and original T01–T05, focusing on source credibility, schema/ingest and live acceptance evidence.",
+      "task": "T10",
+      "responsibility": "Independent read-only review of integrated T06–T10 against business baseline, source authority and validation evidence.",
       "files": [],
       "dependencies": [
-        "T01",
-        "T04"
+        "T09"
       ],
       "status": "closed",
-      "started_at": "2026-11-24T20:47:05.840Z",
-      "updated_at": "2026-11-24T20:49:16.973Z",
+      "started_at": "2026-11-29T20:38:21.670Z",
+      "updated_at": "2026-11-29T20:39:36.666Z",
       "iteration": 0,
-      "note": "Lead reconciled independent findings against integrated artifacts and live QA results."
+      "note": "Finding being tracked as M02-D1."
+    },
+    "/root/m02_pricing_fix": {
+      "id": "/root/m02_pricing_fix",
+      "mode": "worker",
+      "role": "Backend Engineer",
+      "task": "T09",
+      "responsibility": "Repair validation of a request under conflicting inventory evidence.",
+      "files": [
+        "services/api/runtime/pricing.py"
+      ],
+      "dependencies": [
+        "T06",
+        "T08"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T20:39:36.666Z",
+      "updated_at": "2026-11-29T20:41:24.856Z",
+      "iteration": 1,
+      "note": "Inspected correction and observed exact CLI regression fail on old image then pass on rebuilt image."
+    },
+    "/root/m02_qa_fix": {
+      "id": "/root/m02_qa_fix",
+      "mode": "worker",
+      "role": "QA Engineer",
+      "task": "T09",
+      "responsibility": "Add independent regression for discrepancy and input-shape handling through public interface.",
+      "files": [
+        "tests/decision/test_pricing.py",
+        "tests/decision/test_recommend.py",
+        "tests/decision/decision_cases.py"
+      ],
+      "dependencies": [
+        "T06",
+        "T08"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T20:39:36.666Z",
+      "updated_at": "2026-11-29T20:41:24.856Z",
+      "iteration": 1,
+      "note": "Independently varied the source pack to 149 assignments, 150 purchased; both public flags and invalid fractional input verified."
+    },
+    "/root/m02_review_final": {
+      "id": "/root/m02_review_final",
+      "mode": "reviewer",
+      "role": "Independent Code Reviewer",
+      "task": "T10",
+      "responsibility": "Fresh independent review of revised implementation after M02-D1, baseline V02–V07 and expanded suite.",
+      "files": [],
+      "dependencies": [
+        "T09"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-29T20:42:27.857Z",
+      "updated_at": "2026-11-29T20:43:21.882Z",
+      "iteration": 1,
+      "note": "Fresh review complete."
     }
   },
-  "phase": "awaiting_human_acceptance",
-  "defects": {},
-  "iteration": 0,
-  "lead_status": "M01 T01–T05 verified and submitted for Director acceptance. Local renewal-demo graph available; test databases stopped. M02 awaits separate authorization.",
-  "seq": 266,
-  "last_update": "2026-11-24T20:51:00.999Z"
+  "phase": "milestone_closure",
+  "defects": {
+    "M02-D1": {
+      "id": "M02-D1",
+      "description": "A valid request to retain all purchased seats can mask the inventory reconciliation blocker when recorded assignments fall short.",
+      "blocking": true,
+      "status": "resolved",
+      "updated_at": "2026-11-29T20:41:24.856Z",
+      "resolution": "Rebuilt pricing now validates blocked requests against Release 1 input domain, retaining P001 owner question on 150/149 in JSON; regression passed both flags and invalid shapes."
+    }
+  },
+  "iteration": 1,
+  "lead_status": "M02 revision 1 accepted and closed. T06-T10 validated. Awaiting separate Director authorization for M03 planning.",
+  "seq": 419,
+  "last_update": "2026-11-29T21:07:18.215Z"
 }

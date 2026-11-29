@@ -1,6 +1,6 @@
 # Enterprise technology portfolio prototype
 
-Release 1 asks whether conferencing licenses can be reduced at renewal while preserving client training access. The first data milestone connects a fictional evidence pack to a reproducible local graph.
+Release 1 asks how many conferencing licenses procurement can release while preserving client training access. The local command-line prototype calculates a recommendation from fictional contracts, usage records and owner decisions stored in Neo4j.
 
 | Location | Purpose |
 |---|---|
@@ -11,6 +11,7 @@ Release 1 asks whether conferencing licenses can be reduced at renewal while pre
 | [Monitoring](docs/engineering/MONITORING.md) and [workflow prompts](docs/engineering/WORKFLOW_PROMPTS.md) | Observe work or resume it in another session |
 | [M00 report](tracking/milestone-reports/M00.md) | Delivered scope, checks, limitations and manual review |
 | [M01 report](tracking/milestone-reports/M01.md) and [renewal source pack](fixtures/renewal-v1/README.md) | Data foundation verification, source documents and row/contract-clause locators |
+| [M02 report](tracking/milestone-reports/M02.md) | Signed renewal recommendation, hypothetical comparisons and verification results |
 
 ## Load and inspect the data foundation
 
@@ -30,6 +31,27 @@ To run the M01 validation suite, use a separate project. The integration tests c
 ```powershell
 docker compose -p renewal-check run --build --rm -v ./db/migrations:/migrations:ro -v ./tests/schema:/checks:ro runtime python -m unittest discover -s /checks -v
 docker compose -p renewal-check run --rm -v ./db/migrations:/migrations:ro -v ./fixtures:/fixtures:ro -v ./tests:/tests:ro runtime python -m unittest discover -s /tests/integration -v
+docker compose -p renewal-check stop
+```
+
+## Calculate the renewal recommendation
+
+After loading the graph above, run these commands in PowerShell. The digest identifies the exact synthetic dataset printed by the seed command. The first evaluation recommends a purchase. The second evaluates procurement's proposed 120 seats.
+
+```powershell
+$renewalDataset = '8f6838ffd7abf12fe2006b1145c6cb2fdf6a5df42a8b97f311e65a0193823b62'
+docker compose -p renewal-demo run --build --rm runtime python -m runtime.recommend --dataset $renewalDataset --summary
+docker compose -p renewal-demo run --rm runtime python -m runtime.recommend --dataset $renewalDataset --seats 120 --summary
+```
+
+For this dataset, 24 documented clearances support renewing 126 seats at $18,144 for the year. That saves $3,456 against the $21,600 baseline. The signed minimum of 120 permits a $4,320 reduction if six additional seats qualify for release. Seat S121 remains on hold because the training roster and release register disagree.
+
+Omit `--summary` for the full JSON result with individual seats, owners and source references. Add `--minimum 140 --seats 140` to evaluate a hypothetical stricter floor. Look up evidence IDs in the [source index](fixtures/renewal-v1/README.md).
+
+Run the decision suite in a separate Compose project. It compares the graph and CLI with independently recorded answers and imports temporary variants that change the underlying evidence.
+
+```powershell
+docker compose -p renewal-check run --build --rm -v ./db/migrations:/migrations:ro -v ./fixtures:/fixtures:ro -v ./tests:/tests:ro runtime python -m unittest discover -s /tests/decision -v
 docker compose -p renewal-check stop
 ```
 

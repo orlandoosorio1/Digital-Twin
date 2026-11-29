@@ -16,4 +16,6 @@ Use [orchestration and gates](docs/engineering/ORCHESTRATION.md), [quality gates
 
 Group each commit around one reviewable outcome. Include its implementation, relevant tests and supporting documentation together. Use an imperative subject that names the behavior. In the body, explain the reason for the change, cite a milestone or task when relevant, and record the checks actually run and their results.
 
-Push at useful checkpoints such as a verified feature ready for review or an accepted milestone. Before publishing, inspect the staged paths and diff for unrelated changes, credentials, machine-specific data and generated output. Check whitespace, run the relevant verification, and confirm the destination repository, branch and outgoing commits. Describe milestone acceptance only after the Director's decision is recorded.
+The Director has authorized the lead to commit verified changes locally and push accepted milestones to `main` in `orlandoosorio1/Digital-Twin`. This standing instruction supplies the Git authorization in rule 3 for those actions. Record the Director's acceptance before pushing the milestone.
+
+Before publishing, inspect the staged paths and diff for unrelated changes, credentials, machine-specific data and generated output. Check whitespace, run the relevant verification, and confirm the destination repository, branch and outgoing commits.
