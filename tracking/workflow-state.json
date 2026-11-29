@@ -68,6 +68,15 @@
       "at": "2026-11-29T21:07:18.215Z",
       "milestone": "M02",
       "iteration": 1
+    },
+    {
+      "decision": "advance",
+      "quote": "Start M03 planning.",
+      "reference": "Technical Director message in this project conversation following publication of accepted M02.",
+      "at": "2026-11-29T21:13:38.576Z",
+      "milestone": "M02",
+      "iteration": 1,
+      "next": "M03"
     }
   ],
   "validations": [
@@ -622,272 +631,55 @@
       "at": "2026-11-29T21:07:18.215Z"
     }
   ],
-  "milestone": "M02",
-  "scope": "Conferencing renewal decision engine and verified CLI, T06-T10 in the Release 1 baseline. Planning authorized.",
+  "milestone": "M03",
+  "scope": "Scenario, original evidence, portfolio topology and assignment review APIs. T11-T14 per Release 1. Planning authorized.",
   "tasks": {
-    "T06": {
-      "id": "T06",
-      "title": "Resolve effective terms",
-      "acceptance": "V02 and V03 pass including retained base price and competing signed terms.",
+    "T11": {
+      "id": "T11",
+      "title": "Expose immutable scenario evaluations",
+      "acceptance": "Repeat identical requests concurrently, reopen, then compare 120 and 140 bases. Check V10 API assertions and scoped errors.",
       "dependencies": [
-        "T02",
+        "T10"
+      ],
+      "stage": "work",
+      "status": "queued"
+    },
+    "T12": {
+      "id": "T12",
+      "title": "Serve original evidence at its locator",
+      "acceptance": "V09 passes for agreement, amendment, roster and CSV coverage record. Document ID outside snapshot yields 404.",
+      "dependencies": [
         "T05"
       ],
       "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-29T20:32:28.618Z",
-      "note": "Inspected scoped query and blockers; independent live T06 tests 4/4 and signed date probe passed."
+      "status": "queued"
     },
-    "T07": {
-      "id": "T07",
-      "title": "Measure seat activity and coverage",
-      "acceptance": "V04 passes with 90/57/3 and explicit handling of partial telemetry.",
+    "T13": {
+      "id": "T13",
+      "title": "Serve the portfolio topology",
+      "acceptance": "V08 passes. Client can draw the two vendor systems and cross-vendor edge from the response.",
       "dependencies": [
-        "T02",
         "T05"
       ],
       "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-29T20:32:28.618Z",
-      "note": "Inspected per-seat coverage and provenance; independent live T07 tests 3/3; original 90/57/3, 147 fully observed."
+      "status": "queued"
     },
-    "T08": {
-      "id": "T08",
-      "title": "Classify access for renewal",
-      "acceptance": "V05 passes. Reclassification on the V07 source variant yields 30 cleared seats.",
+    "T14": {
+      "id": "T14",
+      "title": "Expose the owner review worklist",
+      "acceptance": "Pages have 30 distinct pending IDs, S121 has two conflicting anchors, S148 exposes missing coverage.",
       "dependencies": [
-        "T07"
+        "T11"
       ],
       "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-29T20:34:29.100Z",
-      "note": "Inspected cutoff, authority and per-seat provenance; 5/5 independent Neo4j access tests passed including revised 30 clears and S121 hold."
-    },
-    "T09": {
-      "id": "T09",
-      "title": "Price the proposed renewal",
-      "acceptance": "V06 and V07 pass, including infeasible and blocked states.",
-      "dependencies": [
-        "T06",
-        "T08"
-      ],
-      "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-29T20:41:24.856Z",
-      "note": "Inspected correction and observed exact CLI regression fail on old image then pass on rebuilt image."
-    },
-    "T10": {
-      "id": "T10",
-      "title": "Verify the recommendation end to end",
-      "acceptance": "From fresh seed a golden test asserts 126, $18,144, $3,456, $4,320, the six-release gap at 120 and signed §1. **First demonstrable milestone.**",
-      "dependencies": [
-        "T09"
-      ],
-      "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-29T20:42:27.857Z",
-      "note": "Corrected integrated CLI meets original and new regression cases."
+      "status": "queued"
     }
   },
-  "agents": {
-    "/root/m02_terms": {
-      "id": "/root/m02_terms",
-      "mode": "worker",
-      "role": "Backend Engineer",
-      "task": "T06",
-      "responsibility": "Resolve and reconcile scoped signed terms with citations and blockers.",
-      "files": [
-        "services/api/runtime/terms.py"
-      ],
-      "dependencies": [
-        "T02",
-        "T05"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-29T20:29:13.558Z",
-      "updated_at": "2026-11-29T20:32:28.618Z",
-      "iteration": 0,
-      "note": "Inspected scoped query and blockers; independent live T06 tests 4/4 and signed date probe passed."
-    },
-    "/root/m02_activity": {
-      "id": "/root/m02_activity",
-      "mode": "worker",
-      "role": "Data Engineer",
-      "task": "T07",
-      "responsibility": "Aggregate assignment observations and coverage.",
-      "files": [
-        "services/api/runtime/activity.py"
-      ],
-      "dependencies": [
-        "T02",
-        "T05"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-29T20:29:13.558Z",
-      "updated_at": "2026-11-29T20:32:28.618Z",
-      "iteration": 0,
-      "note": "Inspected per-seat coverage and provenance; independent live T07 tests 3/3; original 90/57/3, 147 fully observed."
-    },
-    "/root/m02_qa": {
-      "id": "/root/m02_qa",
-      "mode": "worker",
-      "role": "QA Engineer",
-      "task": "T06",
-      "responsibility": "Independent V02–V07 and graph-to-CLI tests across T06–T10.",
-      "files": [
-        "tests/decision/"
-      ],
-      "dependencies": [
-        "T02",
-        "T05"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-29T20:29:13.558Z",
-      "updated_at": "2026-11-29T20:38:21.670Z",
-      "iteration": 0,
-      "note": "Independent QA implementation assignment complete."
-    },
-    "/root/m02_access": {
-      "id": "/root/m02_access",
-      "mode": "worker",
-      "role": "Backend Engineer",
-      "task": "T08",
-      "responsibility": "Classify per-seat renewal access with owner, reason and evidence.",
-      "files": [
-        "services/api/runtime/access.py"
-      ],
-      "dependencies": [
-        "T07"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-29T20:32:28.618Z",
-      "updated_at": "2026-11-29T20:34:29.100Z",
-      "iteration": 0,
-      "note": "Inspected cutoff, authority and per-seat provenance; 5/5 independent Neo4j access tests passed including revised 30 clears and S121 hold."
-    },
-    "/root/m02_pricing": {
-      "id": "/root/m02_pricing",
-      "mode": "worker",
-      "role": "Backend Engineer",
-      "task": "T09",
-      "responsibility": "Calculate signed and assumed renewal outcomes, gaps and integer-cent costs.",
-      "files": [
-        "services/api/runtime/pricing.py"
-      ],
-      "dependencies": [
-        "T06",
-        "T08"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-29T20:34:29.100Z",
-      "updated_at": "2026-11-29T20:35:55.185Z",
-      "iteration": 0,
-      "note": "Inspected calculator, ran three independent pure pricing tests locally: all seven comparisons, quantities, overrides and changed release pools passed."
-    },
-    "/root/m02_cli": {
-      "id": "/root/m02_cli",
-      "mode": "worker",
-      "role": "Backend Engineer",
-      "task": "T10",
-      "responsibility": "Expose the read-only graph recommendation and human-readable demo command.",
-      "files": [
-        "services/api/runtime/recommend.py"
-      ],
-      "dependencies": [
-        "T09"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-29T20:35:55.185Z",
-      "updated_at": "2026-11-29T20:38:21.670Z",
-      "iteration": 0,
-      "note": "CLI assignment complete."
-    },
-    "/root/m02_review": {
-      "id": "/root/m02_review",
-      "mode": "reviewer",
-      "role": "Independent Code Reviewer",
-      "task": "T10",
-      "responsibility": "Independent read-only review of integrated T06–T10 against business baseline, source authority and validation evidence.",
-      "files": [],
-      "dependencies": [
-        "T09"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-29T20:38:21.670Z",
-      "updated_at": "2026-11-29T20:39:36.666Z",
-      "iteration": 0,
-      "note": "Finding being tracked as M02-D1."
-    },
-    "/root/m02_pricing_fix": {
-      "id": "/root/m02_pricing_fix",
-      "mode": "worker",
-      "role": "Backend Engineer",
-      "task": "T09",
-      "responsibility": "Repair validation of a request under conflicting inventory evidence.",
-      "files": [
-        "services/api/runtime/pricing.py"
-      ],
-      "dependencies": [
-        "T06",
-        "T08"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-29T20:39:36.666Z",
-      "updated_at": "2026-11-29T20:41:24.856Z",
-      "iteration": 1,
-      "note": "Inspected correction and observed exact CLI regression fail on old image then pass on rebuilt image."
-    },
-    "/root/m02_qa_fix": {
-      "id": "/root/m02_qa_fix",
-      "mode": "worker",
-      "role": "QA Engineer",
-      "task": "T09",
-      "responsibility": "Add independent regression for discrepancy and input-shape handling through public interface.",
-      "files": [
-        "tests/decision/test_pricing.py",
-        "tests/decision/test_recommend.py",
-        "tests/decision/decision_cases.py"
-      ],
-      "dependencies": [
-        "T06",
-        "T08"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-29T20:39:36.666Z",
-      "updated_at": "2026-11-29T20:41:24.856Z",
-      "iteration": 1,
-      "note": "Independently varied the source pack to 149 assignments, 150 purchased; both public flags and invalid fractional input verified."
-    },
-    "/root/m02_review_final": {
-      "id": "/root/m02_review_final",
-      "mode": "reviewer",
-      "role": "Independent Code Reviewer",
-      "task": "T10",
-      "responsibility": "Fresh independent review of revised implementation after M02-D1, baseline V02–V07 and expanded suite.",
-      "files": [],
-      "dependencies": [
-        "T09"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-29T20:42:27.857Z",
-      "updated_at": "2026-11-29T20:43:21.882Z",
-      "iteration": 1,
-      "note": "Fresh review complete."
-    }
-  },
-  "phase": "milestone_closure",
-  "defects": {
-    "M02-D1": {
-      "id": "M02-D1",
-      "description": "A valid request to retain all purchased seats can mask the inventory reconciliation blocker when recorded assignments fall short.",
-      "blocking": true,
-      "status": "resolved",
-      "updated_at": "2026-11-29T20:41:24.856Z",
-      "resolution": "Rebuilt pricing now validates blocked requests against Release 1 input domain, retaining P001 owner question on 150/149 in JSON; regression passed both flags and invalid shapes."
-    }
-  },
-  "iteration": 1,
-  "lead_status": "M02 revision 1 accepted and closed. T06-T10 validated. Awaiting separate Director authorization for M03 planning.",
-  "seq": 419,
-  "last_update": "2026-11-29T21:07:18.215Z"
+  "agents": {},
+  "phase": "awaiting_plan_approval",
+  "defects": {},
+  "iteration": 0,
+  "lead_status": "M03 plan revision 1 submitted at tracking/milestone-plans/M03.md. T11-T14 await Director approval for implementation.",
+  "seq": 426,
+  "last_update": "2026-11-29T21:14:33.570Z"
 }
