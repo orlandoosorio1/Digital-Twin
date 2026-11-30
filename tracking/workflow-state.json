@@ -251,6 +251,14 @@
       "at": "2026-11-30T18:01:32.605Z",
       "milestone": "M09",
       "iteration": 0
+    },
+    {
+      "decision": "accept",
+      "quote": "Accept M09 and advance to M10 planning.",
+      "reference": "Technical Director reply following the verified M09 handoff at 62a6c97 and the recommendation to plan the M10 application pages.",
+      "at": "2026-11-30T21:55:22.502Z",
+      "milestone": "M09",
+      "iteration": 0
     }
   ],
   "validations": [
@@ -1774,6 +1782,15 @@
         "W08-04"
       ],
       "at": "2026-11-30T18:00:11.267Z"
+    },
+    {
+      "id": "M09",
+      "tasks": [
+        "P09-01",
+        "P09-02",
+        "P09-03"
+      ],
+      "at": "2026-11-30T21:55:22.502Z"
     }
   ],
   "milestone": "M09",
@@ -1888,7 +1905,7 @@
       "note": "Independent /root/m09_review rejected wrong seat S001 for Priya's S091 claim at 320px, retried to the exact source, verified Escape/trigger focus, actual historical Priya link and measured a 32px target. Source headcounts and scoped code reviewed."
     }
   },
-  "phase": "awaiting_human_acceptance",
+  "phase": "milestone_closure",
   "defects": {
     "M09-D1": {
       "id": "M09-D1",
@@ -1900,7 +1917,7 @@
     }
   },
   "iteration": 0,
-  "lead_status": "M09 employee profiles verified on the local preview at http://127.0.0.1:3618/firm/people/P091. Three tasks validated, four specialist assignments closed. M08 published; M09 awaits Technical Director acceptance.",
-  "seq": 1353,
-  "last_update": "2026-11-30T18:13:53.841Z"
+  "lead_status": "M09 accepted by the Technical Director. Publish the accepted employee profiles to main.",
+  "seq": 1356,
+  "last_update": "2026-11-30T21:55:22.502Z"
 }
