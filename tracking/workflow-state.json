@@ -268,6 +268,14 @@
       "milestone": "M09",
       "iteration": 0,
       "next": "M10"
+    },
+    {
+      "decision": "plan",
+      "quote": "Approve the M10 application-page plan.",
+      "reference": "Technical Director reply to revision 1 at c8fbc8b.",
+      "at": "2026-11-30T22:00:59.445Z",
+      "milestone": "M10",
+      "iteration": 0
     }
   ],
   "validations": [
@@ -1467,6 +1475,150 @@
       "at": "2026-11-30T18:13:53.840Z",
       "milestone": "M09",
       "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m07portfolio --env-file artifacts/m07/preview.env up -d --build --no-deps web",
+      "details": "Production lint, API parity, TypeScript, static generation and local restart passed on final changes.",
+      "at": "2026-11-30T22:13:41.333Z",
+      "milestone": "M10",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "scripts\\python.cmd -B artifacts/m10/source_check.py",
+      "details": "Compared 12 application responses, 24 role groups, all 24 appearances of dependencies and 60 exact evidence rows to the frozen CSVs.",
+      "at": "2026-11-30T22:13:41.333Z",
+      "milestone": "M10",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m07portfolio --env-file artifacts/m07/preview.env run --rm --no-deps browser application-detail consulting --output /tmp/m10-qa",
+      "details": "19/19 passed in 1.4m. First sandbox attempt denied Docker access; permissioned execution passed. Includes 15 new tests.",
+      "at": "2026-11-30T22:13:41.333Z",
+      "milestone": "M10",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m07portfolio --env-file artifacts/m07/preview.env run --rm --no-deps -v ./artifacts/m10:/audit browser --output /audit/browser",
+      "details": "47/47 existing tests passed in 3.2m. Discovery preceded the new spec. Together with QA, all 62 distinct tests were covered.",
+      "at": "2026-11-30T22:13:41.333Z",
+      "milestone": "M10",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m07qa run --rm --no-deps api-check python -m unittest discover -s /tests/consulting/api -v",
+      "details": "Four API regressions passed isolated from preview.",
+      "at": "2026-11-30T22:13:41.333Z",
+      "milestone": "M10",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "scripts\\python.cmd -B -m unittest discover -s tests/consulting/business",
+      "details": "Nine independent source and business tests passed.",
+      "at": "2026-11-30T22:13:41.333Z",
+      "milestone": "M10",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m07portfolio --env-file artifacts/m07/preview.env run --rm --no-deps -v ./artifacts/m10:/audit -v ./artifacts/m06-audit-tools/node_modules/axe-core:/audit-lib:ro --entrypoint node browser /audit/accessibility.cjs",
+      "details": "32 application and drawer states passed automated WCAG checks, reflow, focus return and page error checks across three browser engines.",
+      "at": "2026-11-30T22:13:41.333Z",
+      "milestone": "M10",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m07portfolio --env-file artifacts/m07/preview.env run --rm --no-deps golden",
+      "details": "Seven frozen renewal scenarios, 126 recommended seats and $3,456 supported savings all matched.",
+      "at": "2026-11-30T22:13:41.333Z",
+      "milestone": "M10",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "docker compose -p m07portfolio --env-file artifacts/m07/preview.env run --rm --no-deps browser application-detail --output /tmp/m10-fact-ids",
+      "details": "15/15 in 1.1m after adding the reviewer's factId assertion for every inventory, dependency, grant and approved-time source.",
+      "at": "2026-11-30T22:18:09.343Z",
+      "milestone": "M10",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "scripts\\python.cmd -B artifacts/m10/source_check.py",
+      "details": "Final rerun 12/12 applications, all 24 roles and directional appearances, exact 60/60 evidence rows.",
+      "at": "2026-11-30T22:18:09.343Z",
+      "milestone": "M10",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "git diff --exit-code b60a487 -- fixtures tests/oracles services/api apps/web/lib/schema.ts docs/enterprise-twin-build-plan.md",
+      "details": "Protected data, financial expectations, schema, API and original build plan match accepted M09.",
+      "at": "2026-11-30T22:18:09.343Z",
+      "milestone": "M10",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "scripts\\python.cmd -B -m unittest discover -s scripts/workflow",
+      "details": "13 passed.",
+      "at": "2026-11-30T22:18:09.343Z",
+      "milestone": "M10",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "scripts\\python.cmd -B -m unittest discover -s scripts/monitor",
+      "details": "5 passed.",
+      "at": "2026-11-30T22:18:09.343Z",
+      "milestone": "M10",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "node --check tests/e2e/application-detail.spec.cjs",
+      "details": "Syntax passed.",
+      "at": "2026-11-30T22:18:09.343Z",
+      "milestone": "M10",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "docker compose -p m07portfolio --env-file artifacts/m07/preview.env run --rm --no-deps -v ./artifacts/m10:/audit browser --output /audit/browser-final",
+      "details": "All 62 tests passed together in 4.1m. The 15-test exact-ID rerun separately covered the final review-only strengthening.",
+      "at": "2026-11-30T22:18:26.870Z",
+      "milestone": "M10",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "scripts\\python.cmd -B scripts/verify_foundation.py",
+      "details": "70 workspace text files, links, baseline digest, task and role mappings, schemas and credential markers passed.",
+      "at": "2026-11-30T22:18:26.870Z",
+      "milestone": "M10",
+      "iteration": 0
     }
   ],
   "reviews": [
@@ -1612,6 +1764,14 @@
       "result": "passed",
       "at": "2026-11-30T18:12:21.735Z",
       "milestone": "M09",
+      "iteration": 0
+    },
+    {
+      "reviewer": "/root/m10_review",
+      "findings": "Passed. Reviewed frozen registers, 60 exact rows, 9 business tests, 32 recorded axe states and desktop/phone renders. Suggested checking factId on every browser evidence GET. Lead strengthened sourceRow; reviewer rechecked all call sites, including time:approved, and closed the finding. No open findings.",
+      "result": "passed",
+      "at": "2026-11-30T22:17:07.627Z",
+      "milestone": "M10",
       "iteration": 0
     }
   ],
@@ -1813,7 +1973,9 @@
         "P09-03"
       ],
       "stage": "work",
-      "status": "queued"
+      "status": "validated",
+      "updated_at": "2026-11-30T22:02:30.115Z",
+      "note": "Lead integrated native UX handoff into approved plan and checked Meet and Dunley."
     },
     "P10-02": {
       "id": "P10-02",
@@ -1823,7 +1985,9 @@
         "P10-01"
       ],
       "stage": "work",
-      "status": "queued"
+      "status": "validated",
+      "updated_at": "2026-11-30T22:06:26.985Z",
+      "note": "Final files delivered. Source and interface checks passed; integrated browser checks assigned to P10-03."
     },
     "P10-03": {
       "id": "P10-03",
@@ -1833,14 +1997,87 @@
         "P10-02"
       ],
       "stage": "work",
-      "status": "queued"
+      "status": "validated",
+      "updated_at": "2026-11-30T22:13:41.333Z",
+      "note": "Integrated checks cover the approved M10 plan."
     }
   },
-  "agents": {},
-  "phase": "awaiting_plan_approval",
+  "agents": {
+    "/root/m10_ux": {
+      "id": "/root/m10_ux",
+      "mode": "worker",
+      "role": "UI/UX Designer",
+      "task": "P10-01",
+      "responsibility": "Define layout, reading order, dependencies, evidence and accessibility for all 12 using Meet and Dunley.",
+      "files": [],
+      "dependencies": [
+        "P09-03"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T22:00:59.445Z",
+      "updated_at": "2026-11-30T22:02:30.115Z",
+      "iteration": 0,
+      "note": "Read-only UX handoff integrated."
+    },
+    "/root/m10_frontend": {
+      "id": "/root/m10_frontend",
+      "mode": "worker",
+      "role": "Frontend Engineer",
+      "task": "P10-02",
+      "responsibility": "Implement all 12 consulting detail pages per approved handoff.",
+      "files": [
+        "apps/web/features/firm/Application.tsx",
+        "apps/web/features/firm/application.module.css"
+      ],
+      "dependencies": [
+        "P10-01"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T22:02:30.115Z",
+      "updated_at": "2026-11-30T22:09:30.486Z",
+      "iteration": 0,
+      "note": "Final preview at 320px Edge passed delayed and mismatched application identity, keyboard retry, wrong grant fact, Escape/return focus and out-of-order Academy response on browser Back. First run reached previous image; final-label rerun passed."
+    },
+    "/root/m10_qa": {
+      "id": "/root/m10_qa",
+      "mode": "worker",
+      "role": "QA Engineer",
+      "task": "P10-03",
+      "responsibility": "Author source-derived browser checks for the approved page and its two journeys.",
+      "files": [
+        "tests/e2e/application-detail.spec.cjs",
+        "tests/e2e/consulting.spec.cjs"
+      ],
+      "dependencies": [
+        "P10-02"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T22:06:26.985Z",
+      "updated_at": "2026-11-30T22:13:41.333Z",
+      "iteration": 0,
+      "note": "QA handoff complete."
+    },
+    "/root/m10_review": {
+      "id": "/root/m10_review",
+      "mode": "reviewer",
+      "role": "Independent Code Reviewer",
+      "task": "P10-03",
+      "responsibility": "Read-only review of final code, tests, source integrity, UX, regression evidence and live preview.",
+      "files": [],
+      "dependencies": [
+        "P10-02"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T22:13:41.333Z",
+      "updated_at": "2026-11-30T22:17:07.627Z",
+      "iteration": 0,
+      "note": "Confirmed final code and source tests, including exact factId on the approved time entry."
+    }
+  },
+  "phase": "awaiting_human_acceptance",
   "defects": {},
   "iteration": 0,
-  "lead_status": "M10 revision 1 proposed. Lead inspected accepted application and journey code, all 12 running application reads and frozen dependencies. Proposed checks and disjoint assignments in tracking/milestone-plans/M10.md. Awaiting Technical Director plan approval.",
-  "seq": 1362,
-  "last_update": "2026-11-30T21:57:19.858Z"
+  "lead_status": "All tasks validated. Independent review passed. Consolidated M10 report and live preview ready for Technical Director acceptance.",
+  "seq": 1433,
+  "last_update": "2026-11-30T22:18:26.870Z"
 }
