@@ -54,6 +54,7 @@ def approved_tasks(milestone):
         "M06": ("U06-", "efcc3db606ec22e539fd6b999f50647a0e6c5a8cb13f7952ad9e391fc03a9578"),
         "M07": ("F07-", "dde1797e1bd80fb4a073033818f565dd65044dc863c41036d83fe08950a48887"),
         "M08": ("W08-", "eddbf067dc864da0334498570e6ea1d3288baf2f4e1b6b75a9e4b00450c44e64"),
+        "M09": ("P09-", "eb7f1852995e1bb269ab5f1400ee71a0c60fd4e9384b8fc3ece41ad627e4fadc"),
     }
     if milestone not in amendments:
         return original
@@ -75,7 +76,7 @@ def approved_tasks(milestone):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("milestone", nargs="?", choices=[f"M{i:02}" for i in range(1, 9)])
+    parser.add_argument("milestone", nargs="?", choices=[f"M{i:02}" for i in range(1, 10)])
     args = parser.parse_args()
     if args.milestone:
         print(json.dumps(approved_tasks(args.milestone), indent=2))

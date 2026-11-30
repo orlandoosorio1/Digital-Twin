@@ -234,6 +234,23 @@
       "at": "2026-11-30T18:00:11.267Z",
       "milestone": "M08",
       "iteration": 0
+    },
+    {
+      "decision": "advance",
+      "quote": "Accept M08, advance to M09, and approve the employee profile plan.",
+      "reference": "Technical Director reply to the proposed P09-01 through P09-03 profile plan after the verified M08 handoff at 13542ed.",
+      "at": "2026-11-30T18:01:32.602Z",
+      "milestone": "M08",
+      "iteration": 0,
+      "next": "M09"
+    },
+    {
+      "decision": "plan",
+      "quote": "Accept M08, advance to M09, and approve the employee profile plan.",
+      "reference": "Technical Director reply to the proposed P09-01 through P09-03 profile plan after the verified M08 handoff at 13542ed.",
+      "at": "2026-11-30T18:01:32.605Z",
+      "milestone": "M09",
+      "iteration": 0
     }
   ],
   "validations": [
@@ -1316,6 +1333,123 @@
       "at": "2026-11-30T17:54:38.316Z",
       "milestone": "M08",
       "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m07portfolio --env-file artifacts/m07/preview.env run --rm --no-deps browser employee-profile consulting workforce-dashboard --output /tmp/m09-qa",
+      "details": "13/13 including the five new employee profile tests, narrow keyboard/source journey and original Workforce page-two focus. Docker was initially inaccessible in the QA sandbox; permissioned execution passed.",
+      "at": "2026-11-30T18:10:26.305Z",
+      "milestone": "M09",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "scripts\\python.cmd -B artifacts/m09/audit_records.py",
+      "details": "Eight live profiles match source registers; 87 source rows resolve to their intended facts.",
+      "at": "2026-11-30T18:10:26.305Z",
+      "milestone": "M09",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m07qa run --rm --no-deps api-check python -m unittest discover -s /tests/consulting/api -v",
+      "details": "Four tests passed including original employee identity, role and provenance behavior.",
+      "at": "2026-11-30T18:10:26.305Z",
+      "milestone": "M09",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "scripts\\python.cmd -B -m unittest discover -s tests/consulting/business",
+      "details": "Nine independent source checks passed.",
+      "at": "2026-11-30T18:10:26.305Z",
+      "milestone": "M09",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m07portfolio --env-file artifacts/m07/preview.env up -d --build --no-deps web",
+      "details": "Final production lint, type parity, TypeScript and static page generation passed and preview restarted.",
+      "at": "2026-11-30T18:10:26.305Z",
+      "milestone": "M09",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "docker compose -p m07portfolio --env-file artifacts/m07/preview.env run --rm --no-deps -v ./artifacts/m09:/audit -v ./artifacts/m06-audit-tools/node_modules/axe-core:/audit-lib:ro --entrypoint node browser /audit/audit.cjs",
+      "details": "Corrected build passed all 24 states. Three browser engines, four widths, grouped views, role evidence, exact S091, Escape and focus. All 64 application rows and 75 role reasons matched eight original employee records.",
+      "at": "2026-11-30T18:12:21.735Z",
+      "milestone": "M09",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "docker compose -p m07portfolio --env-file artifacts/m07/preview.env run --rm --no-deps golden",
+      "details": "Seven historical cases matched including $3,456 supported annual savings and 126 seats.",
+      "at": "2026-11-30T18:12:21.735Z",
+      "milestone": "M09",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "git diff --exit-code bb277f4 -- docs/enterprise-twin-build-plan.md fixtures tests/oracles services/api apps/web/lib/schema.ts",
+      "details": "Original baseline, datasets, oracles, API and generated types match accepted M08.",
+      "at": "2026-11-30T18:12:21.735Z",
+      "milestone": "M09",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "scripts\\python.cmd -B -m unittest discover -s scripts/workflow",
+      "details": "All 13 workflow regressions passed.",
+      "at": "2026-11-30T18:12:21.735Z",
+      "milestone": "M09",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "scripts\\python.cmd -B -m unittest discover -s scripts/monitor",
+      "details": "All five monitoring checks passed.",
+      "at": "2026-11-30T18:12:21.735Z",
+      "milestone": "M09",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "docker compose -p m07portfolio --env-file artifacts/m07/preview.env run --rm --no-deps -v ./artifacts/m09:/audit browser --output /audit/browser-final",
+      "details": "All 47 browser tests passed in 3.2 minutes on corrected release with original timeouts.",
+      "at": "2026-11-30T18:13:53.840Z",
+      "milestone": "M09",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "scripts\\python.cmd -B artifacts/m09/audit_records.py",
+      "details": "Repeated 87/87 source citations and all roles and ownership for eight profiles through final web proxy.",
+      "at": "2026-11-30T18:13:53.840Z",
+      "milestone": "M09",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "scripts\\python.cmd -B scripts/verify_foundation.py",
+      "details": "68 workspace files, original baseline, task and verification IDs, schemas, links and whitespace passed.",
+      "at": "2026-11-30T18:13:53.840Z",
+      "milestone": "M09",
+      "iteration": 0
     }
   ],
   "reviews": [
@@ -1453,6 +1587,14 @@
       "result": "passed",
       "at": "2026-11-30T17:51:55.190Z",
       "milestone": "M08",
+      "iteration": 0
+    },
+    {
+      "reviewer": "/root/m09_review",
+      "findings": "Independent /root/m09_review rejected wrong seat S001 for Priya's S091 claim at 320px, retried to the exact source, verified Escape/trigger focus, actual historical Priya link and measured a 32px target. Source headcounts and scoped code reviewed. No outstanding findings.",
+      "result": "passed",
+      "at": "2026-11-30T18:12:21.735Z",
+      "milestone": "M09",
       "iteration": 0
     }
   ],
@@ -1634,169 +1776,131 @@
       "at": "2026-11-30T18:00:11.267Z"
     }
   ],
-  "milestone": "M08",
-  "scope": "Consulting workforce dashboard. Ranked department and office drill-down with accessible search and profile return.",
+  "milestone": "M09",
+  "scope": "Intuitive consulting employee profiles and evidence-backed grouped application access.",
   "tasks": {
-    "W08-01": {
-      "id": "W08-01",
-      "title": "Define dashboard interactions",
-      "acceptance": "Specify count and selection semantics, responsive layout, search, chart controls, focus and return behavior.",
+    "P09-01": {
+      "id": "P09-01",
+      "title": "Define the profile layout and wording",
+      "acceptance": "Specify a natural, source-backed profile hierarchy for a consultant, an application owner and the CEO reporting to the board.",
       "dependencies": [
-        "F07-07"
+        "W08-04"
       ],
       "stage": "work",
       "status": "validated",
-      "updated_at": "2026-11-30T17:35:53.707Z",
-      "note": "Reviewed the read-only UX handoff. Lead persisted its count semantics, layout, accessible controls and acceptance paths in docs/engineering/workforce-dashboard.md."
+      "updated_at": "2026-11-30T18:02:34.053Z",
+      "note": "Validated the UX handoff against four real consulting profiles, including nine applications for Mara, eight for Priya, six for Ada and six for the CEO. Lead persisted design in the plan."
     },
-    "W08-02": {
-      "id": "W08-02",
-      "title": "Expose bounded workforce counts",
-      "acceptance": "Return department and office counts for the selection with bounded employee pagination, verified query semantics and generated API types.",
+    "P09-02": {
+      "id": "P09-02",
+      "title": "Build the employee profile",
+      "acceptance": "Display identity, work, reporting line, ownership and one row per application, with each access role, paid seat and exact source record identifiable. Preserve directory return and phone usability.",
       "dependencies": [
-        "W08-01"
+        "P09-01"
       ],
       "stage": "work",
       "status": "validated",
-      "updated_at": "2026-11-30T17:39:24.239Z",
-      "note": "Reviewed bounded database aggregation and generated contract. Lead compared 158 HTTP queries through the actual preview against the accepted source, including 9 x 5 department/office cohorts, page 2, name and job-family intersections. Every count and ID matched; p95 147.1 ms."
+      "updated_at": "2026-11-30T18:06:04.777Z",
+      "note": "Lead inspected both delivered files and source-derived examples. Existing endpoint matched every selected role, owner and seat across eight specimens and 87 source records. Production compiled, TypeScript and page generation passed. Independent runtime UI verification is assigned to P09-03."
     },
-    "W08-03": {
-      "id": "W08-03",
-      "title": "Build the workforce dashboard",
-      "acceptance": "Implement the summary, ranked department bars, office drill-down, searchable paged people, removable selections, mobile jump link and keyboard focus restoration. Integrate with W08-02 types.",
+    "P09-03": {
+      "id": "P09-03",
+      "title": "Verify employee profile journeys",
+      "acceptance": "Verify Mara's access, Priya's S091 seat and ownership, Ada's four systems and the CEO's board reporting line. Check evidence, keyboard, phone layout and return to Workforce page two.",
       "dependencies": [
-        "W08-01"
+        "P09-02"
       ],
       "stage": "work",
       "status": "validated",
-      "updated_at": "2026-11-30T17:44:32.224Z",
-      "note": "Integrated production build passed lint, type parity, TypeScript and static generation. Live browser reached chart dashboard, Technology Delivery/Boston 64 and empty state; captured desktop screenshots. Lead acceptance testing continues."
-    },
-    "W08-04": {
-      "id": "W08-04",
-      "title": "Verify the dashboard",
-      "acceptance": "Verify source-based totals, drill-down to 64 Boston Technology Delivery employees, filtering, empty states, paging, profile return, direct search, bounded reads, keyboard, phone, workforce and renewal regressions.",
-      "dependencies": [
-        "W08-02",
-        "W08-03"
-      ],
-      "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-30T17:54:38.316Z",
-      "note": "Independent QA and review passed; all final browser and source checks verified and local implementation committed."
+      "updated_at": "2026-11-30T18:13:53.840Z",
+      "note": "All implementation and independent QA assignments delivered, independent review passed, target size corrected and complete final checks passed."
     }
   },
   "agents": {
-    "/root/m08_ux": {
-      "id": "/root/m08_ux",
+    "/root/m09_ux": {
+      "id": "/root/m09_ux",
       "mode": "worker",
       "role": "UI/UX Designer",
-      "task": "W08-01",
-      "responsibility": "Specify the approved interactions, counts, layout and keyboard behavior.",
-      "files": [
-        "docs/engineering/workforce-dashboard.md"
-      ],
-      "dependencies": [
-        "F07-07"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T17:35:06.857Z",
-      "updated_at": "2026-11-30T17:35:53.707Z",
-      "iteration": 0,
-      "note": "Reviewed the read-only UX handoff. Lead persisted its count semantics, layout, accessible controls and acceptance paths in docs/engineering/workforce-dashboard.md."
-    },
-    "/root/m08_backend": {
-      "id": "/root/m08_backend",
-      "mode": "worker",
-      "role": "Backend Engineer",
-      "task": "W08-02",
-      "responsibility": "Ship bounded counts and generated API types.",
-      "files": [
-        "services/api/runtime/firm/",
-        "services/api/openapi.json",
-        "apps/web/lib/schema.ts"
-      ],
-      "dependencies": [
-        "W08-01"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T17:35:53.708Z",
-      "updated_at": "2026-11-30T17:39:24.239Z",
-      "iteration": 0,
-      "note": "Reviewed bounded database aggregation and generated contract. Lead compared 158 HTTP queries through the actual preview against the accepted source, including 9 x 5 department/office cohorts, page 2, name and job-family intersections. Every count and ID matched; p95 147.1 ms."
-    },
-    "/root/m08_frontend": {
-      "id": "/root/m08_frontend",
-      "mode": "worker",
-      "role": "Frontend Engineer",
-      "task": "W08-03",
-      "responsibility": "Build the dashboard and responsive access to its people.",
-      "files": [
-        "apps/web/features/firm/Directory.tsx",
-        "apps/web/features/firm/dashboard.module.css",
-        "apps/web/features/firm/WorkforceCharts.tsx"
-      ],
-      "dependencies": [
-        "W08-01"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T17:35:53.708Z",
-      "updated_at": "2026-11-30T17:44:32.224Z",
-      "iteration": 0,
-      "note": "Integrated production build passed lint, type parity, TypeScript and static generation. Live browser reached chart dashboard, Technology Delivery/Boston 64 and empty state; captured desktop screenshots. Lead acceptance testing continues."
-    },
-    "/root/m08_qa": {
-      "id": "/root/m08_qa",
-      "mode": "worker",
-      "role": "QA Engineer",
-      "task": "W08-04",
-      "responsibility": "Check independent source counts and implement dashboard browser regressions.",
-      "files": [
-        "tests/e2e/workforce-dashboard.spec.cjs",
-        "tests/consulting/api/test_workforce_dashboard.py"
-      ],
-      "dependencies": [
-        "W08-02",
-        "W08-03"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T17:43:49.770Z",
-      "updated_at": "2026-11-30T17:49:38.590Z",
-      "iteration": 0,
-      "note": "Reviewed four QA regressions and their independent frozen expectations. Corrected preview passed 4/4 in 24.0 s. Baseline suite 38/38; lead 158 scoped HTTP comparisons; complete final 42-test run in progress."
-    },
-    "/root/m08_review": {
-      "id": "/root/m08_review",
-      "mode": "reviewer",
-      "role": "Independent Code Reviewer",
-      "task": "W08-04",
-      "responsibility": "Read-only examination of source queries, performance, bounded reads, UX return and delayed-response handling, and tests.",
+      "task": "P09-01",
+      "responsibility": "Provide a read-only profile hierarchy, wording and disclosure handoff for four source profiles.",
       "files": [],
       "dependencies": [
-        "W08-02",
-        "W08-03"
+        "W08-04"
       ],
       "status": "closed",
-      "started_at": "2026-11-30T17:49:38.590Z",
-      "updated_at": "2026-11-30T17:51:55.190Z",
+      "started_at": "2026-11-30T18:01:32.605Z",
+      "updated_at": "2026-11-30T18:02:34.053Z",
       "iteration": 0,
-      "note": "Read-only reviewer inspected staged and working code and source results. Independent 320px Chromium checks verified overlapping delayed selections, out-of-range recovery and manager return to page two with focus; schema and whitespace passed."
+      "note": "Validated the UX handoff against four real consulting profiles, including nine applications for Mara, eight for Priya, six for Ada and six for the CEO. Lead persisted design in the plan."
+    },
+    "/root/m09_frontend": {
+      "id": "/root/m09_frontend",
+      "mode": "worker",
+      "role": "Frontend Engineer",
+      "task": "P09-02",
+      "responsibility": "Implement profile layout, ownership, disclosures, evidence and manager links.",
+      "files": [
+        "apps/web/features/firm/Profile.tsx",
+        "apps/web/features/firm/profile.module.css"
+      ],
+      "dependencies": [
+        "P09-01"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T18:02:34.053Z",
+      "updated_at": "2026-11-30T18:07:05.440Z",
+      "iteration": 0,
+      "note": "Edge 320x760 read-only handoff passed delayed/wrong employee identity, retry, S091 evidence, disclosure and Escape focus, manager response race, no overflow or page errors."
+    },
+    "/root/m09_qa": {
+      "id": "/root/m09_qa",
+      "mode": "worker",
+      "role": "QA Engineer",
+      "task": "P09-03",
+      "responsibility": "Add independent profile regressions and update the earlier Tern evidence test for explicit disclosure.",
+      "files": [
+        "tests/e2e/employee-profile.spec.cjs",
+        "tests/e2e/consulting.spec.cjs"
+      ],
+      "dependencies": [
+        "P09-02"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T18:05:26.527Z",
+      "updated_at": "2026-11-30T18:10:26.306Z",
+      "iteration": 0,
+      "note": "Native QA task 01a22da2-f271-79c0-aa30-e8fadc4a8cd3 delivered five independent profile tests and one explicit Tern disclosure action in the M07 test. Profile, consulting and dashboard checks passed 13/13 in 35.1s, original assertions and timeouts retained."
+    },
+    "/root/m09_review": {
+      "id": "/root/m09_review",
+      "mode": "reviewer",
+      "role": "Independent Code Reviewer",
+      "task": "P09-03",
+      "responsibility": "Read-only inspection of source grouping, design, mobile, exact evidence, manager return and tests.",
+      "files": [],
+      "dependencies": [
+        "P09-02"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T18:10:26.306Z",
+      "updated_at": "2026-11-30T18:12:21.735Z",
+      "iteration": 0,
+      "note": "Independent /root/m09_review rejected wrong seat S001 for Priya's S091 claim at 320px, retried to the exact source, verified Escape/trigger focus, actual historical Priya link and measured a 32px target. Source headcounts and scoped code reviewed."
     }
   },
-  "phase": "milestone_closure",
+  "phase": "awaiting_human_acceptance",
   "defects": {
-    "M08-D1": {
-      "id": "M08-D1",
-      "description": "Lead delayed a filter response in Chromium; during the request the chart presented the previous full-firm Boston count (214) under a Technology Delivery scope whose actual count is 64.",
+    "M09-D1": {
+      "id": "M09-D1",
+      "description": "Automated WCAG target-size check found the historical employee link too close to the seat evidence control on Priya's expanded Meet row in 320px Chromium and 375px Firefox.",
       "blocking": true,
       "status": "resolved",
-      "updated_at": "2026-11-30T17:49:03.968Z",
-      "resolution": "Suppressed chart counts and bar widths while their response is pending, retaining focusable toggles and announcing that the figures are updating. The same delayed HTTP request in artifacts/m08/audit_pending.cjs now passes and Boston settles at 64. QA separately demonstrated the new regression failing against the previous production build."
+      "updated_at": "2026-11-30T18:12:01.387Z",
+      "resolution": "Rebuilt final web and repeated the lead audit in Chromium 1440 and 320, Firefox 375 and WebKit 390. All 24 states including both formerly failing expanded states passed axe with zero overflow or page errors. Grouped UI assertions verified all 64 application rows and 75 role reasons across eight independent source specimens."
     }
   },
   "iteration": 0,
-  "lead_status": "M08 accepted by the Technical Director for publication to main.",
-  "seq": 1279,
-  "last_update": "2026-11-30T18:00:11.267Z"
+  "lead_status": "M09 employee profiles verified on the local preview at http://127.0.0.1:3618/firm/people/P091. Three tasks validated, four specialist assignments closed. M08 published; M09 awaits Technical Director acceptance.",
+  "seq": 1353,
+  "last_update": "2026-11-30T18:13:53.841Z"
 }
