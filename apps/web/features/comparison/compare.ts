@@ -1,7 +1,15 @@
-import { api, type ScenarioResult } from "@/lib/api";
+import { api, type Portfolio, type ScenarioResult } from "@/lib/api";
 import { initialWorkspace, type Comparison, type Draft, type WorkspaceState } from "@/lib/workspace";
 
 type Renewal = WorkspaceState["renewal"];
+
+const usd = new Intl.NumberFormat("en-US", {
+  style: "currency", currency: "USD", minimumFractionDigits: 0, maximumFractionDigits: 2,
+});
+
+export function formatMoney(cents: number) {
+  return usd.format(cents / 100);
+}
 
 function verifyResult(renewal: Renewal, result: ScenarioResult, draft: Draft, id?: string) {
   const inputs = result.inputs;
@@ -17,19 +25,35 @@ function verifyResult(renewal: Renewal, result: ScenarioResult, draft: Draft, id
   }
 }
 
+export function verifyPortfolio(renewal: Pick<Renewal, "ds" | "renewalOn" | "appId">, portfolio: Portfolio,
+  selectedAppId = renewal.appId) {
+  if (portfolio.ds !== renewal.ds || portfolio.renewalOn !== renewal.renewalOn ||
+      !portfolio.applications.some(item => item.id === selectedAppId) ||
+      !portfolio.applications.some(item => item.id === renewal.appId && item.caseId === "conferencing-renewal")) {
+    throw new Error("The portfolio does not match the selected renewal and application.");
+  }
+}
+
 function verifyPair(signed: ScenarioResult, hypothetical: ScenarioResult) {
   if (signed.engineVersion !== hypothetical.engineVersion) {
     throw new Error("The proposals were evaluated with different calculation versions. Retry the comparison.");
   }
 }
 
-export async function evaluateComparison(renewal: Renewal, draft: Draft, signal: AbortSignal): Promise<Comparison> {
+export async function evaluateComparison(renewal: Renewal, draft: Draft, signal: AbortSignal,
+  previousSigned?: ScenarioResult): Promise<Comparison> {
   const request = { contractId: renewal.contractId, windowId: renewal.windowId, requestedSeats: draft.requestedSeats };
-  const [signed, hypothetical] = await Promise.all([
-    api.createScenario(renewal.ds, { ...request, minimumOverride: null }, signal),
+  const fetchSigned = () => api.createScenario(renewal.ds, { ...request, minimumOverride: null }, signal);
+  const reusable = previousSigned?.inputs.requestedSeats === draft.requestedSeats ? previousSigned : null;
+  const [candidate, hypothetical] = await Promise.all([
+    reusable ?? fetchSigned(),
     draft.minimumOverride === null ? null :
       api.createScenario(renewal.ds, { ...request, minimumOverride: draft.minimumOverride }, signal),
   ]);
+  // A new engine can evaluate an edited assumption on a historically saved link.
+  // Fetch a new signed result in that case so both columns use the same version.
+  const signed = reusable && hypothetical && reusable.engineVersion !== hypothetical.engineVersion
+    ? await fetchSigned() : candidate;
   verifyResult(renewal, signed, { ...draft, minimumOverride: null });
   if (hypothetical) {
     verifyResult(renewal, hypothetical, draft);
@@ -54,11 +78,7 @@ export async function restoreComparison(search: URLSearchParams, signal: AbortSi
     assumedId ? api.scenario(ds, assumedId, signal) : null,
     api.portfolio(ds, signal),
   ]);
-  if (portfolio.ds !== ds || portfolio.renewalOn !== signed.inputs.renewalOn ||
-      !portfolio.applications.some(item => item.id === app) ||
-      !portfolio.applications.some(item => item.id === signed.inputs.appId && item.caseId === "conferencing-renewal")) {
-    throw new Error("The saved proposal does not belong to this portfolio renewal.");
-  }
+  verifyPortfolio({ ds, renewalOn: signed.inputs.renewalOn, appId: signed.inputs.appId }, portfolio, app);
   const minimum = signed.facts.signedMin?.value;
   const supported = signed.facts.supportedSeats?.value;
   const renewal: Renewal = {

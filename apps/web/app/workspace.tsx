@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { api, type Case, type EvidenceTarget, type OpenEvidence, type TrainingPath } from "@/lib/api";
 import { initialWorkspace, workspaceReducer, type WorkspaceState } from "@/lib/workspace";
 import { PortfolioPanel } from "@/features/portfolio/PortfolioPanel";
@@ -8,7 +8,8 @@ import { PortfolioScene } from "@/features/scene/PortfolioScene";
 import { AssignmentWorklist } from "@/features/assignments/AssignmentWorklist";
 import { EvidenceDrawer } from "@/features/evidence/EvidenceDrawer";
 import { ComparisonPanel, restoreComparison, useComparison } from "@/features/comparison";
-import { CaseOverview } from "./case-overview";
+import { evaluateComparison, verifyPortfolio } from "@/features/comparison/compare";
+import { CaseHeading, CaseOverview, EvidenceInventory } from "./case-overview";
 
 function BlockedCase({ blockers, onEvidence }: {blockers: Case["blockers"]; onEvidence: OpenEvidence}) {
   return <section className="panel" aria-label="Evidence needed">
@@ -35,7 +36,7 @@ function BlockedCase({ blockers, onEvidence }: {blockers: Case["blockers"]; onEv
   </section>;
 }
 
-function CaseView({ initial }: { initial: WorkspaceState }) {
+function CaseView({ initial, rememberAddress }: { initial: WorkspaceState; rememberAddress: () => void }) {
   const [state, dispatch] = useReducer(workspaceReducer, initial);
   const controls = useComparison(state, dispatch);
   const [review, setReview] = useState<{
@@ -46,6 +47,9 @@ function CaseView({ initial }: { initial: WorkspaceState }) {
   const [citation, setCitation] = useState<{ target: EvidenceTarget; trigger: HTMLElement; revision: number } | null>(null);
   const { renewal, portfolio, committed, selectedAppId } = state;
   const application = portfolio.applications.find(app => app.id === selectedAppId);
+  const isRenewal = selectedAppId === renewal.appId;
+  // useComparison persists the committed decision with replaceState.
+  useEffect(rememberAddress, [rememberAddress, committed, selectedAppId]);
   const signed = committed?.signed;
   const reviewedScenario = review?.revision === state.revision ?
     [signed, committed?.hypothetical].find(scenario => scenario?.scenarioId === review.scenarioId) : null;
@@ -65,8 +69,28 @@ function CaseView({ initial }: { initial: WorkspaceState }) {
     setCitation({target, trigger, revision: state.revision});
   }
   return <>
-    <CaseOverview renewal={renewal} signed={selectedAppId === renewal.appId ? committed?.signed : undefined} />
+    <CaseHeading renewal={renewal} />
+    {isRenewal && signed && <CaseOverview signed={signed} />}
     <div className="decision-grid">
+      <div className="decision-column">
+        {!isRenewal && application ? <section className="panel app-context" aria-label="Application details">
+          <p className="section-label">Selected application</p><h2>{application.name}</h2>
+          <dl><dt>Vendor</dt><dd>{portfolio.vendors.find(vendor => vendor.id === application.vendorId)?.name}</dd>
+            <dt>Category</dt><dd>{application.kind.replaceAll("-", " ")}</dd>
+            <dt>Application owner</dt><dd>{application.ownerId}</dd></dl>
+          <div className="source-actions">{application.evidenceIds.map(id => <button key={id} className="text-action"
+            onClick={event => openEvidence({evidenceId: id}, event.currentTarget)}>{id.startsWith("ev:ownership:") ? "Ownership record" : "Application record"}</button>)}</div>
+        </section> : renewal.status === "blocked" ? <BlockedCase blockers={renewal.blockers} onEvidence={openEvidence} />
+        : <ComparisonPanel state={state} controls={controls} onEvidence={openEvidence}
+          onReview={(scenario, trigger) => setReview({scenarioId: scenario.scenarioId, revision: state.revision, trigger})} />}
+
+        {review && reviewedScenario && <section ref={reviewRegion} className="worklist-container" tabIndex={-1} aria-label="Conferencing seat review">
+          <AssignmentWorklist key={`${reviewedScenario.scenarioId}/${review.initialSeatId ?? ""}`} ds={renewal.ds}
+            scenario={reviewedScenario} initialSeatId={review.initialSeatId} onEvidence={openEvidence}
+            onClose={() => { setReview(null); review.trigger.focus(); }} />
+        </section>}
+        {isRenewal && signed && <EvidenceInventory signed={signed} />}
+      </div>
       <div className="portfolio-column" id="portfolio">
         <PortfolioScene portfolio={portfolio} selectedAppId={selectedAppId} onSelect={selectApp} path={path} />
         <PortfolioPanel portfolio={portfolio} selectedAppId={selectedAppId} caseAppId={renewal.appId}
@@ -78,24 +102,7 @@ function CaseView({ initial }: { initial: WorkspaceState }) {
               trigger: event.currentTarget, initialSeatId: seat.seatId})}>Inspect conflicting records for {seat.seatId}</button>)}
         </section>}
       </div>
-      <div className="decision-column">
-        {selectedAppId !== renewal.appId && application ? <section className="panel app-context" aria-label="Application details">
-          <p className="section-label">Selected application</p><h2>{application.name}</h2>
-          <dl><dt>Vendor</dt><dd>{portfolio.vendors.find(vendor => vendor.id === application.vendorId)?.name}</dd>
-            <dt>Category</dt><dd>{application.kind.replaceAll("-", " ")}</dd>
-            <dt>Application owner</dt><dd>{application.ownerId}</dd></dl>
-          <div className="source-actions">{application.evidenceIds.map(id => <button key={id} className="text-action"
-            onClick={event => openEvidence({evidenceId: id}, event.currentTarget)}>{id.startsWith("ev:ownership:") ? "Ownership record" : "Application record"}</button>)}</div>
-        </section> : renewal.status === "blocked" ? <BlockedCase blockers={renewal.blockers} onEvidence={openEvidence} />
-        : <ComparisonPanel state={state} controls={controls} onEvidence={openEvidence}
-          onReview={(scenario, trigger) => setReview({scenarioId: scenario.scenarioId, revision: state.revision, trigger})} />}
-      </div>
     </div>
-    {review && reviewedScenario && <section ref={reviewRegion} className="worklist-container" tabIndex={-1} aria-label="Conferencing seat review">
-      <AssignmentWorklist key={`${reviewedScenario.scenarioId}/${review.initialSeatId ?? ""}`} ds={renewal.ds}
-        scenario={reviewedScenario} initialSeatId={review.initialSeatId} onEvidence={openEvidence}
-        onClose={() => { setReview(null); review.trigger.focus(); }} />
-    </section>}
     {citation?.revision === state.revision && <EvidenceDrawer ds={renewal.ds} target={citation.target}
       trigger={citation.trigger} onClose={() => setCitation(null)} />}
   </>;
@@ -105,8 +112,17 @@ export function Workspace() {
   const [loaded, setLoaded] = useState<WorkspaceState | null>(null);
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
+  const address = useRef("");
+  const rememberAddress = useCallback(() => { address.current = window.location.search; }, []);
   useEffect(() => {
-    function reopen() { setError(""); setLoaded(null); setAttempt(value => value + 1); }
+    address.current = window.location.search;
+    function reopen() {
+      if (window.location.search === address.current) return;
+      address.current = window.location.search;
+      setError("");
+      setLoaded(null);
+      setAttempt(value => value + 1);
+    }
     window.addEventListener("popstate", reopen);
     return () => window.removeEventListener("popstate", reopen);
   }, []);
@@ -117,13 +133,14 @@ export function Workspace() {
       const restored = await restoreComparison(new URLSearchParams(window.location.search), signal);
       if (restored) { if (!signal.aborted) setLoaded(restored); return; }
       const renewal = await api.case(signal);
-      const [portfolio, signed] = await Promise.all([
+      const [portfolio, comparison] = await Promise.all([
         api.portfolio(renewal.ds, signal),
         renewal.status === "supported" && renewal.defaultRequestedSeats !== null
-          ? api.createScenario(renewal.ds, { contractId: renewal.contractId, windowId: renewal.windowId, requestedSeats: renewal.defaultRequestedSeats }, signal)
+          ? evaluateComparison(renewal, { requestedSeats: renewal.defaultRequestedSeats, minimumOverride: null }, signal)
           : null,
       ]);
-      if (!signal.aborted) setLoaded(initialWorkspace(renewal, portfolio, signed));
+      verifyPortfolio(renewal, portfolio);
+      if (!signal.aborted) setLoaded(initialWorkspace(renewal, portfolio, comparison?.signed ?? null));
     }
     open().catch((reason: Error) => { if (!signal.aborted) setError(reason.message); });
     return () => controller.abort();
@@ -132,11 +149,11 @@ export function Workspace() {
   return <>
     <a className="skip" href="#workspace">Skip to decision</a>
     <header className="topbar"><div className="topbar-inner">
-      <span className="brand"><span className="brand-mark" aria-hidden="true">◉</span> Portfolio workspace</span>
-      <span className="workspace-status"><i aria-hidden="true" /> Synthetic portfolio</span>
+      <span className="brand"><span className="brand-mark" aria-hidden="true" /> Portfolio workspace</span>
+      <span className="workspace-status">Synthetic portfolio</span>
     </div></header>
     <main id="workspace" className="workspace" tabIndex={-1}>
-      {loaded ? <CaseView initial={loaded} /> : error ? <section className="panel" role="alert"><h1>Unable to open the renewal</h1><p>{error}</p>
+      {loaded ? <CaseView initial={loaded} rememberAddress={rememberAddress} /> : error ? <section className="panel" role="alert"><h1>Unable to open the renewal</h1><p>{error}</p>
         <div className="source-actions"><button onClick={() => { setError(""); setAttempt(value => value + 1); }}>Retry</button>
           <a href="/">Open current case</a></div></section> :
         <output>Opening the renewal case…</output>}

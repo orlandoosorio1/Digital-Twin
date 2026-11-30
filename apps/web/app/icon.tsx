@@ -5,12 +5,11 @@ export const contentType = "image/png";
 
 export default function Icon() {
   return new ImageResponse(
-    <div style={{ display: "flex", width: "100%", height: "100%", background: "#142830",
-      alignItems: "center", justifyContent: "center", borderRadius: 10 }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 32,
-        height: 32, border: "3px solid #8ed9c4", borderRadius: 20 }}>
-        <div style={{ width: 18, height: 18, borderRadius: 12, background: "#8ed9c4" }} />
-      </div>
+    <div style={{ display: "flex", width: "100%", height: "100%", background: "#242720" }}>
+      <div style={{ position: "absolute", top: 17, left: 9, width: 22, height: 25,
+        border: "3px solid #f1e8cc", transform: "skewY(-12deg)" }} />
+      <div style={{ position: "absolute", top: 9, left: 17, width: 22, height: 25,
+        border: "3px solid #e89470", background: "#242720", transform: "skewY(-12deg)" }} />
     </div>, size,
   );
 }

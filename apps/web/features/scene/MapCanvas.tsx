@@ -76,22 +76,6 @@ function ProjectLabels({ labels, pins }: { labels: MapLabel[]; pins: OverlayPins
   return null;
 }
 
-function Stars() {
-  const positions = useMemo(() => {
-    const values = new Float32Array(170 * 3);
-    let seed = 1327;
-    function next() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    for (let i = 0; i < values.length; i += 3) {
-      values[i] = (next() - .5) * 14;
-      values[i + 1] = (next() - .5) * 9;
-      values[i + 2] = -1 - next();
-    }
-    return values;
-  }, []);
-  return <points><bufferGeometry><bufferAttribute attach="attributes-position" args={[positions, 3]} /></bufferGeometry>
-    <pointsMaterial color="#b7d6d1" size={1.3} sizeAttenuation={false} transparent opacity={.42} /></points>;
-}
-
 function Connection({ source, target, active }: { source: Point; target: Point; active: boolean }) {
   const start = new Vector3(...source), end = new Vector3(...target);
   const direction = new Vector3().subVectors(end, start).normalize();
@@ -109,6 +93,7 @@ function Navigation({ focus, reduceMotion, systems }: { focus: Point | undefined
   const { size, camera, invalidate } = useThree();
   const controls = useRef<OrbitController>(null);
   const desired = useMemo(() => new Vector3(...(focus ?? [0, 0, 0] as Point)).multiplyScalar(.16), [focus]);
+  const delta = useMemo(() => new Vector3(), []);
   const zoom = Math.min(size.width / Math.max(10, systems * 4.7), size.height / 4.9);
   useLayoutEffect(() => {
     if (camera instanceof OrthographicCamera) {
@@ -122,7 +107,7 @@ function Navigation({ focus, reduceMotion, systems }: { focus: Point | undefined
   useFrame((_, dt) => {
     const orbitControls = controls.current;
     if (!orbitControls) return;
-    const delta = desired.clone().sub(orbitControls.target);
+    delta.copy(desired).sub(orbitControls.target);
     if (delta.lengthSq() < .000001) return;
     delta.multiplyScalar(reduceMotion ? 1 : 1 - Math.exp(-Math.min(dt, .1) * 12));
     orbitControls.target.add(delta);
@@ -143,11 +128,10 @@ function Contents({ portfolio, selectedAppId, path, onSelect, onLost, reduceMoti
     return () => canvas.removeEventListener("webglcontextlost", onLost);
   }, [canvas, onLost]);
   return <>
-    <Stars />
     {systems.map(({ vendor, center, warm, orbitPoints, apps }) => <group key={vendor.id}>
       <Line points={orbitPoints} color={warm ? "#9a8266" : "#5c9597"} lineWidth={1} transparent opacity={.7} />
       <group position={center}>
-        <Body radius={.39} dark={warm ? "#ad5b22" : "#0a686f"} lit={warm ? "#ffe4a6" : "#97f5e5"} />
+        <Body radius={.39} dark={warm ? "#85412a" : "#3a5945"} lit={warm ? "#ffd0a1" : "#d3e9ba"} />
         <mesh position-z={-.4}><planeGeometry args={[1.9, 1.9]} /><shaderMaterial transparent depthWrite={false}
           uniforms={{ tint: { value: new Color(warm ? "#f5be76" : "#5bdfca") } }}
           vertexShader="varying vec2 v; void main(){v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}"
@@ -155,7 +139,7 @@ function Contents({ portfolio, selectedAppId, path, onSelect, onLost, reduceMoti
       </group>
       {apps.map(({ app, position }) => <group position={position} key={app.id}>
         <group onClick={event => { if (event.delta > 5) return; event.stopPropagation(); onSelect(app.id); }}>
-          <Body radius={.25} lit={warm ? "#d4dafa" : "#aff1ed"} dark={warm ? "#4c5482" : "#1d647c"} />
+          <Body radius={.25} lit={warm ? "#ffdcad" : "#d9edc4"} dark={warm ? "#69523a" : "#486458"} />
           <mesh><sphereGeometry args={[.33, 16, 12]} /><meshBasicMaterial transparent opacity={0} depthWrite={false} /></mesh>
         </group>
         {app.id === selectedAppId && <mesh><ringGeometry args={[.31, .345, 60]} /><meshBasicMaterial color="#b6f4dc" /></mesh>}

@@ -12,18 +12,20 @@ interface EvidenceDrawerProps {
 }
 
 function Source({ detail }: { detail: EvidenceDetail }) {
-  const isClause = detail.locatorKind === "clause";
+  const isRow = detail.locatorKind === "row";
+  const isContractTerm = detail.factIds.some(id => id.startsWith("term:"));
+  const sourceKind = isRow ? "CSV record" : isContractTerm ? "Contract clause" : "Document section";
   const excerptStart = detail.context.lastIndexOf(detail.excerpt);
   const before = excerptStart < 0 ? "" : detail.context.slice(0, excerptStart);
   const after = excerptStart < 0 ? "" : detail.context.slice(excerptStart + detail.excerpt.length);
 
   return <>
     <header className={styles.file}>
-      <p className={styles.kind}>{isClause ? "Contract clause" : "CSV record"}</p>
+      <p className={styles.kind}>{sourceKind}</p>
       <h3>{detail.title}</h3>
       <dl className={styles.metadata}>
         <div><dt>Revision</dt><dd>{detail.revision}</dd></div>
-        <div><dt>{isClause ? "Clause" : "Row"}</dt><dd>{isClause ? "§" : ""}{detail.locator}</dd></div>
+        <div><dt>{isRow ? "Row" : "Section"}</dt><dd>{isRow ? "" : "§"}{detail.locator}</dd></div>
       </dl>
     </header>
     <section aria-label="Cited passage" className={styles.passage}>

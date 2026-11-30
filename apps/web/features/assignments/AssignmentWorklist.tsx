@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { api, type AssignmentPage, type OpenEvidence, type ScenarioResult, type ScenarioSeat } from "@/lib/api";
 import styles from "./worklist.module.css";
 
@@ -24,17 +24,17 @@ const reasonLabel = (value: string) => reasonLabels[value] ?? value.replaceAll("
 
 function SeatDetail({ seat, onEvidence, id }: { seat: ScenarioSeat; onEvidence: OpenEvidence; id: string }) {
   return <section id={id} aria-label={`Details for ${seat.seatId}`} className={styles.detail}>
+    {seat.question && <p className={styles.question}>{seat.question}</p>}
     <dl><div><dt>Assigned to</dt><dd>{seat.personId}</dd></div><div><dt>Review owner</dt><dd>{seat.ownerId}</dd></div>
       <div><dt>Host activity</dt><dd>{seat.activity}</dd></div><div><dt>Usage coverage</dt><dd>{seat.coverage}</dd></div>
       <div><dt>Recorded sessions</dt><dd>{seat.events ?? "Unknown"}</dd></div>
       <div><dt>Disposition</dt><dd>{dispositionLabels[seat.disposition]}</dd></div>
     </dl>
-    {seat.question && <p className={styles.question}>{seat.question}</p>}
     <h3>Source records</h3>
     <div className={styles.sources}>{seat.evidenceIds.map(evidenceId => {
       const kind = evidenceId.split(":")[1];
       return <button key={evidenceId} type="button" onClick={event => onEvidence({evidenceId}, event.currentTarget)}>
-        {sourceNames[kind] ?? kind.replaceAll("-", " ")} <span aria-hidden="true">↗</span>
+        {sourceNames[kind] ?? kind.replaceAll("-", " ")} <span aria-hidden="true">→</span>
       </button>;
     })}</div>
   </section>;
@@ -49,6 +49,7 @@ function Rows({ ds, scenarioId, group, reason, seatId, onEvidence, initialSeatId
   const [error, setError] = useState("");
   const [selected, setSelected] = useState<string | null>(seatId === initialSeatId ? seatId : null);
   const prefix = useId();
+  const pageStatusRef = useRef<HTMLOutputElement>(null);
   const cursor = cursors.at(-1);
   useEffect(() => {
     const controller = new AbortController();
@@ -65,14 +66,19 @@ function Rows({ ds, scenarioId, group, reason, seatId, onEvidence, initialSeatId
     return () => { window.clearTimeout(timer); controller.abort(); };
   }, [ds, scenarioId, group, reason, seatId, cursor, attempt]);
   function turnPage(next: (string | undefined)[]) {
+    // The paging button may become disabled. Keep keyboard focus at the rows.
+    pageStatusRef.current?.focus();
     setSelected(null); setResult(null); setError(""); setCursors(next);
   }
   const start = (cursors.length - 1) * pageSize;
   return <>
+    <output ref={pageStatusRef} className={styles.count} tabIndex={-1}>
+      {result ? (result.total ? `${start + 1}–${start + result.items.length} of ${result.total} assignments` :
+        "No assignments match these filters.") : !error && "Loading assignments…"}
+    </output>
     {error ? <div role="alert"><p>Unable to load assignments. {error}</p><button type="button" onClick={() => {
       setError(""); setAttempt(n => n + 1);
-    }}>Retry assignments</button></div> : !result ? <output>Loading assignments…</output> : <>
-      <output className={styles.count}>{result.total ? `${start + 1}–${start + result.items.length} of ${result.total} assignments` : "No assignments match these filters."}</output>
+    }}>Retry assignments</button></div> : result && <>
       <ul className={styles.rows}>{result.items.map(seat => {
         const isOpen = selected === seat.seatId;
         const detailId = `${prefix}-${seat.seatId}`;
@@ -99,7 +105,7 @@ export function AssignmentWorklist({ ds, scenario, onEvidence, onClose, initialS
   const reasons = [...new Set(scenario.assignments.filter(seat => seat.disposition === group).map(seat => seat.reason))].sort();
   const normalized = seatId.trim().toUpperCase();
   return <section className={styles.panel} aria-label="Seat assignment review">
-    <header><h2>Seat assignment review</h2><button type="button" className={styles.close} onClick={onClose}>Close worklist</button></header>
+    <header><h2>Seat assignment review</h2><button type="button" className={styles.close} onClick={onClose}>Close worklist <span aria-hidden="true">×</span></button></header>
     <div className={styles.filters}>
       <label>Disposition<select value={group} onChange={event => { setGroup(event.target.value as Group); setReason(""); }}>
         {(["pending", "cleared", "protected"] as const).map(key => <option value={key} key={key}>{dispositionLabels[key]}</option>)}

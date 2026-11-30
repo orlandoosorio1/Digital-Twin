@@ -1,9 +1,8 @@
 .panel {
   min-width: 0;
-  padding: clamp(16px, 2vw, 26px);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
+  padding: 1rem 0;
+  border-top: 2px solid var(--ink);
+  background: transparent;
 }
 .panel h2 { margin-bottom: .9rem; font-size: 1.18rem; }
 .catalog { list-style: none; margin: 0; padding: 0; }
@@ -19,10 +18,10 @@
   color: var(--ink);
   background: transparent;
   border: 0;
-  border-radius: 5px;
+  border-radius: 2px;
 }
-.application:hover { background: #f4f7f5; }
-.application[aria-pressed="true"] { background: #eaf4ef; }
+.application:hover { background: var(--surface); }
+.application[aria-pressed="true"] { background: #e6e9de; }
 .selection { width: .75rem; height: .75rem; border: 1px solid #768a80; border-radius: 50%; }
 .application[aria-pressed="true"] .selection { border: 3px solid var(--teal); }
 .application strong, .application small { display: block; }
@@ -35,13 +34,13 @@
   display: inline-flex;
   align-items: center;
   gap: .8rem;
-  border: 1px solid #aec8bd;
-  border-radius: 5px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
   padding: .55rem .8rem;
-  background: white;
+  background: var(--surface);
   font-size: .85rem;
 }
-.action:hover { background: #eff6f2; }
+.action:hover { background: #e6e9de; }
 .return, .cite { padding: .2rem 0; border: 0; background: transparent; text-decoration: underline; text-underline-offset: .18em; }
 .return { margin-top: .8rem; font-size: .85rem; }
 .cite { font-size: .75rem; }

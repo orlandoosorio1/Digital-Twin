@@ -4,8 +4,8 @@ import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Conferencing renewal | Portfolio workspace",
-  description: "Explore the conferencing renewal and its supporting portfolio evidence.",
+  title: "Conferencing renewal | Portfolio review",
+  description: "Review the conferencing renewal, compare seat proposals and inspect the original procurement evidence.",
 };
 
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
