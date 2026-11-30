@@ -4,38 +4,100 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ResourceStatus } from "@/app/portal-controls";
 import { AppLink, Back, Sources, dateText, peopleHref, personHref, roleText, type Model, useFirm } from "./shared";
+import styles from "./profile.module.css";
 
-export function FirmPerson({id}:{id:string}) {
-  const {data:p,error,retry} = useFirm<Model["FirmProfile"]>("/people/"+encodeURIComponent(id),{key:"id",value:id});
+type Profile = Model["FirmProfile"];
+type Grant = Profile["grants"][number];
+
+function ApplicationAccess({person}: {person: Profile}) {
+  const byApp = new Map<string, Grant[]>();
+  for (const grant of person.grants) {
+    const group = byApp.get(grant.application.id);
+    if (group) group.push(grant);
+    else byApp.set(grant.application.id, [grant]);
+  }
+  const groups = Array.from(byApp.values()).sort((a, b) => a[0].application.name.localeCompare(b[0].application.name));
+  return <section className={styles.access} aria-labelledby="firm-access">
+    <div className={styles.sectionHeading}>
+      <h2 id="firm-access">Application access</h2>
+      <p>{groups.length} {groups.length === 1 ? "application" : "applications"} · As of <time dateTime={person.asOf}>{dateText(person.asOf)}</time></p>
+    </div>
+    <ul className={styles.accessList}>
+      {groups.map(grants => {
+        const app = grants[0].application;
+        const seats = app.id === "app:meet" ? person.hostSeats : [];
+        return <li key={app.id}><details className={styles.disclosure}>
+          <summary>
+            <span className={styles.appName}>{app.name}</span>
+            <span className={styles.roleSummary}>{grants.map(grant =>
+              <span key={grant.id}>{roleText(grant.role)}{grant.role === "named-host" && seats.map(seat =>
+                <span key={seat.id} className={styles.paidSeat}> · Paid seat {seat.historicalSeatId}</span>)}</span>
+            )}</span>
+          </summary>
+          <div className={styles.detailBody}>
+            {grants.map(grant => <div key={grant.id} className={styles.grant}>
+              <h3>{roleText(grant.role)}</h3>
+              <div><p>{grant.reason}</p>
+                <Sources ds={person.ds} ids={grant.evidenceIds} fact={grant.id} label="Access record"/>
+                {grant.role === "named-host" && seats.map(seat => <div className={styles.seatRecord} key={seat.id}>
+                  <p>Paid host seat <strong>{seat.historicalSeatId}</strong></p>
+                  <Sources ds={person.ds} ids={seat.evidenceIds} fact={seat.id} label="Host seat mapping"/>
+                  <Link href={"/workforce/" + encodeURIComponent(seat.historicalPersonId)}>Historical employee record</Link>
+                </div>)}
+              </div>
+            </div>)}
+            <AppLink id={app.id}>Open {app.name}</AppLink>
+          </div>
+        </details></li>;
+      })}
+    </ul>
+  </section>;
+}
+
+export function FirmPerson({id}: {id: string}) {
+  const {data: person, error, retry} = useFirm<Profile>("/people/" + encodeURIComponent(id), {key: "id", value: id});
   const params = useSearchParams();
   const query = new URLSearchParams();
-  for (const key of ["q","department","office","jobFamily","page"]) {
-    const value=params.get(key);
-    if (value) query.set(key,value);
+  for (const key of ["q", "department", "office", "jobFamily", "page"]) {
+    const value = params.get(key);
+    if (value) query.set(key, value);
   }
   const returnPerson = params.get("returnPerson") || id;
   const workforceHref = peopleHref + (query.size ? "?" + query : "") + "#person-" + encodeURIComponent(returnPerson);
   const managerQuery = new URLSearchParams(query);
   managerQuery.set("returnPerson", returnPerson);
-  return <main className="portal-page" id="portal-main" tabIndex={-1}>
-    <Back href={workforceHref}>Workforce</Back>
-    {p ? <>
-      <h1>{p.displayName}</h1><p className="portal-intro">{p.jobTitle} · {p.departmentName}</p>
-      <dl className="firm-facts"><div><dt>Employee</dt><dd>{p.id}</dd></div>
-        <div><dt>Reports to</dt><dd>{p.manager ? <Link href={personHref(p.manager.id) + "?" + managerQuery} prefetch={false}>{p.manager.displayName}</Link> : "Board of directors"}</dd></div>
-        <div><dt>Office</dt><dd>{p.office}</dd></div><div><dt>Job family</dt><dd>{p.jobFamily}</dd></div>
-        <div><dt>Start date</dt><dd>{dateText(p.startDate)}</dd></div></dl>
-      <section className="portal-panel"><h2>Responsibilities</h2><p className="firm-scope">{p.responsibility}</p>
-        {p.ownedApplications.length>0 && <p>Accountable for {p.ownedApplications.map((a,i)=><span key={a.id}>{i>0?", ":""}<AppLink id={a.id}>{a.name}</AppLink></span>)}.</p>}
-        <Sources ds={p.ds} ids={p.evidenceIds} fact={p.id} label="Employee directory record"/></section>
-      <section className="portal-panel firm-panel" aria-labelledby="firm-access"><h2 id="firm-access">Application access</h2>
-        <p className="firm-meta">Effective {dateText(p.asOf)}</p><ul className="firm-list">{p.grants.map(g=><li key={g.id}>
-          <h3><AppLink id={g.application.id}>{g.application.name}</AppLink> · {roleText(g.role)}</h3><p>{g.reason}</p>
-          <Sources ds={p.ds} ids={g.evidenceIds} fact={g.id} label="Access record"/>
-        </li>)}</ul></section>
-      {p.hostSeats.length>0 && <section className="portal-panel firm-panel"><h2>Paid Meet host seat</h2>
-        {p.hostSeats.map(s=><div className="portal-row" key={s.id}><p>Named seat {s.historicalSeatId} · <Link href={"/workforce/"+encodeURIComponent(s.historicalPersonId)}>Historical employee record</Link></p>
-          <Sources ds={p.ds} ids={s.evidenceIds} fact={s.id} label="Host seat mapping"/></div>)}</section>}
-    </> : <><h1>Employee profile</h1><ResourceStatus error={error} retry={retry}/></>}
+
+  return <main className={"portal-page " + styles.profile} id="portal-main" tabIndex={-1}>
+    <Back href={workforceHref}>Back to Workforce</Back>
+    {person ? <article key={person.id}>
+      <header className={styles.header}>
+        <div>
+          <h1>{person.displayName}</h1>
+          <p className={styles.position}>{person.jobTitle} <span>· {person.departmentName}</span></p>
+          <p className={styles.work}>{person.responsibility}</p>
+          <dl className={styles.workplace}>
+            <div><dt>Office</dt><dd>{person.office}</dd></div>
+            <div><dt>Reports to</dt><dd>{person.manager
+              ? <Link href={personHref(person.manager.id) + "?" + managerQuery} prefetch={false}>{person.manager.displayName}</Link>
+              : "Board of directors"}</dd></div>
+          </dl>
+        </div>
+        <div className={styles.record}>
+          <dl>
+            <div><dt>Employee ID</dt><dd className={styles.id}>{person.id}</dd></div>
+            <div><dt>Job family</dt><dd>{person.jobFamily}</dd></div>
+            <div><dt>Start date</dt><dd><time dateTime={person.startDate}>{dateText(person.startDate)}</time></dd></div>
+          </dl>
+          <Sources ds={person.ds} ids={person.evidenceIds} fact={person.id} label="Employee directory record"/>
+        </div>
+      </header>
+      {person.ownedApplications.length > 0 && <section className={styles.ownership} aria-labelledby="firm-owned">
+        <h2 id="firm-owned">Systems owned</h2>
+        <ul>{person.ownedApplications.map(app => <li key={app.id}>
+          <AppLink id={app.id}>{app.name}<span aria-hidden="true"> →</span></AppLink>
+        </li>)}</ul>
+      </section>}
+      <ApplicationAccess person={person}/>
+    </article> : <><h1>Employee profile</h1><ResourceStatus error={error} retry={retry}/></>}
   </main>;
 }

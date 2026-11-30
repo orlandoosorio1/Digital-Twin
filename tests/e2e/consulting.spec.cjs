@@ -85,6 +85,7 @@ test("Consulting workforce preserves a filtered second page and keyboard focus a
   await keyActivate(page, main.getByRole("link", { name: "Mara Chen" }));
   const access = page.getByRole("region", { name: "Application access" });
   const grant = access.getByRole("listitem").filter({ hasText: "Tern Delivery" });
+  await keyActivate(page, grant.locator("summary"));
   await checkOriginal(page, grant.getByRole("button", { name: "Access record" }), "grants.csv", "grant:P1000:delivery:contributor");
   await expect(main.getByRole("heading", { name: "Paid Meet host seat" })).toHaveCount(0);
 });
