@@ -47,7 +47,7 @@ for (const resource of ["scenarios", "portfolio"]) {
       const payload = await response.json();
       await route.fulfill({ response, json: { ...payload, ds: "0".repeat(64) } });
     });
-    await page.goto("/");
+    await page.goto("/scenarios/renewal");
     const alert = page.getByRole("main").getByRole("alert");
     await expect(alert).toContainText(/does not match/i);
     await expect(ledger(page)).toHaveCount(0);

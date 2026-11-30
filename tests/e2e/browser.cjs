@@ -45,7 +45,7 @@ function seats(page) {
 }
 
 async function start(page) {
-  await page.goto("/");
+  await page.goto("/scenarios/renewal");
   await expect(seats(page)).toHaveValue(String(oracle.annualComparison.termsByBasis[0].supportedSeats));
 }
 

@@ -1,6 +1,6 @@
 # M06 plan revision 2 · Portfolio, workforce and scenarios
 
-**Proposed for Director approval.** The current [approved M06 plan](M06.md) refined the renewal workspace. The Director returned that iteration for redesign and asked to see the workforce, employee profiles and the impact of a conferencing outage. This amendment would expand the prototype around those journeys. The earlier Release 1 business expectations continue to apply to the renewal.
+**Approved for local implementation.** The Director approved this amendment with “Go ahead and implement it.” The earlier [M06 plan](M06.md) refined the renewal workspace. This revision expands the prototype around workforce, employee profiles and the impact of a conferencing outage. The original Release 1 business expectations continue to apply to the renewal.
 
 ## Try the design
 
@@ -31,4 +31,4 @@ The following are work packages under the amended M06 tasks. The lead owns integ
 | U06-01b · Renewal migration | Frontend integration, after shell routes are agreed | Put the existing decision inside Scenarios. Retain the original financial results, exact-source links, optional 3D view and historical addresses. Opening a legacy root URL with signed/hypothetical IDs must issue only reads. Preserve selected application and fragment focus. Update the service health check to verify the new entry. |
 | U06-03 · Journey and regression audit | Independent QA and reviewer, after integration | Walk from a fresh home page to a named profile, a sourced outage outcome, and a signed renewal decision. Exercise loading, empty, unavailable and invalid states, browser Back, fresh links, keyboard, reduced motion, phone widths, accessibility scans and real WebGL. Run the backend and browser suites, original financial oracle and clean-start checks. |
 
-The lead will agree the route and data contracts before parallel edits and assign disjoint paths. A reviewer who did not implement the features will verify the finished flows. The approval requested here covers local implementation and verification of this scope. Milestone acceptance and publication follow the existing repository process.
+The lead will agree the route and data contracts before parallel edits and assign disjoint paths. A reviewer who did not implement the features will verify the finished flows. The Director's approval covers local implementation and verification of this scope. Milestone acceptance and publication follow the existing repository process.

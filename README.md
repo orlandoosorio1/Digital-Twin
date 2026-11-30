@@ -1,6 +1,6 @@
 # Enterprise technology portfolio prototype
 
-Release 1 asks how many conferencing licenses procurement can release while preserving client training access. The browser workspace reads a saved decision from the local API. Select a seat, contract term or application dependency to inspect the fictional records behind it.
+Explore a synthetic enterprise with 150 people, two departments and two applications. Browse the workforce, see what depends on Meridian Meet, or compare a conferencing renewal. Each scenario links its findings to the underlying records.
 
 | Location | Purpose |
 |---|---|
@@ -15,9 +15,11 @@ Release 1 asks how many conferencing licenses procurement can release while pres
 | [M03 report](tracking/milestone-reports/M03.md) | Saved scenarios, evidence API, training path, owner worklist and live HTTP verification |
 | [M04 report](tracking/milestone-reports/M04.md) | Local browser workspace, comparison examples, 3D and keyboard journeys, and verification |
 | [M05 report](tracking/milestone-reports/M05.md) | Fresh-clone rehearsal, financial and source checks, performance measurements and release audit |
-| [M06 report](tracking/milestone-reports/M06.md) | Procurement review sheet, keyboard navigation, mobile comparisons and evidence inspection |
+| [M06 report](tracking/milestone-reports/M06.md) | Portfolio navigation, workforce profiles, outage impact, renewal comparisons and source inspection |
 
-## Open the renewal workspace
+<a id="open-the-renewal-workspace"></a>
+
+## Open the enterprise portfolio
 
 Install Git and start Docker with Linux containers and the Compose plugin. The verified setup used Docker Engine 29.1.2 and Compose 2.40.3. The first build needs registry access. From a terminal, clone the repository and start the web service.
 
@@ -27,7 +29,9 @@ cd Digital-Twin
 docker compose -p renewal-demo up --build -d --wait web
 ```
 
-Open the [renewal workspace](http://127.0.0.1:3000) and follow the procurement decision.
+Open the [portfolio](http://127.0.0.1:3000). Choose **Workforce** to find Priya Ellis and inspect her application access and training responsibilities. Choose the **outage scenario** to see which workflows and people rely on named-host meetings during an April 2027 client training session.
+
+For the procurement decision, open the [renewal scenario](http://127.0.0.1:3000/scenarios/renewal).
 
 1. Read why 126 seats are supported. Of 150 purchased licenses, 24 have clearance for release. Renewing 126 costs $18,144 per year and saves $3,456.
 2. Choose **Try signed minimum** to price 120 seats. The $17,280 proposal needs six more clearances. Open **Review assignments**, choose **Show conflicting records**, and expand the disputed seat. Read the training roster and release clearance to see why the owner needs to decide.

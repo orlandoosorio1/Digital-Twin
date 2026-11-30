@@ -29,11 +29,11 @@ function params(query: Record<string, string | number | null | undefined>) {
   return search.size ? `?${search}` : "";
 }
 
-function dataset(ds: string) {
+export function dataset(ds: string) {
   return `/api/v1/datasets/${encodeURIComponent(ds)}`;
 }
 
-async function read<T>(path: string, signal?: AbortSignal, body?: ScenarioRequest): Promise<T> {
+export async function read<T>(path: string, signal?: AbortSignal, body?: ScenarioRequest): Promise<T> {
   const response = await fetch(path, {
     signal,
     cache: "no-store",

@@ -156,17 +156,10 @@ export function Workspace() {
     return () => controller.abort();
   }, [attempt]);
 
-  return <>
-    <a className="skip" href="#workspace">Skip to decision</a>
-    <header className="topbar"><div className="topbar-inner">
-      <span className="brand"><span className="brand-mark" aria-hidden="true" /> Portfolio workspace</span>
-      <span className="workspace-status">Synthetic portfolio</span>
-    </div></header>
-    <main id="workspace" className="workspace" tabIndex={-1}>
+  return <main id="workspace" className="workspace" tabIndex={-1}>
       {loaded ? <CaseView initial={loaded} rememberAddress={rememberAddress} /> : error ? <section className="panel" role="alert"><h1>Unable to open the renewal</h1><p>{error}</p>
         <div className="source-actions"><button onClick={() => { setError(""); setAttempt(value => value + 1); }}>Retry</button>
-          <a href="/">Open current case</a></div></section> :
+          <a href="/scenarios/renewal">Open current case</a></div></section> :
         <output>Opening the renewal case…</output>}
-    </main>
-  </>;
+  </main>;
 }

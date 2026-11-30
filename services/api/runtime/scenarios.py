@@ -11,6 +11,7 @@ from .http_common import DatasetId, SessionDep, source_root
 from .recommend import recommend
 from .saved_results import read_scenario
 from .scenario_models import Case, ScenarioRequest, ScenarioResult
+from .snapshot import metadata, verified_metadata
 
 
 router = APIRouter()
@@ -27,22 +28,8 @@ def _canonical(data):
     return json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
-def _metadata(tx, ds):
-    row = tx.run(
-        "MATCH (d:Dataset {ds:$ds}) RETURN d.alias AS alias, "
-        "toString(d.asOf) AS asOf, toString(d.renewalOn) AS renewalOn, "
-        "d.manifestSha256 AS manifestSha256",
-        ds=ds,
-    ).single()
-    if row is None:
-        raise HTTPException(404, "Unknown dataset")
-    return dict(row)
-
-
 def _bootstrap(tx, ds, alias, manifest_hash, cached):
-    meta = _metadata(tx, ds)
-    if meta["manifestSha256"] != manifest_hash or meta["alias"] != alias:
-        raise HTTPException(409, "The published snapshot and source manifest disagree")
+    meta = verified_metadata(tx, ds, alias, manifest_hash)
     key = (ds, alias, manifest_hash, meta["asOf"], meta["renewalOn"], ENGINE_VERSION)
     if cached is not None and cached[0] == key:
         return cached
@@ -149,7 +136,7 @@ def _check_case_inputs(tx, ds, request):
 
 
 def _evaluate(tx, ds, request):
-    meta = _metadata(tx, ds)
+    meta = metadata(tx, ds)
     _check_case_inputs(tx, ds, request)
     inputs = dict(request.model_dump(), appId=APP, sku=SKU, asOf=meta["asOf"], renewalOn=meta["renewalOn"])
     identity = dict(ds=ds, engineVersion=ENGINE_VERSION, inputs=inputs)

@@ -961,6 +961,42 @@
       "at": "2026-11-30T04:10:06.839Z",
       "milestone": "M06",
       "iteration": 2
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m06backend run --build --rm api-check; schema, integration and decision unittest suites; scripts/python.cmd -m unittest discover -s scripts/workflow and scripts/monitor; enterprise-portal.spec.cjs; node artifacts/m06-portfolio/visual.cjs",
+      "details": "51 backend and 18 repository tests passed. Four new production browser journeys passed independently in 28.8 seconds. Clean project golden/seed/golden passed all seven frozen cases with identical IDs and costs. 27 accessibility scans passed.",
+      "at": "2026-11-30T14:45:20.982Z",
+      "milestone": "M06",
+      "iteration": 3
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "docker compose -p m06ui run --rm --no-deps browser; docker compose -p m06ui run --rm --no-deps browser --grep 'Portal|P05-01'; docker compose -p m06ui run --rm --no-deps golden",
+      "details": "34/34 production Chromium journeys passed in 2.3 minutes; all six selected acceptance journeys reran after independent review in 33.7 seconds. Seven frozen financial cases passed. 51 backend and 18 workflow/monitor tests bring total to 103.",
+      "at": "2026-11-30T14:48:24.840Z",
+      "milestone": "M06",
+      "iteration": 3
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "node artifacts/m06-portfolio/visual.cjs; Get-Content -Raw -Encoding utf8 artifacts/m06-portfolio/engines.cjs | docker compose -p m06ui run -T --rm --no-deps --entrypoint node browser -",
+      "details": "27 axe-core scans at 320, 390 and 1440 CSS pixels passed without page-width overflow, page errors or third-party requests. Firefox 159 and WebKit 27.2 verified sources, profile search and focus, outage conflict and zero POSTs.",
+      "at": "2026-11-30T14:48:24.840Z",
+      "milestone": "M06",
+      "iteration": 3
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "scripts/python.cmd scripts/verify_foundation.py; scripts/python.cmd scripts/workflow/workflow.py --dir tracking verify; git diff --exit-code 8da95c4 -- fixtures/renewal-v1 tests/oracles docs/enterprise-twin-build-plan.md; git diff --cached --check",
+      "details": "Verified foundation, baseline, relative links, credential markers, workflow replay and staged whitespace. Live home, outage and renewal returned HTTP 200 and directory contained 150 across two departments.",
+      "at": "2026-11-30T14:48:24.840Z",
+      "milestone": "M06",
+      "iteration": 3
     }
   ],
   "reviews": [
@@ -1067,6 +1103,14 @@
       "at": "2026-11-30T04:08:18.020Z",
       "milestone": "M06",
       "iteration": 2
+    },
+    {
+      "reviewer": "/root/portal_independent",
+      "findings": "Fresh Chrome at 375x812 verified the source drawer, Escape and focus, zero renewal requests or POSTs, six hosts on 2027-12-31 and zero on 2028-01-01. Reviewer checked 143 assigned-only, six confirmed and one disputed. No blocking findings.",
+      "result": "passed",
+      "at": "2026-11-30T14:46:56.318Z",
+      "milestone": "M06",
+      "iteration": 3
     }
   ],
   "revisions": [
@@ -1243,9 +1287,9 @@
         "U06-02"
       ],
       "stage": "work",
-      "status": "working",
-      "updated_at": "2026-11-30T14:13:25.010Z",
-      "note": "Discovery and scope proposal only. Expanded product implementation awaits Director plan approval."
+      "status": "validated",
+      "updated_at": "2026-11-30T14:45:20.982Z",
+      "note": "Integrated reviews and automated checks covered exact identities, original records, browser history, date limits, unchanged financial expectations and usability at three widths."
     }
   },
   "agents": {
@@ -1503,9 +1547,111 @@
       "updated_at": "2026-11-30T14:18:30.763Z",
       "iteration": 3,
       "note": "Discovery completed."
+    },
+    "/root/directory_build": {
+      "id": "/root/directory_build",
+      "mode": "worker",
+      "role": "Data and frontend engineering",
+      "task": "U06-02",
+      "responsibility": "Build searchable directory, profiles, sourced read routes and profile tests.",
+      "files": [
+        "services/api/runtime/workforce.py",
+        "apps/web/app/workforce/",
+        "apps/web/features/workforce/",
+        "tests/api/test_workforce.py"
+      ],
+      "dependencies": [
+        "P05-01",
+        "P05-02"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T14:25:03.845Z",
+      "updated_at": "2026-11-30T14:43:01.116Z",
+      "iteration": 3,
+      "note": "Workforce package delivered and the isolated development server was stopped."
+    },
+    "/root/impact_build": {
+      "id": "/root/impact_build",
+      "mode": "worker",
+      "role": "Graph and frontend engineering",
+      "task": "U06-02",
+      "responsibility": "Build dated outage cohorts and workflow traversal with sourced UI and tests.",
+      "files": [
+        "services/api/runtime/impact.py",
+        "services/api/runtime/topology.py",
+        "apps/web/app/scenarios/outage/",
+        "apps/web/features/impact/",
+        "tests/api/test_impact.py"
+      ],
+      "dependencies": [
+        "P05-01",
+        "P05-02"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T14:25:03.845Z",
+      "updated_at": "2026-11-30T14:37:30.680Z",
+      "iteration": 3,
+      "note": "Approved changes integrated and the two impact tests passed on an isolated graph."
+    },
+    "/root/portfolio_build": {
+      "id": "/root/portfolio_build",
+      "mode": "worker",
+      "role": "UI and frontend engineering",
+      "task": "U06-01",
+      "responsibility": "Build home, application details, scenario catalog, shared navigation and visual style.",
+      "files": [
+        "apps/web/features/portal/",
+        "apps/web/app/applications/",
+        "apps/web/app/scenarios/page.tsx"
+      ],
+      "dependencies": [
+        "P05-01",
+        "P05-02"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T14:25:03.845Z",
+      "updated_at": "2026-11-30T14:38:04.629Z",
+      "iteration": 3,
+      "note": "Navigation implementation complete."
+    },
+    "/root/ux_journey_qa": {
+      "id": "/root/ux_journey_qa",
+      "mode": "worker",
+      "role": "QA Engineer",
+      "task": "U06-03",
+      "responsibility": "Verify new product journeys independently using dedicated browser regressions while the integrated production image builds.",
+      "files": [
+        "tests/e2e/enterprise-portal.spec.cjs"
+      ],
+      "dependencies": [
+        "U06-01",
+        "U06-02"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T14:32:21.033Z",
+      "updated_at": "2026-11-30T14:45:20.981Z",
+      "iteration": 3,
+      "note": "All assigned scenarios delivered."
+    },
+    "/root/portal_independent": {
+      "id": "/root/portal_independent",
+      "mode": "reviewer",
+      "role": "Independent Code Reviewer",
+      "task": "U06-03",
+      "responsibility": "Inspect amended M06 interfaces, records, user flows and final preview independently; identify outstanding defects.",
+      "files": [],
+      "dependencies": [
+        "U06-01",
+        "U06-02"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T14:45:20.982Z",
+      "updated_at": "2026-11-30T14:46:56.318Z",
+      "iteration": 3,
+      "note": "Independent review completed."
     }
   },
-  "phase": "implementation",
+  "phase": "awaiting_human_acceptance",
   "defects": {
     "M06-R2-group": {
       "id": "M06-R2-group",
@@ -1538,10 +1684,34 @@
       "status": "resolved",
       "updated_at": "2026-11-30T04:06:57.636Z",
       "resolution": "Wrapped category on narrow screens and associated the existing visible vendor/category with each button. The new Chrome expectation failed as expected on the earlier image lacking the description (29/30) and passed on the new image."
+    },
+    "M06-portal-app-link": {
+      "id": "M06-portal-app-link",
+      "description": "The actual Next application route receives a percent-encoded reserved colon from the home link, so inventory lookup failed.",
+      "blocking": true,
+      "status": "resolved",
+      "updated_at": "2026-11-30T14:45:20.981Z",
+      "resolution": "Decoded the encoded dynamic route parameter once. Both independent QA and lead followed the actual Academy link to its inventory owner and sources in the final preview."
+    },
+    "M06-portal-filter": {
+      "id": "M06-portal-filter",
+      "description": "A filter edit updated the URL but kept 150 rows and stale inputs because reusing Next's internal history state bypassed search parameter updates.",
+      "blocking": true,
+      "status": "resolved",
+      "updated_at": "2026-11-30T14:45:20.982Z",
+      "resolution": "Directory input subscribes synchronously to its URL filters. Both QA and lead passed the real-keystroke, department, Back/focus, retry and clear regressions on 3617."
+    },
+    "M06-portal-contrast": {
+      "id": "M06-portal-contrast",
+      "description": "In the source drawer on the new portal pages the global link rule overrode the original-document button foreground. Axe reported the same contrast defect at 320, 390 and 1440 pixels.",
+      "blocking": true,
+      "status": "resolved",
+      "updated_at": "2026-11-30T14:45:20.982Z",
+      "resolution": "Lowered the shared link selector specificity. All 27 axe scans passed at 320, 390 and 1440 pixels, including the open source drawer."
     }
   },
   "iteration": 3,
-  "lead_status": "Proposed M06 plan revision 2 with verified nine-screen design walkthrough. Awaiting Director approval of expanded scope before application edits. Existing preview remains available.",
-  "seq": 979,
-  "last_update": "2026-11-30T14:18:30.763Z"
+  "lead_status": "M06 portfolio redesign ready for Technical Director acceptance at http://127.0.0.1:3617. Local verified commit authorized; publication awaits milestone acceptance.",
+  "seq": 1038,
+  "last_update": "2026-11-30T14:48:24.840Z"
 }

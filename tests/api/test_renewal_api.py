@@ -172,13 +172,18 @@ class RenewalAPI(ApiFixture):
         pristine = path.read_bytes()
         route = "/api/v1/cases/conferencing-renewal?alias=" + self.alias
         case = self.fetch(route)
+        snapshot_route = "/api/v1/snapshot?alias=" + self.alias
+        snapshot = self.fetch(snapshot_route)
+        self.assertEqual(snapshot, {key: case[key] for key in ("ds", "alias", "asOf")})
         self.assertEqual(self.fetch(route), case)
         try:
             path.write_bytes(pristine + b"\n")
             self.fetch(route, expected=409)
+            self.fetch(snapshot_route, expected=409)
         finally:
             path.write_bytes(pristine)
         self.assertEqual(self.fetch(route), case)
+        self.assertEqual(self.fetch(snapshot_route), snapshot)
 
     def test_changed_source_bytes_prevent_serving_stale_evidence(self):
         path = self.variant / "agreement.md"

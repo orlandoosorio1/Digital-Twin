@@ -57,6 +57,7 @@ class PathEdge(BaseModel):
 
 class TrainingPath(BaseModel):
     orderedNodeIds: list[str]
+    consumerName: str
     edges: list[PathEdge]
     vendorIdsInOrder: list[str]
     title: str
@@ -132,14 +133,15 @@ def get_portfolio(ds: DatasetId, session: SessionDep) -> Portfolio:
 
 
 _PATHS = """
-MATCH (r:Requirement {ds:$ds,id:$requirement})-[:USES]->(c:Application {ds:$ds})
+MATCH (r:Requirement {ds:$ds})-[:USES]->(c:Application {ds:$ds})
       -[:CONSUMES]->(x:Dependency {ds:$ds})-[:PROVIDER]->(p:Application {ds:$ds})
-WHERE ($provider IS NULL OR p.id = $provider) AND r.capability = x.capability
-  AND all(n IN [r,x] WHERE n.validFrom <= $renewal AND (n.validTo IS NULL OR $renewal < n.validTo))
+WHERE ($requirement IS NULL OR r.id = $requirement) AND ($provider IS NULL OR p.id = $provider)
+  AND r.capability = x.capability AND ($capability IS NULL OR x.capability = $capability)
+  AND all(n IN [r,x] WHERE n.validFrom <= $on AND (n.validTo IS NULL OR $on < n.validTo))
 MATCH (cv:Vendor {ds:$ds})-[:OFFERS]->(c), (pv:Vendor {ds:$ds})-[:OFFERS]->(p)
 MATCH (r)-[:OWNED_BY]->(o:Person {ds:$ds})-[:MEMBER_OF]->(dept:Department {ds:$ds})
 RETURN [r.id,c.id,x.id,p.id] AS orderedNodeIds, [cv.id,pv.id] AS vendorIdsInOrder,
-       r.title AS title, r.cadence AS cadence, x.capability AS capability, x.purpose AS purpose,
+       c.name AS consumerName, r.title AS title, r.cadence AS cadence, x.capability AS capability, x.purpose AS purpose,
        toString(CASE WHEN r.validFrom > x.validFrom THEN r.validFrom ELSE x.validFrom END) AS validFrom,
        toString(CASE WHEN x.validTo IS NULL OR r.validTo < x.validTo
                      THEN r.validTo ELSE x.validTo END) AS validTo,
@@ -151,17 +153,9 @@ ORDER BY orderedNodeIds
 """
 
 
-def _paths(tx, ds, requirement, provider):
-    renewal = _renewal_date(tx, ds)
-    scope = tx.run("""
-        RETURN EXISTS { MATCH (:Requirement {ds:$ds,id:$requirement}) } AS requirementFound,
-               EXISTS { MATCH (:Application {ds:$ds,id:$provider}) } AS providerFound
-        """, ds=ds, requirement=requirement, provider=provider).single(strict=True)
-    if not scope["requirementFound"] or (provider is not None and not scope["providerFound"]):
-        raise HTTPException(404, "Unknown requirement or provider in this dataset")
-
+def effective_paths(tx, ds, on, *, requirement=None, provider=None, capability=None):
     paths = []
-    for record in tx.run(_PATHS, ds=ds, requirement=requirement, provider=provider, renewal=renewal):
+    for record in tx.run(_PATHS, ds=ds, requirement=requirement, provider=provider, on=on, capability=capability):
         path = dict(record)
         nodes = path["orderedNodeIds"]
         requirement_refs = sorted(path.pop("requirementEvidence"))
@@ -173,7 +167,19 @@ def _paths(tx, ds, requirement, provider):
             edges.append(PathEdge(id=f"{source}/{kind}/{target}", type=kind, sourceId=source,
                                   targetId=target, evidenceIds=refs))
         paths.append(TrainingPath(**path, edges=edges))
-    return RequirementPaths(ds=ds, renewalOn=renewal, paths=paths)
+    return paths
+
+
+def _paths(tx, ds, requirement, provider):
+    renewal = _renewal_date(tx, ds)
+    scope = tx.run("""
+        RETURN EXISTS { MATCH (:Requirement {ds:$ds,id:$requirement}) } AS requirementFound,
+               EXISTS { MATCH (:Application {ds:$ds,id:$provider}) } AS providerFound
+        """, ds=ds, requirement=requirement, provider=provider).single(strict=True)
+    if not scope["requirementFound"] or (provider is not None and not scope["providerFound"]):
+        raise HTTPException(404, "Unknown requirement or provider in this dataset")
+    return RequirementPaths(ds=ds, renewalOn=renewal,
+                            paths=effective_paths(tx, ds, renewal, requirement=requirement, provider=provider))
 
 
 @router.get("/datasets/{ds}/requirements/{id}/paths")

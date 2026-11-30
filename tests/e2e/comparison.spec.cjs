@@ -52,7 +52,7 @@ test("M04-D2 · a blocked case opens the evidence and candidate clauses before a
         evidenceIds: [oracle.terms.currentQuantity.anchor], candidates: [{...oracle.terms.priceCentsPerSeatMonth,
           document: "doc:agreement", instrumentId: "instrument:agreement", unit: "USD_cents_per_seat_month", signatureAnchor: "ev:agreement:4"}] }] } });
   });
-  await page.goto("/");
+  await page.goto("/scenarios/renewal");
   await expect(page.getByRole("heading", { name: /evidence needed/i })).toBeVisible();
   await expect(page.getByRole("status").filter({hasText: question})).toContainText(ownerId);
   await expect(seats(page)).toHaveCount(0);
