@@ -60,7 +60,7 @@ services:
         condition: service_started
     healthcheck:
       # The seed applies the migration ledger before publishing this dataset.
-      # Check the HTML and a small, dataset-bound response through the real proxy.
+      # Exercise the user's first route through the proxy and warm the compact case.
       test:
         - CMD
         - node
@@ -69,11 +69,11 @@ services:
           (async () => {
             const root = 'http://127.0.0.1:3000';
             const ds = '8f6838ffd7abf12fe2006b1145c6cb2fdf6a5df42a8b97f311e65a0193823b62';
-            const [page, portfolio] = await Promise.all([
-              fetch(root), fetch(root + '/api/v1/datasets/' + ds + '/portfolio')
+            const [page, renewal] = await Promise.all([
+              fetch(root), fetch(root + '/api/v1/cases/conferencing-renewal')
             ]);
             if (!page.ok || !(await page.text()).includes('Conferencing renewal') ||
-                !portfolio.ok || (await portfolio.json()).ds !== ds) {
+                !renewal.ok || (await renewal.json()).ds !== ds) {
               throw Error('Renewal workspace or seeded dataset is unavailable');
             }
           })().catch(error => { console.error(error.message); process.exitCode = 1; });
