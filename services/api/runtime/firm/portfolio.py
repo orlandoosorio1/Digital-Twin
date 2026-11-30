@@ -1,5 +1,7 @@
 """Read the catalog, directory and individual access records of one published firm."""
 
+from collections import Counter
+
 from fastapi import HTTPException
 
 from ..snapshot import metadata
@@ -44,26 +46,43 @@ def summary(tx, ds):
                 departments=departments, applications=tx.run(APPLICATION + APP_VIEW, ds=ds).value("item"))
 
 
-FILTERED = """
+SEARCHED_WORKFORCE = """
     MATCH (p:Person {ds:$ds})-[:MEMBER_OF]->(d:Department {ds:$ds})
     WHERE ($q = '' OR toLower(p.displayName) CONTAINS $q OR toLower(p.id) CONTAINS $q)
+      AND ($jobFamily = '' OR p.jobFamily = $jobFamily)
+"""
+FILTERED = SEARCHED_WORKFORCE + """
       AND ($department = '' OR d.id = $department)
       AND ($office = '' OR p.office = $office)
-      AND ($jobFamily = '' OR p.jobFamily = $jobFamily)
 """
 
 
 def directory(tx, ds, q, department, office, job_family, page, size):
-    firm_date(tx, ds)
+    as_of = firm_date(tx, ds)
     filters = dict(ds=ds, q=q.strip().lower(), department=department, office=office, jobFamily=job_family)
-    total = tx.run(FILTERED + " RETURN count(p)", **filters).single(strict=True)[0]
+    groups = tx.run(SEARCHED_WORKFORCE + " RETURN d.id AS department, p.office AS office, count(p) AS headcount",
+                    **filters)
+    # The charts keep alternative choices visible. Each uses the other dimension's selection.
+    department_counts = Counter()
+    office_counts = Counter()
+    for group in groups:
+        if not office or group["office"] == office:
+            department_counts[group["department"]] += group["headcount"]
+        if not department or group["department"] == department:
+            office_counts[group["office"]] += group["headcount"]
+    total = office_counts[office] if office else sum(office_counts.values())
     people = tx.run(FILTERED + f" RETURN {employee('p','d')} AS item ORDER BY p.displayName,p.id "
                                "SKIP $offset LIMIT $size", **filters, offset=(page - 1)*size, size=size).value("item")
     facets = tx.run("MATCH (p:Person {ds:$ds}) RETURN collect(DISTINCT p.office) AS offices, "
                     "collect(DISTINCT p.jobFamily) AS families", ds=ds).single(strict=True)
-    return dict(ds=ds, people=people, total=total, page=page, pageSize=size,
-                departments=tx.run(DEPARTMENTS, ds=ds).value("item"),
-                offices=sorted(facets["offices"]), jobFamilies=sorted(facets["families"]))
+    departments = tx.run(DEPARTMENTS, ds=ds).value("item")
+    offices = sorted(facets["offices"])
+    ranked_departments = sorted(departments, key=lambda d: (-department_counts[d["id"]], d["name"], d["id"]))
+    ranked_offices = sorted(offices, key=lambda name: (-office_counts[name], name))
+    return dict(ds=ds, asOf=as_of, people=people, total=total, page=page, pageSize=size,
+                departments=departments, offices=offices, jobFamilies=sorted(facets["families"]),
+                departmentCounts=[{**d, "headcount": department_counts[d["id"]]} for d in ranked_departments],
+                officeCounts=[dict(name=name, headcount=office_counts[name]) for name in ranked_offices])
 
 
 def profile(tx, ds, person_id):

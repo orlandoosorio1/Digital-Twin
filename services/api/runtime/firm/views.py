@@ -25,6 +25,11 @@ class DepartmentCount(NamedRecord):
     headcount: int
 
 
+class OfficeCount(BaseModel):
+    name: str
+    headcount: int
+
+
 class FirmApplication(NamedRecord):
     vendor: str
     kind: str
@@ -44,6 +49,7 @@ class FirmSummary(BaseModel):
 
 class FirmPeoplePage(BaseModel):
     ds: str
+    asOf: date
     total: int
     page: int
     pageSize: int
@@ -51,6 +57,8 @@ class FirmPeoplePage(BaseModel):
     departments: list[DepartmentCount]
     offices: list[str]
     jobFamilies: list[str]
+    departmentCounts: list[DepartmentCount]
+    officeCounts: list[OfficeCount]
 
 
 class FirmAccess(BaseModel):

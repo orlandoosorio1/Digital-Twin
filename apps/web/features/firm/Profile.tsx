@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ResourceStatus } from "@/app/portal-controls";
-import { AppLink, Back, PersonLink, Sources, dateText, peopleHref, roleText, type Model, useFirm } from "./shared";
+import { AppLink, Back, Sources, dateText, peopleHref, personHref, roleText, type Model, useFirm } from "./shared";
 
 export function FirmPerson({id}:{id:string}) {
   const {data:p,error,retry} = useFirm<Model["FirmProfile"]>("/people/"+encodeURIComponent(id),{key:"id",value:id});
@@ -13,12 +13,16 @@ export function FirmPerson({id}:{id:string}) {
     const value=params.get(key);
     if (value) query.set(key,value);
   }
+  const returnPerson = params.get("returnPerson") || id;
+  const workforceHref = peopleHref + (query.size ? "?" + query : "") + "#person-" + encodeURIComponent(returnPerson);
+  const managerQuery = new URLSearchParams(query);
+  managerQuery.set("returnPerson", returnPerson);
   return <main className="portal-page" id="portal-main" tabIndex={-1}>
-    <Back href={peopleHref+(query.size?"?"+query:"")+"#person-"+encodeURIComponent(id)}>Workforce</Back>
+    <Back href={workforceHref}>Workforce</Back>
     {p ? <>
       <h1>{p.displayName}</h1><p className="portal-intro">{p.jobTitle} · {p.departmentName}</p>
       <dl className="firm-facts"><div><dt>Employee</dt><dd>{p.id}</dd></div>
-        <div><dt>Reports to</dt><dd>{p.manager ? <PersonLink id={p.manager.id}>{p.manager.displayName}</PersonLink> : "Board of directors"}</dd></div>
+        <div><dt>Reports to</dt><dd>{p.manager ? <Link href={personHref(p.manager.id) + "?" + managerQuery} prefetch={false}>{p.manager.displayName}</Link> : "Board of directors"}</dd></div>
         <div><dt>Office</dt><dd>{p.office}</dd></div><div><dt>Job family</dt><dd>{p.jobFamily}</dd></div>
         <div><dt>Start date</dt><dd>{dateText(p.startDate)}</dd></div></dl>
       <section className="portal-panel"><h2>Responsibilities</h2><p className="firm-scope">{p.responsibility}</p>

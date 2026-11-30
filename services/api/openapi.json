@@ -854,6 +854,18 @@
       },
       "FirmPeoplePage": {
         "properties": {
+          "asOf": {
+            "format": "date",
+            "title": "Asof",
+            "type": "string"
+          },
+          "departmentCounts": {
+            "items": {
+              "$ref": "#/components/schemas/DepartmentCount"
+            },
+            "title": "Departmentcounts",
+            "type": "array"
+          },
           "departments": {
             "items": {
               "$ref": "#/components/schemas/DepartmentCount"
@@ -870,6 +882,13 @@
               "type": "string"
             },
             "title": "Jobfamilies",
+            "type": "array"
+          },
+          "officeCounts": {
+            "items": {
+              "$ref": "#/components/schemas/OfficeCount"
+            },
+            "title": "Officecounts",
             "type": "array"
           },
           "offices": {
@@ -901,13 +920,16 @@
         },
         "required": [
           "ds",
+          "asOf",
           "total",
           "page",
           "pageSize",
           "people",
           "departments",
           "offices",
-          "jobFamilies"
+          "jobFamilies",
+          "departmentCounts",
+          "officeCounts"
         ],
         "title": "FirmPeoplePage",
         "type": "object"
@@ -1383,6 +1405,24 @@
           "name"
         ],
         "title": "NamedRecord",
+        "type": "object"
+      },
+      "OfficeCount": {
+        "properties": {
+          "headcount": {
+            "title": "Headcount",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "headcount"
+        ],
+        "title": "OfficeCount",
         "type": "object"
       },
       "OutageImpact": {
