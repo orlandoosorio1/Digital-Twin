@@ -12,4 +12,6 @@ Approval proceeds one milestone at a time. This index partitions the [authoritat
 | M05 | T21–T24 | Scoped investigator, explanations, panel integration and AI evaluation |
 | M06 | T25–T28 | Browser journey, clean checkout, deterministic CI and credentialed live gate |
 
+**First prototype scope.** The Director deferred the AI investigator. The current prototype uses the saved renewal scenarios, assignment worklist, dependency paths and original evidence from M03–M04. The [investigator contract](enterprise-twin-build-plan.md#investigator-contract) remains the design reference for a future integration. M05 and the AI-specific release checks, including T28, are deferred. At the next planning gate, propose the browser journey, clean-checkout demo and CI for the non-AI prototype, accounting for the original T25 and T26 dependencies on M05.
+
 Run `scripts\python.cmd scripts\baseline.py M02` to display a milestone's exact task definitions, including dependencies from earlier milestones. The mapping changes scheduling boundaries only. For example, T03 has no T01 prerequisite, and T12 depends on T05 even though delivery is grouped into M03. Preserve independent authorship for T02 and the original V01–V12 oracles. Live-provider execution, Git writes and infrastructure changes have additional approval gates.
