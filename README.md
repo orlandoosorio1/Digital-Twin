@@ -14,10 +14,11 @@ Release 1 asks how many conferencing licenses procurement can release while pres
 | [M02 report](tracking/milestone-reports/M02.md) | Signed renewal recommendation, hypothetical comparisons and verification results |
 | [M03 report](tracking/milestone-reports/M03.md) | Saved scenarios, evidence API, training path, owner worklist and live HTTP verification |
 | [M04 report](tracking/milestone-reports/M04.md) | Local browser workspace, comparison examples, 3D and keyboard journeys, and verification |
+| [M05 report](tracking/milestone-reports/M05.md) | Fresh-clone rehearsal, financial and source checks, performance measurements and release audit |
 
 ## Open the renewal workspace
 
-Install Git and a running Docker engine for Linux containers with Compose v2.20.2 or later (Docker Desktop includes Compose). The first build needs registry access. From a terminal, clone the repository and start the web service.
+Install Git and start Docker with Linux containers and the Compose plugin. The verified setup used Docker Engine 29.1.2 and Compose 2.40.3. The first build needs registry access. From a terminal, clone the repository and start the web service.
 
 ```sh
 git clone https://github.com/orlandoosorio1/Digital-Twin.git

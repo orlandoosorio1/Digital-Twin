@@ -2,6 +2,8 @@
 
 Select checks against the behavior delivered in the milestone plan. Record the exact executed command, result, environment and any excluded check with its reason. Preserve the independently authored expectations before running the implementation. A worker's self-check helps triage issues. Integrated checks and an independent reviewer establish readiness for the Director.
 
+For the first non-AI prototype, the Director approved [M05 revision 1](../../tracking/milestone-plans/M05.md). Its acceptance checks cover the browser journey, clean checkout, repeat seed and release workflow. The M05 and M06 rows below describe the original Release 1 gates, including the deferred investigator checks.
+
 | Milestone | Applicable gate and evidence |
 |---|---|
 | M00 | Parse TOML, validate JSON/schema and event replay, exercise negative approval transitions, rejection/revision, synthetic monitor and recovery. Verify baseline bytes, mapping, boundaries and Git integrity. Document named-profile activation status separately. |

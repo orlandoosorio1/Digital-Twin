@@ -740,6 +740,60 @@
       "at": "2026-11-29T22:48:34.478Z",
       "milestone": "M04",
       "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "scripts/python.cmd scripts/verify_foundation.py; unittest discover -s scripts/workflow and scripts/monitor; workflow.py --dir tracking verify",
+      "details": "Baseline digest, links, tracking schema and replay passed; 13 workflow and 5 monitoring checks.",
+      "at": "2026-11-30T02:50:49.679Z",
+      "milestone": "M05",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m05reg run --rm api-check python -m unittest discover -s /tests/integration -v; docker compose -p m05reg run --rm api-check",
+      "details": "Five importer and twelve API regressions passed on a reused graph; exact raw manifest and cache guards covered. Separate audit passed seven schema and 22 decision regressions.",
+      "at": "2026-11-30T02:50:49.679Z",
+      "milestone": "M05",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "git clone --no-local --single-branch --branch main; docker compose -p m05r292e up --build -d --wait web; run --rm golden; run --rm seed; run --rm golden; run --build --rm browser",
+      "details": "Clean 292e927 on empty volume, golden results and all seven IDs stable; Linux Chromium 22/22 in two minutes, and deliberate isolated one-cent wrong oracle exited 1. Packaged probe warmed default route at 04b4bbb.",
+      "at": "2026-11-30T02:50:49.679Z",
+      "milestone": "M05",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "Execute the seven .github/workflows/renewal.yml Bash blocks with pipefail in the local CI harness (failure-only diagnostics conditional)",
+      "details": "Second checkout 04b4bbb, unused demo and QA volumes. All 86 tests passed: 13 workflow, 5 monitor, 12 API, 7 schema, 5 importer, 22 decision, 22 Chromium. Financial summaries byte-identical before/after seed; approved sources unchanged. Cleanup stopped both stacks. GitHub-native actions await publication.",
+      "at": "2026-11-30T02:57:21.257Z",
+      "milestone": "M05",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "docker compose -p renewal-ci-m05-final up --build -d --wait web; run --rm --no-deps golden; run --rm --no-deps browser --grep P05-01; stop",
+      "details": "Post-review committed checkout d003b2e became healthy. Golden seven cases passed; real canvas and no-WebGL keyboard journeys both passed in 26.9 seconds, then all rehearsal services stopped.",
+      "at": "2026-11-30T03:00:36.317Z",
+      "milestone": "M05",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "scripts/python.cmd scripts/verify_foundation.py; unittest discover -s scripts/workflow and scripts/monitor; workflow.py --dir tracking verify; git diff --check; git fsck --connectivity-only --no-dangling",
+      "details": "53 text files, baseline/links, 13 workflow and 5 monitor tests, journal replay, whitespace, source/oracle parity with origin/main and Git connectivity passed.",
+      "at": "2026-11-30T03:00:36.317Z",
+      "milestone": "M05",
+      "iteration": 0
     }
   ],
   "reviews": [
@@ -814,6 +868,14 @@
       "at": "2026-11-29T22:47:50.379Z",
       "milestone": "M04",
       "iteration": 1
+    },
+    {
+      "reviewer": "/root/m05_review",
+      "findings": "Reviewed complete M05 revision 1, verified approval and journal replay, immutable baseline/fixtures/oracle, seed/cache checks, 3D and keyboard coverage, clean Docker paths, CI isolation and retained suite outputs. No blocking findings. One early HTTP 500 remains unreproduced, hosted actions follow publication, and timings apply to the 150-seat fixture.",
+      "result": "passed",
+      "at": "2026-11-30T02:58:50.213Z",
+      "milestone": "M05",
+      "iteration": 0
     }
   ],
   "revisions": [
@@ -926,9 +988,9 @@
         "T20"
       ],
       "stage": "work",
-      "status": "integrated",
-      "updated_at": "2026-11-30T02:38:14.043Z",
-      "note": "Integrated both journeys for the Docker rehearsal."
+      "status": "validated",
+      "updated_at": "2026-11-30T02:47:54.287Z",
+      "note": "Both native Chrome and containerized Chromium passed all 22 tests."
     },
     "P05-02": {
       "id": "P05-02",
@@ -940,9 +1002,9 @@
         "T15"
       ],
       "stage": "work",
-      "status": "working",
-      "updated_at": "2026-11-30T02:28:27.787Z",
-      "note": "Begin clean-checkout packaging."
+      "status": "validated",
+      "updated_at": "2026-11-30T02:47:54.287Z",
+      "note": "Git clone 292e927, fresh volume, golden before and after reseed, 22 Linux browser tests and one-cent negative control passed. Readiness refinement 04b4bbb independently warmed the case."
     },
     "P05-03": {
       "id": "P05-03",
@@ -953,7 +1015,9 @@
         "P05-02"
       ],
       "stage": "work",
-      "status": "queued"
+      "status": "validated",
+      "updated_at": "2026-11-30T02:57:21.257Z",
+      "note": "CI shell commands, positive and negative financial controls, diagnostics and browser suite verified; hosted result follows accepted publication."
     }
   },
   "agents": {
@@ -970,11 +1034,11 @@
         "T19",
         "T20"
       ],
-      "status": "integrated",
+      "status": "closed",
       "started_at": "2026-11-30T02:28:27.787Z",
-      "updated_at": "2026-11-30T02:38:14.043Z",
+      "updated_at": "2026-11-30T02:47:54.287Z",
       "iteration": 0,
-      "note": "Inspected assertions and integrated tests with the packaged browser target."
+      "note": "Browser scope verified."
     },
     "/root/m05_pack": {
       "id": "/root/m05_pack",
@@ -992,11 +1056,11 @@
         "T10",
         "T15"
       ],
-      "status": "working",
+      "status": "closed",
       "started_at": "2026-11-30T02:28:27.787Z",
-      "updated_at": "2026-11-30T02:29:05.784Z",
+      "updated_at": "2026-11-30T02:47:54.287Z",
       "iteration": 0,
-      "note": "Container packaging and Linux browser verifier."
+      "note": "Packaging scope verified."
     },
     "/root/m05_audit": {
       "id": "/root/m05_audit",
@@ -1015,12 +1079,48 @@
       "updated_at": "2026-11-30T02:40:11.161Z",
       "iteration": 0,
       "note": "Read-only audit delivered."
+    },
+    "/root/m05_ci": {
+      "id": "/root/m05_ci",
+      "mode": "worker",
+      "role": "DevOps Engineer",
+      "task": "P05-03",
+      "responsibility": "Linux PR and main CI using the documented startup, fixed figures, stable reseed, isolated API regression and browser commands with retained failure diagnostics.",
+      "files": [
+        ".github/workflows/"
+      ],
+      "dependencies": [
+        "P05-01",
+        "P05-02"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T02:47:54.287Z",
+      "updated_at": "2026-11-30T02:57:21.257Z",
+      "iteration": 0,
+      "note": "CI scope verified locally."
+    },
+    "/root/m05_review": {
+      "id": "/root/m05_review",
+      "mode": "reviewer",
+      "role": "Independent Code Reviewer",
+      "task": "P05-03",
+      "responsibility": "Review all integrated M05 changes against approved tasks, audit findings, clean-clone and CI evidence, and handoff; return independent read-only findings.",
+      "files": [],
+      "dependencies": [
+        "P05-01",
+        "P05-02"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T02:57:21.258Z",
+      "updated_at": "2026-11-30T02:58:50.213Z",
+      "iteration": 0,
+      "note": "Independent review completed."
     }
   },
-  "phase": "implementation",
+  "phase": "awaiting_human_acceptance",
   "defects": {},
   "iteration": 0,
-  "lead_status": "Audit verified 506 evidence anchors and 16 complete documents. A negative test on the pre-fix image reproduced false successful reseeding when the raw manifest changed. The lead added exact manifest matching and compact, digest-scoped case reuse with live integrity verification. Pack owner also owns the build-only standalone setting in next.config.ts.",
-  "seq": 736,
-  "last_update": "2026-11-30T02:40:11.161Z"
+  "lead_status": "M05 revision 1 P05-01 through P05-03 is ready for Director acceptance. Independent review passed at event 772; CI hosting awaits the accepted push. See tracking/milestone-reports/M05.md.",
+  "seq": 781,
+  "last_update": "2026-11-30T03:00:36.317Z"
 }
