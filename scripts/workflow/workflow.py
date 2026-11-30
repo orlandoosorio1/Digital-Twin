@@ -238,8 +238,8 @@ def check_release_tasks(state, fields):
         return
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     try:
-        from baseline import load_plan
-        planned = load_plan().get(fields["milestone"])
+        from baseline import approved_tasks
+        planned = approved_tasks(fields["milestone"])
     finally:
         sys.path.pop(0)
     require(planned is not None, "Future releases require a new approved baseline")

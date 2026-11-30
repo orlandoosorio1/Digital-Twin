@@ -47,12 +47,32 @@ def load_plan():
     return groups
 
 
+def approved_tasks(milestone):
+    original = load_plan().get(milestone)
+    if milestone != "M05":
+        return original
+    # Only M05 has an approved amendment. Hash the task rows independently of status prose.
+    amendment = ROOT / "tracking" / "milestone-plans" / "M05.md"
+    rows = [line for line in amendment.read_text(encoding="utf-8").splitlines()
+            if line.startswith("| P05-")]
+    digest = hashlib.sha256("\n".join(rows).encode("utf-8")).hexdigest()
+    if digest != "6aba085d0e88c6d6d498fd2b37a903133496336b57ae932e93213081ba668d91":
+        raise ValueError("Approved M05 prototype task rows have changed")
+    result = []
+    for row in rows:
+        label, prerequisites, _, acceptance = (s.strip() for s in row.strip("|").split("|"))
+        task_id, title = label.split(" · ", 1)
+        result.append(dict(id=task_id, title=title, acceptance=acceptance,
+                           dependencies=re.findall(r"T\d{2}|P05-\d{2}", prerequisites)))
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("milestone", nargs="?", choices=[f"M{i:02}" for i in range(1, 7)])
     args = parser.parse_args()
-    groups = load_plan()
     if args.milestone:
-        print(json.dumps(groups[args.milestone], indent=2))
+        print(json.dumps(approved_tasks(args.milestone), indent=2))
     else:
+        load_plan()
         print("Verified Release 1 SHA-256, T01–T28 mapping/dependencies and V01–V12.")

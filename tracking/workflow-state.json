@@ -127,6 +127,14 @@
       "milestone": "M04",
       "iteration": 1,
       "next": "M05"
+    },
+    {
+      "decision": "plan",
+      "quote": "I approve M05 plan revision 1 for implementation.",
+      "reference": "Director message after M04 publication and presentation of the three amended non-AI M05 task rows.",
+      "at": "2026-11-30T02:28:27.787Z",
+      "milestone": "M05",
+      "iteration": 0
     }
   ],
   "validations": [
@@ -906,318 +914,113 @@
       "at": "2026-11-30T02:18:08.491Z"
     }
   ],
-  "milestone": "M04",
-  "scope": "Plan the explorable renewal decision in the browser, T15-T20 under Release 1.",
+  "milestone": "M05",
+  "scope": "Package and verify the first non-AI prototype, approved revision 1.",
   "tasks": {
-    "T15": {
-      "id": "T15",
-      "title": "Establish the typed web shell",
-      "acceptance": "A clean build renders the fixture title, baseline and selected case. Schema drift fails type generation/check.",
+    "P05-01": {
+      "id": "P05-01",
+      "title": "Verify the complete renewal journey",
+      "acceptance": "Extend the existing 20 browser checks where needed to walk one reviewer through the decision from start to finish. Verify real 3D picking and repeat by keyboard with WebGL disabled. Check that 126 seats costs $18,144, 120 costs $17,280 with six further clearances, and S121 opens the original conflicting records and P091's question. Reopen the saved comparison by URL. Derive expected values from the frozen oracle.",
       "dependencies": [
-        "T11"
+        "T19",
+        "T20"
       ],
       "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-29T22:45:55.953Z",
-      "note": "Integrated correction passed three previously failing checks."
+      "status": "integrated",
+      "updated_at": "2026-11-30T02:38:14.043Z",
+      "note": "Integrated both journeys for the Docker rehearsal."
     },
-    "T16": {
-      "id": "T16",
-      "title": "Support seat and minimum comparisons",
-      "acceptance": "§4 rows match. A late signed/what-if pair cannot overwrite the current input.",
+    "P05-02": {
+      "id": "P05-02",
+      "title": "Package the clean-checkout demo",
+      "acceptance": "Add the web service to the existing database, seed and API stack. Document the prerequisites, start, verify and stop commands. On a fresh checkout and isolated volume, build with locked dependencies, start on loopback, re-run the seed, and verify the dataset digest, stable scenario ID, 126 supported seats, $3,456 supported savings and $4,320 signed ceiling. At integration, run P05-01 against this stack. A reviewer needs neither host Node/Python nor a provider account for this path.",
       "dependencies": [
+        "T05",
+        "T10",
         "T15"
       ],
       "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-29T22:26:43.445Z",
-      "note": "Lead inspected API guards and ran all nine focused comparison tests in real Chrome. All seven oracle rows, two-result reopen and late pair passed. Keyboard citation checks also passed."
+      "status": "working",
+      "updated_at": "2026-11-30T02:28:27.787Z",
+      "note": "Begin clean-checkout packaging."
     },
-    "T17": {
-      "id": "T17",
-      "title": "Implement source drill-down",
-      "acceptance": "Keyboard-open §1 from the minimum, §2.2 from price and a CSV row from an anchor. Close restores focus.",
+    "P05-03": {
+      "id": "P05-03",
+      "title": "Automate the release checks",
+      "acceptance": "Add a Linux pull-request workflow that uses the documented commands for startup, fixed-result checks, API and browser regressions. Keep failure traces and logs. Rehearse the job commands locally and demonstrate a nonzero exit on a deliberately wrong expected result in an isolated test copy. The first hosted result is verified after authorized publication.",
       "dependencies": [
-        "T12",
-        "T15"
+        "P05-01",
+        "P05-02"
       ],
       "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-29T22:24:34.196Z",
-      "note": "Lead inspected original-link scope, excerpt markup, cancellation and dialog cleanup, opened a real runbook source and verified keyboard focus restored in integrated Chrome."
-    },
-    "T18": {
-      "id": "T18",
-      "title": "Provide a navigable portfolio and path list",
-      "acceptance": "Choose Meet, trace Academy → Meet and identify P091 using only the keyboard.",
-      "dependencies": [
-        "T13",
-        "T15"
-      ],
-      "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-29T22:24:34.197Z",
-      "note": "Lead traced client training via Client Academy and named-host access to Meet, confirmed April/October and P091 and opened its cited runbook through the integrated view in Chrome."
-    },
-    "T19": {
-      "id": "T19",
-      "title": "Render the decision in the 3D scene",
-      "acceptance": "Pick the planet and match its ID in the panel. Trigger WebGL failure and reduced-motion mode. Both preserve the decision flow.",
-      "dependencies": [
-        "T18"
-      ],
-      "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-29T22:40:43.302Z",
-      "note": "Real Chrome canvas and 320, 390 and 1440 px label placement verified."
-    },
-    "T20": {
-      "id": "T20",
-      "title": "Show seats needing owner review",
-      "acceptance": "From 120-seat gap, open S121, inspect both records and identify P091. Protected hosts are absent from the cleared list.",
-      "dependencies": [
-        "T14",
-        "T16",
-        "T17"
-      ],
-      "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-29T22:40:43.302Z",
-      "note": "Conflicting records, owner, missing coverage, stable paging and protected exclusion verified."
+      "status": "queued"
     }
   },
   "agents": {
-    "/root/m04_shell": {
-      "id": "/root/m04_shell",
-      "mode": "worker",
-      "role": "Frontend Engineer",
-      "task": "T15",
-      "responsibility": "Build and verify typed shell, proxy, generated types and selection reducer.",
-      "files": [
-        "apps/web/app/",
-        "apps/web/lib/",
-        "apps/web/scripts/",
-        "apps/web/package.json",
-        "apps/web/package-lock.json",
-        "apps/web/next.config.ts",
-        "apps/web/tsconfig.json"
-      ],
-      "dependencies": [
-        "T11"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-29T22:14:03.976Z",
-      "updated_at": "2026-11-29T22:21:13.698Z",
-      "iteration": 0,
-      "note": "Assigned implementation delivered and verified."
-    },
-    "/root/m04_qa": {
-      "id": "/root/m04_qa",
+    "/root/m05_journey": {
+      "id": "/root/m05_journey",
       "mode": "worker",
       "role": "QA Engineer",
-      "task": "T15",
-      "responsibility": "Independently verify the approved browser journeys and stale-response behavior.",
+      "task": "P05-01",
+      "responsibility": "Verify the complete review journey in both navigation modes.",
       "files": [
         "tests/e2e/"
       ],
       "dependencies": [
-        "T11"
+        "T19",
+        "T20"
       ],
-      "status": "closed",
-      "started_at": "2026-11-29T22:14:03.976Z",
-      "updated_at": "2026-11-29T22:40:43.302Z",
+      "status": "integrated",
+      "started_at": "2026-11-30T02:28:27.787Z",
+      "updated_at": "2026-11-30T02:38:14.043Z",
       "iteration": 0,
-      "note": "Independent browser checks delivered and verified."
+      "note": "Inspected assertions and integrated tests with the packaged browser target."
     },
-    "/root/m04_compare": {
-      "id": "/root/m04_compare",
+    "/root/m05_pack": {
+      "id": "/root/m05_pack",
       "mode": "worker",
-      "role": "Frontend Engineer",
-      "task": "T16",
-      "responsibility": "Compare signed and hypothetical proposals and load saved URL state.",
+      "role": "DevOps Engineer",
+      "task": "P05-02",
+      "responsibility": "Package web and checks for isolated clean Docker Compose startup.",
       "files": [
-        "apps/web/features/comparison/"
+        "compose.yaml",
+        "apps/web/Dockerfile",
+        "apps/web/Dockerfile.dockerignore"
       ],
       "dependencies": [
+        "T05",
+        "T10",
         "T15"
       ],
-      "status": "closed",
-      "started_at": "2026-11-29T22:21:13.698Z",
-      "updated_at": "2026-11-29T22:26:43.445Z",
+      "status": "working",
+      "started_at": "2026-11-30T02:28:27.787Z",
+      "updated_at": "2026-11-30T02:29:05.784Z",
       "iteration": 0,
-      "note": "Assigned implementation delivered and verified."
+      "note": "Container packaging and Linux browser verifier."
     },
-    "/root/m04_evidence": {
-      "id": "/root/m04_evidence",
+    "/root/m05_audit": {
+      "id": "/root/m05_audit",
       "mode": "worker",
-      "role": "Frontend Engineer",
-      "task": "T17",
-      "responsibility": "Open exact original clauses and CSV rows in accessible evidence drawer.",
-      "files": [
-        "apps/web/features/evidence/"
-      ],
-      "dependencies": [
-        "T12",
-        "T15"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-29T22:21:13.698Z",
-      "updated_at": "2026-11-29T22:24:34.196Z",
-      "iteration": 0,
-      "note": "Assigned implementation delivered and verified."
-    },
-    "/root/m04_portfolio": {
-      "id": "/root/m04_portfolio",
-      "mode": "worker",
-      "role": "Frontend Engineer",
-      "task": "T18",
-      "responsibility": "Navigate apps and active directed dependency path by keyboard.",
-      "files": [
-        "apps/web/features/portfolio/"
-      ],
-      "dependencies": [
-        "T13",
-        "T15"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-29T22:21:13.698Z",
-      "updated_at": "2026-11-29T22:24:34.197Z",
-      "iteration": 0,
-      "note": "Assigned implementation delivered and verified."
-    },
-    "/root/m04_scene": {
-      "id": "/root/m04_scene",
-      "mode": "worker",
-      "role": "Graphics Engineer",
-      "task": "T19",
-      "responsibility": "Render selectable 3D portfolio and directed dependency with reduced motion and list fallback.",
-      "files": [
-        "apps/web/features/scene/"
-      ],
-      "dependencies": [
-        "T18"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-29T22:24:34.197Z",
-      "updated_at": "2026-11-29T22:40:43.302Z",
-      "iteration": 0,
-      "note": "Delivery and lead checks complete."
-    },
-    "/root/m04_worklist": {
-      "id": "/root/m04_worklist",
-      "mode": "worker",
-      "role": "Frontend Engineer",
-      "task": "T20",
-      "responsibility": "Implement scoped owner worklist with filters, pagination and row evidence.",
-      "files": [
-        "apps/web/features/assignments/"
-      ],
-      "dependencies": [
-        "T14",
-        "T16",
-        "T17"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-29T22:26:43.445Z",
-      "updated_at": "2026-11-29T22:40:43.302Z",
-      "iteration": 0,
-      "note": "Delivery and lead checks complete."
-    },
-    "/root/m04_review": {
-      "id": "/root/m04_review",
-      "mode": "reviewer",
-      "role": "Independent Code Reviewer",
-      "task": "T20",
-      "responsibility": "Read-only review of integrated T15-T20, scope, race and source correctness, accessibility and independent results.",
+      "role": "Cybersecurity Risk Reviewer",
+      "task": "P05-02",
+      "responsibility": "Read-only audit of seeded evidence, API integrity, error handling, service boundaries and costly data paths per Director follow-up.",
       "files": [],
       "dependencies": [
-        "T14",
-        "T16",
-        "T17"
+        "T05",
+        "T10",
+        "T15"
       ],
       "status": "closed",
-      "started_at": "2026-11-29T22:40:43.302Z",
-      "updated_at": "2026-11-29T22:42:32.375Z",
+      "started_at": "2026-11-30T02:29:05.784Z",
+      "updated_at": "2026-11-30T02:40:11.161Z",
       "iteration": 0,
-      "note": "First independent review closed."
-    },
-    "/root/m04_casefix": {
-      "id": "/root/m04_casefix",
-      "mode": "worker",
-      "role": "Frontend Engineer",
-      "task": "T15",
-      "responsibility": "Show ratio facts and drill down into blocked-case evidence and term candidates.",
-      "files": [
-        "apps/web/app/case-overview.tsx",
-        "apps/web/app/workspace.tsx",
-        "apps/web/app/globals.css"
-      ],
-      "dependencies": [
-        "T11"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-29T22:42:32.375Z",
-      "updated_at": "2026-11-29T22:45:55.953Z",
-      "iteration": 1,
-      "note": "Correction verified."
-    },
-    "/root/m04_caseqa": {
-      "id": "/root/m04_caseqa",
-      "mode": "worker",
-      "role": "QA Engineer",
-      "task": "T15",
-      "responsibility": "Add independent original and variant ratio and blocked citation assertions and confirm red on original build.",
-      "files": [
-        "tests/e2e/comparison.spec.cjs"
-      ],
-      "dependencies": [
-        "T11"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-29T22:42:32.375Z",
-      "updated_at": "2026-11-29T22:45:55.953Z",
-      "iteration": 1,
-      "note": "Independent regressions verified."
-    },
-    "/root/m04_review_final": {
-      "id": "/root/m04_review_final",
-      "mode": "reviewer",
-      "role": "Independent Code Reviewer",
-      "task": "T15",
-      "responsibility": "Fresh read-only review of corrected milestone, including both T15 findings, independent regression evidence and acceptance readiness.",
-      "files": [],
-      "dependencies": [
-        "T11"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-29T22:46:51.442Z",
-      "updated_at": "2026-11-29T22:47:50.379Z",
-      "iteration": 1,
-      "note": "Read-only review complete."
+      "note": "Read-only audit delivered."
     }
   },
-  "phase": "milestone_closure",
-  "defects": {
-    "M04-D1": {
-      "id": "M04-D1",
-      "description": "Overview omits certified ratio denominators or percentages for confirmed usage and coverage.",
-      "blocking": true,
-      "status": "resolved",
-      "updated_at": "2026-11-29T22:45:55.953Z",
-      "resolution": "Lead verified saved ratio formatting, original and changed dataset ratios. Original and variant Chrome regressions turned green on corrected production build."
-    },
-    "M04-D2": {
-      "id": "M04-D2",
-      "description": "Blocked question has no control to open the available source evidence and candidate terms.",
-      "blocking": true,
-      "status": "resolved",
-      "updated_at": "2026-11-29T22:45:55.953Z",
-      "resolution": "Lead inspected scoped source/term/signature anchors and original-file behavior. Chrome blocked case opened three genuine clauses and preserved focus; no proposal posted."
-    }
-  },
-  "iteration": 1,
-  "lead_status": "Verified accepted M04 on remote main at 84894c5. M05 plan revision 1 proposed in tracking/milestone-plans/M05.md for the first non-AI prototype: P05-01 browser journey, P05-02 clean-checkout packaging, P05-03 CI. Awaiting Director approval of the replacement scope before registering its rows and opening implementation.",
-  "seq": 708,
-  "last_update": "2026-11-30T02:20:44.696Z",
-  "advance_to": "M05"
+  "phase": "implementation",
+  "defects": {},
+  "iteration": 0,
+  "lead_status": "Audit verified 506 evidence anchors and 16 complete documents. A negative test on the pre-fix image reproduced false successful reseeding when the raw manifest changed. The lead added exact manifest matching and compact, digest-scoped case reuse with live integrity verification. Pack owner also owns the build-only standalone setting in next.config.ts.",
+  "seq": 736,
+  "last_update": "2026-11-30T02:40:11.161Z"
 }

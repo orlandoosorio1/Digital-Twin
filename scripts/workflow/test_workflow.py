@@ -249,6 +249,29 @@ class WorkflowTests(unittest.TestCase):
         self.send("open", milestone="M01", scope="Testing plan match", tasks=approved)
         self.assertEqual(list(self.state["tasks"]), [r["id"] for r in approved])
 
+    def test_m05_accepts_only_the_approved_prototype_amendment(self):
+        sys.path.insert(0, str(Path(wf.__file__).resolve().parents[1]))
+        try:
+            from baseline import approved_tasks, load_plan
+            original = load_plan()
+            approved = approved_tasks("M05")
+        finally:
+            sys.path.pop(0)
+        prior = {r["id"] for milestone in ("M01", "M02", "M03", "M04") for r in original[milestone]}
+        real = {"project": "enterprise-twin-workspace", "simulated": False}
+
+        def check(rows):
+            fields = wf.milestone_fields({"milestone": "M05", "scope": "prototype", "tasks": rows}, prior)
+            wf.check_release_tasks(real, fields)
+
+        check(approved)
+        with self.assertRaises(wf.WorkflowError):
+            check(original["M05"])
+        wrong = deepcopy(approved)
+        wrong[-1]["dependencies"] = []
+        with self.assertRaises(wf.WorkflowError):
+            check(wrong)
+
     def test_two_readonly_instances_before_implementation(self):
         for agent_id in ("qa-1", "qa-2"):
             self.agent(agent_id, "research")
