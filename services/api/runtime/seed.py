@@ -23,12 +23,15 @@ def write_snapshot(tx, snapshot: Snapshot) -> dict:
         "MERGE (d:Dataset {ds: $ds}) "
         "ON CREATE SET d:Entity, d.id = $id, d += $properties, "
         "d.seedNodeCount = $nodes, d.seedRelationshipCount = $relationships "
-        "RETURN d.id AS id, d.seedNodeCount AS nodes, d.seedRelationshipCount AS relationships",
+        "RETURN d.id AS id, d.seedNodeCount AS nodes, d.seedRelationshipCount AS relationships, "
+        "d.manifestSha256 AS manifestHash",
         ds=snapshot.ds, id=metadata.id, properties=metadata.properties,
         nodes=len(snapshot.nodes), relationships=len(snapshot.edges),
     )
     row = claim.single(strict=True)
     created = claim.consume().counters.nodes_created == 1
+    if row["manifestHash"] != metadata.properties["manifestSha256"]:
+        raise ValueError(f"{snapshot.ds}: published manifest bytes disagree with input")
     if (row["id"], row["nodes"], row["relationships"]) != (
         metadata.id, len(snapshot.nodes), len(snapshot.edges)
     ):

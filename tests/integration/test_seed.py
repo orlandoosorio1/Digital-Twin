@@ -92,7 +92,8 @@ class SeedIntegration(unittest.TestCase):
         return sha256(json.dumps([nodes, edges], default=str, sort_keys=True).encode()).hexdigest()
 
     def counts(self, ds):
-        rows = self.query("MATCH (n:Entity {ds:$ds}) UNWIND labels(n) AS label "
+        # Reused QA volumes can also contain decisions saved after the seed.
+        rows = self.query("MATCH (n:Entity {ds:$ds}) WHERE NOT n:Scenario UNWIND labels(n) AS label "
                           "RETURN label,count(*) AS count", ds=ds)
         return {r["label"]: r["count"] for r in rows}
 
@@ -109,6 +110,18 @@ class SeedIntegration(unittest.TestCase):
                   "SourceDocument": "sourceDocuments"}
         for label, field in fields.items():
             self.assertEqual(actual[label], self.oracle["inventory"][field], label)
+
+    def test_reseed_checks_the_exact_published_manifest(self):
+        pack = self.variant()
+        original = load_snapshot(pack)
+        self.assertTrue(publish_snapshot(self.driver, self.database, original)["created"])
+        path = pack / "manifest.json"
+        path.write_bytes(path.read_bytes() + b"\n")
+        reformatted = load_snapshot(pack)
+        self.assertEqual(reformatted.ds, original.ds)
+        with self.assertRaisesRegex(ValueError, "manifest"):
+            publish_snapshot(self.driver, self.database, reformatted)
+        self.assertFalse(publish_snapshot(self.driver, self.database, original)["created"])
 
     def test_concurrent_first_publication_and_rollback(self):
         before = self.graph_identity(self.ds)

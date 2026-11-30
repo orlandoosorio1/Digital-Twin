@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Path, Query
+from fastapi import APIRouter, HTTPException, Path, Query, Request
 
 from .evidence import manifest_for_alias
 from .http_common import DatasetId, SessionDep, source_root
@@ -39,23 +39,33 @@ def _metadata(tx, ds):
     return dict(row)
 
 
-def _bootstrap(tx, ds, alias, manifest_hash):
+def _bootstrap(tx, ds, alias, manifest_hash, cached):
     meta = _metadata(tx, ds)
     if meta["manifestSha256"] != manifest_hash or meta["alias"] != alias:
         raise HTTPException(409, "The published snapshot and source manifest disagree")
+    key = (ds, alias, manifest_hash, meta["asOf"], meta["renewalOn"], ENGINE_VERSION)
+    if cached is not None and cached[0] == key:
+        return cached
     result = recommend(tx, ds)
-    return dict(ds=ds, alias=alias, asOf=meta["asOf"], renewalOn=meta["renewalOn"],
+    case = dict(ds=ds, alias=alias, asOf=meta["asOf"], renewalOn=meta["renewalOn"],
                 currency=result["currency"], contractId=CONTRACT, windowId=WINDOW, appId=APP,
                 window=result["activity"]["window"],
                 sku=SKU, ownerId=result["terms"]["contractOwnerId"], basis="signed",
                 defaultRequestedSeats=result["supportedSeats"], signedMin=result["signedMin"],
                 status=result["status"], blockers=result["terms"]["blockers"])
+    return key, case
 
 
 @router.get("/cases/conferencing-renewal", response_model=Case)
-def bootstrap_case(session: SessionDep, alias: Annotated[str, Query(max_length=128)] = "renewal-v1"):
+def bootstrap_case(request: Request, session: SessionDep,
+                   alias: Annotated[str, Query(max_length=128)] = "renewal-v1"):
     manifest, manifest_hash = manifest_for_alias(source_root(), alias)
-    return session.execute_read(_bootstrap, manifest["datasetSha256"], alias, manifest_hash)
+    # Each process retains one compact case. Every hit still verifies the mounted
+    # manifest against the published dataset in a live database transaction.
+    cached = getattr(request.app.state, "renewal_case", None)
+    entry = session.execute_read(_bootstrap, manifest["datasetSha256"], alias, manifest_hash, cached)
+    request.app.state.renewal_case = entry
+    return entry[1]
 
 
 def _facts(result, terms):

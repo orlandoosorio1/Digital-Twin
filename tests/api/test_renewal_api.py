@@ -167,6 +167,19 @@ class RenewalAPI(ApiFixture):
         self.fetch(self.dataset() + "/documents/doc:revised-agreement", expected=404)
         self.fetch(self.dataset(self.other_ds) + "/evidence/ev:agreement:2.2", expected=404)
 
+    def test_warm_case_checks_the_published_manifest_before_reuse(self):
+        path = self.variant / "manifest.json"
+        pristine = path.read_bytes()
+        route = "/api/v1/cases/conferencing-renewal?alias=" + self.alias
+        case = self.fetch(route)
+        self.assertEqual(self.fetch(route), case)
+        try:
+            path.write_bytes(pristine + b"\n")
+            self.fetch(route, expected=409)
+        finally:
+            path.write_bytes(pristine)
+        self.assertEqual(self.fetch(route), case)
+
     def test_changed_source_bytes_prevent_serving_stale_evidence(self):
         path = self.variant / "agreement.md"
         pristine = path.read_bytes()
