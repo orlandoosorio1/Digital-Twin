@@ -16,7 +16,7 @@ function recordRenewalRequests(page) {
 test("Portal · follow an application and a filtered workforce profile back to the same person", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   const renewalCalls = recordRenewalRequests(page);
-  await page.goto("/");
+  await page.goto("/historical");
   await expect(page.getByRole("heading", { name: "Portfolio", level: 1 })).toBeVisible();
   await keyActivate(page, page.getByRole("link", { name: "Client Academy", exact: true }));
   const owner = page.getByRole("region", { name: "Inventory owner" });
@@ -48,7 +48,7 @@ test("Portal · follow an application and a filtered workforce profile back to t
 
 test("Portal · trace the April outage to both disputed originals and test the dependency's exclusive end", async ({ page }) => {
   const renewalCalls = recordRenewalRequests(page);
-  await page.goto("/");
+  await page.goto("/historical");
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Scenarios" }).click();
   await expect(page.getByRole("heading", { name: "Scenarios", level: 1 })).toBeVisible();
   await expect(page.getByRole("link", { name: "How many Meet seats should we renew?" })).toHaveAttribute("href", "/scenarios/renewal");

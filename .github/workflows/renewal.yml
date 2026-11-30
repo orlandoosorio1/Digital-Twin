@@ -35,6 +35,8 @@ jobs:
           python3 scripts/workflow/workflow.py --dir tracking verify
           python3 -m unittest discover -s scripts/workflow
           python3 -m unittest discover -s scripts/monitor
+          python3 scripts/consulting_data/generate.py --check
+          python3 -m unittest discover -s tests/consulting/business -v
 
       - name: Build and open the seeded workspace
         run: docker compose -p "$DEMO" up --build -d --wait web 2>&1 | tee artifacts/startup.log
@@ -47,10 +49,12 @@ jobs:
           import json
           from pathlib import Path
 
-          seed = json.loads(Path("artifacts/reseed.json").read_text())
+          seeds = [json.loads(line) for line in Path("artifacts/reseed.json").read_text().splitlines()]
           before = json.loads(Path("artifacts/before.json").read_text())
-          if seed["created"] is not False or seed["ds"] != before["dataset"]:
-              raise SystemExit("Repeat seed changed the published dataset")
+          firm = json.loads(Path("fixtures/consulting-v1/manifest.json").read_text())
+          if ([seed["ds"] for seed in seeds] != [before["dataset"], firm["datasetSha256"]]
+                  or any(seed["created"] is not False for seed in seeds)):
+              raise SystemExit("Repeat seed changed a published dataset")
           PY
           docker compose -p "$DEMO" run --rm --no-deps golden | tee artifacts/after.json
           cmp artifacts/before.json artifacts/after.json
@@ -58,8 +62,8 @@ jobs:
       - name: Verify schema, import, decisions and API on an isolated graph
         run: |
           docker compose -p "$QA" run --build --rm api-check 2>&1 | tee artifacts/api.log
-          for suite in schema integration decision; do
-            docker compose -p "$QA" run --rm --no-deps api-check python -m unittest discover -s "/tests/$suite" -v 2>&1 | tee "artifacts/$suite.log"
+          for suite in schema integration decision consulting/graph consulting/api; do
+            docker compose -p "$QA" run --rm --no-deps api-check python -m unittest discover -s "/tests/$suite" -v 2>&1 | tee "artifacts/${suite//\//-}.log"
           done
 
       - name: Exercise the workspace in Chromium

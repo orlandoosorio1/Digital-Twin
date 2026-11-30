@@ -24,7 +24,7 @@ export function ApplicationPage({ appId }: { appId: string }) {
   if (app?.caseId === "conferencing-renewal") scenarios.push("renewal");
 
   return <main id="portal-main" tabIndex={-1} className="portal-page">
-    <Link href="/" className="portal-back" prefetch={false}><span aria-hidden="true">← </span>Portfolio</Link>
+    <Link href="/historical" className="portal-back" prefetch={false}><span aria-hidden="true">← </span>Portfolio</Link>
     <header className="portal-page-heading"><h1>{app?.name ?? (data ? "Application unavailable" : "Application")}</h1>
       {app && <p className="portal-intro portal-app-meta">{app.kind.replaceAll("-", " ")} · {vendor?.name ?? app.vendorId}</p>}
     </header>

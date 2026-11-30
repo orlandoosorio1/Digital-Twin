@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ResourceStatus } from "@/app/portal-controls";
 import { readDataset, usePortalResource } from "@/lib/portal";
+import { rememberPerson, setDirectoryFields, useDirectoryQuery } from "@/lib/directory-url";
 import type { components } from "@/lib/schema";
 import styles from "./workforce.module.css";
 
@@ -15,23 +15,9 @@ function loadDirectory(ds: string, signal: AbortSignal) {
   return readDataset<Directory>(ds, "people", signal);
 }
 
-function subscribeToFilters(notify: () => void) {
-  window.addEventListener("workforce-filter-change", notify);
-  window.addEventListener("popstate", notify);
-  return () => {
-    window.removeEventListener("workforce-filter-change", notify);
-    window.removeEventListener("popstate", notify);
-  };
-}
-
-function currentQuery() {
-  return window.location.search.slice(1);
-}
-
 export function WorkforceDirectoryView() {
   const { data, error, retry } = usePortalResource(loadDirectory);
-  const routeParams = useSearchParams();
-  const query = useSyncExternalStore(subscribeToFilters, currentQuery, () => routeParams.toString());
+  const query = useDirectoryQuery();
   const params = new URLSearchParams(query);
   const search = params.get("q") ?? "";
   const department = params.get("department") ?? "";
@@ -55,15 +41,7 @@ export function WorkforceDirectoryView() {
   }, [data, query]);
 
   function updateFilters(q: string, dept: string, nextPage = 1) {
-    const url = new URL(window.location.href);
-    url.hash = "";
-    for (const [key, value] of [["q", q], ["department", dept], ["page", nextPage > 1 ? String(nextPage) : ""]]) {
-      if (value) url.searchParams.set(key, value);
-      else url.searchParams.delete(key);
-    }
-    // replaceState does not emit popstate. Notify the controlled fields immediately.
-    window.history.replaceState(null, "", url);
-    window.dispatchEvent(new Event("workforce-filter-change"));
+    setDirectoryFields({q, department:dept, page:nextPage > 1 ? String(nextPage) : ""});
   }
 
   function turnPage(next: number) {
@@ -99,11 +77,7 @@ export function WorkforceDirectoryView() {
       <tbody>{visible.map(person => <tr key={person.id}>
         <th scope="row"><Link id={`person-${person.id}`} prefetch={false}
           href={`/workforce/${encodeURIComponent(person.id)}${query ? "?" + query : ""}`}
-          onNavigate={() => {
-            const url = new URL(window.location.href);
-            url.hash = `person-${person.id}`;
-            window.history.replaceState(null, "", url);
-          }}>{person.displayName}</Link><small>{person.id}</small></th>
+          onNavigate={() => rememberPerson(person.id)}>{person.displayName}</Link><small>{person.id}</small></th>
         <td>{person.departmentName}</td>
       </tr>)}</tbody>
     </table>}

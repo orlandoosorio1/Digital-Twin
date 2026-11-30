@@ -1,6 +1,6 @@
 # Enterprise technology portfolio prototype
 
-Explore a synthetic enterprise with 150 people, two departments and two applications. Browse the workforce, see what depends on Meridian Meet, or compare a conferencing renewal. Each scenario links its findings to the underlying records.
+Explore a synthetic consulting firm with 1,000 employees, nine departments and 12 applications. Find a colleague and their manager, inspect access to a system, or follow the records behind an onboarding or a disputed invoice. The historical portfolio preserves the original 150-person conferencing case and its saved decisions.
 
 | Location | Purpose |
 |---|---|
@@ -16,6 +16,7 @@ Explore a synthetic enterprise with 150 people, two departments and two applicat
 | [M04 report](tracking/milestone-reports/M04.md) | Local browser workspace, comparison examples, 3D and keyboard journeys, and verification |
 | [M05 report](tracking/milestone-reports/M05.md) | Fresh-clone rehearsal, financial and source checks, performance measurements and release audit |
 | [M06 report](tracking/milestone-reports/M06.md) | Portfolio navigation, workforce profiles, outage impact, renewal comparisons and source inspection |
+| [M07 report](tracking/milestone-reports/M07.md) | Consulting firm workforce, access, source-backed onboarding and disputed invoice |
 
 <a id="open-the-renewal-workspace"></a>
 
@@ -29,7 +30,9 @@ cd Digital-Twin
 docker compose -p renewal-demo up --build -d --wait web
 ```
 
-Open the [portfolio](http://127.0.0.1:3000). Choose **Workforce** to find Priya Ellis and inspect her application access and training responsibilities. Choose the **outage scenario** to see which workflows and people rely on named-host meetings during an April 2027 client training session.
+Open the [consulting portfolio](http://127.0.0.1:3000) and look up employee P1000 to inspect the new consultant's manager, office and access. Open Meridian Meet to compare meeting participation with paid host seats. Follow onboarding to training completion or trace the disputed invoice to its approved project time and signed rate.
+
+Open the [historical portfolio](http://127.0.0.1:3000/historical) to browse the original workforce. Look up Priya Ellis for the training roster and use the outage exercise to explore a service interruption during the April 2027 training session.
 
 For the procurement decision, open the [renewal scenario](http://127.0.0.1:3000/scenarios/renewal).
 
@@ -48,7 +51,7 @@ docker compose -p renewal-demo run --build --rm browser
 docker compose -p renewal-demo stop
 ```
 
-The repeated seed reports `created: false`, 1,020 nodes and 2,009 relationships. Both financial checks print the same dataset digest and scenario IDs, $3,456 in supported annual savings and a $4,320 signed ceiling. The browser suite exercises the 3D canvas and a keyboard journey with WebGL disabled. Failure traces go to `artifacts/browser/`. Stopping the project preserves the saved decisions. To resume, repeat the startup command.
+The repeated seed reports one JSON line per dataset with `created: false`. The historical snapshot contains 1,020 nodes and 2,009 relationships. Both financial checks print the same dataset digest and scenario IDs, $3,456 in supported annual savings and a $4,320 signed ceiling. The browser suite exercises the 3D canvas and a keyboard journey with WebGL disabled. Failure traces go to `artifacts/browser/`. Stopping the project preserves the saved decisions. To resume, repeat the startup command.
 
 The default web and API ports are 3000 and 8000 on loopback. If either is occupied, set `RENEWAL_WEB_PORT` and `RENEWAL_API_PORT` in your shell before running Compose and open the chosen web port. The browser and verification containers use the internal service addresses. The graph is reachable only inside the project network.
 
@@ -118,7 +121,7 @@ docker compose -p renewal-demo run --rm seed
 docker compose -p renewal-demo exec -T db cypher-shell -d neo4j "MATCH (s:Assignment {id:'S121'})<-[:FOR_SEAT]-(a:AccessAssertion)-[:SUPPORTED_BY]->(e:Evidence)-[:IN_DOCUMENT]->(d:SourceDocument) RETURN s.ds, a.disposition, d.relativePath, e.locator ORDER BY s.ds, a.disposition"
 ```
 
-On a fresh volume the first seed reports `created: true`. Repeating it reports `created: false` with the same digest, 1,020 nodes and 2,009 relationships for this version. The query returns both the release attestation and the named-host roster entry. Inspect the [original files](fixtures/renewal-v1/README.md) for their wording. Store each new source revision in a separate directory and retain the original bytes for earlier snapshots.
+On a fresh volume the first seed reports `created: true` for each snapshot. Repeat runs retain their digests and counts. The historical snapshot has 1,020 nodes and 2,009 relationships, and the consulting snapshot has 19,371 nodes and 38,671 relationships. The query returns both the historical release attestation and the named-host roster entry. Inspect the [original files](fixtures/renewal-v1/README.md) for their wording. To verify the expanded source pack against its generator, run `scripts\python.cmd -B scripts/consulting_data/generate.py --check`.
 
 To run the M01 validation suite, use a separate project. The integration tests create isolated synthetic revisions in its graph. They read the independent oracle from a read-only test mount. The application image is built from `services/api/`.
 

@@ -1,5 +1,5 @@
-import { PortfolioHome } from "@/features/portal/PortfolioHome";
+import { FirmHome } from "@/features/firm/Home";
 
 export default function Home() {
-  return <PortfolioHome />;
+  return <FirmHome />;
 }

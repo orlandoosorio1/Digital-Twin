@@ -8,8 +8,8 @@ export function ResourceStatus({error, retry}: {error: string; retry: () => void
     <button type="button" onClick={retry}>Try again</button></div> : <output>Loading portfolio records…</output>;
 }
 
-export function SourceButton({ds, evidenceId, children}: {ds: string; evidenceId: string; children: ReactNode}) {
+export function SourceButton({ds, evidenceId, factId, children}: {ds: string; evidenceId: string; factId?: string; children: ReactNode}) {
   const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null);
   return <><button type="button" className="text-action" onClick={event => setTrigger(event.currentTarget)}>{children}</button>
-    {trigger && <EvidenceDrawer ds={ds} target={{evidenceId}} trigger={trigger} onClose={() => setTrigger(null)} />}</>;
+    {trigger && <EvidenceDrawer ds={ds} target={{evidenceId, factId}} trigger={trigger} onClose={() => setTrigger(null)} />}</>;
 }

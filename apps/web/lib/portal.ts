@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { dataset, read } from "./api";
 import type { components } from "./schema";
 
@@ -11,26 +11,36 @@ export async function readDataset<T>(ds: string, path: string, signal: AbortSign
 }
 
 type Loader<T> = (ds: string, signal: AbortSignal) => Promise<T>;
-type Result<T> = { loader: Loader<T>; attempt: number; ds: string | null; data: T | null; error: string };
+type Alias = "renewal-v1" | "consulting-v1";
+type Result<T> = { loader: Loader<T>; alias: Alias; attempt: number; ds: string | null; data: T | null; error: string };
 
-export function usePortalResource<T>(loader: Loader<T>) {
+export function usePortalResource<T>(loader: Loader<T>, alias: Alias = "renewal-v1") {
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<Result<T> | null>(null);
+  const revision = useRef<{alias:Alias; ds:string} | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     const signal = controller.signal;
     async function load() {
-      const { ds } = await read<components["schemas"]["Snapshot"]>("/api/v1/snapshot", signal);
-      if (!/^[0-9a-f]{64}$/.test(ds)) throw new Error("The portfolio snapshot could not be identified.");
+      let ds = revision.current?.alias === alias ? revision.current.ds : null;
+      if (!ds) {
+        const url = alias === "renewal-v1" ? "/api/v1/snapshot" : "/api/v1/snapshot?alias=" + alias;
+        const snapshot = await read<components["schemas"]["Snapshot"]>(url, signal);
+        if (snapshot.alias !== alias || !/^[0-9a-f]{64}$/.test(snapshot.ds)) throw new Error("The portfolio snapshot could not be identified.");
+        if (signal.aborted) return;
+        ds = snapshot.ds;
+        revision.current = {alias, ds};
+      }
       const data = await loader(ds, signal);
-      if (!signal.aborted) setResult({ loader, attempt, ds, data, error: "" });
+      if (!signal.aborted) setResult({ loader, alias, attempt, ds, data, error: "" });
     }
     load().catch((reason: Error) => {
-      if (!signal.aborted) setResult({ loader, attempt, ds: null, data: null, error: reason.message });
+      if (!signal.aborted) setResult({ loader, alias, attempt, ds: null, data: null, error: reason.message });
     });
     return () => controller.abort();
-  }, [loader, attempt]);
-  const current = result?.loader === loader && result.attempt === attempt ? result : null;
+  }, [loader, alias, attempt]);
+  const current = result?.loader === loader && result.alias === alias && result.attempt === attempt ? result : null;
   return { ds: current?.ds ?? null, data: current?.data ?? null, error: current?.error ?? "",
-    retry: () => setAttempt(value => value + 1) };
+    previousData: result?.alias === alias ? result.data : null,
+    retry: () => {revision.current = null; setAttempt(value => value + 1);} };
 }
