@@ -254,7 +254,7 @@ class WorkflowTests(unittest.TestCase):
         try:
             from baseline import approved_tasks, load_plan
             original = load_plan()
-            amendments = {m: approved_tasks(m) for m in ("M05", "M06")}
+            amendments = {m: approved_tasks(m) for m in ("M05", "M06", "M07")}
         finally:
             sys.path.pop(0)
         prior = {r["id"] for milestone in ("M01", "M02", "M03", "M04") for r in original[milestone]}
@@ -267,8 +267,9 @@ class WorkflowTests(unittest.TestCase):
         for milestone, approved in amendments.items():
             with self.subTest(milestone=milestone):
                 check(milestone, approved)
-                with self.assertRaises(wf.WorkflowError):
-                    check(milestone, original[milestone])
+                if milestone in original:
+                    with self.assertRaises(wf.WorkflowError):
+                        check(milestone, original[milestone])
                 wrong = deepcopy(approved)
                 wrong[-1]["dependencies"] = []
                 with self.assertRaises(wf.WorkflowError):

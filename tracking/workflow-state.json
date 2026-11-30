@@ -184,6 +184,23 @@
       "at": "2026-11-30T15:08:17.667Z",
       "milestone": "M06",
       "iteration": 3
+    },
+    {
+      "decision": "advance",
+      "quote": "Ok very well. Approved go ahead and implement. Audit everything. Ensure there are no mistakes or redundant code.",
+      "reference": "Director reply to M07 revision 1 joint advancement and implementation decision, following the clarification about enriching the original 150 people in the new snapshot.",
+      "at": "2026-11-30T15:39:35.460Z",
+      "milestone": "M06",
+      "iteration": 3,
+      "next": "M07"
+    },
+    {
+      "decision": "plan",
+      "quote": "Ok very well. Approved go ahead and implement. Audit everything. Ensure there are no mistakes or redundant code.",
+      "reference": "Director approval of M07 plan revision 1 and the clarified expansion of the original 150 employees into a larger firm, current conversation.",
+      "at": "2026-11-30T15:40:00.911Z",
+      "milestone": "M07",
+      "iteration": 0
     }
   ],
   "validations": [
@@ -1005,6 +1022,114 @@
       "at": "2026-11-30T14:48:24.840Z",
       "milestone": "M06",
       "iteration": 3
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "scripts/python.cmd -B scripts/consulting_data/generate.py --check; scripts/python.cmd -B -m unittest discover -s tests/consulting/business -v",
+      "details": "All 20 files identical, independent oracle hash fixed. Nine business checks passed. Original fixture and golden answers unchanged.",
+      "at": "2026-11-30T16:12:07.729Z",
+      "milestone": "M07",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m07qa run --build --rm --no-deps api-check sh -ec 'for suite in schema integration decision api consulting/graph consulting/api; do python -m unittest discover -s /tests/$suite -v; done'",
+      "details": "61/61 passed: schema 7, importer 5, decision 22, original API 17, expanded graph 6 and expanded API 4.",
+      "at": "2026-11-30T16:12:07.730Z",
+      "milestone": "M07",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m07portfolio --env-file artifacts/m07/preview.env up --no-deps --build -d --wait web; docker compose -p m07portfolio --env-file artifacts/m07/preview.env run --rm --no-deps browser; docker compose -p m07portfolio --env-file artifacts/m07/preview.env run --rm --no-deps golden",
+      "details": "Production lint, generated type equality, compilation, TypeScript, all routes and healthcheck passed. 34/34 historical Chromium tests passed in 3.8 minutes. Seven historical financial outputs and scenario IDs match the M06 baseline.",
+      "at": "2026-11-30T16:12:07.730Z",
+      "milestone": "M07",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m07portfolio run --rm --no-deps seed; docker compose -p m07portfolio run --rm --no-deps -v ./artifacts/m07:/checks:ro seed python /checks/audit_sources.py; scripts/python.cmd -B artifacts/m07/audit_reads.py http://127.0.0.1:8618",
+      "details": "Fresh and repeat publications matched. Audited all 9,676 source anchors and all 1,000 profiles against source data, all 12 app owners/counts, full directory pagination and 30 warm directory reads. Final repeat p95 50.8 ms against 500 ms budget.",
+      "at": "2026-11-30T16:12:07.730Z",
+      "milestone": "M07",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m07portfolio --env-file artifacts/m07/preview.env run --rm --no-deps -v ./artifacts/m07:/audit -v ./artifacts/m06-audit-tools/node_modules/axe-core:/audit-lib:ro --entrypoint node browser /audit/audit_ui.cjs; docker compose -p m07portfolio --env-file artifacts/m07/preview.env run --rm --no-deps -v ./artifacts/m07:/audit:ro --entrypoint node browser /audit/engines.cjs",
+      "details": "Chromium 159, axe 4.10.3: zero violations, page errors or overflow across 21 states at 320,390,1440. Firefox 159 and WebKit 27.2 at 375x812 completed invoice, signed clause, search, focus/Back with zero writes. Fixed probe scope (Next route announcer, shell prefetch), and explicitly awaited filtered app results.",
+      "at": "2026-11-30T16:12:07.730Z",
+      "milestone": "M07",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m07portfolio --env-file artifacts/m07/preview.env run --rm --no-deps browser --grep Consulting --output /tmp/m07-lead-qa",
+      "details": "Lead rerun of the 4/4 fresh QA-authored checks passed in 18.7 seconds. Original and expanded browser totals 38/38.",
+      "at": "2026-11-30T16:12:29.208Z",
+      "milestone": "M07",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "scripts/python.cmd -B artifacts/m07/audit_event_links.py; scripts/python.cmd -B scripts/consulting_data/generate.py --check; scripts/python.cmd -B -m unittest discover -s tests/consulting/business",
+      "details": "Before fix first altered CSV link was accepted. After fix both dropped-prerequisite substitutions fail at the correct link even with valid recomputed document and dataset hashes. The authentic 20 files match generation and all 9 business checks pass.",
+      "at": "2026-11-30T16:19:41.377Z",
+      "milestone": "M07",
+      "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m07qa run --build --rm --no-deps api-check sh -ec 'for suite in consulting/graph consulting/api schema integration decision api; do python -m unittest discover -s /tests/$suite -v; done' (graph and expanded API suites)",
+      "details": "The affected graph and expanded HTTP suites passed 7/7 in 12.496s and 4/4 in 7.268s. Legacy schema and import suites passed 7+5. Remaining original regressions also running, to be reconciled at final validation.",
+      "at": "2026-11-30T16:19:41.377Z",
+      "milestone": "M07",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "docker compose -p m07portfolio --env-file artifacts/m07/preview.env run --rm --no-deps browser --grep 'Consulting|fresh mobile tab' --output /tmp/m07-final",
+      "details": "Post-review acceptance smoke passed all five checks in 10.5 seconds against the final preview.",
+      "at": "2026-11-30T16:26:01.221Z",
+      "milestone": "M07",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "scripts\\python.cmd -B artifacts/m07/audit_event_links.py",
+      "details": "Both resealed same-register target substitutions rejected. Authentic snapshot preserved. Fresh independent review also rejected the incorrect origin.",
+      "at": "2026-11-30T16:26:01.221Z",
+      "milestone": "M07",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "docker compose -p m07portfolio --env-file artifacts/m07/preview.env run --rm --no-deps golden",
+      "details": "All seven historical financial cases still matched the frozen oracle through the final web proxy.",
+      "at": "2026-11-30T16:26:01.221Z",
+      "milestone": "M07",
+      "iteration": 1
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "git diff --exit-code 7d7fc4c -- fixtures/renewal-v1 tests/oracles/renewal-v1.json docs/enterprise-twin-build-plan.md",
+      "details": "Original fixture, independent oracle and Release 1 baseline match accepted M06.",
+      "at": "2026-11-30T16:26:01.221Z",
+      "milestone": "M07",
+      "iteration": 1
     }
   ],
   "reviews": [
@@ -1119,6 +1244,22 @@
       "at": "2026-11-30T14:46:56.318Z",
       "milestone": "M06",
       "iteration": 3
+    },
+    {
+      "reviewer": "/root/m07_review",
+      "findings": "F07-04 accepts same-register wrong-event destinations. ASSIGNED_LEARNING can point directly to learning:completed and SCHEDULED to invitation:induction. Correct both endpoint statuses and retain regressions.",
+      "result": "changes_requested",
+      "at": "2026-11-30T16:16:44.061Z",
+      "milestone": "M07",
+      "iteration": 0
+    },
+    {
+      "reviewer": "/root/m07_review_r1",
+      "findings": "Original wrong-target and wrong-origin cases reject with link ID and relationship. No material finding in corrected boundary; independently reproduced 20 fixture files, all nine correct statuses, P1000/P091 roles, $1,440/$1,350 and signed clause digest, historical 120-seat saved address and frozen bytes.",
+      "result": "passed",
+      "at": "2026-11-30T16:22:47.678Z",
+      "milestone": "M07",
+      "iteration": 1
     }
   ],
   "revisions": [
@@ -1189,6 +1330,16 @@
         "U06-03"
       ],
       "from_phase": "rejected"
+    },
+    {
+      "milestone": "M07",
+      "at": "2026-11-30T16:16:44.061Z",
+      "reason": "Correct the reviewed event-status integrity defect without changing the source pack, data contracts or independent business answers.",
+      "tasks": [
+        "F07-04",
+        "F07-07"
+      ],
+      "from_phase": "defect_remediation"
     }
   ],
   "closed_milestones": [
@@ -1266,469 +1417,306 @@
       "at": "2026-11-30T15:08:17.667Z"
     }
   ],
-  "milestone": "M06",
-  "scope": "Approved non-AI renewal UI iteration, revision 1",
+  "milestone": "M07",
+  "scope": "Explore a consulting firm. Approved revision 1 with two immutable datasets, 1,000 employees, 12 applications and two evidenced business journeys.",
   "tasks": {
-    "U06-01": {
-      "id": "U06-01",
-      "title": "Lead with the renewal decision",
-      "acceptance": "Present the recommendation, annual cost and next review action clearly on desktop and mobile with a responsive procurement review sheet.",
-      "dependencies": [
-        "P05-01",
-        "P05-02"
-      ],
-      "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-30T03:53:40.467Z",
-      "note": "Production smoke and frozen cases verified the revised proposal at three widths."
-    },
-    "U06-02": {
-      "id": "U06-02",
-      "title": "Refine comparison, seat review and evidence navigation",
-      "acceptance": "Make the seven financial scenarios and saved URLs agree with the frozen expectations while refining comparisons, seat review and navigation to the original sources.",
-      "dependencies": [
-        "P05-01",
-        "P05-02"
-      ],
-      "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-30T03:53:40.467Z",
-      "note": "Production walkthrough, original-source regression and seven golden scenarios verified."
-    },
-    "U06-03": {
-      "id": "U06-03",
-      "title": "Audit the integrated reviewer journey",
-      "acceptance": "Verify keyboard and real 3D journeys, desktop and mobile screenshots, performance, repeated logic and the full regression suite. Obtain independent review.",
+    "F07-01": {
+      "id": "F07-01",
+      "title": "Define records and interfaces",
+      "acceptance": "Specify dataset routing, source keys and evidence locators, dated grants and host mapping, workforce paging and both trace shapes before parallel implementation.",
       "dependencies": [
         "U06-01",
-        "U06-02"
+        "U06-02",
+        "U06-03"
       ],
       "stage": "work",
       "status": "validated",
-      "updated_at": "2026-11-30T14:45:20.982Z",
-      "note": "Integrated reviews and automated checks covered exact identities, original records, browser history, date limits, unchanged financial expectations and usability at three widths."
+      "updated_at": "2026-11-30T15:40:42.563Z",
+      "note": "Verified the signed-off task rows, source register columns and evidence locators, two journey specimens, routing and paged API agreement in M07.md."
+    },
+    "F07-02": {
+      "id": "F07-02",
+      "title": "Author the independent business checks",
+      "acceptance": "Freeze independently reasoned staffing, access, reporting, host and journey expectations, including a literal invoice calculation and records to exclude, before inspecting generated output.",
+      "dependencies": [
+        "F07-01"
+      ],
+      "stage": "work",
+      "status": "validated",
+      "updated_at": "2026-11-30T15:48:59.232Z",
+      "note": "Inspected independent literal oracle and source checks. Nine business checks passed on final digest 949332b8; five isolated corruptions rejected by the QA engineer."
+    },
+    "F07-03": {
+      "id": "F07-03",
+      "title": "Generate the consulting firm and its sources",
+      "acceptance": "Repeated generation produces identical files and hashes, all nine staffing counts, five locations, 12 owned systems, the mapped host cohort and individual source records for both journeys.",
+      "dependencies": [
+        "F07-01"
+      ],
+      "stage": "work",
+      "status": "validated",
+      "updated_at": "2026-11-30T15:49:26.252Z",
+      "note": "Final generator --check and independent nine business checks pass at 949332b8. Two independently generated output directories matched all 20 files. Reviewed project registers, 150 historic pairs, 8,455 access grants and duplicate display names. A preliminary check overlapped the final tied-name update; final byte parity passed."
+    },
+    "F07-04": {
+      "id": "F07-04",
+      "title": "Ingest and validate the versioned graph",
+      "acceptance": "Implement against the agreed source contract. Before handoff, load F07-03 output, reject invalid links, cycles and mixed datasets atomically, and verify both seeds coexist and repeat without duplicating graph records.",
+      "dependencies": [
+        "F07-01"
+      ],
+      "stage": "work",
+      "status": "validated",
+      "updated_at": "2026-11-30T16:19:03.114Z",
+      "note": "Source-register substitutions independently reproduced and checked via resealed CSV packs. After correction both bad links fail with explicit status errors. Regression includes mismatched origin; six pure graph checks and all nine business checks passed, original nine-step hire remains."
+    },
+    "F07-05": {
+      "id": "F07-05",
+      "title": "Expose scoped portfolio reads",
+      "acceptance": "Provide stable, bounded workforce search and filters, profiles and manager links, inventory summaries, role and seat counts, and ordered evidence-backed traces. Verify legacy API behavior and generated contract parity.",
+      "dependencies": [
+        "F07-03",
+        "F07-04"
+      ],
+      "stage": "work",
+      "status": "validated",
+      "updated_at": "2026-11-30T15:57:38.040Z",
+      "note": "Inspected read paths, original snapshot guards and billing calculation. Lead verified live OpenAPI equals the checked-in candidate (17 paths), generated TypeScript parity and actual onboarding/billing inputs and cents. 4/4 source-backed HTTP integration tests passed after stable same-day ordering."
+    },
+    "F07-06": {
+      "id": "F07-06",
+      "title": "Make workforce and workflows browsable",
+      "acceptance": "From portfolio home, find a system, person, manager and access reason and complete both traces by keyboard at desktop and phone widths. Restore search, page and focus on Back. Application browsing uses summary data and a bounded dependency view.",
+      "dependencies": [
+        "F07-05"
+      ],
+      "stage": "work",
+      "status": "validated",
+      "updated_at": "2026-11-30T16:07:10.999Z",
+      "note": "Production Docker build passed lint, types, generated parity and page generation. Lead inspected routes and scoped loaders, queried live sources and started the production browser suite. Native Chrome smoke at 320 px confirmed actual application selection, delayed search, Back and drawer focus, Retry, signed clause and historical navigation."
+    },
+    "F07-07": {
+      "id": "F07-07",
+      "title": "Verify the integrated portfolio",
+      "acceptance": "Pass both datasets' checks, verify saved addresses and sources in a running build, resolve review findings, repeat affected checks and deliver one acceptance report and walkthrough.",
+      "dependencies": [
+        "F07-02",
+        "F07-03",
+        "F07-04",
+        "F07-05",
+        "F07-06"
+      ],
+      "stage": "work",
+      "status": "validated",
+      "updated_at": "2026-11-30T16:22:47.678Z",
+      "note": "All distinct suites pass, original evidence reproduced, code review corrected and fresh review passed. Lead preparing final reruns and report."
     }
   },
   "agents": {
-    "/root/m06_sheet": {
-      "id": "/root/m06_sheet",
-      "mode": "worker",
-      "role": "Frontend Engineer",
-      "task": "U06-01",
-      "responsibility": "Opening sheet and safe workspace navigation",
-      "files": [
-        "apps/web/app/"
-      ],
-      "dependencies": [
-        "P05-01",
-        "P05-02"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T03:10:02.400Z",
-      "updated_at": "2026-11-30T03:18:48.905Z",
-      "iteration": 0,
-      "note": "Shell handoff complete."
-    },
-    "/root/m06_proposal": {
-      "id": "/root/m06_proposal",
-      "mode": "worker",
-      "role": "Frontend Engineer",
-      "task": "U06-02",
-      "responsibility": "Proposal interaction and comparison ledger",
-      "files": [
-        "apps/web/features/comparison/"
-      ],
-      "dependencies": [
-        "P05-01",
-        "P05-02"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T03:10:02.400Z",
-      "updated_at": "2026-11-30T03:18:48.905Z",
-      "iteration": 0,
-      "note": "Comparison handoff complete."
-    },
-    "/root/m06_sources": {
-      "id": "/root/m06_sources",
-      "mode": "worker",
-      "role": "Frontend Engineer",
-      "task": "U06-02",
-      "responsibility": "Seat review and evidence presentation",
-      "files": [
-        "apps/web/features/assignments/",
-        "apps/web/features/evidence/"
-      ],
-      "dependencies": [
-        "P05-01",
-        "P05-02"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T03:10:02.400Z",
-      "updated_at": "2026-11-30T03:18:48.905Z",
-      "iteration": 0,
-      "note": "Evidence handoff complete."
-    },
-    "/root/m06_qa": {
-      "id": "/root/m06_qa",
+    "/root/m07_oracle": {
+      "id": "/root/m07_oracle",
       "mode": "worker",
       "role": "QA Engineer",
-      "task": "U06-03",
-      "responsibility": "Persist regression checks for compact reading order, skip link, mismatched responses and accessible evidence; audit full integrated UI.",
+      "task": "F07-02",
+      "responsibility": "Freeze literal independent business expectations and source checks.",
       "files": [
-        "tests/e2e/"
+        "tests/oracles/consulting-v1.json",
+        "tests/consulting/business/"
       ],
       "dependencies": [
-        "U06-01",
-        "U06-02"
+        "F07-01"
       ],
       "status": "closed",
-      "started_at": "2026-11-30T03:18:48.905Z",
-      "updated_at": "2026-11-30T03:27:22.868Z",
+      "started_at": "2026-11-30T15:40:42.563Z",
+      "updated_at": "2026-11-30T15:48:59.232Z",
       "iteration": 0,
-      "note": "Five regressions and full suite verified."
+      "note": "Inspected independent literal oracle and source checks. Nine business checks passed on final digest 949332b8; five isolated corruptions rejected by the QA engineer."
     },
-    "/root/m06_accessibility": {
-      "id": "/root/m06_accessibility",
-      "mode": "worker",
-      "role": "QA Engineer",
-      "task": "U06-03",
-      "responsibility": "Read-only keyboard, responsive and axe-core 4.10.3 review of comparative and evidence states.",
-      "files": [],
-      "dependencies": [
-        "U06-01",
-        "U06-02"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T03:19:56.786Z",
-      "updated_at": "2026-11-30T03:26:10.335Z",
-      "iteration": 0,
-      "note": "Accessibility verification completed."
-    },
-    "/root/m06_review": {
-      "id": "/root/m06_review",
-      "mode": "reviewer",
-      "role": "Independent Code Reviewer",
-      "task": "U06-03",
-      "responsibility": "Inspect final integrated behavior, reviewer journeys, tests, regressions, code quality and acceptance evidence.",
-      "files": [],
-      "dependencies": [
-        "U06-01",
-        "U06-02"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T03:27:22.868Z",
-      "updated_at": "2026-11-30T03:28:46.778Z",
-      "iteration": 0,
-      "note": "Independent review complete."
-    },
-    "/root/r2_decision": {
-      "id": "/root/r2_decision",
-      "mode": "worker",
-      "role": "Frontend Engineer",
-      "task": "U06-01",
-      "responsibility": "Make supported recommendation, alternative and return path understandable.",
-      "files": [
-        "apps/web/app/case-overview.tsx",
-        "apps/web/features/comparison/"
-      ],
-      "dependencies": [
-        "P05-01",
-        "P05-02"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T03:43:41.188Z",
-      "updated_at": "2026-11-30T03:53:40.467Z",
-      "iteration": 1,
-      "note": "Verified implementation integrated."
-    },
-    "/root/r2_assignments": {
-      "id": "/root/r2_assignments",
-      "mode": "worker",
-      "role": "Frontend Engineer",
-      "task": "U06-02",
-      "responsibility": "Connect proposal, review context, disputed records and owner; recover from filters.",
-      "files": [
-        "apps/web/features/assignments/",
-        "apps/web/features/evidence/"
-      ],
-      "dependencies": [
-        "P05-01",
-        "P05-02"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T03:43:41.188Z",
-      "updated_at": "2026-11-30T03:53:40.467Z",
-      "iteration": 1,
-      "note": "Verified worklist integrated."
-    },
-    "/root/r2_qa": {
-      "id": "/root/r2_qa",
-      "mode": "worker",
-      "role": "QA Engineer",
-      "task": "U06-03",
-      "responsibility": "Add focused end-to-end regressions for the revised reviewer journey, using the existing browser helpers and frozen expectations.",
-      "files": [
-        "tests/e2e/reviewer-flow.spec.cjs"
-      ],
-      "dependencies": [
-        "U06-01",
-        "U06-02"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T03:53:40.467Z",
-      "updated_at": "2026-11-30T04:00:10.280Z",
-      "iteration": 1,
-      "note": "Lead verified exact submitted test paths and results."
-    },
-    "/root/r2_review": {
-      "id": "/root/r2_review",
-      "mode": "reviewer",
-      "role": "Independent Code Reviewer",
-      "task": "U06-03",
-      "responsibility": "Independently verify the second M06 iteration end-to-end, portfolio/renewal scope and saved state, code and accessibility. Report findings read-only.",
-      "files": [],
-      "dependencies": [
-        "U06-01",
-        "U06-02"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T03:58:29.425Z",
-      "updated_at": "2026-11-30T04:04:52.070Z",
-      "iteration": 1,
-      "note": "Both findings verified by the original reviewer."
-    },
-    "/root/mobile_recheck": {
-      "id": "/root/mobile_recheck",
-      "mode": "reviewer",
-      "role": "Independent QA Reviewer",
-      "task": "U06-03",
-      "responsibility": "Confirm closure on the final preview, covering both mobile findings and accessible description, and report pass or specific remaining issue.",
-      "files": [],
-      "dependencies": [
-        "U06-01",
-        "U06-02"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T04:06:57.636Z",
-      "updated_at": "2026-11-30T04:08:18.020Z",
-      "iteration": 2,
-      "note": "Final remediation review complete."
-    },
-    "/root/portfolio_design": {
-      "id": "/root/portfolio_design",
-      "mode": "worker",
-      "role": "UX Designer",
-      "task": "U06-01",
-      "responsibility": "Read-only current flow and portfolio-first design proposal.",
-      "files": [],
-      "dependencies": [
-        "P05-01",
-        "P05-02"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T14:13:25.009Z",
-      "updated_at": "2026-11-30T14:18:30.763Z",
-      "iteration": 3,
-      "note": "Discovery completed."
-    },
-    "/root/workforce_facts": {
-      "id": "/root/workforce_facts",
+    "/root/m07_data": {
+      "id": "/root/m07_data",
       "mode": "worker",
       "role": "Data Engineer",
-      "task": "U06-02",
-      "responsibility": "Read-only verify synthetic people, source joins and supportable disruption impact.",
-      "files": [],
+      "task": "F07-03",
+      "responsibility": "Generate deterministic source registers following the F07-01 contract.",
+      "files": [
+        "fixtures/consulting-v1/",
+        "scripts/consulting_data/"
+      ],
       "dependencies": [
-        "P05-01",
-        "P05-02"
+        "F07-01"
       ],
       "status": "closed",
-      "started_at": "2026-11-30T14:13:25.009Z",
-      "updated_at": "2026-11-30T14:18:30.763Z",
-      "iteration": 3,
-      "note": "Discovery completed."
+      "started_at": "2026-11-30T15:40:42.563Z",
+      "updated_at": "2026-11-30T15:49:26.252Z",
+      "iteration": 0,
+      "note": "Final generator --check and independent nine business checks pass at 949332b8. Two independently generated output directories matched all 20 files. Reviewed project registers, 150 historic pairs, 8,455 access grants and duplicate display names. A preliminary check overlapped the final tied-name update; final byte parity passed."
     },
-    "/root/journey_inventory": {
-      "id": "/root/journey_inventory",
+    "/root/m07_graph": {
+      "id": "/root/m07_graph",
+      "mode": "worker",
+      "role": "Knowledge Graph Engineer",
+      "task": "F07-04",
+      "responsibility": "Validate and ingest schema 2 with dataset isolation, provenance and dual-seed checks.",
+      "files": [
+        "db/migrations/",
+        "services/api/runtime/models.py",
+        "services/api/runtime/sources.py",
+        "services/api/runtime/extract.py",
+        "services/api/runtime/seed.py",
+        "services/api/runtime/consulting_ingest/",
+        "tests/consulting/graph/"
+      ],
+      "dependencies": [
+        "F07-01"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T15:40:42.563Z",
+      "updated_at": "2026-11-30T15:50:04.078Z",
+      "iteration": 0,
+      "note": "Reviewed graph rules, exact evidence and historical joins. Actual Compose dual publication, rollback, repeat and schema tests passed 6/6, final 949332b8 fixture. Legacy 1,020 nodes/2,009 relationships; firm 19,371 nodes/38,671 relationships."
+    },
+    "/root/m07_api": {
+      "id": "/root/m07_api",
+      "mode": "worker",
+      "role": "Backend Engineer",
+      "task": "F07-05",
+      "responsibility": "Build paged graph API, cited journeys, schema and generated web types; preserve historical behavior.",
+      "files": [
+        "services/api/runtime/firm/",
+        "services/api/runtime/http_api.py",
+        "services/api/runtime/evidence.py",
+        "services/api/runtime/snapshot.py",
+        "services/api/runtime/scenarios.py",
+        "services/api/openapi.json",
+        "apps/web/lib/schema.ts",
+        "tests/consulting/api/"
+      ],
+      "dependencies": [
+        "F07-03",
+        "F07-04"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T15:50:04.078Z",
+      "updated_at": "2026-11-30T15:57:38.041Z",
+      "iteration": 0,
+      "note": "Inspected read paths, original snapshot guards and billing calculation. Lead verified live OpenAPI equals the checked-in candidate (17 paths), generated TypeScript parity and actual onboarding/billing inputs and cents. 4/4 source-backed HTTP integration tests passed after stable same-day ordering."
+    },
+    "/root/m07_web": {
+      "id": "/root/m07_web",
+      "mode": "worker",
+      "role": "Frontend Engineer",
+      "task": "F07-06",
+      "responsibility": "Deliver firm home, catalog, people, profiles, application and two journeys with historical entry, paging and keyboard focus.",
+      "files": [
+        "apps/web/app/",
+        "apps/web/features/",
+        "apps/web/lib/ (handwritten files only)"
+      ],
+      "dependencies": [
+        "F07-05"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T15:57:38.041Z",
+      "updated_at": "2026-11-30T16:07:10.999Z",
+      "iteration": 0,
+      "note": "Production Docker build passed lint, types, generated parity and page generation. Lead inspected routes and scoped loaders, queried live sources and started the production browser suite. Native Chrome smoke at 320 px confirmed actual application selection, delayed search, Back and drawer focus, Retry, signed clause and historical navigation."
+    },
+    "/root/m07_qa": {
+      "id": "/root/m07_qa",
       "mode": "worker",
       "role": "QA Engineer",
-      "task": "U06-03",
-      "responsibility": "Read-only inventory of entry points, saved links and regression obligations.",
-      "files": [],
-      "dependencies": [
-        "U06-01",
-        "U06-02"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T14:13:25.009Z",
-      "updated_at": "2026-11-30T14:18:30.763Z",
-      "iteration": 3,
-      "note": "Discovery completed."
-    },
-    "/root/directory_build": {
-      "id": "/root/directory_build",
-      "mode": "worker",
-      "role": "Data and frontend engineering",
-      "task": "U06-02",
-      "responsibility": "Build searchable directory, profiles, sourced read routes and profile tests.",
+      "task": "F07-07",
+      "responsibility": "Exercise independent browser acceptance on the production preview and persist focused regressions.",
       "files": [
-        "services/api/runtime/workforce.py",
-        "apps/web/app/workforce/",
-        "apps/web/features/workforce/",
-        "tests/api/test_workforce.py"
+        "tests/e2e/consulting*.spec.cjs",
+        "tests/consulting/journeys/"
       ],
       "dependencies": [
-        "P05-01",
-        "P05-02"
+        "F07-02",
+        "F07-03",
+        "F07-04",
+        "F07-05",
+        "F07-06"
       ],
       "status": "closed",
-      "started_at": "2026-11-30T14:25:03.845Z",
-      "updated_at": "2026-11-30T14:43:01.116Z",
-      "iteration": 3,
-      "note": "Workforce package delivered and the isolated development server was stopped."
+      "started_at": "2026-11-30T16:07:10.999Z",
+      "updated_at": "2026-11-30T16:12:29.209Z",
+      "iteration": 0,
+      "note": "QA disposition verified."
     },
-    "/root/impact_build": {
-      "id": "/root/impact_build",
-      "mode": "worker",
-      "role": "Graph and frontend engineering",
-      "task": "U06-02",
-      "responsibility": "Build dated outage cohorts and workflow traversal with sourced UI and tests.",
-      "files": [
-        "services/api/runtime/impact.py",
-        "services/api/runtime/topology.py",
-        "apps/web/app/scenarios/outage/",
-        "apps/web/features/impact/",
-        "tests/api/test_impact.py"
-      ],
-      "dependencies": [
-        "P05-01",
-        "P05-02"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T14:25:03.845Z",
-      "updated_at": "2026-11-30T14:37:30.680Z",
-      "iteration": 3,
-      "note": "Approved changes integrated and the two impact tests passed on an isolated graph."
-    },
-    "/root/portfolio_build": {
-      "id": "/root/portfolio_build",
-      "mode": "worker",
-      "role": "UI and frontend engineering",
-      "task": "U06-01",
-      "responsibility": "Build home, application details, scenario catalog, shared navigation and visual style.",
-      "files": [
-        "apps/web/features/portal/",
-        "apps/web/app/applications/",
-        "apps/web/app/scenarios/page.tsx"
-      ],
-      "dependencies": [
-        "P05-01",
-        "P05-02"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T14:25:03.845Z",
-      "updated_at": "2026-11-30T14:38:04.629Z",
-      "iteration": 3,
-      "note": "Navigation implementation complete."
-    },
-    "/root/ux_journey_qa": {
-      "id": "/root/ux_journey_qa",
-      "mode": "worker",
-      "role": "QA Engineer",
-      "task": "U06-03",
-      "responsibility": "Verify new product journeys independently using dedicated browser regressions while the integrated production image builds.",
-      "files": [
-        "tests/e2e/enterprise-portal.spec.cjs"
-      ],
-      "dependencies": [
-        "U06-01",
-        "U06-02"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T14:32:21.033Z",
-      "updated_at": "2026-11-30T14:45:20.981Z",
-      "iteration": 3,
-      "note": "All assigned scenarios delivered."
-    },
-    "/root/portal_independent": {
-      "id": "/root/portal_independent",
+    "/root/m07_review": {
+      "id": "/root/m07_review",
       "mode": "reviewer",
       "role": "Independent Code Reviewer",
-      "task": "U06-03",
-      "responsibility": "Inspect amended M06 interfaces, records, user flows and final preview independently; identify outstanding defects.",
+      "task": "F07-07",
+      "responsibility": "Read-only review of integrated firmware-free portfolio, evidence model, source and UI/API boundaries, tests, regressions and duplication; independently exercise the live product.",
       "files": [],
       "dependencies": [
-        "U06-01",
-        "U06-02"
+        "F07-02",
+        "F07-03",
+        "F07-04",
+        "F07-05",
+        "F07-06"
       ],
       "status": "closed",
-      "started_at": "2026-11-30T14:45:20.982Z",
-      "updated_at": "2026-11-30T14:46:56.318Z",
-      "iteration": 3,
-      "note": "Independent review completed."
+      "started_at": "2026-11-30T16:12:29.209Z",
+      "updated_at": "2026-11-30T16:16:44.061Z",
+      "iteration": 0,
+      "note": "Findings inspected and mapped to graph link validator and negative-control tests. First review disposition changes requested."
+    },
+    "/root/m07_graph_r1": {
+      "id": "/root/m07_graph_r1",
+      "mode": "worker",
+      "role": "Knowledge Graph Engineer",
+      "task": "F07-04",
+      "responsibility": "Correct status-aware onboarding link validation and add the two demonstrated negative controls.",
+      "files": [
+        "services/api/runtime/consulting_ingest/validation.py",
+        "tests/consulting/graph/test_consulting_graph.py"
+      ],
+      "dependencies": [
+        "F07-01"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T16:16:44.061Z",
+      "updated_at": "2026-11-30T16:19:03.114Z",
+      "iteration": 1,
+      "note": "Source-register substitutions independently reproduced and checked via resealed CSV packs. After correction both bad links fail with explicit status errors. Regression includes mismatched origin; six pure graph checks and all nine business checks passed, original nine-step hire remains."
+    },
+    "/root/m07_review_r1": {
+      "id": "/root/m07_review_r1",
+      "mode": "reviewer",
+      "role": "Independent Code Reviewer",
+      "task": "F07-07",
+      "responsibility": "Reproduce the original two wrong-event cases and independently verify the final correction, valid nine-step journey and signed evidence; read-only.",
+      "files": [],
+      "dependencies": [
+        "F07-02",
+        "F07-03",
+        "F07-04",
+        "F07-05",
+        "F07-06"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T16:19:41.377Z",
+      "updated_at": "2026-11-30T16:22:47.678Z",
+      "iteration": 1,
+      "note": "Independent findings confirmed against the lead's resealed CSV probes, 62 backend tests and final 38/38 production browser run."
     }
   },
-  "phase": "milestone_closure",
+  "phase": "awaiting_human_acceptance",
   "defects": {
-    "M06-R2-group": {
-      "id": "M06-R2-group",
-      "description": "Initial production lint rejected a div with a group role.",
+    "M07-onboarding-event": {
+      "id": "M07-onboarding-event",
+      "description": "Wrong-status records can substitute for onboarding prerequisites even when IDs, employee, date and register otherwise validate.",
       "blocking": true,
       "status": "resolved",
-      "updated_at": "2026-11-30T03:57:34.019Z",
-      "resolution": "Replaced the div with a native fieldset. Production builds passed lint, API generation check, TypeScript and compilation."
-    },
-    "M06-R2-fragment": {
-      "id": "M06-R2-fragment",
-      "description": "Chrome returned focus from the portfolio but left #portfolio in the saved address.",
-      "blocking": true,
-      "status": "resolved",
-      "updated_at": "2026-11-30T03:58:29.425Z",
-      "resolution": "Cleared only the portfolio fragment on explicit return. Chrome reopened the saved 120-seat Academy proposal and verified the same scenario ID, renewal selection, empty fragment and focus at requested seats."
-    },
-    "M06-R2-fresh-tab": {
-      "id": "M06-R2-fresh-tab",
-      "description": "A fresh saved link restores the portfolio state but does not bring its async destination into view.",
-      "blocking": true,
-      "status": "resolved",
-      "updated_at": "2026-11-30T04:06:57.636Z",
-      "resolution": "Fresh-tab independent recheck at 360x740 found the portfolio at y=16.28, focused and keyboard-accessible. New-page Chrome regression also passes on final production image."
-    },
-    "M06-R2-category": {
-      "id": "M06-R2-category",
-      "description": "The catalog was hiding Category on phones once the original stand-alone detail moved.",
-      "blocking": true,
-      "status": "resolved",
-      "updated_at": "2026-11-30T04:06:57.636Z",
-      "resolution": "Wrapped category on narrow screens and associated the existing visible vendor/category with each button. The new Chrome expectation failed as expected on the earlier image lacking the description (29/30) and passed on the new image."
-    },
-    "M06-portal-app-link": {
-      "id": "M06-portal-app-link",
-      "description": "The actual Next application route receives a percent-encoded reserved colon from the home link, so inventory lookup failed.",
-      "blocking": true,
-      "status": "resolved",
-      "updated_at": "2026-11-30T14:45:20.981Z",
-      "resolution": "Decoded the encoded dynamic route parameter once. Both independent QA and lead followed the actual Academy link to its inventory owner and sources in the final preview."
-    },
-    "M06-portal-filter": {
-      "id": "M06-portal-filter",
-      "description": "A filter edit updated the URL but kept 150 rows and stale inputs because reusing Next's internal history state bypassed search parameter updates.",
-      "blocking": true,
-      "status": "resolved",
-      "updated_at": "2026-11-30T14:45:20.982Z",
-      "resolution": "Directory input subscribes synchronously to its URL filters. Both QA and lead passed the real-keystroke, department, Back/focus, retry and clear regressions on 3617."
-    },
-    "M06-portal-contrast": {
-      "id": "M06-portal-contrast",
-      "description": "In the source drawer on the new portal pages the global link rule overrode the original-document button foreground. Axe reported the same contrast defect at 320, 390 and 1440 pixels.",
-      "blocking": true,
-      "status": "resolved",
-      "updated_at": "2026-11-30T14:45:20.982Z",
-      "resolution": "Lowered the shared link selector specificity. All 27 axe scans passed at 320, 390 and 1440 pixels, including the open source drawer."
+      "updated_at": "2026-11-30T16:19:03.114Z",
+      "resolution": "Validated allowed source and target statuses for 13 onboarding relationships. Reproduced pre-fix acceptance with normal source importer; both resealed bad inputs now fail at their exact link, while the valid fixture retains its digest, 19,371 nodes and 38,671 edges."
     }
   },
-  "iteration": 3,
-  "lead_status": "Technical Director accepted M06. Publish the accepted milestone to main under the standing Git authorization.",
-  "seq": 1041,
-  "last_update": "2026-11-30T15:08:17.667Z"
+  "iteration": 1,
+  "lead_status": "M07 revision 1 verified and ready for Technical Director acceptance. All seven tasks validated and nine native specialist assignments closed. Local preview available at http://127.0.0.1:3618/. Publication awaits acceptance.",
+  "seq": 1182,
+  "last_update": "2026-11-30T16:26:01.221Z"
 }

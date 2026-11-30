@@ -18,4 +18,6 @@ After M05 acceptance, the Director approved the [M06 UI iteration](../tracking/m
 
 The Director then approved [M06 plan revision 2](../tracking/milestone-plans/M06-portfolio-proposal.md). Portfolio is the entry point for exploring applications and people. Workforce profiles, an evidence-backed conferencing outage exercise and the existing renewal sit within the same local product.
 
+The Director approved [M07 consulting firm expansion](../tracking/milestone-plans/M07.md). F07-01 through F07-07 add a second, versioned workforce and application portfolio with source-backed onboarding and billing journeys.
+
 Run `scripts\python.cmd scripts\baseline.py M02` to display a milestone's exact task definitions, including dependencies from earlier milestones. The mapping changes scheduling boundaries only. For example, T03 has no T01 prerequisite, and T12 depends on T05 even though delivery is grouped into M03. Preserve independent authorship for T02 and the original V01–V12 oracles. Live-provider execution, Git writes and infrastructure changes have additional approval gates.

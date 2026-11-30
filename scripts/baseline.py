@@ -52,6 +52,7 @@ def approved_tasks(milestone):
     amendments = {
         "M05": ("P05-", "6aba085d0e88c6d6d498fd2b37a903133496336b57ae932e93213081ba668d91"),
         "M06": ("U06-", "efcc3db606ec22e539fd6b999f50647a0e6c5a8cb13f7952ad9e391fc03a9578"),
+        "M07": ("F07-", "dde1797e1bd80fb4a073033818f565dd65044dc863c41036d83fe08950a48887"),
     }
     if milestone not in amendments:
         return original
@@ -67,13 +68,13 @@ def approved_tasks(milestone):
         label, prerequisites, _, acceptance = (s.strip() for s in row.strip("|").split("|"))
         task_id, title = label.split(" · ", 1)
         result.append(dict(id=task_id, title=title, acceptance=acceptance,
-                           dependencies=re.findall(r"T\d{2}|[PU]\d{2}-\d{2}", prerequisites)))
+                           dependencies=re.findall(r"T\d{2}|[PUF]\d{2}-\d{2}", prerequisites)))
     return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("milestone", nargs="?", choices=[f"M{i:02}" for i in range(1, 7)])
+    parser.add_argument("milestone", nargs="?", choices=[f"M{i:02}" for i in range(1, 8)])
     args = parser.parse_args()
     if args.milestone:
         print(json.dumps(approved_tasks(args.milestone), indent=2))
