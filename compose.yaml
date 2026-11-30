@@ -1,3 +1,7 @@
+x-web-build: &web-build
+  context: .
+  dockerfile: apps/web/Dockerfile
+
 services:
   db:
     image: neo4j:5.26-community@sha256:c5fd91e41d44858ea678813fd53f8e60602e771a7656c502385247ffbcb0aec0
@@ -43,6 +47,82 @@ services:
     depends_on:
       seed:
         condition: service_completed_successfully
+
+  web:
+    build:
+      <<: *web-build
+      target: web
+    networks: [local-api]
+    ports:
+      - "127.0.0.1:${RENEWAL_WEB_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_started
+    healthcheck:
+      # The seed applies the migration ledger before publishing this dataset.
+      # Check the HTML and a small, dataset-bound response through the real proxy.
+      test:
+        - CMD
+        - node
+        - -e
+        - |
+          (async () => {
+            const root = 'http://127.0.0.1:3000';
+            const ds = '8f6838ffd7abf12fe2006b1145c6cb2fdf6a5df42a8b97f311e65a0193823b62';
+            const [page, portfolio] = await Promise.all([
+              fetch(root), fetch(root + '/api/v1/datasets/' + ds + '/portfolio')
+            ]);
+            if (!page.ok || !(await page.text()).includes('Conferencing renewal') ||
+                !portfolio.ok || (await portfolio.json()).ds !== ds) {
+              throw Error('Renewal workspace or seeded dataset is unavailable');
+            }
+          })().catch(error => { console.error(error.message); process.exitCode = 1; });
+      interval: 30s
+      start_period: 60s
+      start_interval: 2s
+      timeout: 8s
+      retries: 3
+
+  golden:
+    image: python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+    profiles: [verify]
+    networks: [local-api]
+    depends_on:
+      web:
+        condition: service_healthy
+    volumes:
+      - ./scripts/verify_renewal.py:/checks/verify_renewal.py:ro
+      - ./tests/oracles:/tests/oracles:ro
+    entrypoint: ["python", "-B", "/checks/verify_renewal.py"]
+    command: ["--base-url", "http://web:3000", "--oracle", "/tests/oracles/renewal-v1.json"]
+
+  browser:
+    build:
+      <<: *web-build
+      target: browser
+    profiles: [verify]
+    init: true
+    shm_size: 1gb
+    networks: [local-api]
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      RENEWAL_WEB_URL: http://web:3000
+    volumes:
+      - ./tests:/workspace/tests:ro
+      - ./fixtures/renewal-v1:/workspace/fixtures/renewal-v1:ro
+      - ${RENEWAL_ARTIFACT_DIR:-./artifacts/browser}:/results
+
+  # Run this suite under its own Compose project to isolate its synthetic variants.
+  api-check:
+    extends: runtime
+    profiles: [verify]
+    volumes:
+      - ./db/migrations:/migrations:ro
+      - ./fixtures:/fixtures:ro
+      - ./tests:/tests:ro
+    command: ["python", "-m", "unittest", "discover", "-s", "/tests/api", "-v"]
 
 volumes:
   graph-data:

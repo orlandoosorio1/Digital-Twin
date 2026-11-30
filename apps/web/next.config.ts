@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
+  output: process.env.RENEWAL_STANDALONE === "1" ? "standalone" : undefined,
   agentRules: false,
   poweredByHeader: false,
   devIndicators: false,

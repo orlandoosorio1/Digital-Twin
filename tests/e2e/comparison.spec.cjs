@@ -1,5 +1,6 @@
 const { createHash } = require("node:crypto");
-const { changeNumber, currency, expect, oracle, original, seats, start, test } = require("./browser.cjs");
+const { assertOutcome } = require("./decision-checks.cjs");
+const { changeNumber, expect, oracle, original, seats, start, test } = require("./browser.cjs");
 
 const cases = oracle.annualComparison.scenarios;
 
@@ -9,34 +10,6 @@ async function setFloor(page, value) {
     await page.getByRole("checkbox", { name: /hypothetical|assumed|minimum/i }).check();
   }
   await changeNumber(page, field, value);
-}
-
-function column(table, rowName, index) {
-  return table.getByRole("row").filter({ has: table.page().getByText(rowName, { exact: true }) })
-    .getByRole("cell").nth(index);
-}
-
-async function assertOutcome(page, scenario) {
-  const { expected, input } = scenario;
-  const table = page.getByRole("table", { name: /comparison/i });
-  const index = input.minimumOverride === null ? 1 : 2;
-  const labels = {
-    proposedCostCents: "Annual cost", proposedDeltaCents: "Projected savings",
-    ceilingCents: "Savings ceiling", releaseGap: "Additional clearances",
-  };
-  for (const [key, label] of Object.entries(labels)) {
-    const value = expected[key];
-    const formatted = value === null ? "—" : key.endsWith("Cents") ? currency.format(value / 100) : String(value);
-    await expect(column(table, label, index)).toHaveText(formatted);
-  }
-  const basis = oracle.annualComparison.termsByBasis.find(item => item.minimumOverride === input.minimumOverride);
-  await expect(column(table, "Supported savings", index)).toHaveText(currency.format(basis.supportedMaxSavingsCents / 100));
-  await expect(column(table, "Annual cost", 0)).toHaveText(currency.format(oracle.annualComparison.baselineCents / 100));
-  const decision = { supported: "Supported", needs_review: "Needs owner review",
-    below_minimum: input.minimumOverride === null ? "Below signed minimum" : "Below assumed minimum" };
-  await expect(column(table, "Decision", index)).toHaveText(decision[expected.status]);
-  await expect(seats(page)).toHaveValue(String(input.requestedSeats));
-  await expect(page.getByRole("slider", { name: /seats/i })).toHaveValue(String(input.requestedSeats));
 }
 
 for (const [name, facts] of [

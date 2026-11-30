@@ -17,25 +17,29 @@ Release 1 asks how many conferencing licenses procurement can release while pres
 
 ## Open the renewal workspace
 
-With Docker Desktop running and Node 24 installed, run these commands from the repository root. The first install downloads the locked web dependencies. Keep the last command running while using the workspace.
+Install Git and a running Docker engine for Linux containers with Compose v2.20.2 or later (Docker Desktop includes Compose). The first build needs registry access. From a terminal, clone the repository and start the web service.
 
-```powershell
-docker compose -p renewal-demo up --build -d api
-npm.cmd --prefix apps/web ci
-npm.cmd --prefix apps/web run build
-npm.cmd --prefix apps/web start
+```sh
+git clone https://github.com/orlandoosorio1/Digital-Twin.git
+cd Digital-Twin
+docker compose -p renewal-demo up --build -d --wait web
 ```
 
-Open the [local renewal workspace](http://127.0.0.1:3000). Start at the supported 126 seats. Enter 120, inspect the six-seat review gap and open S121 to read the conflicting records. Compare the signed minimum with a hypothetical minimum of 140. Select Client Academy in the portfolio to trace its dependency on Meridian Meet. The application list supports the same investigation by keyboard.
+Open the [renewal workspace](http://127.0.0.1:3000). The 126 supported seats cost $18,144 per year. Enter 120 to see the $17,280 proposal and its six outstanding clearances. Open seat S121, read the two conflicting original records and find P091's review question. Select Client Academy to trace the training dependency on Meridian Meet. The application list supports keyboard navigation. Copy the comparison URL to reopen the saved proposal.
 
-The web and API servers bind to loopback. If you change the API port, set `RENEWAL_API_ORIGIN` to the corresponding loopback URL before building the web app. Ctrl+C stops the web process. To run the browser checks, leave both servers running and open another terminal at the repository root. These commands use installed Chrome. For Playwright's bundled Chromium, install it with the Playwright CLI and omit the channel setting.
+From the same checkout, run the financial checks, repeat the seed, then verify the same seven saved scenarios and run the browser suite.
 
-```powershell
-npm.cmd --prefix apps/web run lint
-npm.cmd --prefix apps/web run typecheck
-$env:PLAYWRIGHT_CHANNEL = 'chrome'
-node apps/web/node_modules/@playwright/test/cli.js test -c tests/e2e/playwright.config.cjs
+```sh
+docker compose -p renewal-demo run --rm golden
+docker compose -p renewal-demo run --rm seed
+docker compose -p renewal-demo run --rm golden
+docker compose -p renewal-demo run --build --rm browser
+docker compose -p renewal-demo stop
 ```
+
+The repeated seed reports `created: false`, 1,020 nodes and 2,009 relationships. Both financial checks print the same dataset digest and scenario IDs, $3,456 in supported annual savings and a $4,320 signed ceiling. The browser suite exercises the 3D canvas and a keyboard journey with WebGL disabled. Failure traces go to `artifacts/browser/`. Stopping the project preserves the saved decisions. To resume, repeat the startup command.
+
+The default web and API ports are 3000 and 8000 on loopback. If either is occupied, set `RENEWAL_WEB_PORT` and `RENEWAL_API_PORT` in your shell before running Compose and open the chosen web port. The browser and verification containers use the internal service addresses. The graph is reachable only inside the project network.
 
 ## Explore a saved renewal through the API
 
@@ -88,7 +92,7 @@ To pause the local service, run `docker compose -p renewal-demo stop`. Its named
 To verify the HTTP contract in an isolated test project, run the following from the repository root. The test process starts its own local server, mounts the frozen oracle read-only and compares the served schema to [openapi.json](services/api/openapi.json).
 
 ```powershell
-docker compose -p renewal-api-check run --build --rm -v ./db/migrations:/migrations:ro -v ./fixtures:/fixtures:ro -v ./tests:/tests:ro runtime python -m unittest discover -s /tests/api -v
+docker compose -p renewal-api-check run --build --rm api-check
 docker compose -p renewal-api-check stop
 ```
 
