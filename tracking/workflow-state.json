@@ -201,6 +201,14 @@
       "at": "2026-11-30T15:40:00.911Z",
       "milestone": "M07",
       "iteration": 0
+    },
+    {
+      "decision": "accept",
+      "quote": "Accept M07.",
+      "reference": "Technical Director message in this conversation following the M07 handoff at a5aec74 and the discussion of potential next steps.",
+      "at": "2026-11-30T17:22:42.373Z",
+      "milestone": "M07",
+      "iteration": 1
     }
   ],
   "validations": [
@@ -1415,6 +1423,19 @@
         "U06-03"
       ],
       "at": "2026-11-30T15:08:17.667Z"
+    },
+    {
+      "id": "M07",
+      "tasks": [
+        "F07-01",
+        "F07-02",
+        "F07-03",
+        "F07-04",
+        "F07-05",
+        "F07-06",
+        "F07-07"
+      ],
+      "at": "2026-11-30T17:22:42.373Z"
     }
   ],
   "milestone": "M07",
@@ -1704,7 +1725,7 @@
       "note": "Independent findings confirmed against the lead's resealed CSV probes, 62 backend tests and final 38/38 production browser run."
     }
   },
-  "phase": "awaiting_human_acceptance",
+  "phase": "milestone_closure",
   "defects": {
     "M07-onboarding-event": {
       "id": "M07-onboarding-event",
@@ -1716,7 +1737,7 @@
     }
   },
   "iteration": 1,
-  "lead_status": "M07 revision 1 verified and ready for Technical Director acceptance. All seven tasks validated and nine native specialist assignments closed. Local preview available at http://127.0.0.1:3618/. Publication awaits acceptance.",
-  "seq": 1182,
-  "last_update": "2026-11-30T16:26:01.221Z"
+  "lead_status": "Technical Director accepted M07. Publish the accepted milestone to main under the standing Git authorization. Advancement requires a separate decision.",
+  "seq": 1185,
+  "last_update": "2026-11-30T17:22:42.373Z"
 }
