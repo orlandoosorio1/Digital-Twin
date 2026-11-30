@@ -135,6 +135,23 @@
       "at": "2026-11-30T02:28:27.787Z",
       "milestone": "M05",
       "iteration": 0
+    },
+    {
+      "decision": "accept",
+      "quote": "Work on 1 and 2.",
+      "reference": "Director instructed work on numbered step 1, explicitly titled Accept and publish the prototype, after the M05 acceptance report.",
+      "at": "2026-11-30T03:07:14.940Z",
+      "milestone": "M05",
+      "iteration": 0
+    },
+    {
+      "decision": "advance",
+      "quote": "Work on 1 and 2.",
+      "reference": "Director selected step 2, the deferred UI iteration, and explicitly requested UI work.",
+      "at": "2026-11-30T03:07:14.941Z",
+      "milestone": "M05",
+      "iteration": 0,
+      "next": "M06"
     }
   ],
   "validations": [
@@ -974,6 +991,15 @@
         "T20"
       ],
       "at": "2026-11-30T02:18:08.491Z"
+    },
+    {
+      "id": "M05",
+      "tasks": [
+        "P05-01",
+        "P05-02",
+        "P05-03"
+      ],
+      "at": "2026-11-30T03:07:14.941Z"
     }
   ],
   "milestone": "M05",
@@ -1117,10 +1143,11 @@
       "note": "Independent review completed."
     }
   },
-  "phase": "awaiting_human_acceptance",
+  "phase": "milestone_closure",
   "defects": {},
   "iteration": 0,
-  "lead_status": "M05 revision 1 P05-01 through P05-03 is ready for Director acceptance. Independent review passed at event 772; CI hosting awaits the accepted push. See tracking/milestone-reports/M05.md.",
-  "seq": 781,
-  "last_update": "2026-11-30T03:00:36.317Z"
+  "lead_status": "M05 accepted. Advance to the M06 UI iteration. Director separately approved the presented M06 revision 1 implementation plan.",
+  "seq": 785,
+  "last_update": "2026-11-30T03:07:14.941Z",
+  "advance_to": "M06"
 }
