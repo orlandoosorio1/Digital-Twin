@@ -15,6 +15,7 @@ Release 1 asks how many conferencing licenses procurement can release while pres
 | [M03 report](tracking/milestone-reports/M03.md) | Saved scenarios, evidence API, training path, owner worklist and live HTTP verification |
 | [M04 report](tracking/milestone-reports/M04.md) | Local browser workspace, comparison examples, 3D and keyboard journeys, and verification |
 | [M05 report](tracking/milestone-reports/M05.md) | Fresh-clone rehearsal, financial and source checks, performance measurements and release audit |
+| [M06 report](tracking/milestone-reports/M06.md) | Procurement review sheet, keyboard navigation, mobile comparisons and evidence inspection |
 
 ## Open the renewal workspace
 

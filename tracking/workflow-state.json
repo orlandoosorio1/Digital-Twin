@@ -819,6 +819,51 @@
       "at": "2026-11-30T03:00:36.317Z",
       "milestone": "M05",
       "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m06ui build web; up --no-build --no-deps -d --wait web; run --rm --no-deps golden; run --rm --no-deps browser",
+      "details": "Optimized web build, lint, API types and TypeScript passed. 7 frozen scenarios and 27/27 Chromium tests passed in 2.2m. Includes real 3D, keyboard fallback, stale replies, historic URL and source restoration.",
+      "at": "2026-11-30T03:27:22.868Z",
+      "milestone": "M06",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m06backend run --build --rm api-check; run --rm --no-deps api-check python -m unittest discover -s /tests/{schema,integration,decision} -v; stop",
+      "details": "12 HTTP, 7 schema, 5 importer and 22 decision checks passed in an isolated project, then stopped.",
+      "at": "2026-11-30T03:27:22.868Z",
+      "milestone": "M06",
+      "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "Chrome 158, axe-core 4.10.3, 12 scans at 1440 and 320; screenshot and rendered label checks at 1440/390/320; workflow and monitor unittest discover",
+      "details": "Corrected ledger receives ArrowRight scrolling. All map labels over 9.9:1, no overlaps. Zero reported A/AA violations on scanned states. 13 workflow and 5 monitor tests passed.",
+      "at": "2026-11-30T03:27:22.868Z",
+      "milestone": "M06",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "docker compose -p m06ui run --rm --no-deps golden; run --rm --no-deps browser --grep U06|P05-01; ps",
+      "details": "Post-review golden and all seven focused Chromium journeys passed in 37.5s. Inspected actual preview at 3617 and service bindings; graph stays internal. Linux Firefox 159 and WebKit 27.2 mobile smoke passed with authenticated synthetic scenario semantics, focus and saved-URL restoration.",
+      "at": "2026-11-30T03:30:36.876Z",
+      "milestone": "M06",
+      "iteration": 0
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "scripts/python.cmd scripts/verify_foundation.py; workflow and monitor unittest discover; workflow verify; git diff --check origin/main; git fsck --connectivity-only --no-dangling",
+      "details": "Final project control checks passed; verified original fixtures, baseline, expected values and dependency locks against accepted main. Outgoing paths scanned; no credential marker or generated output staged.",
+      "at": "2026-11-30T03:30:36.876Z",
+      "milestone": "M06",
+      "iteration": 0
     }
   ],
   "reviews": [
@@ -900,6 +945,14 @@
       "result": "passed",
       "at": "2026-11-30T02:58:50.213Z",
       "milestone": "M05",
+      "iteration": 0
+    },
+    {
+      "reviewer": "/root/m06_review",
+      "findings": "No blocking findings. Code and browser evidence support U06-01 to U06-03. Timings and accessibility checks apply to the measured Chrome/Chromium environments. Safari, Firefox and assistive-technology combinations were not verified.",
+      "result": "passed",
+      "at": "2026-11-30T03:28:46.778Z",
+      "milestone": "M06",
       "iteration": 0
     }
   ],
@@ -1022,9 +1075,9 @@
         "P05-02"
       ],
       "stage": "work",
-      "status": "integrated",
-      "updated_at": "2026-11-30T03:15:05.041Z",
-      "note": "Opening, responsive styles and map composed."
+      "status": "validated",
+      "updated_at": "2026-11-30T03:18:48.905Z",
+      "note": "Lead verified responsive geometry, visual hierarchy, 3D and keyboard paths in production build."
     },
     "U06-02": {
       "id": "U06-02",
@@ -1035,9 +1088,9 @@
         "P05-02"
       ],
       "stage": "work",
-      "status": "integrated",
-      "updated_at": "2026-11-30T03:15:05.041Z",
-      "note": "Compared scenario and source behaviors for integrated checks."
+      "status": "validated",
+      "updated_at": "2026-11-30T03:18:48.905Z",
+      "note": "All seven financial cases, saved URLs and source checks passed on integrated build."
     },
     "U06-03": {
       "id": "U06-03",
@@ -1048,7 +1101,9 @@
         "U06-02"
       ],
       "stage": "work",
-      "status": "queued"
+      "status": "validated",
+      "updated_at": "2026-11-30T03:27:22.868Z",
+      "note": "27 browser tests, 46 backend tests, 18 workflow/monitor checks, golden seven and 12 axe scans passed."
     }
   },
   "agents": {
@@ -1065,11 +1120,11 @@
         "P05-01",
         "P05-02"
       ],
-      "status": "integrated",
+      "status": "closed",
       "started_at": "2026-11-30T03:10:02.400Z",
-      "updated_at": "2026-11-30T03:15:05.040Z",
+      "updated_at": "2026-11-30T03:18:48.905Z",
       "iteration": 0,
-      "note": "Inspected summary, blocked cases, DOM order, cold response checks, hash navigation and styling."
+      "note": "Shell handoff complete."
     },
     "/root/m06_proposal": {
       "id": "/root/m06_proposal",
@@ -1084,11 +1139,11 @@
         "P05-01",
         "P05-02"
       ],
-      "status": "integrated",
+      "status": "closed",
       "started_at": "2026-11-30T03:10:02.400Z",
-      "updated_at": "2026-11-30T03:15:05.040Z",
+      "updated_at": "2026-11-30T03:18:48.905Z",
       "iteration": 0,
-      "note": "Integrated ledger and proposal state with case opening, worklist and original citations."
+      "note": "Comparison handoff complete."
     },
     "/root/m06_sources": {
       "id": "/root/m06_sources",
@@ -1104,17 +1159,70 @@
         "P05-01",
         "P05-02"
       ],
-      "status": "integrated",
+      "status": "closed",
       "started_at": "2026-11-30T03:10:02.400Z",
-      "updated_at": "2026-11-30T03:13:25.418Z",
+      "updated_at": "2026-11-30T03:18:48.905Z",
       "iteration": 0,
-      "note": "Integrated regulated-source labeling, keyboard pagination and original document navigation."
+      "note": "Evidence handoff complete."
+    },
+    "/root/m06_qa": {
+      "id": "/root/m06_qa",
+      "mode": "worker",
+      "role": "QA Engineer",
+      "task": "U06-03",
+      "responsibility": "Persist regression checks for compact reading order, skip link, mismatched responses and accessible evidence; audit full integrated UI.",
+      "files": [
+        "tests/e2e/"
+      ],
+      "dependencies": [
+        "U06-01",
+        "U06-02"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T03:18:48.905Z",
+      "updated_at": "2026-11-30T03:27:22.868Z",
+      "iteration": 0,
+      "note": "Five regressions and full suite verified."
+    },
+    "/root/m06_accessibility": {
+      "id": "/root/m06_accessibility",
+      "mode": "worker",
+      "role": "QA Engineer",
+      "task": "U06-03",
+      "responsibility": "Read-only keyboard, responsive and axe-core 4.10.3 review of comparative and evidence states.",
+      "files": [],
+      "dependencies": [
+        "U06-01",
+        "U06-02"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T03:19:56.786Z",
+      "updated_at": "2026-11-30T03:26:10.335Z",
+      "iteration": 0,
+      "note": "Accessibility verification completed."
+    },
+    "/root/m06_review": {
+      "id": "/root/m06_review",
+      "mode": "reviewer",
+      "role": "Independent Code Reviewer",
+      "task": "U06-03",
+      "responsibility": "Inspect final integrated behavior, reviewer journeys, tests, regressions, code quality and acceptance evidence.",
+      "files": [],
+      "dependencies": [
+        "U06-01",
+        "U06-02"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T03:27:22.868Z",
+      "updated_at": "2026-11-30T03:28:46.778Z",
+      "iteration": 0,
+      "note": "Independent review complete."
     }
   },
-  "phase": "implementation",
+  "phase": "awaiting_human_acceptance",
   "defects": {},
   "iteration": 0,
-  "lead_status": "M05 GitHub Actions run 46345128632 passed at accepted commit 8da95c4, including Linux build, fixed figures, backend suites, Chromium and cleanup.",
-  "seq": 816,
-  "last_update": "2026-11-30T03:15:05.041Z"
+  "lead_status": "M06 UI revision 1 is ready for Director acceptance. Local preview is available at http://127.0.0.1:3617. M05 is published; M06 remains local pending acceptance.",
+  "seq": 864,
+  "last_update": "2026-11-30T03:30:36.876Z"
 }
