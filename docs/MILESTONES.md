@@ -24,4 +24,6 @@ After accepting M07, the Director approved the [M08 workforce dashboard](../trac
 
 After accepting M08, the Director approved the [M09 employee profiles](../tracking/milestone-plans/M09.md). P09-01 through P09-03 cover reporting lines, responsibilities, application ownership and evidence-backed access.
 
+After accepting M09, the Director authorized planning for the [M10 application pages](../tracking/milestone-plans/M10.md). P10-01 through P10-03 are proposed for plan approval.
+
 Run `scripts\python.cmd scripts\baseline.py M02` to display a milestone's exact task definitions, including dependencies from earlier milestones. The mapping changes scheduling boundaries only. For example, T03 has no T01 prerequisite, and T12 depends on T05 even though delivery is grouped into M03. Preserve independent authorship for T02 and the original V01–V12 oracles. Live-provider execution, Git writes and infrastructure changes have additional approval gates.

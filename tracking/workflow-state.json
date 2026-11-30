@@ -259,6 +259,15 @@
       "at": "2026-11-30T21:55:22.502Z",
       "milestone": "M09",
       "iteration": 0
+    },
+    {
+      "decision": "advance",
+      "quote": "Accept M09 and advance to M10 planning.",
+      "reference": "Technical Director reply following the verified M09 handoff at 62a6c97 and the recommendation to plan the M10 application pages.",
+      "at": "2026-11-30T21:57:19.855Z",
+      "milestone": "M09",
+      "iteration": 0,
+      "next": "M10"
     }
   ],
   "validations": [
@@ -1793,131 +1802,45 @@
       "at": "2026-11-30T21:55:22.502Z"
     }
   ],
-  "milestone": "M09",
-  "scope": "Intuitive consulting employee profiles and evidence-backed grouped application access.",
+  "milestone": "M10",
+  "scope": "Plan the consulting application detail page for 12 systems, with Meet and Dunley acceptance journeys. Implementation requires a separate plan decision.",
   "tasks": {
-    "P09-01": {
-      "id": "P09-01",
-      "title": "Define the profile layout and wording",
-      "acceptance": "Specify a natural, source-backed profile hierarchy for a consultant, an application owner and the CEO reporting to the board.",
+    "P10-01": {
+      "id": "P10-01",
+      "title": "Define application page interactions",
+      "acceptance": "Specify header, ownership, access roles, direction of dependencies, workflow entry points, evidence controls and phone reading order using Meet and Dunley.",
       "dependencies": [
-        "W08-04"
+        "P09-03"
       ],
       "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-30T18:02:34.053Z",
-      "note": "Validated the UX handoff against four real consulting profiles, including nine applications for Mara, eight for Priya, six for Ada and six for the CEO. Lead persisted design in the plan."
+      "status": "queued"
     },
-    "P09-02": {
-      "id": "P09-02",
-      "title": "Build the employee profile",
-      "acceptance": "Display identity, work, reporting line, ownership and one row per application, with each access role, paid seat and exact source record identifiable. Preserve directory return and phone usability.",
+    "P10-02": {
+      "id": "P10-02",
+      "title": "Build the application detail page",
+      "acceptance": "Render all 12 consulting applications through the existing scoped API. Show distinct people, grants and applicable paid seats, directional dependencies, source records and relevant worked journeys.",
       "dependencies": [
-        "P09-01"
+        "P10-01"
       ],
       "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-30T18:06:04.777Z",
-      "note": "Lead inspected both delivered files and source-derived examples. Existing endpoint matched every selected role, owner and seat across eight specimens and 87 source records. Production compiled, TypeScript and page generation passed. Independent runtime UI verification is assigned to P09-03."
+      "status": "queued"
     },
-    "P09-03": {
-      "id": "P09-03",
-      "title": "Verify employee profile journeys",
-      "acceptance": "Verify Mara's access, Priya's S091 seat and ownership, Ada's four systems and the CEO's board reporting line. Check evidence, keyboard, phone layout and return to Workforce page two.",
+    "P10-03": {
+      "id": "P10-03",
+      "title": "Verify the portfolio journeys",
+      "acceptance": "Check totals, owners and dependency directions for all 12 against frozen source registers. Exercise Priya to Meet to Academy and Dunley to approved time and signed rate, plus keyboard, phone, evidence focus, profile and renewal regressions.",
       "dependencies": [
-        "P09-02"
+        "P10-02"
       ],
       "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-30T18:13:53.840Z",
-      "note": "All implementation and independent QA assignments delivered, independent review passed, target size corrected and complete final checks passed."
+      "status": "queued"
     }
   },
-  "agents": {
-    "/root/m09_ux": {
-      "id": "/root/m09_ux",
-      "mode": "worker",
-      "role": "UI/UX Designer",
-      "task": "P09-01",
-      "responsibility": "Provide a read-only profile hierarchy, wording and disclosure handoff for four source profiles.",
-      "files": [],
-      "dependencies": [
-        "W08-04"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T18:01:32.605Z",
-      "updated_at": "2026-11-30T18:02:34.053Z",
-      "iteration": 0,
-      "note": "Validated the UX handoff against four real consulting profiles, including nine applications for Mara, eight for Priya, six for Ada and six for the CEO. Lead persisted design in the plan."
-    },
-    "/root/m09_frontend": {
-      "id": "/root/m09_frontend",
-      "mode": "worker",
-      "role": "Frontend Engineer",
-      "task": "P09-02",
-      "responsibility": "Implement profile layout, ownership, disclosures, evidence and manager links.",
-      "files": [
-        "apps/web/features/firm/Profile.tsx",
-        "apps/web/features/firm/profile.module.css"
-      ],
-      "dependencies": [
-        "P09-01"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T18:02:34.053Z",
-      "updated_at": "2026-11-30T18:07:05.440Z",
-      "iteration": 0,
-      "note": "Edge 320x760 read-only handoff passed delayed/wrong employee identity, retry, S091 evidence, disclosure and Escape focus, manager response race, no overflow or page errors."
-    },
-    "/root/m09_qa": {
-      "id": "/root/m09_qa",
-      "mode": "worker",
-      "role": "QA Engineer",
-      "task": "P09-03",
-      "responsibility": "Add independent profile regressions and update the earlier Tern evidence test for explicit disclosure.",
-      "files": [
-        "tests/e2e/employee-profile.spec.cjs",
-        "tests/e2e/consulting.spec.cjs"
-      ],
-      "dependencies": [
-        "P09-02"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T18:05:26.527Z",
-      "updated_at": "2026-11-30T18:10:26.306Z",
-      "iteration": 0,
-      "note": "Native QA task 01a22da2-f271-79c0-aa30-e8fadc4a8cd3 delivered five independent profile tests and one explicit Tern disclosure action in the M07 test. Profile, consulting and dashboard checks passed 13/13 in 35.1s, original assertions and timeouts retained."
-    },
-    "/root/m09_review": {
-      "id": "/root/m09_review",
-      "mode": "reviewer",
-      "role": "Independent Code Reviewer",
-      "task": "P09-03",
-      "responsibility": "Read-only inspection of source grouping, design, mobile, exact evidence, manager return and tests.",
-      "files": [],
-      "dependencies": [
-        "P09-02"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T18:10:26.306Z",
-      "updated_at": "2026-11-30T18:12:21.735Z",
-      "iteration": 0,
-      "note": "Independent /root/m09_review rejected wrong seat S001 for Priya's S091 claim at 320px, retried to the exact source, verified Escape/trigger focus, actual historical Priya link and measured a 32px target. Source headcounts and scoped code reviewed."
-    }
-  },
-  "phase": "milestone_closure",
-  "defects": {
-    "M09-D1": {
-      "id": "M09-D1",
-      "description": "Automated WCAG target-size check found the historical employee link too close to the seat evidence control on Priya's expanded Meet row in 320px Chromium and 375px Firefox.",
-      "blocking": true,
-      "status": "resolved",
-      "updated_at": "2026-11-30T18:12:01.387Z",
-      "resolution": "Rebuilt final web and repeated the lead audit in Chromium 1440 and 320, Firefox 375 and WebKit 390. All 24 states including both formerly failing expanded states passed axe with zero overflow or page errors. Grouped UI assertions verified all 64 application rows and 75 role reasons across eight independent source specimens."
-    }
-  },
+  "agents": {},
+  "phase": "awaiting_plan_approval",
+  "defects": {},
   "iteration": 0,
-  "lead_status": "M09 accepted by the Technical Director. Publish the accepted employee profiles to main.",
-  "seq": 1356,
-  "last_update": "2026-11-30T21:55:22.502Z"
+  "lead_status": "M10 revision 1 proposed. Lead inspected accepted application and journey code, all 12 running application reads and frozen dependencies. Proposed checks and disjoint assignments in tracking/milestone-plans/M10.md. Awaiting Technical Director plan approval.",
+  "seq": 1362,
+  "last_update": "2026-11-30T21:57:19.858Z"
 }

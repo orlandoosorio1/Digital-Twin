@@ -254,7 +254,7 @@ class WorkflowTests(unittest.TestCase):
         try:
             from baseline import approved_tasks, load_plan
             original = load_plan()
-            amendments = {m: approved_tasks(m) for m in ("M05", "M06", "M07", "M08", "M09")}
+            amendments = {m: approved_tasks(m) for m in ("M05", "M06", "M07", "M08", "M09", "M10")}
         finally:
             sys.path.pop(0)
         prior = {r["id"] for milestone in ("M01", "M02", "M03", "M04") for r in original[milestone]}
