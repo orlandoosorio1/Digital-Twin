@@ -160,6 +160,14 @@
       "at": "2026-11-30T03:08:44.328Z",
       "milestone": "M06",
       "iteration": 0
+    },
+    {
+      "decision": "reject",
+      "quote": "Work again. Very long session. User flow and UI/UX. Ensure everything makes sense and is easy to follow.",
+      "reference": "Director requested another pass at the M06 acceptance gate. Record return for rework within the approved scope.",
+      "at": "2026-11-30T03:43:41.188Z",
+      "milestone": "M06",
+      "iteration": 0
     }
   ],
   "validations": [
@@ -864,6 +872,87 @@
       "at": "2026-11-30T03:30:36.876Z",
       "milestone": "M06",
       "iteration": 0
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m06backend run --build --rm api-check; then api-check python -m unittest discover -s /tests/{schema,integration,decision} -v",
+      "details": "12 API, 7 schema, 5 integration and 22 decision tests passed; isolated test database stopped.",
+      "at": "2026-11-30T03:57:34.019Z",
+      "milestone": "M06",
+      "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "scripts/python.cmd scripts/verify_foundation.py; unittest discover for scripts/workflow and scripts/monitor",
+      "details": "Baseline verified; 13 workflow and 5 monitor tests passed.",
+      "at": "2026-11-30T03:57:34.019Z",
+      "milestone": "M06",
+      "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "node artifacts/m06-r2/inspect.cjs; Docker browser Firefox/WebKit narrow-screen smoke",
+      "details": "15 axe scans, three viewport widths, zero violations and overflows, focus returned to decision then requested seats. Firefox 159 and WebKit 27.2 also verified the disputed original, saved Academy reopen, zero POSTs and keyboard return.",
+      "at": "2026-11-30T03:57:34.019Z",
+      "milestone": "M06",
+      "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "docker compose -p m06ui run --rm --no-deps golden / seed / golden",
+      "details": "Seven immutable scenario IDs and the financial results were byte-identical across repeat seed; 1,020 nodes and 2,009 relationships; created=false.",
+      "at": "2026-11-30T03:58:29.425Z",
+      "milestone": "M06",
+      "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "Docker production build and 27 existing Chromium regressions; three new QA journeys; separate direct Chrome saved URL rerun",
+      "details": "Earlier integration passed the 27 existing journeys and QA passed three new journeys. After adding the stricter fragment regression the lead verified it directly against the rebuilt image; complete integrated 30-test run in progress.",
+      "at": "2026-11-30T03:58:29.425Z",
+      "milestone": "M06",
+      "iteration": 1
+    },
+    {
+      "stage": "automated",
+      "result": "passed",
+      "command": "apps/web/node_modules/.bin/playwright.cmd test --config tests/e2e/playwright.config.cjs --grep 'mobile reviewer can edit'; node artifacts/m06-r2/inspect.cjs",
+      "details": "New-tab navigation, visible and accessible application category, scenario identity and focus passed on final image. All 15 axe scans and width checks passed; production lint, type generation, TypeScript, compile and static output succeeded.",
+      "at": "2026-11-30T04:06:57.636Z",
+      "milestone": "M06",
+      "iteration": 2
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "docker compose -p m06ui run --rm --no-deps browser; docker compose -p m06ui run --rm --no-deps golden",
+      "details": "Final build passed all 30 Chromium tests in 3.7 minutes and all seven independent financial cases. Preview web and graph healthy. Backend and repository checks bring the session total to 94 automated tests.",
+      "at": "2026-11-30T04:10:06.838Z",
+      "milestone": "M06",
+      "iteration": 2
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "node artifacts/m06-r2/inspect.cjs; Get-Content -Raw artifacts/m06-r2/engines.cjs | docker compose -p m06ui run -T --rm --no-deps --entrypoint node browser -",
+      "details": "15 final axe scans, three widths, zero reported WCAG A/AA violations, overflow, browser errors or third-party requests. Fresh-tab map heading y=31.4 in Firefox 159 and 31.5 in WebKit 27.2. Correct focus and proposal, zero POSTs on reopening.",
+      "at": "2026-11-30T04:10:06.838Z",
+      "milestone": "M06",
+      "iteration": 2
+    },
+    {
+      "stage": "final",
+      "result": "passed",
+      "command": "scripts/python.cmd scripts/verify_foundation.py; scripts/python.cmd scripts/workflow/workflow.py --dir tracking verify; git diff --cached --check",
+      "details": "Repository links, credential markers, independent baseline, workflow replay and staged whitespace passed. Both independent reviewers verified the corrections.",
+      "at": "2026-11-30T04:10:06.839Z",
+      "milestone": "M06",
+      "iteration": 2
     }
   ],
   "reviews": [
@@ -954,6 +1043,22 @@
       "at": "2026-11-30T03:28:46.778Z",
       "milestone": "M06",
       "iteration": 0
+    },
+    {
+      "reviewer": "/root/r2_review",
+      "findings": "Direct navigation to a saved #portfolio in a fresh 360x740 tab left the correctly restored Academy selection 1655px below the viewport. Category disappeared at widths <=450px.",
+      "result": "changes_requested",
+      "at": "2026-11-30T04:01:42.862Z",
+      "milestone": "M06",
+      "iteration": 1
+    },
+    {
+      "reviewer": "/root/mobile_recheck",
+      "findings": "The final production image resolves both original findings. Real phone-sized Chrome check verified fresh-tab destination, visible category and computed accessible description, same scenario, clean fragment and keyboard return.",
+      "result": "passed",
+      "at": "2026-11-30T04:08:18.020Z",
+      "milestone": "M06",
+      "iteration": 2
     }
   ],
   "revisions": [
@@ -993,6 +1098,26 @@
       "reason": "Expose the two required ratio facts and source drill-down for blocked renewal cases.",
       "tasks": [
         "T15"
+      ],
+      "from_phase": "defect_remediation"
+    },
+    {
+      "milestone": "M06",
+      "at": "2026-11-30T03:43:41.188Z",
+      "reason": "Revise M06 in place for first-time comprehension, evidence navigation, return paths and usability verification.",
+      "tasks": [
+        "U06-01",
+        "U06-02",
+        "U06-03"
+      ],
+      "from_phase": "rejected"
+    },
+    {
+      "milestone": "M06",
+      "at": "2026-11-30T04:04:52.070Z",
+      "reason": "Independent review found two mobile navigation defects. Verify both corrections, including the final accessible description and the new-tab regression against the final production image.",
+      "tasks": [
+        "U06-03"
       ],
       "from_phase": "defect_remediation"
     }
@@ -1076,8 +1201,8 @@
       ],
       "stage": "work",
       "status": "validated",
-      "updated_at": "2026-11-30T03:18:48.905Z",
-      "note": "Lead verified responsive geometry, visual hierarchy, 3D and keyboard paths in production build."
+      "updated_at": "2026-11-30T03:53:40.467Z",
+      "note": "Production smoke and frozen cases verified the revised proposal at three widths."
     },
     "U06-02": {
       "id": "U06-02",
@@ -1089,8 +1214,8 @@
       ],
       "stage": "work",
       "status": "validated",
-      "updated_at": "2026-11-30T03:18:48.905Z",
-      "note": "All seven financial cases, saved URLs and source checks passed on integrated build."
+      "updated_at": "2026-11-30T03:53:40.467Z",
+      "note": "Production walkthrough, original-source regression and seven golden scenarios verified."
     },
     "U06-03": {
       "id": "U06-03",
@@ -1102,8 +1227,8 @@
       ],
       "stage": "work",
       "status": "validated",
-      "updated_at": "2026-11-30T03:27:22.868Z",
-      "note": "27 browser tests, 46 backend tests, 18 workflow/monitor checks, golden seven and 12 axe scans passed."
+      "updated_at": "2026-11-30T04:06:57.636Z",
+      "note": "Lead verified checked-in fresh-tab regression and new category expectation in Chrome, and repeated 15 multi-width scans."
     }
   },
   "agents": {
@@ -1217,12 +1342,138 @@
       "updated_at": "2026-11-30T03:28:46.778Z",
       "iteration": 0,
       "note": "Independent review complete."
+    },
+    "/root/r2_decision": {
+      "id": "/root/r2_decision",
+      "mode": "worker",
+      "role": "Frontend Engineer",
+      "task": "U06-01",
+      "responsibility": "Make supported recommendation, alternative and return path understandable.",
+      "files": [
+        "apps/web/app/case-overview.tsx",
+        "apps/web/features/comparison/"
+      ],
+      "dependencies": [
+        "P05-01",
+        "P05-02"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T03:43:41.188Z",
+      "updated_at": "2026-11-30T03:53:40.467Z",
+      "iteration": 1,
+      "note": "Verified implementation integrated."
+    },
+    "/root/r2_assignments": {
+      "id": "/root/r2_assignments",
+      "mode": "worker",
+      "role": "Frontend Engineer",
+      "task": "U06-02",
+      "responsibility": "Connect proposal, review context, disputed records and owner; recover from filters.",
+      "files": [
+        "apps/web/features/assignments/",
+        "apps/web/features/evidence/"
+      ],
+      "dependencies": [
+        "P05-01",
+        "P05-02"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T03:43:41.188Z",
+      "updated_at": "2026-11-30T03:53:40.467Z",
+      "iteration": 1,
+      "note": "Verified worklist integrated."
+    },
+    "/root/r2_qa": {
+      "id": "/root/r2_qa",
+      "mode": "worker",
+      "role": "QA Engineer",
+      "task": "U06-03",
+      "responsibility": "Add focused end-to-end regressions for the revised reviewer journey, using the existing browser helpers and frozen expectations.",
+      "files": [
+        "tests/e2e/reviewer-flow.spec.cjs"
+      ],
+      "dependencies": [
+        "U06-01",
+        "U06-02"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T03:53:40.467Z",
+      "updated_at": "2026-11-30T04:00:10.280Z",
+      "iteration": 1,
+      "note": "Lead verified exact submitted test paths and results."
+    },
+    "/root/r2_review": {
+      "id": "/root/r2_review",
+      "mode": "reviewer",
+      "role": "Independent Code Reviewer",
+      "task": "U06-03",
+      "responsibility": "Independently verify the second M06 iteration end-to-end, portfolio/renewal scope and saved state, code and accessibility. Report findings read-only.",
+      "files": [],
+      "dependencies": [
+        "U06-01",
+        "U06-02"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T03:58:29.425Z",
+      "updated_at": "2026-11-30T04:04:52.070Z",
+      "iteration": 1,
+      "note": "Both findings verified by the original reviewer."
+    },
+    "/root/mobile_recheck": {
+      "id": "/root/mobile_recheck",
+      "mode": "reviewer",
+      "role": "Independent QA Reviewer",
+      "task": "U06-03",
+      "responsibility": "Confirm closure on the final preview, covering both mobile findings and accessible description, and report pass or specific remaining issue.",
+      "files": [],
+      "dependencies": [
+        "U06-01",
+        "U06-02"
+      ],
+      "status": "closed",
+      "started_at": "2026-11-30T04:06:57.636Z",
+      "updated_at": "2026-11-30T04:08:18.020Z",
+      "iteration": 2,
+      "note": "Final remediation review complete."
     }
   },
   "phase": "awaiting_human_acceptance",
-  "defects": {},
-  "iteration": 0,
-  "lead_status": "M06 UI revision 1 is ready for Director acceptance. Local preview is available at http://127.0.0.1:3617. M05 is published; M06 remains local pending acceptance.",
-  "seq": 864,
-  "last_update": "2026-11-30T03:30:36.876Z"
+  "defects": {
+    "M06-R2-group": {
+      "id": "M06-R2-group",
+      "description": "Initial production lint rejected a div with a group role.",
+      "blocking": true,
+      "status": "resolved",
+      "updated_at": "2026-11-30T03:57:34.019Z",
+      "resolution": "Replaced the div with a native fieldset. Production builds passed lint, API generation check, TypeScript and compilation."
+    },
+    "M06-R2-fragment": {
+      "id": "M06-R2-fragment",
+      "description": "Chrome returned focus from the portfolio but left #portfolio in the saved address.",
+      "blocking": true,
+      "status": "resolved",
+      "updated_at": "2026-11-30T03:58:29.425Z",
+      "resolution": "Cleared only the portfolio fragment on explicit return. Chrome reopened the saved 120-seat Academy proposal and verified the same scenario ID, renewal selection, empty fragment and focus at requested seats."
+    },
+    "M06-R2-fresh-tab": {
+      "id": "M06-R2-fresh-tab",
+      "description": "A fresh saved link restores the portfolio state but does not bring its async destination into view.",
+      "blocking": true,
+      "status": "resolved",
+      "updated_at": "2026-11-30T04:06:57.636Z",
+      "resolution": "Fresh-tab independent recheck at 360x740 found the portfolio at y=16.28, focused and keyboard-accessible. New-page Chrome regression also passes on final production image."
+    },
+    "M06-R2-category": {
+      "id": "M06-R2-category",
+      "description": "The catalog was hiding Category on phones once the original stand-alone detail moved.",
+      "blocking": true,
+      "status": "resolved",
+      "updated_at": "2026-11-30T04:06:57.636Z",
+      "resolution": "Wrapped category on narrow screens and associated the existing visible vendor/category with each button. The new Chrome expectation failed as expected on the earlier image lacking the description (29/30) and passed on the new image."
+    }
+  },
+  "iteration": 2,
+  "lead_status": "M06 second UI iteration ready for Technical Director acceptance. Verified local preview at 127.0.0.1:3617.",
+  "seq": 952,
+  "last_update": "2026-11-30T04:10:06.839Z"
 }

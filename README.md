@@ -27,7 +27,12 @@ cd Digital-Twin
 docker compose -p renewal-demo up --build -d --wait web
 ```
 
-Open the [renewal workspace](http://127.0.0.1:3000). The 126 supported seats cost $18,144 per year. Enter 120 to see the $17,280 proposal and its six outstanding clearances. Open seat S121, read the two conflicting original records and find P091's review question. Select Client Academy to trace the training dependency on Meridian Meet. The application list supports keyboard navigation. Copy the comparison URL to reopen the saved proposal.
+Open the [renewal workspace](http://127.0.0.1:3000) and follow the procurement decision.
+
+1. Read why 126 seats are supported. Of 150 purchased licenses, 24 have clearance for release. Renewing 126 costs $18,144 per year and saves $3,456.
+2. Choose **Try signed minimum** to price 120 seats. The $17,280 proposal needs six more clearances. Open **Review assignments**, choose **Show conflicting records**, and expand the disputed seat. Read the training roster and release clearance to see why the owner needs to decide.
+3. Follow **Explore application dependencies**. Select **Client Academy** in the map or keyboard-accessible list. Choose **Trace client training** to see how it depends on Meridian Meet and who owns that requirement.
+4. **Return to renewal** takes you back to the same proposal. Choose **Use recommendation** to restore 126 seats. To reopen either calculated proposal later, copy its address from the browser.
 
 From the same checkout, run the financial checks, repeat the seed, then verify the same seven saved scenarios and run the browser suite.
 

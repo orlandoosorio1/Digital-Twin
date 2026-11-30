@@ -43,13 +43,21 @@ function CaseView({ initial, rememberAddress }: { initial: WorkspaceState; remem
     scenarioId: string; revision: number; trigger: HTMLElement; initialSeatId?: string;
   } | null>(null);
   const reviewRegion = useRef<HTMLElement>(null);
+  const decisionRegion = useRef<HTMLElement>(null);
+  const portfolioRegion = useRef<HTMLElement>(null);
   const [path, setPath] = useState<TrainingPath | null>(null);
   const [citation, setCitation] = useState<{ target: EvidenceTarget; trigger: HTMLElement; revision: number } | null>(null);
   const { renewal, portfolio, committed, selectedAppId } = state;
-  const application = portfolio.applications.find(app => app.id === selectedAppId);
-  const isRenewal = selectedAppId === renewal.appId;
+  const renewalApplication = portfolio.applications.find(app => app.id === renewal.appId);
   // useComparison persists the committed decision with replaceState.
   useEffect(rememberAddress, [rememberAddress, committed, selectedAppId]);
+  // A saved link can arrive before the API has supplied the fragment's destination.
+  useEffect(() => {
+    if (window.location.hash === "#portfolio") {
+      portfolioRegion.current?.focus({preventScroll: true});
+      portfolioRegion.current?.scrollIntoView({block: "start"});
+    }
+  }, []);
   const signed = committed?.signed;
   const reviewedScenario = review?.revision === state.revision ?
     [signed, committed?.hypothetical].find(scenario => scenario?.scenarioId === review.scenarioId) : null;
@@ -69,18 +77,11 @@ function CaseView({ initial, rememberAddress }: { initial: WorkspaceState; remem
     setCitation({target, trigger, revision: state.revision});
   }
   return <>
-    <CaseHeading renewal={renewal} />
-    {isRenewal && signed && <CaseOverview signed={signed} />}
+    <CaseHeading renewal={renewal} applicationName={renewalApplication?.name ?? renewal.appId} />
+    {signed && <CaseOverview signed={signed} />}
     <div className="decision-grid">
-      <div className="decision-column">
-        {!isRenewal && application ? <section className="panel app-context" aria-label="Application details">
-          <p className="section-label">Selected application</p><h2>{application.name}</h2>
-          <dl><dt>Vendor</dt><dd>{portfolio.vendors.find(vendor => vendor.id === application.vendorId)?.name}</dd>
-            <dt>Category</dt><dd>{application.kind.replaceAll("-", " ")}</dd>
-            <dt>Application owner</dt><dd>{application.ownerId}</dd></dl>
-          <div className="source-actions">{application.evidenceIds.map(id => <button key={id} className="text-action"
-            onClick={event => openEvidence({evidenceId: id}, event.currentTarget)}>{id.startsWith("ev:ownership:") ? "Ownership record" : "Application record"}</button>)}</div>
-        </section> : renewal.status === "blocked" ? <BlockedCase blockers={renewal.blockers} onEvidence={openEvidence} />
+      <section className="decision-column" ref={decisionRegion} tabIndex={-1} aria-label="Conferencing renewal decision">
+        {renewal.status === "blocked" ? <BlockedCase blockers={renewal.blockers} onEvidence={openEvidence} />
         : <ComparisonPanel state={state} controls={controls} onEvidence={openEvidence}
           onReview={(scenario, trigger) => setReview({scenarioId: scenario.scenarioId, revision: state.revision, trigger})} />}
 
@@ -89,19 +90,28 @@ function CaseView({ initial, rememberAddress }: { initial: WorkspaceState; remem
             scenario={reviewedScenario} initialSeatId={review.initialSeatId} onEvidence={openEvidence}
             onClose={() => { setReview(null); review.trigger.focus(); }} />
         </section>}
-        {isRenewal && signed && <EvidenceInventory signed={signed} />}
-      </div>
-      <div className="portfolio-column" id="portfolio">
+        {signed && <EvidenceInventory signed={signed} />}
+        <a className="portfolio-jump" href="#portfolio">Explore application dependencies <span aria-hidden="true">↓</span></a>
+      </section>
+      <section className="portfolio-column" id="portfolio" ref={portfolioRegion} aria-label="Application dependencies" tabIndex={-1}>
         <PortfolioScene portfolio={portfolio} selectedAppId={selectedAppId} onSelect={selectApp} path={path} />
         <PortfolioPanel portfolio={portfolio} selectedAppId={selectedAppId} caseAppId={renewal.appId}
-          onSelect={selectApp} onEvidence={openEvidence} onPathChange={setPath} />
+          onSelect={selectApp} onEvidence={openEvidence} onPathChange={setPath}
+          onReturn={() => {
+            selectApp(renewal.appId);
+            if (window.location.hash === "#portfolio") {
+              window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+            }
+            decisionRegion.current?.focus({preventScroll: true});
+            decisionRegion.current?.scrollIntoView({block: "start"});
+          }} />
         {disputedHosts.length > 0 && signed && <section className="panel" aria-label="Training hosts needing review">
           <h2>Training host review</h2>
           {disputedHosts.map(seat => <button key={seat.seatId} type="button" className="text-action"
             onClick={event => setReview({scenarioId: signed.scenarioId, revision: state.revision,
               trigger: event.currentTarget, initialSeatId: seat.seatId})}>Inspect conflicting records for {seat.seatId}</button>)}
         </section>}
-      </div>
+      </section>
     </div>
     {citation?.revision === state.revision && <EvidenceDrawer ds={renewal.ds} target={citation.target}
       trigger={citation.trigger} onClose={() => setCitation(null)} />}

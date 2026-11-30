@@ -18,7 +18,7 @@ export function useComparison(state: WorkspaceState, dispatch: Dispatch<Workspac
   }
   const matches = committed && draft && committed.signed.inputs.requestedSeats === draft.requestedSeats &&
     (committed.hypothetical?.inputs.minimumOverride ?? null) === draft.minimumOverride;
-  const needsResult = !!draft && !matches && selectedAppId === renewal.appId;
+  const needsResult = !!draft && !matches;
   useEffect(() => {
     if (!draft || !needsResult || issue) return;
     const controller = new AbortController();

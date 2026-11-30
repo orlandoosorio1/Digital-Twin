@@ -82,8 +82,7 @@ a { color: var(--teal); }
 .case-blocker { padding-block: .8rem; overflow-wrap: anywhere; }
 .case-blocker + .case-blocker { border-top: 1px solid var(--line); }
 .case-blocker .source-actions { margin-top: .45rem; }
-.app-context dl { display: grid; grid-template-columns: max-content 1fr; gap: .45rem 1rem; margin-block: .8rem; }
-.app-context dt { color: var(--muted); }
+.portfolio-jump { justify-self: start; font-weight: 600; font-size: .9rem; text-underline-offset: .2em; }
 .text-action { background: transparent; border: 0; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; padding: .4rem 0; }
 .source-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
 .worklist-container { min-width: 0; }

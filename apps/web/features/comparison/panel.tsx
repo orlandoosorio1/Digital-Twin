@@ -16,8 +16,8 @@ type Props = {
 const metrics = [
   { label: "Annual cost", fact: "proposedCostCents", dollars: true },
   { label: "Projected savings", fact: "proposedDeltaCents", dollars: true },
-  { label: "Supported savings", fact: "supportedMaxSavingsCents", dollars: true },
-  { label: "Savings ceiling", fact: "ceilingCents", dollars: true },
+  { label: "Supported savings", detail: "Maximum with current clearances", fact: "supportedMaxSavingsCents", dollars: true },
+  { label: "Savings ceiling", detail: "Maximum at the contract or assumed minimum", fact: "ceilingCents", dollars: true },
   { label: "Additional clearances", fact: "releaseGap", dollars: false },
 ];
 
@@ -47,8 +47,14 @@ export function ComparisonPanel({ state, controls, onEvidence, onReview }: Props
   const priceTerm = signed.terms.renewalPrice;
   const coverageFact = signed.facts.completeCoverage;
   const coverageAnchor = signed.window.evidenceIds.find(id => coverageFact?.evidenceIds.includes(id));
-  const statusResult = hypothetical ?? signed;
+  const minimum = signed.facts.signedMin?.value;
+  const supported = signed.facts.supportedSeats?.value;
   const gap = signed.facts.releaseGap?.value;
+  const supportedSavings = signed.facts.supportedMaxSavingsCents?.value;
+  const presets = [
+    { label: "Try signed minimum", seats: minimum === supported ? null : minimum },
+    { label: "Use recommendation", seats: supported },
+  ];
   const citations = [
     { text: `Signed minimum · ${min} seats`, fact: signed.facts.signedMin, anchor: signedTerm?.anchor },
     { text: `Seat price · ${amount(signed, "renewalPrice", true)} / month`, fact: signed.facts.renewalPrice, anchor: priceTerm?.anchor },
@@ -57,8 +63,8 @@ export function ComparisonPanel({ state, controls, onEvidence, onReview }: Props
   return <section className={styles.panel} aria-labelledby="comparison-heading">
     <div className={styles.header}>
       <h2 id="comparison-heading">Renewal comparison</h2>
-      <span aria-live="polite" className={styles.status} data-tone={updating ? "neutral" : statusResult.status}>
-        {pending ? "Updating…" : error ? "Check proposal" : decision(statusResult)}
+      <span aria-live="polite" className={styles.status} data-tone={updating ? "neutral" : signed.status}>
+        {pending ? "Updating…" : error ? "Check proposal" : `Signed · ${decision(signed)}`}
       </span>
     </div>
     <div className={styles.proposal}>
@@ -81,8 +87,22 @@ export function ComparisonPanel({ state, controls, onEvidence, onReview }: Props
           onClick={event => onReview(hypothetical, event.currentTarget)}>Review hypothetical assignments</button>}
       </div>
     </div>
+    <fieldset className={styles.presets} aria-label="Choose a proposal under signed terms">
+      {presets.map(({ label, seats }) => {
+        if (typeof seats !== "number") return null;
+        const selected = seats === draft.requestedSeats && draft.minimumOverride === null;
+        return <button type="button" key={label} aria-disabled={selected}
+          onClick={() => { if (!selected) edit({ requestedSeats: seats, minimumOverride: null }); }}>
+          {label} · {seats}
+        </button>;
+      })}
+    </fieldset>
     {!updating && signed.status === "needs_review" && typeof gap === "number" && gap > 0 &&
-      <p className={styles.clearances}>{gap} additional {gap === 1 ? "clearance" : "clearances"} required for the signed proposal.</p>}
+      <p className={styles.clearances}>{gap} additional {gap === 1 ? "clearance" : "clearances"} required for the signed proposal.{" "}
+        {typeof supportedSavings === "number" && <>Current clearances support up to {formatMoney(supportedSavings)} in annual savings.</>}
+      </p>}
+    {!updating && signed.status === "below_minimum" && typeof minimum === "number" &&
+      <p className={styles.clearances}>Choose at least {minimum} seats to price a renewal under the signed contract.</p>}
     <div className={styles.floor}>
       <label><input type="checkbox" checked={draft.minimumOverride !== null}
         onChange={event => edit({ ...draft, minimumOverride: event.target.checked ? min : null })} />
@@ -103,7 +123,7 @@ export function ComparisonPanel({ state, controls, onEvidence, onReview }: Props
         <thead><tr><th scope="col">Annual figures</th><th scope="col">Current</th><th scope="col">Signed</th>
           {hypothetical && <th scope="col">Hypothetical</th>}</tr></thead>
         <tbody>{metrics.map(metric => <tr key={metric.fact}>
-          <th scope="row">{metric.label}</th>
+          <th scope="row"><span>{metric.label}</span>{metric.detail && <small>{metric.detail}</small>}</th>
           <td>{metric.fact === "proposedCostCents" ? amount(signed, "baselineCents", true) : "—"}</td>
           <td>{amount(signed, metric.fact, metric.dollars)}</td>
           {hypothetical && <td>{amount(hypothetical, metric.fact, metric.dollars)}</td>}
@@ -113,7 +133,8 @@ export function ComparisonPanel({ state, controls, onEvidence, onReview }: Props
         </tbody>
       </table>
     </section>
-    {hypothetical && <p className={styles.note}>The hypothetical column uses your assumed minimum of {hypothetical.inputs.minimumOverride} seats.</p>}
+    {hypothetical && <p className={styles.note}>The hypothetical column uses your assumed minimum of {hypothetical.inputs.minimumOverride} seats.
+      {typeof minimum === "number" && <> The signed contract sets the minimum at {minimum}.</>}</p>}
     <section aria-label="Supporting sources" className={styles.sources}>
       {citations.map(({ text, fact, anchor }) => fact && anchor && <button type="button" key={fact.id} aria-label={`${text} source`}
         disabled={updating} onClick={event => onEvidence({ evidenceId: anchor, factId: fact.id, scenarioId: signed.scenarioId }, event.currentTarget)}>

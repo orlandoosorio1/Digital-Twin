@@ -9,6 +9,7 @@ type Props = {
   selectedAppId: string;
   caseAppId: string;
   onSelect: (appId: string) => void;
+  onReturn: () => void;
   onEvidence: OpenEvidence;
   onPathChange: (path: TrainingPath | null) => void;
 };
@@ -55,7 +56,7 @@ function PathDetail({ path, portfolio, onEvidence, id }: {
   </section>;
 }
 
-function TrainingTrace({ portfolio, selectedAppId, caseAppId, onEvidence, onPathChange }: Omit<Props, "onSelect">) {
+function TrainingTrace({ portfolio, selectedAppId, caseAppId, onEvidence, onPathChange }: Omit<Props, "onSelect" | "onReturn">) {
   const [result, setResult] = useState<PathResult>({ status: "loading" });
   const [expanded, setExpanded] = useState<number | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -88,11 +89,14 @@ function TrainingTrace({ portfolio, selectedAppId, caseAppId, onEvidence, onPath
 
   return <div className={styles.trace}>{result.paths.map((path, index) => {
     const active = expanded === index;
+    const consumer = portfolio.applications.find(app => app.id === path.orderedNodeIds[1]);
+    const provider = portfolio.applications.find(app => app.id === path.orderedNodeIds[3]);
     return <div key={JSON.stringify(path.orderedNodeIds)}>
+      {consumer && provider && <p className={styles.relationship}>{consumer.name} relies on {provider.name} for {path.title.toLowerCase()}.</p>}
       <button type="button" className={styles.action} aria-expanded={active}
         aria-controls={active ? `${detailId}-${index}` : undefined}
         onClick={() => { setExpanded(active ? null : index); onPathChange(active ? null : path); }}>
-        {result.paths.length === 1 ? "Trace client training" : `Trace ${path.title} through ${portfolio.applications.find(app => app.id === path.orderedNodeIds[1])?.name ?? path.orderedNodeIds[1]}`}
+        {result.paths.length === 1 ? "Trace client training" : `Trace ${path.title} through ${consumer?.name ?? path.orderedNodeIds[1]}`}
         <span aria-hidden="true">{active ? "−" : "→"}</span>
       </button>
       {active && <PathDetail path={path} portfolio={portfolio} onEvidence={onEvidence} id={`${detailId}-${index}`} />}
@@ -101,22 +105,29 @@ function TrainingTrace({ portfolio, selectedAppId, caseAppId, onEvidence, onPath
 }
 
 export function PortfolioPanel(props: Props) {
-  const { portfolio, selectedAppId, caseAppId, onSelect } = props;
+  const { portfolio, selectedAppId, onSelect, onReturn, onEvidence } = props;
   const headingId = useId();
+  const application = portfolio.applications.find(app => app.id === selectedAppId);
   return <section className={styles.panel} aria-labelledby={headingId}>
     <h2 id={headingId}>Applications</h2>
     <ul className={styles.catalog}>
       {portfolio.applications.map(app => <li key={app.id}>
         <button type="button" className={styles.application} aria-label={app.name}
+          aria-describedby={`${headingId}-${app.id}-vendor ${headingId}-${app.id}-category`}
           aria-pressed={selectedAppId === app.id} onClick={() => onSelect(app.id)}>
           <span className={styles.selection} aria-hidden="true" />
-          <span><strong>{app.name}</strong><small>{portfolio.vendors.find(vendor => vendor.id === app.vendorId)?.name ?? app.vendorId}</small></span>
-          <span className={styles.kind}>{app.kind.replaceAll("-", " ")}</span>
+          <span><strong>{app.name}</strong><small id={`${headingId}-${app.id}-vendor`}>{portfolio.vendors.find(vendor => vendor.id === app.vendorId)?.name ?? app.vendorId}</small></span>
+          <span id={`${headingId}-${app.id}-category`} className={styles.kind}>{app.kind.replaceAll("-", " ")}</span>
         </button>
       </li>)}
     </ul>
+    {application && <section className={styles.context} aria-label="Application details">
+      <h3>{application.name}</h3>
+      <p>Application owner <strong>{application.ownerId}</strong></p>
+      <div className="source-actions">{application.evidenceIds.map(id => <button key={id} type="button" className={styles.cite}
+        onClick={event => onEvidence({evidenceId: id}, event.currentTarget)}>{id.startsWith("ev:ownership:") ? "Ownership record" : "Application record"}</button>)}</div>
+    </section>}
     <TrainingTrace key={`${portfolio.ds}/${selectedAppId}`} {...props} />
-    {selectedAppId !== caseAppId && <button type="button" className={styles.return}
-      onClick={() => onSelect(caseAppId)}>Return to renewal</button>}
+    <button type="button" className={styles.return} onClick={onReturn}>Return to renewal</button>
   </section>;
 }
