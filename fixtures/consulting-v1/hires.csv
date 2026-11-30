@@ -1,0 +1,2 @@
+id,title,status,personId,applicationId,projectCode,occurredOn,detail,minutes,rateCents,amountCents
+hire:1000,Approved implementation consultant hire,approved,P1000,app:people,,2027-03-08,People Operations approved Mara Chen to join Technology Delivery on March 15.,,,

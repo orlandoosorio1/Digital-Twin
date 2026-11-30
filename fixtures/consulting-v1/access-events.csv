@@ -1,0 +1,2 @@
+id,title,status,personId,applicationId,projectCode,occurredOn,detail,minutes,rateCents,amountCents
+access:delivery,Provision delivery project access,granted,P1000,app:identity,,2027-03-15,Identity Administration added Mara to the Tern contributor group for client implementation.,,,

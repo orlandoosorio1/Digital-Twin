@@ -1,0 +1,13 @@
+id,name,vendor,kind,purpose,ownerId,typicalUsers
+app:academy,Client Academy,Ledger Learning,Learning management,"Assign learning paths, deliver client training and record completions.",P091,"Employee learners, client trainers and People & HR onboarding content owners"
+app:meet,Meridian Meet,Meridian Cloud,Conferencing,Run client workshops and live onboarding sessions with licensed named hosts.,P001,Employee attendees and designated named hosts identified by training leads
+app:workspace,Meridian Workspace,Meridian Cloud,Employee communications,"Coordinate work through mail, calendars and project channels.",P001,All employees and internal collaboration administrators
+app:people,Alden People,Alden Systems,Human resources,"Maintain hire approvals, reporting lines, employment status and home departments.",P161,Employees using self-service and authorized People & HR administrators
+app:crm,Westhaven CRM,Westhaven,Customer relationship management,"Record accounts, opportunity scope, sponsors and won-work handoffs.",P086,Sales and account management
+app:engagements,Cairn Engagements,Cairn Software,Professional services automation,"Staff client work, issue project codes and approve billable time against budget.",P003,"Client delivery teams, engagement leads and billing accountants"
+app:financials,Dunley Financials,Dunley,Accounting and billing,Post invoices from approved time and contractual rates and reconcile client balances.,P002,Billing accountants and the finance controller
+app:contracts,Pactwell Contracts,Pactwell,Contract management,"Retain signed agreements, track effective rates and manage renewal notice periods.",P002,"Commercial counsel, procurement and billing reviewers"
+app:folio,FolioBridge,FolioBridge,Document management,Version client deliverables and approve the documents released to client teams.,P003,Engagement contributors and delivery leads
+app:delivery,Tern Delivery,Tern Systems,Software delivery tracking,"Trace client implementation work, defects and release acceptance.",P036,Technology Delivery engineers and client support liaisons
+app:service-desk,Fieldstone Service Desk,Fieldstone,Service management,"Track employee incidents, laptop requests and onboarding handoffs.",P001,Employee requesters and Internal IT service agents
+app:identity,Northgate Identity,Northgate,Identity management,Provide workforce single sign-on and record group access grants and reviews.,P001,Employees authenticating and authorized identity administrators

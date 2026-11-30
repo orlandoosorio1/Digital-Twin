@@ -1,0 +1,10 @@
+id,name
+dept:consulting,Business Consulting
+dept:technology,Technology Delivery
+dept:operations,Client Operations & Support
+dept:training,Client Training & Enablement
+dept:sales,Sales & Account Management
+dept:it,Internal IT & Security
+dept:finance,"Finance, Legal & Procurement"
+dept:hr,People & HR
+dept:executive,Executive Office

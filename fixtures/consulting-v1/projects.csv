@@ -1,0 +1,2 @@
+id,title,status,personId,applicationId,projectCode,occurredOn,detail,minutes,rateCents,amountCents
+project:eng-042,Northmill intake rollout,active,P003,app:engagements,ENG-042,2027-03-01,The engagement lead coordinates Business Consulting and Technology Delivery against NM-042.,,,

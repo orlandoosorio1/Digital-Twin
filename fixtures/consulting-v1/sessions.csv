@@ -1,0 +1,3 @@
+id,title,status,personId,applicationId,projectCode,occurredOn,detail,minutes,rateCents,amountCents
+session:induction,Live consultant induction,held,P091,app:meet,,2027-03-18,Priya Ellis hosted the live consulting standards workshop with her named-host seat.,60,,
+attendance:induction,Consultant attendance register,attended,P1000,app:meet,,2027-03-18,Mara joined the induction as an attendee. The attendance export records 54 minutes.,54,,

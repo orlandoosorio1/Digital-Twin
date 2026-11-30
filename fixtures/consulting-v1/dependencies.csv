@@ -1,0 +1,13 @@
+id,consumerId,providerId,purpose
+dep:academy-meet,app:academy,app:meet,A trainer leads the live session in a licensed Meet room.
+dep:workspace-meet,app:workspace,app:meet,The employee calendar invitation supplies the live meeting link.
+dep:service-desk-people,app:service-desk,app:people,An approved hire triggers equipment preparation.
+dep:identity-people,app:identity,app:people,Approved employment and job information authorize workforce groups.
+dep:workspace-identity,app:workspace,app:identity,New starters use workforce single sign-on to open their schedule.
+dep:academy-identity,app:academy,app:identity,New hires authenticate before completing assigned learning.
+dep:engagements-crm,app:engagements,app:crm,"A won opportunity supplies the client, sponsor and agreed delivery scope."
+dep:engagements-contracts,app:engagements,app:contracts,Engagement setup retains the signed statement of work and project billing terms.
+dep:financials-engagements,app:financials,app:engagements,Invoice preparation uses approved time against the client project code.
+dep:financials-contracts,app:financials,app:contracts,The signed statement of work determines the effective billing rate.
+dep:folio-engagements,app:folio,app:engagements,Approved working papers are filed against the staffed engagement.
+dep:delivery-engagements,app:delivery,app:engagements,The implementation team codes client release work to its staffed project.

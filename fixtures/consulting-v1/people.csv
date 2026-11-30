@@ -1,0 +1,1001 @@
+id,displayName,departmentId,managerId,office,jobFamily,jobTitle,responsibility,startDate,status
+P001,Ada Asher,dept:it,P154,Philadelphia HQ,Department leadership,Director of Internal IT,"Owns internal identity, workplace collaboration and employee service management.",2014-04-07,active
+P002,Ben Asher,dept:finance,P153,Philadelphia HQ,Department leadership,Finance and Commercial Director,Owns billing and contract management and approves commercial terms.,2014-07-07,active
+P003,Clara Asher,dept:consulting,P152,Philadelphia HQ,Department leadership,"Managing Director, Consulting",Owns Cairn staffing and FolioBridge delivery standards. Leads ENG-042 and approves project time.,2014-10-06,active
+P004,Dev Asher,dept:consulting,P003,Boston,Practice leadership,"Practice Lead, Business Consulting",Review staffing and quality across business consulting teams.,2015-01-05,active
+P005,Eden Asher,dept:consulting,P003,Raleigh,Practice leadership,"Practice Lead, Business Consulting",Review staffing and quality across business consulting teams.,2015-04-06,active
+P006,Farah Asher,dept:consulting,P003,Pittsburgh,Practice leadership,"Practice Lead, Business Consulting",Review staffing and quality across business consulting teams.,2015-07-06,active
+P007,Gabe Asher,dept:consulting,P003,Richmond,Practice leadership,"Practice Lead, Business Consulting",Review staffing and quality across business consulting teams.,2015-10-05,active
+P008,Hazel Asher,dept:consulting,P003,Boston,Practice leadership,"Practice Lead, Business Consulting",Review staffing and quality across business consulting teams.,2016-01-04,active
+P009,Iris Asher,dept:consulting,P004,Philadelphia HQ,Business analysis,Business Analysis Manager,Coach the business analysis team in Philadelphia HQ and review its work.,2016-04-04,active
+P010,Jon Asher,dept:consulting,P005,Boston,Operations advisory,Operations Advisory Manager,Coach the operations advisory team in Boston and review its work.,2016-07-04,active
+P011,Kai Asher,dept:consulting,P006,Raleigh,Change management,Change Management Manager,Coach the change management team in Raleigh and review its work.,2016-10-03,active
+P012,Lea Asher,dept:consulting,P007,Pittsburgh,Engagement management,Engagement Management Manager,Coach the engagement management team in Pittsburgh and review its work.,2017-01-02,active
+P013,Maya Asher,dept:consulting,P008,Richmond,Business analysis,Business Analysis Manager,Coach the business analysis team in Richmond and review its work.,2017-04-03,active
+P014,Noel Asher,dept:consulting,P004,Philadelphia HQ,Operations advisory,Operations Advisory Manager,Coach the operations advisory team in Philadelphia HQ and review its work.,2017-07-03,active
+P015,Omar Asher,dept:consulting,P005,Boston,Change management,Change Management Manager,Coach the change management team in Boston and review its work.,2017-10-02,active
+P016,Ada Blake,dept:consulting,P006,Raleigh,Engagement management,Engagement Management Manager,Coach the engagement management team in Raleigh and review its work.,2018-01-01,active
+P017,Ben Blake,dept:consulting,P007,Pittsburgh,Business analysis,Business Analysis Manager,Coach the business analysis team in Pittsburgh and review its work.,2018-04-02,active
+P018,Clara Blake,dept:consulting,P008,Richmond,Operations advisory,Operations Advisory Manager,Coach the operations advisory team in Richmond and review its work.,2018-07-02,active
+P019,Dev Blake,dept:consulting,P004,Philadelphia HQ,Change management,Change Management Manager,Coach the change management team in Philadelphia HQ and review its work.,2018-10-01,active
+P020,Eden Blake,dept:consulting,P005,Boston,Engagement management,Engagement Management Manager,Coach the engagement management team in Boston and review its work.,2018-12-31,active
+P021,Farah Blake,dept:consulting,P006,Raleigh,Business analysis,Business Analysis Manager,Coach the business analysis team in Raleigh and review its work.,2019-04-01,active
+P022,Gabe Blake,dept:consulting,P007,Pittsburgh,Operations advisory,Operations Advisory Manager,Coach the operations advisory team in Pittsburgh and review its work.,2019-07-01,active
+P023,Hazel Blake,dept:consulting,P008,Richmond,Change management,Change Management Manager,Coach the change management team in Richmond and review its work.,2019-09-30,active
+P024,Iris Blake,dept:consulting,P004,Philadelphia HQ,Engagement management,Engagement Management Manager,Coach the engagement management team in Philadelphia HQ and review its work.,2019-12-30,active
+P025,Jon Blake,dept:consulting,P005,Boston,Business analysis,Business Analysis Manager,Coach the business analysis team in Boston and review its work.,2020-03-30,active
+P026,Kai Blake,dept:consulting,P006,Raleigh,Operations advisory,Operations Advisory Manager,Coach the operations advisory team in Raleigh and review its work.,2020-06-29,active
+P027,Lea Blake,dept:consulting,P007,Pittsburgh,Change management,Change Management Manager,Coach the change management team in Pittsburgh and review its work.,2020-09-28,active
+P028,Maya Blake,dept:consulting,P008,Richmond,Engagement management,Engagement Management Manager,Coach the engagement management team in Richmond and review its work.,2020-12-28,active
+P029,Noel Blake,dept:consulting,P004,Philadelphia HQ,Business analysis,Business Analysis Manager,Coach the business analysis team in Philadelphia HQ and review its work.,2021-03-29,active
+P030,Omar Blake,dept:consulting,P005,Boston,Operations advisory,Operations Advisory Manager,Coach the operations advisory team in Boston and review its work.,2021-06-28,active
+P031,Ada Cruz,dept:consulting,P006,Raleigh,Change management,Change Management Manager,Coach the change management team in Raleigh and review its work.,2021-09-27,active
+P032,Ben Cruz,dept:consulting,P007,Pittsburgh,Engagement management,Engagement Management Manager,Coach the engagement management team in Pittsburgh and review its work.,2021-12-27,active
+P033,Clara Cruz,dept:consulting,P009,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2022-03-28,active
+P034,Dev Cruz,dept:consulting,P010,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2022-06-27,active
+P035,Eden Cruz,dept:consulting,P011,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2022-09-26,active
+P036,Farah Cruz,dept:technology,P154,Philadelphia HQ,Department leadership,Director of Technology Delivery,Owns Tern Delivery and oversees client implementation and release quality.,2022-12-26,active
+P037,Gabe Cruz,dept:technology,P036,Boston,Practice leadership,"Practice Lead, Technology Delivery",Review staffing and quality across technology delivery teams.,2023-03-27,active
+P038,Hazel Cruz,dept:technology,P036,Raleigh,Practice leadership,"Practice Lead, Technology Delivery",Review staffing and quality across technology delivery teams.,2023-06-26,active
+P039,Iris Cruz,dept:technology,P036,Pittsburgh,Practice leadership,"Practice Lead, Technology Delivery",Review staffing and quality across technology delivery teams.,2023-09-25,active
+P040,Jon Cruz,dept:technology,P036,Richmond,Practice leadership,"Practice Lead, Technology Delivery",Review staffing and quality across technology delivery teams.,2023-12-25,active
+P041,Kai Cruz,dept:technology,P037,Philadelphia HQ,Implementation consulting,Implementation Consulting Manager,Coach the implementation consulting team in Philadelphia HQ and review its work.,2024-03-25,active
+P042,Lea Cruz,dept:technology,P038,Boston,Software engineering,Software Engineering Manager,Coach the software engineering team in Boston and review its work.,2014-03-24,active
+P043,Maya Cruz,dept:technology,P039,Raleigh,Data engineering,Data Engineering Manager,Coach the data engineering team in Raleigh and review its work.,2014-06-23,active
+P044,Noel Cruz,dept:technology,P040,Pittsburgh,Quality engineering,Quality Engineering Manager,Coach the quality engineering team in Pittsburgh and review its work.,2014-09-22,active
+P045,Omar Cruz,dept:technology,P037,Richmond,Implementation consulting,Implementation Consulting Manager,Coach the implementation consulting team in Richmond and review its work.,2014-12-22,active
+P046,Ada Dale,dept:technology,P038,Philadelphia HQ,Software engineering,Software Engineering Manager,Coach the software engineering team in Philadelphia HQ and review its work.,2015-03-23,active
+P047,Ben Dale,dept:technology,P039,Boston,Data engineering,Data Engineering Manager,Coach the data engineering team in Boston and review its work.,2015-06-22,active
+P048,Clara Dale,dept:technology,P040,Raleigh,Quality engineering,Quality Engineering Manager,Coach the quality engineering team in Raleigh and review its work.,2015-09-21,active
+P049,Dev Dale,dept:technology,P037,Pittsburgh,Implementation consulting,Implementation Consulting Manager,Coach the implementation consulting team in Pittsburgh and review its work.,2015-12-21,active
+P050,Eden Dale,dept:technology,P038,Richmond,Software engineering,Software Engineering Manager,Coach the software engineering team in Richmond and review its work.,2016-03-21,active
+P051,Farah Dale,dept:technology,P039,Philadelphia HQ,Data engineering,Data Engineering Manager,Coach the data engineering team in Philadelphia HQ and review its work.,2016-06-20,active
+P052,Gabe Dale,dept:technology,P040,Boston,Quality engineering,Quality Engineering Manager,Coach the quality engineering team in Boston and review its work.,2016-09-19,active
+P053,Hazel Dale,dept:technology,P037,Raleigh,Implementation consulting,Implementation Consulting Manager,Coach the implementation consulting team in Raleigh and review its work.,2016-12-19,active
+P054,Iris Dale,dept:technology,P038,Pittsburgh,Software engineering,Software Engineering Manager,Coach the software engineering team in Pittsburgh and review its work.,2017-03-20,active
+P055,Jon Dale,dept:technology,P039,Richmond,Data engineering,Data Engineering Manager,Coach the data engineering team in Richmond and review its work.,2017-06-19,active
+P056,Kai Dale,dept:technology,P040,Philadelphia HQ,Quality engineering,Quality Engineering Manager,Coach the quality engineering team in Philadelphia HQ and review its work.,2017-09-18,active
+P057,Lea Dale,dept:technology,P037,Boston,Implementation consulting,Implementation Consulting Manager,Coach the implementation consulting team in Boston and review its work.,2017-12-18,active
+P058,Maya Dale,dept:technology,P038,Raleigh,Software engineering,Software Engineering Manager,Coach the software engineering team in Raleigh and review its work.,2018-03-19,active
+P059,Noel Dale,dept:technology,P039,Pittsburgh,Data engineering,Data Engineering Manager,Coach the data engineering team in Pittsburgh and review its work.,2018-06-18,active
+P060,Omar Dale,dept:technology,P040,Richmond,Quality engineering,Quality Engineering Manager,Coach the quality engineering team in Richmond and review its work.,2018-09-17,active
+P061,Ada Emery,dept:technology,P037,Philadelphia HQ,Implementation consulting,Implementation Consulting Manager,Coach the implementation consulting team in Philadelphia HQ and review its work.,2018-12-17,active
+P062,Ben Emery,dept:technology,P038,Boston,Software engineering,Software Engineering Manager,Coach the software engineering team in Boston and review its work.,2019-03-18,active
+P063,Clara Emery,dept:technology,P041,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2019-06-17,active
+P064,Dev Emery,dept:technology,P042,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2019-09-16,active
+P065,Eden Emery,dept:technology,P043,Raleigh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2019-12-16,active
+P066,Farah Emery,dept:operations,P152,Philadelphia HQ,Department leadership,Director of Client Services,Manages client support coverage and owns escalation to delivery teams.,2020-03-16,active
+P067,Gabe Emery,dept:operations,P066,Boston,Practice leadership,"Practice Lead, Client Operations & Support",Review staffing and quality across client operations & support teams.,2020-06-15,active
+P068,Hazel Emery,dept:operations,P066,Raleigh,Practice leadership,"Practice Lead, Client Operations & Support",Review staffing and quality across client operations & support teams.,2020-09-14,active
+P069,Iris Emery,dept:operations,P067,Philadelphia HQ,Client support,Client Support Manager,Coach the client support team in Philadelphia HQ and review its work.,2020-12-14,active
+P070,Jon Emery,dept:operations,P068,Boston,Service operations,Service Operations Manager,Coach the service operations team in Boston and review its work.,2021-03-15,active
+P071,Kai Emery,dept:operations,P067,Raleigh,Client success,Client Success Manager,Coach the client success team in Raleigh and review its work.,2021-06-14,active
+P072,Lea Emery,dept:operations,P068,Pittsburgh,Client support,Client Support Manager,Coach the client support team in Pittsburgh and review its work.,2021-09-13,active
+P073,Maya Emery,dept:operations,P067,Richmond,Service operations,Service Operations Manager,Coach the service operations team in Richmond and review its work.,2021-12-13,active
+P074,Noel Emery,dept:operations,P068,Philadelphia HQ,Client success,Client Success Manager,Coach the client success team in Philadelphia HQ and review its work.,2022-03-14,active
+P075,Omar Emery,dept:operations,P067,Boston,Client support,Client Support Manager,Coach the client support team in Boston and review its work.,2022-06-13,active
+P076,Ada Finch,dept:operations,P068,Raleigh,Service operations,Service Operations Manager,Coach the service operations team in Raleigh and review its work.,2022-09-12,active
+P077,Ben Finch,dept:operations,P067,Pittsburgh,Client success,Client Success Manager,Coach the client success team in Pittsburgh and review its work.,2022-12-12,active
+P078,Clara Finch,dept:operations,P068,Richmond,Client support,Client Support Manager,Coach the client support team in Richmond and review its work.,2023-03-13,active
+P079,Dev Finch,dept:operations,P067,Philadelphia HQ,Service operations,Service Operations Manager,Coach the service operations team in Philadelphia HQ and review its work.,2023-06-12,active
+P080,Eden Finch,dept:operations,P069,Philadelphia HQ,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2023-09-11,active
+P081,Farah Finch,dept:operations,P070,Boston,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2023-12-11,active
+P082,Gabe Finch,dept:operations,P071,Raleigh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2024-03-11,active
+P083,Hazel Finch,dept:operations,P072,Pittsburgh,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2014-03-10,active
+P084,Iris Finch,dept:operations,P073,Richmond,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2014-06-09,active
+P085,Jon Finch,dept:operations,P074,Philadelphia HQ,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2014-09-08,active
+P086,Kai Finch,dept:sales,P156,Philadelphia HQ,Department leadership,Director of Sales,Owns Westhaven CRM and transfers won engagements to delivery leadership.,2014-12-08,active
+P087,Lea Finch,dept:sales,P086,Philadelphia HQ,Account management,Account Management Manager,Coach the account management team in Philadelphia HQ and review its work.,2015-03-09,active
+P088,Maya Finch,dept:sales,P086,Boston,Business development,Business Development Manager,Coach the business development team in Boston and review its work.,2015-06-08,active
+P089,Noel Finch,dept:sales,P086,Raleigh,Sales operations,Sales Operations Manager,Coach the sales operations team in Raleigh and review its work.,2015-09-07,active
+P090,Omar Finch,dept:sales,P086,Pittsburgh,Account management,Account Management Manager,Coach the account management team in Pittsburgh and review its work.,2015-12-07,active
+P091,Priya Ellis,dept:training,P152,Philadelphia HQ,Department leadership,Director of Client Learning,Owns Client Academy and identifies Meet hosts for instructor-led programs.,2016-03-07,active
+P092,Ben Gray,dept:training,P091,Philadelphia HQ,Learning design,Learning Design Manager,Coach the learning design team in Philadelphia HQ and review its work.,2016-06-06,active
+P093,Clara Gray,dept:training,P091,Boston,Facilitation,Facilitation Manager,Coach the facilitation team in Boston and review its work.,2016-09-05,active
+P094,Dev Gray,dept:training,P091,Raleigh,Learning operations,Learning Operations Manager,Coach the learning operations team in Raleigh and review its work.,2016-12-05,active
+P095,Eden Gray,dept:training,P091,Pittsburgh,Learning design,Learning Design Manager,Coach the learning design team in Pittsburgh and review its work.,2017-03-06,active
+P096,Farah Gray,dept:training,P091,Richmond,Facilitation,Facilitation Manager,Coach the facilitation team in Richmond and review its work.,2017-06-05,active
+P097,Gabe Gray,dept:training,P091,Philadelphia HQ,Learning operations,Learning Operations Manager,Coach the learning operations team in Philadelphia HQ and review its work.,2017-09-04,active
+P098,Hazel Gray,dept:training,P092,Philadelphia HQ,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2017-12-04,active
+P099,Iris Gray,dept:training,P093,Boston,Facilitation,Client Trainer,Lead client workshops and evaluate learner progress.,2018-03-05,active
+P100,Jon Gray,dept:training,P094,Raleigh,Learning operations,Learning Coordinator,Schedule cohorts and reconcile learner completion records.,2018-06-04,active
+P101,Kai Gray,dept:training,P095,Pittsburgh,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2018-09-03,active
+P102,Lea Gray,dept:training,P096,Richmond,Facilitation,Client Trainer,Lead client workshops and evaluate learner progress.,2018-12-03,active
+P103,Maya Gray,dept:training,P097,Philadelphia HQ,Learning operations,Learning Coordinator,Schedule cohorts and reconcile learner completion records.,2019-03-04,active
+P104,Noel Gray,dept:training,P092,Philadelphia HQ,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2019-06-03,active
+P105,Omar Gray,dept:training,P093,Boston,Facilitation,Client Trainer,Lead client workshops and evaluate learner progress.,2019-09-02,active
+P106,Ada Hale,dept:training,P094,Raleigh,Learning operations,Learning Coordinator,Schedule cohorts and reconcile learner completion records.,2019-12-02,active
+P107,Ben Hale,dept:training,P095,Pittsburgh,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2020-03-02,active
+P108,Clara Hale,dept:training,P096,Richmond,Facilitation,Client Trainer,Lead client workshops and evaluate learner progress.,2020-06-01,active
+P109,Dev Hale,dept:training,P097,Philadelphia HQ,Learning operations,Learning Coordinator,Schedule cohorts and reconcile learner completion records.,2020-08-31,active
+P110,Eden Hale,dept:training,P092,Philadelphia HQ,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2020-11-30,active
+P111,Farah Hale,dept:training,P093,Boston,Facilitation,Client Trainer,Lead client workshops and evaluate learner progress.,2021-03-01,active
+P112,Gabe Hale,dept:training,P094,Raleigh,Learning operations,Learning Coordinator,Schedule cohorts and reconcile learner completion records.,2021-05-31,active
+P113,Hazel Hale,dept:training,P095,Pittsburgh,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2021-08-30,active
+P114,Iris Hale,dept:training,P096,Richmond,Facilitation,Client Trainer,Lead client workshops and evaluate learner progress.,2021-11-29,active
+P115,Jon Hale,dept:training,P097,Philadelphia HQ,Learning operations,Learning Coordinator,Schedule cohorts and reconcile learner completion records.,2022-02-28,active
+P116,Kai Hale,dept:training,P092,Philadelphia HQ,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2022-05-30,active
+P117,Lea Hale,dept:training,P093,Boston,Facilitation,Client Trainer,Lead client workshops and evaluate learner progress.,2022-08-29,active
+P118,Maya Hale,dept:training,P094,Raleigh,Learning operations,Learning Coordinator,Schedule cohorts and reconcile learner completion records.,2022-11-28,active
+P119,Noel Hale,dept:training,P095,Pittsburgh,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2023-02-27,active
+P120,Omar Hale,dept:training,P096,Richmond,Facilitation,Client Trainer,Lead client workshops and evaluate learner progress.,2023-05-29,active
+P121,Ada Imani,dept:training,P097,Philadelphia HQ,Learning operations,Learning Coordinator,Schedule cohorts and reconcile learner completion records.,2023-08-28,active
+P122,Ben Imani,dept:training,P092,Philadelphia HQ,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2023-11-27,active
+P123,Clara Imani,dept:training,P093,Boston,Facilitation,Client Trainer,Lead client workshops and evaluate learner progress.,2024-02-26,active
+P124,Dev Imani,dept:training,P094,Raleigh,Learning operations,Learning Coordinator,Schedule cohorts and reconcile learner completion records.,2014-02-24,active
+P125,Eden Imani,dept:training,P095,Pittsburgh,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2014-05-26,active
+P126,Farah Imani,dept:training,P096,Richmond,Facilitation,Client Trainer,Lead client workshops and evaluate learner progress.,2014-08-25,active
+P127,Gabe Imani,dept:training,P097,Philadelphia HQ,Learning operations,Learning Coordinator,Schedule cohorts and reconcile learner completion records.,2014-11-24,active
+P128,Hazel Imani,dept:training,P092,Philadelphia HQ,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2015-02-23,active
+P129,Iris Imani,dept:training,P093,Boston,Facilitation,Client Trainer,Lead client workshops and evaluate learner progress.,2015-05-25,active
+P130,Jon Imani,dept:training,P094,Raleigh,Learning operations,Learning Coordinator,Schedule cohorts and reconcile learner completion records.,2015-08-24,active
+P131,Kai Imani,dept:training,P095,Pittsburgh,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2015-11-23,active
+P132,Lea Imani,dept:training,P096,Richmond,Facilitation,Client Trainer,Lead client workshops and evaluate learner progress.,2016-02-22,active
+P133,Maya Imani,dept:training,P097,Philadelphia HQ,Learning operations,Learning Coordinator,Schedule cohorts and reconcile learner completion records.,2016-05-23,active
+P134,Noel Imani,dept:training,P092,Philadelphia HQ,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2016-08-22,active
+P135,Omar Imani,dept:training,P093,Boston,Facilitation,Client Trainer,Lead client workshops and evaluate learner progress.,2016-11-21,active
+P136,Ada Jade,dept:training,P094,Raleigh,Learning operations,Learning Coordinator,Schedule cohorts and reconcile learner completion records.,2017-02-20,active
+P137,Ben Jade,dept:training,P095,Pittsburgh,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2017-05-22,active
+P138,Clara Jade,dept:training,P096,Richmond,Facilitation,Client Trainer,Lead client workshops and evaluate learner progress.,2017-08-21,active
+P139,Dev Jade,dept:training,P097,Philadelphia HQ,Learning operations,Learning Coordinator,Schedule cohorts and reconcile learner completion records.,2017-11-20,active
+P140,Eden Jade,dept:training,P092,Philadelphia HQ,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2018-02-19,active
+P141,Farah Jade,dept:training,P093,Boston,Facilitation,Client Trainer,Lead client workshops and evaluate learner progress.,2018-05-21,active
+P142,Gabe Jade,dept:training,P094,Raleigh,Learning operations,Learning Coordinator,Schedule cohorts and reconcile learner completion records.,2018-08-20,active
+P143,Hazel Jade,dept:training,P095,Pittsburgh,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2018-11-19,active
+P144,Iris Jade,dept:training,P096,Richmond,Facilitation,Client Trainer,Lead client workshops and evaluate learner progress.,2019-02-18,active
+P145,Jon Jade,dept:training,P097,Philadelphia HQ,Learning operations,Learning Coordinator,Schedule cohorts and reconcile learner completion records.,2019-05-20,active
+P146,Kai Jade,dept:training,P092,Philadelphia HQ,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2019-08-19,active
+P147,Lea Jade,dept:training,P093,Boston,Facilitation,Client Trainer,Lead client workshops and evaluate learner progress.,2019-11-18,active
+P148,Maya Jade,dept:training,P094,Raleigh,Learning operations,Learning Coordinator,Schedule cohorts and reconcile learner completion records.,2020-02-17,active
+P149,Noel Jade,dept:training,P095,Pittsburgh,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2020-05-18,active
+P150,Omar Jade,dept:training,P096,Richmond,Facilitation,Client Trainer,Lead client workshops and evaluate learner progress.,2020-08-17,active
+P151,Amara Abbott,dept:executive,,Philadelphia HQ,Executive leadership,Chief Executive Officer,Reports to the board and directs the firm's strategy and operating plan.,2020-11-16,active
+P152,Luca Barker,dept:executive,P151,Philadelphia HQ,Executive leadership,Chief Operating Officer,"Oversees consulting delivery, training and operating performance.",2021-02-15,active
+P153,Theo Chen,dept:executive,P151,Philadelphia HQ,Executive leadership,Chief Financial Officer,"Oversees finance, legal and procurement and reports financial performance to the board.",2021-05-17,active
+P154,Kenji Desai,dept:executive,P151,Philadelphia HQ,Executive leadership,Chief Technology Officer,Oversees client technology delivery and the firm's internal technology services.,2021-08-16,active
+P155,Selina Grant,dept:executive,P151,Philadelphia HQ,Executive leadership,Chief People Officer,Sets workforce policy and directs talent development and hiring.,2021-11-15,active
+P156,Joaquin Ito,dept:executive,P151,Philadelphia HQ,Executive leadership,Chief Revenue Officer,Owns revenue planning and directs sales and account management.,2022-02-14,active
+P157,Rowan Laurent,dept:executive,P151,Philadelphia HQ,Executive operations,Chief of Staff,Coordinates executive decisions and follows up on strategic initiatives.,2022-05-16,active
+P158,Isaac Meyer,dept:executive,P157,Philadelphia HQ,Executive operations,Board Secretary,Maintains board meeting records and circulates approved resolutions.,2022-08-15,active
+P159,Rafael Ortiz,dept:executive,P157,Philadelphia HQ,Executive operations,Executive Assistant,Coordinates the executive calendar and arranges regional leadership meetings.,2022-11-14,active
+P160,Gabriel Rivera,dept:executive,P157,Philadelphia HQ,Executive operations,Strategy Analyst,Tracks operating indicators and prepares executive decision briefs.,2023-02-13,active
+P161,Oscar Silva,dept:hr,P155,Philadelphia HQ,Department leadership,Director of People Operations,Owns Alden People and the employee onboarding curriculum in Client Academy.,2023-05-15,active
+P162,Darius Wallace,dept:consulting,P012,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2023-08-14,active
+P163,Nolan Wright,dept:technology,P044,Pittsburgh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2023-11-13,active
+P164,Camila Alvarez,dept:operations,P075,Boston,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2024-02-12,active
+P165,Mina Brooks,dept:training,P097,Philadelphia HQ,Learning operations,Learning Coordinator,Schedule cohorts and reconcile learner completion records.,2014-02-10,active
+P166,Anika Costa,dept:sales,P086,Richmond,Business development,Business Development Manager,Coach the business development team in Richmond and review its work.,2014-05-12,active
+P167,Malcolm Flores,dept:it,P001,Philadelphia HQ,Workplace technology,Workplace Technology Manager,Coach the workplace technology team in Philadelphia HQ and review its work.,2014-08-11,active
+P168,Vera Hart,dept:finance,P002,Philadelphia HQ,Client accounting,Client Accounting Manager,Coach the client accounting team in Philadelphia HQ and review its work.,2014-11-10,active
+P169,Leila Keller,dept:hr,P161,Philadelphia HQ,People operations,People Operations Manager,Coach the people operations team in Philadelphia HQ and review its work.,2015-02-09,active
+P170,Simon Lin,dept:consulting,P013,Richmond,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2015-05-11,active
+P171,Jordan Nguyen,dept:technology,P045,Richmond,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2015-08-10,active
+P172,Samira Perry,dept:operations,P076,Raleigh,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2015-11-09,active
+P173,Isabel Santos,dept:training,P092,Philadelphia HQ,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2016-02-08,active
+P174,Renata Stewart,dept:sales,P086,Philadelphia HQ,Sales operations,Sales Operations Manager,Coach the sales operations team in Philadelphia HQ and review its work.,2016-05-09,active
+P175,Hana Ward,dept:it,P001,Boston,Identity administration,Identity Administration Manager,Coach the identity administration team in Boston and review its work.,2016-08-08,active
+P176,Petra Young,dept:finance,P002,Boston,Legal services,Legal Services Manager,Coach the legal services team in Boston and review its work.,2016-11-07,active
+P177,Elena Archer,dept:hr,P161,Boston,Talent acquisition,Talent Acquisition Manager,Coach the talent acquisition team in Boston and review its work.,2017-02-06,active
+P178,Noor Chandra,dept:consulting,P014,Philadelphia HQ,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2017-05-08,active
+P179,Cedric Davis,dept:technology,P046,Philadelphia HQ,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2017-08-07,active
+P180,Miriam Garcia,dept:operations,P077,Pittsburgh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2017-11-06,active
+P181,Avery Ibarra,dept:training,P093,Boston,Facilitation,Client Trainer,Lead client workshops and evaluate learner progress.,2018-02-05,active
+P182,Marina King,dept:sales,P086,Boston,Account management,Account Management Manager,Coach the account management team in Boston and review its work.,2018-05-07,active
+P183,Yasmin Malik,dept:it,P001,Raleigh,Information security,Information Security Manager,Coach the information security team in Raleigh and review its work.,2018-08-06,active
+P184,Leon Okafor,dept:finance,P002,Raleigh,Procurement,Procurement Manager,Coach the procurement team in Raleigh and review its work.,2018-11-05,active
+P185,Talia Rahman,dept:hr,P161,Raleigh,Employee development,Employee Development Manager,Coach the employee development team in Raleigh and review its work.,2019-02-04,active
+P186,Kavya Singh,dept:consulting,P015,Boston,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2019-05-06,active
+P187,Sasha Tran,dept:technology,P047,Boston,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2019-08-05,active
+P188,Janelle Weaver,dept:operations,P078,Richmond,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2019-11-04,active
+P189,Riley Abbott,dept:training,P094,Raleigh,Learning operations,Learning Coordinator,Schedule cohorts and reconcile learner completion records.,2020-02-03,active
+P190,Helena Bowen,dept:sales,P087,Philadelphia HQ,Account management,Account Manager,Own client account plans and qualify follow-on work.,2020-05-04,active
+P191,Quinn Clarke,dept:it,P001,Pittsburgh,Enterprise systems,Enterprise Systems Manager,Coach the enterprise systems team in Pittsburgh and review its work.,2020-08-03,active
+P192,Esme Duarte,dept:finance,P002,Pittsburgh,Client accounting,Client Accounting Manager,Coach the client accounting team in Pittsburgh and review its work.,2020-11-02,active
+P193,Olivia Haddad,dept:hr,P161,Pittsburgh,People operations,People Operations Manager,Coach the people operations team in Pittsburgh and review its work.,2021-02-01,active
+P194,Dalia Jordan,dept:consulting,P016,Raleigh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2021-05-03,active
+P195,Nikhil Leung,dept:technology,P048,Raleigh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2021-08-02,active
+P196,Beatrice Morgan,dept:operations,P079,Philadelphia HQ,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2021-11-01,active
+P197,Mateo Patel,dept:training,P095,Pittsburgh,Learning design,Instructional Designer,Design and assess role-based learning paths for client rollouts.,2022-01-31,active
+P198,Amara Rossi,dept:sales,P088,Boston,Business development,Business Development Consultant,Qualify opportunities and confirm sponsors and projected fees.,2022-05-02,active
+P199,Luca Soto,dept:it,P001,Richmond,Workplace technology,Workplace Technology Manager,Coach the workplace technology team in Richmond and review its work.,2022-08-01,active
+P200,Theo Wallace,dept:finance,P168,Philadelphia HQ,Client accounting,Billing Accountant,Reconcile approved billable hours to posted client invoices.,2022-10-31,active
+P201,Kenji Yamamoto,dept:hr,P169,Philadelphia HQ,People operations,HR Operations Specialist,Process approved hires and maintain employee records.,2023-01-30,active
+P202,Selina Alvarez,dept:consulting,P017,Pittsburgh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2023-05-01,active
+P203,Joaquin Campbell,dept:technology,P049,Pittsburgh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2023-07-31,active
+P204,Rowan Costa,dept:operations,P069,Philadelphia HQ,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2023-10-30,active
+P205,Isaac Franco,dept:sales,P089,Raleigh,Sales operations,Sales Operations Analyst,Reconcile forecast stages and signed opportunity handoffs.,2024-01-29,active
+P206,Rafael Hayes,dept:it,P167,Philadelphia HQ,Workplace technology,IT Service Analyst,Resolve employee device requests and document the handover.,2014-01-27,active
+P207,Gabriel Kim,dept:finance,P176,Boston,Legal services,Commercial Counsel,Review statements of work and approve contract amendments.,2014-04-28,active
+P208,Oscar Lopez,dept:hr,P177,Boston,Talent acquisition,Talent Partner,Coordinate candidate interviews and approved offer handoffs.,2014-07-28,active
+P209,Darius Novak,dept:consulting,P018,Richmond,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2014-10-27,active
+P210,Nolan Porter,dept:technology,P050,Richmond,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2015-01-26,active
+P211,Camila Shah,dept:operations,P070,Boston,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2015-04-27,active
+P212,Mina Tan,dept:sales,P090,Pittsburgh,Account management,Account Manager,Own client account plans and qualify follow-on work.,2015-07-27,active
+P213,Anika Warren,dept:it,P175,Boston,Identity administration,Identity Engineer,Provision and review workforce access groups for internal applications.,2015-10-26,active
+P214,Malcolm Zhou,dept:finance,P184,Raleigh,Procurement,Procurement Specialist,Coordinate supplier evaluations and track notice deadlines.,2016-01-25,active
+P215,Vera Archer,dept:hr,P185,Raleigh,Employee development,Learning Partner,Maintain new-hire curricula and verify onboarding completions.,2016-04-25,active
+P216,Leila Chen,dept:consulting,P019,Philadelphia HQ,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2016-07-25,active
+P217,Simon Davis,dept:technology,P051,Philadelphia HQ,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2016-10-24,active
+P218,Jordan Grant,dept:operations,P071,Raleigh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2017-01-23,active
+P219,Samira Ibarra,dept:sales,P166,Richmond,Business development,Business Development Consultant,Qualify opportunities and confirm sponsors and projected fees.,2017-04-24,active
+P220,Isabel Laurent,dept:it,P183,Raleigh,Information security,Security Analyst,Investigate access anomalies and coordinate internal control reviews.,2017-07-24,active
+P221,Renata Martin,dept:finance,P192,Pittsburgh,Client accounting,Billing Accountant,Reconcile approved billable hours to posted client invoices.,2017-10-23,active
+P222,Hana Ortiz,dept:hr,P193,Pittsburgh,People operations,HR Operations Specialist,Process approved hires and maintain employee records.,2018-01-22,active
+P223,Petra Reed,dept:consulting,P020,Boston,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2018-04-23,active
+P224,Elena Silva,dept:technology,P052,Boston,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2018-07-23,active
+P225,Noor Turner,dept:operations,P072,Pittsburgh,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2018-10-22,active
+P226,Cedric Wright,dept:sales,P174,Philadelphia HQ,Sales operations,Sales Operations Analyst,Reconcile forecast stages and signed opportunity handoffs.,2019-01-21,active
+P227,Miriam Aguilar,dept:it,P191,Pittsburgh,Enterprise systems,Collaboration Engineer,"Maintain firm-wide calendars, meeting services and employee communications.",2019-04-22,active
+P228,Avery Brooks,dept:finance,P168,Philadelphia HQ,Client accounting,Billing Accountant,Reconcile approved billable hours to posted client invoices.,2019-07-22,active
+P229,Marina Coleman,dept:hr,P169,Philadelphia HQ,People operations,HR Operations Specialist,Process approved hires and maintain employee records.,2019-10-21,active
+P230,Yasmin Duarte,dept:consulting,P021,Raleigh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2020-01-20,active
+P231,Leon Hart,dept:technology,P053,Raleigh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2020-04-20,active
+P232,Talia Jordan,dept:operations,P073,Richmond,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2020-07-20,active
+P233,Kavya Lin,dept:sales,P182,Boston,Account management,Account Manager,Own client account plans and qualify follow-on work.,2020-10-19,active
+P234,Sasha Morgan,dept:it,P199,Richmond,Workplace technology,IT Service Analyst,Resolve employee device requests and document the handover.,2021-01-18,active
+P235,Janelle Perry,dept:finance,P176,Boston,Legal services,Commercial Counsel,Review statements of work and approve contract amendments.,2021-04-19,active
+P236,Riley Rossi,dept:hr,P177,Boston,Talent acquisition,Talent Partner,Coordinate candidate interviews and approved offer handoffs.,2021-07-19,active
+P237,Helena Stewart,dept:consulting,P022,Pittsburgh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2021-10-18,active
+P238,Quinn Walsh,dept:technology,P054,Pittsburgh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2022-01-17,active
+P239,Esme Young,dept:operations,P074,Philadelphia HQ,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2022-04-18,active
+P240,Olivia Anand,dept:sales,P087,Philadelphia HQ,Account management,Account Manager,Own client account plans and qualify follow-on work.,2022-07-18,active
+P241,Dalia Chandra,dept:it,P167,Philadelphia HQ,Workplace technology,IT Service Analyst,Resolve employee device requests and document the handover.,2022-10-17,active
+P242,Nikhil Dalton,dept:finance,P184,Raleigh,Procurement,Procurement Specialist,Coordinate supplier evaluations and track notice deadlines.,2023-01-16,active
+P243,Beatrice Garcia,dept:hr,P185,Raleigh,Employee development,Learning Partner,Maintain new-hire curricula and verify onboarding completions.,2023-04-17,active
+P244,Mateo Hughes,dept:consulting,P023,Richmond,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2023-07-17,active
+P245,Amara King,dept:technology,P055,Richmond,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2023-10-16,active
+P246,Luca Malik,dept:operations,P075,Boston,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2024-01-15,active
+P247,Theo Novak,dept:sales,P088,Boston,Business development,Business Development Consultant,Qualify opportunities and confirm sponsors and projected fees.,2014-01-13,active
+P248,Kenji Rahman,dept:it,P175,Boston,Identity administration,Identity Engineer,Provision and review workforce access groups for internal applications.,2014-04-14,active
+P249,Selina Shah,dept:finance,P192,Pittsburgh,Client accounting,Billing Accountant,Reconcile approved billable hours to posted client invoices.,2014-07-14,active
+P250,Joaquin Tran,dept:hr,P193,Pittsburgh,People operations,HR Operations Specialist,Process approved hires and maintain employee records.,2014-10-13,active
+P251,Rowan Warren,dept:consulting,P024,Philadelphia HQ,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2015-01-12,active
+P252,Isaac Abbott,dept:technology,P056,Philadelphia HQ,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2015-04-13,active
+P253,Rafael Barker,dept:operations,P076,Raleigh,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2015-07-13,active
+P254,Gabriel Clarke,dept:sales,P089,Raleigh,Sales operations,Sales Operations Analyst,Reconcile forecast stages and signed opportunity handoffs.,2015-10-12,active
+P255,Oscar Desai,dept:it,P183,Raleigh,Information security,Security Analyst,Investigate access anomalies and coordinate internal control reviews.,2016-01-11,active
+P256,Darius Haddad,dept:finance,P168,Philadelphia HQ,Client accounting,Billing Accountant,Reconcile approved billable hours to posted client invoices.,2016-04-11,active
+P257,Nolan Ito,dept:hr,P169,Philadelphia HQ,People operations,HR Operations Specialist,Process approved hires and maintain employee records.,2016-07-11,active
+P258,Camila Leung,dept:consulting,P025,Boston,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2016-10-10,active
+P259,Mina Meyer,dept:technology,P057,Boston,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2017-01-09,active
+P260,Anika Patel,dept:operations,P077,Pittsburgh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2017-04-10,active
+P261,Malcolm Rivera,dept:sales,P090,Pittsburgh,Account management,Account Manager,Own client account plans and qualify follow-on work.,2017-07-10,active
+P262,Vera Silva,dept:it,P191,Pittsburgh,Enterprise systems,Collaboration Engineer,"Maintain firm-wide calendars, meeting services and employee communications.",2017-10-09,active
+P263,Leila Wallace,dept:finance,P176,Boston,Legal services,Commercial Counsel,Review statements of work and approve contract amendments.,2018-01-08,active
+P264,Simon Wright,dept:hr,P177,Boston,Talent acquisition,Talent Partner,Coordinate candidate interviews and approved offer handoffs.,2018-04-09,active
+P265,Jordan Alvarez,dept:consulting,P026,Raleigh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2018-07-09,active
+P266,Samira Brooks,dept:technology,P058,Raleigh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2018-10-08,active
+P267,Isabel Costa,dept:operations,P078,Richmond,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2019-01-07,active
+P268,Renata Flores,dept:sales,P166,Richmond,Business development,Business Development Consultant,Qualify opportunities and confirm sponsors and projected fees.,2019-04-08,active
+P269,Hana Hayes,dept:it,P199,Richmond,Workplace technology,IT Service Analyst,Resolve employee device requests and document the handover.,2019-07-08,active
+P270,Petra Keller,dept:finance,P184,Raleigh,Procurement,Procurement Specialist,Coordinate supplier evaluations and track notice deadlines.,2019-10-07,active
+P271,Elena Lopez,dept:hr,P185,Raleigh,Employee development,Learning Partner,Maintain new-hire curricula and verify onboarding completions.,2020-01-06,active
+P272,Noor Nguyen,dept:consulting,P027,Pittsburgh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2020-04-06,active
+P273,Cedric Porter,dept:technology,P059,Pittsburgh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2020-07-06,active
+P274,Miriam Santos,dept:operations,P079,Philadelphia HQ,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2020-10-05,active
+P275,Avery Tan,dept:sales,P174,Philadelphia HQ,Sales operations,Sales Operations Analyst,Reconcile forecast stages and signed opportunity handoffs.,2021-01-04,active
+P276,Marina Ward,dept:it,P167,Philadelphia HQ,Workplace technology,IT Service Analyst,Resolve employee device requests and document the handover.,2021-04-05,active
+P277,Yasmin Young,dept:finance,P192,Pittsburgh,Client accounting,Billing Accountant,Reconcile approved billable hours to posted client invoices.,2021-07-05,active
+P278,Leon Archer,dept:hr,P193,Pittsburgh,People operations,HR Operations Specialist,Process approved hires and maintain employee records.,2021-10-04,active
+P279,Talia Chandra,dept:consulting,P028,Richmond,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2022-01-03,active
+P280,Kavya Davis,dept:technology,P060,Richmond,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2022-04-04,active
+P281,Sasha Garcia,dept:operations,P069,Philadelphia HQ,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2022-07-04,active
+P282,Janelle Ibarra,dept:sales,P182,Boston,Account management,Account Manager,Own client account plans and qualify follow-on work.,2022-10-03,active
+P283,Riley King,dept:it,P175,Boston,Identity administration,Identity Engineer,Provision and review workforce access groups for internal applications.,2023-01-02,active
+P284,Helena Martin,dept:finance,P168,Philadelphia HQ,Client accounting,Billing Accountant,Reconcile approved billable hours to posted client invoices.,2023-04-03,active
+P285,Quinn Okafor,dept:hr,P169,Philadelphia HQ,People operations,HR Operations Specialist,Process approved hires and maintain employee records.,2023-07-03,active
+P286,Esme Reed,dept:consulting,P029,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2023-10-02,active
+P287,Olivia Singh,dept:technology,P061,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2024-01-01,active
+P288,Dalia Turner,dept:operations,P070,Boston,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2024-04-01,active
+P289,Nikhil Weaver,dept:sales,P087,Philadelphia HQ,Account management,Account Manager,Own client account plans and qualify follow-on work.,2014-03-31,active
+P290,Beatrice Aguilar,dept:it,P183,Raleigh,Information security,Security Analyst,Investigate access anomalies and coordinate internal control reviews.,2014-06-30,active
+P291,Mateo Bowen,dept:finance,P176,Boston,Legal services,Commercial Counsel,Review statements of work and approve contract amendments.,2014-09-29,active
+P292,Amara Coleman,dept:hr,P177,Boston,Talent acquisition,Talent Partner,Coordinate candidate interviews and approved offer handoffs.,2014-12-29,active
+P293,Luca Duarte,dept:consulting,P030,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2015-03-30,active
+P294,Theo Haddad,dept:technology,P062,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2015-06-29,active
+P295,Kenji Jordan,dept:operations,P071,Raleigh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2015-09-28,active
+P296,Selina Leung,dept:sales,P088,Boston,Business development,Business Development Consultant,Qualify opportunities and confirm sponsors and projected fees.,2015-12-28,active
+P297,Joaquin Morgan,dept:it,P191,Pittsburgh,Enterprise systems,Collaboration Engineer,"Maintain firm-wide calendars, meeting services and employee communications.",2016-03-28,active
+P298,Rowan Patel,dept:finance,P184,Raleigh,Procurement,Procurement Specialist,Coordinate supplier evaluations and track notice deadlines.,2016-06-27,active
+P299,Isaac Rossi,dept:hr,P185,Raleigh,Employee development,Learning Partner,Maintain new-hire curricula and verify onboarding completions.,2016-09-26,active
+P300,Rafael Soto,dept:consulting,P031,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2016-12-26,active
+P301,Gabriel Walsh,dept:technology,P041,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2017-03-27,active
+P302,Oscar Yamamoto,dept:operations,P072,Pittsburgh,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2017-06-26,active
+P303,Darius Anand,dept:sales,P089,Raleigh,Sales operations,Sales Operations Analyst,Reconcile forecast stages and signed opportunity handoffs.,2017-09-25,active
+P304,Nolan Campbell,dept:it,P199,Richmond,Workplace technology,IT Service Analyst,Resolve employee device requests and document the handover.,2017-12-25,active
+P305,Camila Dalton,dept:finance,P192,Pittsburgh,Client accounting,Billing Accountant,Reconcile approved billable hours to posted client invoices.,2018-03-26,active
+P306,Mina Franco,dept:hr,P193,Pittsburgh,People operations,HR Operations Specialist,Process approved hires and maintain employee records.,2018-06-25,active
+P307,Anika Hughes,dept:consulting,P032,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2018-09-24,active
+P308,Malcolm Kim,dept:technology,P042,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2018-12-24,active
+P309,Vera Lopez,dept:operations,P073,Richmond,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2019-03-25,active
+P310,Leila Novak,dept:sales,P090,Pittsburgh,Account management,Account Manager,Own client account plans and qualify follow-on work.,2019-06-24,active
+P311,Simon Porter,dept:it,P167,Philadelphia HQ,Workplace technology,IT Service Analyst,Resolve employee device requests and document the handover.,2019-09-23,active
+P312,Jordan Shah,dept:finance,P168,Philadelphia HQ,Client accounting,Billing Accountant,Reconcile approved billable hours to posted client invoices.,2019-12-23,active
+P313,Samira Tan,dept:hr,P169,Philadelphia HQ,People operations,HR Operations Specialist,Process approved hires and maintain employee records.,2020-03-23,active
+P314,Isabel Warren,dept:consulting,P009,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2020-06-22,active
+P315,Renata Zhou,dept:technology,P043,Raleigh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2020-09-21,active
+P316,Hana Barker,dept:operations,P074,Philadelphia HQ,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2020-12-21,active
+P317,Petra Chen,dept:sales,P166,Richmond,Business development,Business Development Consultant,Qualify opportunities and confirm sponsors and projected fees.,2021-03-22,active
+P318,Elena Desai,dept:it,P175,Boston,Identity administration,Identity Engineer,Provision and review workforce access groups for internal applications.,2021-06-21,active
+P319,Noor Grant,dept:finance,P176,Boston,Legal services,Commercial Counsel,Review statements of work and approve contract amendments.,2021-09-20,active
+P320,Cedric Ito,dept:hr,P177,Boston,Talent acquisition,Talent Partner,Coordinate candidate interviews and approved offer handoffs.,2021-12-20,active
+P321,Miriam Laurent,dept:consulting,P010,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2022-03-21,active
+P322,Avery Meyer,dept:technology,P044,Pittsburgh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2022-06-20,active
+P323,Marina Ortiz,dept:operations,P075,Boston,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2022-09-19,active
+P324,Yasmin Reed,dept:sales,P174,Philadelphia HQ,Sales operations,Sales Operations Analyst,Reconcile forecast stages and signed opportunity handoffs.,2022-12-19,active
+P325,Leon Silva,dept:it,P183,Raleigh,Information security,Security Analyst,Investigate access anomalies and coordinate internal control reviews.,2023-03-20,active
+P326,Talia Turner,dept:finance,P184,Raleigh,Procurement,Procurement Specialist,Coordinate supplier evaluations and track notice deadlines.,2023-06-19,active
+P327,Kavya Wright,dept:hr,P185,Raleigh,Employee development,Learning Partner,Maintain new-hire curricula and verify onboarding completions.,2023-09-18,active
+P328,Sasha Aguilar,dept:consulting,P011,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2023-12-18,active
+P329,Janelle Brooks,dept:technology,P045,Richmond,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2024-03-18,active
+P330,Riley Coleman,dept:operations,P076,Raleigh,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2014-03-17,active
+P331,Helena Flores,dept:sales,P182,Boston,Account management,Account Manager,Own client account plans and qualify follow-on work.,2014-06-16,active
+P332,Quinn Hart,dept:it,P191,Pittsburgh,Enterprise systems,Collaboration Engineer,"Maintain firm-wide calendars, meeting services and employee communications.",2014-09-15,active
+P333,Esme Keller,dept:finance,P192,Pittsburgh,Client accounting,Billing Accountant,Reconcile approved billable hours to posted client invoices.,2014-12-15,active
+P334,Olivia Lin,dept:hr,P193,Pittsburgh,People operations,HR Operations Specialist,Process approved hires and maintain employee records.,2015-03-16,active
+P335,Dalia Nguyen,dept:consulting,P012,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2015-06-15,active
+P336,Nikhil Perry,dept:technology,P046,Philadelphia HQ,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2015-09-14,active
+P337,Beatrice Santos,dept:operations,P077,Pittsburgh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2015-12-14,active
+P338,Mateo Stewart,dept:sales,P087,Philadelphia HQ,Account management,Account Manager,Own client account plans and qualify follow-on work.,2016-03-14,active
+P339,Amara Ward,dept:it,P199,Richmond,Workplace technology,IT Service Analyst,Resolve employee device requests and document the handover.,2016-06-13,active
+P340,Luca Young,dept:finance,P168,Philadelphia HQ,Client accounting,Billing Accountant,Reconcile approved billable hours to posted client invoices.,2016-09-12,active
+P341,Theo Anand,dept:hr,P169,Philadelphia HQ,People operations,HR Operations Specialist,Process approved hires and maintain employee records.,2016-12-12,active
+P342,Kenji Chandra,dept:consulting,P013,Richmond,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2017-03-13,active
+P343,Selina Dalton,dept:technology,P047,Boston,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2017-06-12,active
+P344,Joaquin Garcia,dept:operations,P078,Richmond,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2017-09-11,active
+P345,Rowan Hughes,dept:sales,P088,Boston,Business development,Business Development Consultant,Qualify opportunities and confirm sponsors and projected fees.,2017-12-11,active
+P346,Isaac King,dept:it,P167,Philadelphia HQ,Workplace technology,IT Service Analyst,Resolve employee device requests and document the handover.,2018-03-12,active
+P347,Rafael Malik,dept:finance,P176,Boston,Legal services,Commercial Counsel,Review statements of work and approve contract amendments.,2018-06-11,active
+P348,Gabriel Okafor,dept:hr,P177,Boston,Talent acquisition,Talent Partner,Coordinate candidate interviews and approved offer handoffs.,2018-09-10,active
+P349,Oscar Rahman,dept:consulting,P014,Philadelphia HQ,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2018-12-10,active
+P350,Darius Singh,dept:technology,P048,Raleigh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2019-03-11,active
+P351,Nolan Tran,dept:operations,P079,Philadelphia HQ,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2019-06-10,active
+P352,Camila Weaver,dept:sales,P089,Raleigh,Sales operations,Sales Operations Analyst,Reconcile forecast stages and signed opportunity handoffs.,2019-09-09,active
+P353,Mina Abbott,dept:it,P175,Boston,Identity administration,Identity Engineer,Provision and review workforce access groups for internal applications.,2019-12-09,active
+P354,Anika Bowen,dept:finance,P184,Raleigh,Procurement,Procurement Specialist,Coordinate supplier evaluations and track notice deadlines.,2020-03-09,active
+P355,Malcolm Clarke,dept:hr,P185,Raleigh,Employee development,Learning Partner,Maintain new-hire curricula and verify onboarding completions.,2020-06-08,active
+P356,Vera Desai,dept:consulting,P015,Boston,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2020-09-07,active
+P357,Leila Haddad,dept:technology,P049,Pittsburgh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2020-12-07,active
+P358,Simon Ito,dept:operations,P069,Philadelphia HQ,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2021-03-08,active
+P359,Jordan Leung,dept:sales,P090,Pittsburgh,Account management,Account Manager,Own client account plans and qualify follow-on work.,2021-06-07,active
+P360,Samira Meyer,dept:it,P183,Raleigh,Information security,Security Analyst,Investigate access anomalies and coordinate internal control reviews.,2021-09-06,active
+P361,Isabel Patel,dept:finance,P192,Pittsburgh,Client accounting,Billing Accountant,Reconcile approved billable hours to posted client invoices.,2021-12-06,active
+P362,Renata Rivera,dept:hr,P193,Pittsburgh,People operations,HR Operations Specialist,Process approved hires and maintain employee records.,2022-03-07,active
+P363,Hana Soto,dept:consulting,P016,Raleigh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2022-06-06,active
+P364,Petra Wallace,dept:technology,P050,Richmond,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2022-09-05,active
+P365,Elena Yamamoto,dept:operations,P070,Boston,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2022-12-05,active
+P366,Noor Alvarez,dept:sales,P166,Richmond,Business development,Business Development Consultant,Qualify opportunities and confirm sponsors and projected fees.,2023-03-06,active
+P367,Cedric Campbell,dept:it,P191,Pittsburgh,Enterprise systems,Collaboration Engineer,"Maintain firm-wide calendars, meeting services and employee communications.",2023-06-05,active
+P368,Miriam Costa,dept:finance,P168,Philadelphia HQ,Client accounting,Billing Accountant,Reconcile approved billable hours to posted client invoices.,2023-09-04,active
+P369,Avery Franco,dept:hr,P169,Philadelphia HQ,People operations,HR Operations Specialist,Process approved hires and maintain employee records.,2023-12-04,active
+P370,Marina Hayes,dept:consulting,P017,Pittsburgh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2024-03-04,active
+P371,Yasmin Keller,dept:technology,P051,Philadelphia HQ,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2014-03-03,active
+P372,Leon Lopez,dept:operations,P071,Raleigh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2014-06-02,active
+P373,Talia Nguyen,dept:sales,P174,Philadelphia HQ,Sales operations,Sales Operations Analyst,Reconcile forecast stages and signed opportunity handoffs.,2014-09-01,active
+P374,Kavya Porter,dept:it,P199,Richmond,Workplace technology,IT Service Analyst,Resolve employee device requests and document the handover.,2014-12-01,active
+P375,Sasha Santos,dept:finance,P176,Boston,Legal services,Commercial Counsel,Review statements of work and approve contract amendments.,2015-03-02,active
+P376,Janelle Tan,dept:hr,P177,Boston,Talent acquisition,Talent Partner,Coordinate candidate interviews and approved offer handoffs.,2015-06-01,active
+P377,Riley Ward,dept:consulting,P018,Richmond,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2015-08-31,active
+P378,Helena Zhou,dept:technology,P052,Boston,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2015-11-30,active
+P379,Quinn Archer,dept:operations,P072,Pittsburgh,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2016-02-29,active
+P380,Esme Chen,dept:sales,P182,Boston,Account management,Account Manager,Own client account plans and qualify follow-on work.,2016-05-30,active
+P381,Olivia Davis,dept:it,P167,Philadelphia HQ,Workplace technology,IT Service Analyst,Resolve employee device requests and document the handover.,2016-08-29,active
+P382,Dalia Grant,dept:finance,P184,Raleigh,Procurement,Procurement Specialist,Coordinate supplier evaluations and track notice deadlines.,2016-11-28,active
+P383,Nikhil Ibarra,dept:hr,P185,Raleigh,Employee development,Learning Partner,Maintain new-hire curricula and verify onboarding completions.,2017-02-27,active
+P384,Beatrice Laurent,dept:consulting,P019,Philadelphia HQ,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2017-05-29,active
+P385,Mateo Martin,dept:technology,P053,Raleigh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2017-08-28,active
+P386,Amara Ortiz,dept:operations,P073,Richmond,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2017-11-27,active
+P387,Luca Reed,dept:sales,P087,Philadelphia HQ,Account management,Account Manager,Own client account plans and qualify follow-on work.,2018-02-26,active
+P388,Theo Singh,dept:it,P175,Boston,Identity administration,Identity Engineer,Provision and review workforce access groups for internal applications.,2018-05-28,active
+P389,Kenji Turner,dept:finance,P192,Pittsburgh,Client accounting,Billing Accountant,Reconcile approved billable hours to posted client invoices.,2018-08-27,active
+P390,Selina Weaver,dept:hr,P193,Pittsburgh,People operations,HR Operations Specialist,Process approved hires and maintain employee records.,2018-11-26,active
+P391,Joaquin Aguilar,dept:consulting,P020,Boston,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2019-02-25,active
+P392,Rowan Bowen,dept:technology,P054,Pittsburgh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2019-05-27,active
+P393,Isaac Coleman,dept:operations,P074,Philadelphia HQ,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2019-08-26,active
+P394,Rafael Duarte,dept:sales,P088,Boston,Business development,Business Development Consultant,Qualify opportunities and confirm sponsors and projected fees.,2019-11-25,active
+P395,Gabriel Hart,dept:it,P183,Raleigh,Information security,Security Analyst,Investigate access anomalies and coordinate internal control reviews.,2020-02-24,active
+P396,Oscar Jordan,dept:finance,P168,Philadelphia HQ,Client accounting,Billing Accountant,Reconcile approved billable hours to posted client invoices.,2020-05-25,active
+P397,Darius Lin,dept:hr,P169,Philadelphia HQ,People operations,HR Operations Specialist,Process approved hires and maintain employee records.,2020-08-24,active
+P398,Nolan Morgan,dept:consulting,P021,Raleigh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2020-11-23,active
+P399,Camila Perry,dept:technology,P055,Richmond,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2021-02-22,active
+P400,Mina Rossi,dept:operations,P075,Boston,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2021-05-24,active
+P401,Anika Stewart,dept:sales,P089,Raleigh,Sales operations,Sales Operations Analyst,Reconcile forecast stages and signed opportunity handoffs.,2021-08-23,active
+P402,Malcolm Walsh,dept:it,P191,Pittsburgh,Enterprise systems,Collaboration Engineer,"Maintain firm-wide calendars, meeting services and employee communications.",2021-11-22,active
+P403,Vera Yamamoto,dept:finance,P176,Boston,Legal services,Commercial Counsel,Review statements of work and approve contract amendments.,2022-02-21,active
+P404,Leila Anand,dept:hr,P177,Boston,Talent acquisition,Talent Partner,Coordinate candidate interviews and approved offer handoffs.,2022-05-23,active
+P405,Simon Campbell,dept:consulting,P022,Pittsburgh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2022-08-22,active
+P406,Jordan Dalton,dept:technology,P056,Philadelphia HQ,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2022-11-21,active
+P407,Samira Franco,dept:operations,P076,Raleigh,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2023-02-20,active
+P408,Isabel Hughes,dept:sales,P090,Pittsburgh,Account management,Account Manager,Own client account plans and qualify follow-on work.,2023-05-22,active
+P409,Renata Kim,dept:it,P199,Richmond,Workplace technology,IT Service Analyst,Resolve employee device requests and document the handover.,2023-08-21,active
+P410,Hana Malik,dept:finance,P184,Raleigh,Procurement,Procurement Specialist,Coordinate supplier evaluations and track notice deadlines.,2023-11-20,active
+P411,Petra Novak,dept:consulting,P023,Richmond,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2024-02-19,active
+P412,Elena Rahman,dept:technology,P057,Boston,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2014-02-17,active
+P413,Noor Shah,dept:operations,P077,Pittsburgh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2014-05-19,active
+P414,Cedric Tran,dept:sales,P166,Richmond,Business development,Business Development Consultant,Qualify opportunities and confirm sponsors and projected fees.,2014-08-18,active
+P415,Miriam Warren,dept:it,P167,Philadelphia HQ,Workplace technology,IT Service Analyst,Resolve employee device requests and document the handover.,2014-11-17,active
+P416,Avery Abbott,dept:finance,P192,Pittsburgh,Client accounting,Billing Accountant,Reconcile approved billable hours to posted client invoices.,2015-02-16,active
+P417,Marina Barker,dept:consulting,P024,Philadelphia HQ,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2015-05-18,active
+P418,Yasmin Chen,dept:technology,P058,Raleigh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2015-08-17,active
+P419,Leon Desai,dept:operations,P078,Richmond,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2015-11-16,active
+P420,Talia Grant,dept:sales,P174,Philadelphia HQ,Sales operations,Sales Operations Analyst,Reconcile forecast stages and signed opportunity handoffs.,2016-02-15,active
+P421,Kavya Ito,dept:it,P175,Boston,Identity administration,Identity Engineer,Provision and review workforce access groups for internal applications.,2016-05-16,active
+P422,Sasha Laurent,dept:finance,P168,Philadelphia HQ,Client accounting,Billing Accountant,Reconcile approved billable hours to posted client invoices.,2016-08-15,active
+P423,Janelle Meyer,dept:consulting,P025,Boston,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2016-11-14,active
+P424,Riley Ortiz,dept:technology,P059,Pittsburgh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2017-02-13,active
+P425,Helena Rivera,dept:operations,P079,Philadelphia HQ,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2017-05-15,active
+P426,Quinn Silva,dept:sales,P182,Boston,Account management,Account Manager,Own client account plans and qualify follow-on work.,2017-08-14,active
+P427,Esme Wallace,dept:it,P183,Raleigh,Information security,Security Analyst,Investigate access anomalies and coordinate internal control reviews.,2017-11-13,active
+P428,Olivia Wright,dept:finance,P176,Boston,Legal services,Commercial Counsel,Review statements of work and approve contract amendments.,2018-02-12,active
+P429,Dalia Alvarez,dept:consulting,P026,Raleigh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2018-05-14,active
+P430,Nikhil Brooks,dept:technology,P060,Richmond,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2018-08-13,active
+P431,Beatrice Costa,dept:operations,P069,Philadelphia HQ,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2018-11-12,active
+P432,Mateo Flores,dept:sales,P087,Philadelphia HQ,Account management,Account Manager,Own client account plans and qualify follow-on work.,2019-02-11,active
+P433,Amara Hayes,dept:it,P191,Pittsburgh,Enterprise systems,Collaboration Engineer,"Maintain firm-wide calendars, meeting services and employee communications.",2019-05-13,active
+P434,Luca Keller,dept:finance,P184,Raleigh,Procurement,Procurement Specialist,Coordinate supplier evaluations and track notice deadlines.,2019-08-12,active
+P435,Theo Lin,dept:consulting,P027,Pittsburgh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2019-11-11,active
+P436,Kenji Nguyen,dept:technology,P061,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2020-02-10,active
+P437,Selina Perry,dept:operations,P070,Boston,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2020-05-11,active
+P438,Joaquin Santos,dept:sales,P088,Boston,Business development,Business Development Consultant,Qualify opportunities and confirm sponsors and projected fees.,2020-08-10,active
+P439,Rowan Stewart,dept:it,P199,Richmond,Workplace technology,IT Service Analyst,Resolve employee device requests and document the handover.,2020-11-09,active
+P440,Isaac Ward,dept:consulting,P028,Richmond,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2021-02-08,active
+P441,Rafael Young,dept:technology,P062,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2021-05-10,active
+P442,Gabriel Archer,dept:operations,P071,Raleigh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2021-08-09,active
+P443,Oscar Chandra,dept:sales,P089,Raleigh,Sales operations,Sales Operations Analyst,Reconcile forecast stages and signed opportunity handoffs.,2021-11-08,active
+P444,Darius Davis,dept:it,P167,Philadelphia HQ,Workplace technology,IT Service Analyst,Resolve employee device requests and document the handover.,2022-02-07,active
+P445,Nolan Garcia,dept:consulting,P029,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2022-05-09,active
+P446,Camila Ibarra,dept:technology,P041,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2022-08-08,active
+P447,Mina King,dept:operations,P072,Pittsburgh,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2022-11-07,active
+P448,Anika Martin,dept:sales,P090,Pittsburgh,Account management,Account Manager,Own client account plans and qualify follow-on work.,2023-02-06,active
+P449,Malcolm Okafor,dept:it,P175,Boston,Identity administration,Identity Engineer,Provision and review workforce access groups for internal applications.,2023-05-08,active
+P450,Vera Rahman,dept:consulting,P030,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2023-08-07,active
+P451,Leila Singh,dept:technology,P042,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2023-11-06,active
+P452,Simon Tran,dept:operations,P073,Richmond,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2024-02-05,active
+P453,Jordan Weaver,dept:sales,P166,Richmond,Business development,Business Development Consultant,Qualify opportunities and confirm sponsors and projected fees.,2014-02-03,active
+P454,Samira Abbott,dept:it,P183,Raleigh,Information security,Security Analyst,Investigate access anomalies and coordinate internal control reviews.,2014-05-05,active
+P455,Isabel Bowen,dept:consulting,P031,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2014-08-04,active
+P456,Renata Clarke,dept:technology,P043,Raleigh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2014-11-03,active
+P457,Hana Duarte,dept:operations,P074,Philadelphia HQ,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2015-02-02,active
+P458,Petra Haddad,dept:sales,P174,Philadelphia HQ,Sales operations,Sales Operations Analyst,Reconcile forecast stages and signed opportunity handoffs.,2015-05-04,active
+P459,Elena Jordan,dept:it,P191,Pittsburgh,Enterprise systems,Collaboration Engineer,"Maintain firm-wide calendars, meeting services and employee communications.",2015-08-03,active
+P460,Noor Leung,dept:consulting,P032,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2015-11-02,active
+P461,Cedric Morgan,dept:technology,P044,Pittsburgh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2016-02-01,active
+P462,Miriam Patel,dept:operations,P075,Boston,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2016-05-02,active
+P463,Avery Rossi,dept:sales,P182,Boston,Account management,Account Manager,Own client account plans and qualify follow-on work.,2016-08-01,active
+P464,Marina Soto,dept:consulting,P009,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2016-10-31,active
+P465,Yasmin Wallace,dept:technology,P045,Richmond,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2017-01-30,active
+P466,Leon Yamamoto,dept:operations,P076,Raleigh,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2017-05-01,active
+P467,Talia Alvarez,dept:sales,P087,Philadelphia HQ,Account management,Account Manager,Own client account plans and qualify follow-on work.,2017-07-31,active
+P468,Kavya Campbell,dept:consulting,P010,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2017-10-30,active
+P469,Sasha Costa,dept:technology,P046,Philadelphia HQ,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2018-01-29,active
+P470,Janelle Franco,dept:operations,P077,Pittsburgh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2018-04-30,active
+P471,Riley Hayes,dept:sales,P088,Boston,Business development,Business Development Consultant,Qualify opportunities and confirm sponsors and projected fees.,2018-07-30,active
+P472,Helena Kim,dept:consulting,P011,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2018-10-29,active
+P473,Quinn Lopez,dept:technology,P047,Boston,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2019-01-28,active
+P474,Esme Novak,dept:operations,P078,Richmond,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2019-04-29,active
+P475,Olivia Porter,dept:sales,P089,Raleigh,Sales operations,Sales Operations Analyst,Reconcile forecast stages and signed opportunity handoffs.,2019-07-29,active
+P476,Dalia Shah,dept:consulting,P012,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2019-10-28,active
+P477,Nikhil Tan,dept:technology,P048,Raleigh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2020-01-27,active
+P478,Beatrice Warren,dept:operations,P079,Philadelphia HQ,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2020-04-27,active
+P479,Mateo Zhou,dept:sales,P090,Pittsburgh,Account management,Account Manager,Own client account plans and qualify follow-on work.,2020-07-27,active
+P480,Amara Barker,dept:consulting,P013,Richmond,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2020-10-26,active
+P481,Luca Chen,dept:technology,P049,Pittsburgh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2021-01-25,active
+P482,Theo Davis,dept:operations,P069,Philadelphia HQ,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2021-04-26,active
+P483,Kenji Grant,dept:sales,P166,Richmond,Business development,Business Development Consultant,Qualify opportunities and confirm sponsors and projected fees.,2021-07-26,active
+P484,Selina Ibarra,dept:consulting,P014,Philadelphia HQ,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2021-10-25,active
+P485,Joaquin Laurent,dept:technology,P050,Richmond,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2022-01-24,active
+P486,Rowan Martin,dept:operations,P070,Boston,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2022-04-25,active
+P487,Isaac Ortiz,dept:sales,P174,Philadelphia HQ,Sales operations,Sales Operations Analyst,Reconcile forecast stages and signed opportunity handoffs.,2022-07-25,active
+P488,Rafael Reed,dept:consulting,P015,Boston,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2022-10-24,active
+P489,Gabriel Silva,dept:technology,P051,Philadelphia HQ,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2023-01-23,active
+P490,Oscar Turner,dept:operations,P071,Raleigh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2023-04-24,active
+P491,Darius Wright,dept:sales,P182,Boston,Account management,Account Manager,Own client account plans and qualify follow-on work.,2023-07-24,active
+P492,Nolan Aguilar,dept:consulting,P016,Raleigh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2023-10-23,active
+P493,Camila Brooks,dept:technology,P052,Boston,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2024-01-22,active
+P494,Mina Coleman,dept:operations,P072,Pittsburgh,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2014-01-20,active
+P495,Anika Flores,dept:sales,P087,Philadelphia HQ,Account management,Account Manager,Own client account plans and qualify follow-on work.,2014-04-21,active
+P496,Malcolm Hart,dept:consulting,P017,Pittsburgh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2014-07-21,active
+P497,Vera Jordan,dept:technology,P053,Raleigh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2014-10-20,active
+P498,Leila Lin,dept:operations,P073,Richmond,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2015-01-19,active
+P499,Simon Morgan,dept:sales,P088,Boston,Business development,Business Development Consultant,Qualify opportunities and confirm sponsors and projected fees.,2015-04-20,active
+P500,Jordan Perry,dept:consulting,P018,Richmond,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2015-07-20,active
+P501,Samira Rossi,dept:technology,P054,Pittsburgh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2015-10-19,active
+P502,Isabel Stewart,dept:operations,P074,Philadelphia HQ,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2016-01-18,active
+P503,Renata Walsh,dept:sales,P089,Raleigh,Sales operations,Sales Operations Analyst,Reconcile forecast stages and signed opportunity handoffs.,2016-04-18,active
+P504,Hana Young,dept:consulting,P019,Philadelphia HQ,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2016-07-18,active
+P505,Petra Anand,dept:technology,P055,Richmond,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2016-10-17,active
+P506,Elena Chandra,dept:operations,P075,Boston,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2017-01-16,active
+P507,Noor Dalton,dept:sales,P090,Pittsburgh,Account management,Account Manager,Own client account plans and qualify follow-on work.,2017-04-17,active
+P508,Cedric Garcia,dept:consulting,P020,Boston,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2017-07-17,active
+P509,Miriam Hughes,dept:technology,P056,Philadelphia HQ,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2017-10-16,active
+P510,Avery King,dept:operations,P076,Raleigh,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2018-01-15,active
+P511,Marina Malik,dept:sales,P166,Richmond,Business development,Business Development Consultant,Qualify opportunities and confirm sponsors and projected fees.,2018-04-16,active
+P512,Yasmin Novak,dept:consulting,P021,Raleigh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2018-07-16,active
+P513,Leon Rahman,dept:technology,P057,Boston,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2018-10-15,active
+P514,Talia Shah,dept:operations,P077,Pittsburgh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2019-01-14,active
+P515,Kavya Tran,dept:sales,P174,Philadelphia HQ,Sales operations,Sales Operations Analyst,Reconcile forecast stages and signed opportunity handoffs.,2019-04-15,active
+P516,Sasha Warren,dept:consulting,P022,Pittsburgh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2019-07-15,active
+P517,Janelle Abbott,dept:technology,P058,Raleigh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2019-10-14,active
+P518,Riley Barker,dept:operations,P078,Richmond,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2020-01-13,active
+P519,Helena Clarke,dept:sales,P182,Boston,Account management,Account Manager,Own client account plans and qualify follow-on work.,2020-04-13,active
+P520,Quinn Desai,dept:consulting,P023,Richmond,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2020-07-13,active
+P521,Esme Haddad,dept:technology,P059,Pittsburgh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2020-10-12,active
+P522,Olivia Ito,dept:operations,P079,Philadelphia HQ,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2021-01-11,active
+P523,Dalia Leung,dept:sales,P087,Philadelphia HQ,Account management,Account Manager,Own client account plans and qualify follow-on work.,2021-04-12,active
+P524,Nikhil Meyer,dept:consulting,P024,Philadelphia HQ,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2021-07-12,active
+P525,Beatrice Patel,dept:technology,P060,Richmond,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2021-10-11,active
+P526,Mateo Rivera,dept:operations,P069,Philadelphia HQ,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2022-01-10,active
+P527,Amara Soto,dept:sales,P088,Boston,Business development,Business Development Consultant,Qualify opportunities and confirm sponsors and projected fees.,2022-04-11,active
+P528,Luca Wallace,dept:consulting,P025,Boston,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2022-07-11,active
+P529,Theo Wright,dept:technology,P061,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2022-10-10,active
+P530,Kenji Alvarez,dept:operations,P070,Boston,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2023-01-09,active
+P531,Selina Brooks,dept:sales,P089,Raleigh,Sales operations,Sales Operations Analyst,Reconcile forecast stages and signed opportunity handoffs.,2023-04-10,active
+P532,Joaquin Costa,dept:consulting,P026,Raleigh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2023-07-10,active
+P533,Rowan Flores,dept:technology,P062,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2023-10-09,active
+P534,Isaac Hayes,dept:operations,P071,Raleigh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2024-01-08,active
+P535,Rafael Keller,dept:sales,P090,Pittsburgh,Account management,Account Manager,Own client account plans and qualify follow-on work.,2014-01-06,active
+P536,Gabriel Lopez,dept:consulting,P027,Pittsburgh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2014-04-07,active
+P537,Oscar Nguyen,dept:technology,P041,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2014-07-07,active
+P538,Darius Porter,dept:operations,P072,Pittsburgh,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2014-10-06,active
+P539,Nolan Santos,dept:sales,P166,Richmond,Business development,Business Development Consultant,Qualify opportunities and confirm sponsors and projected fees.,2015-01-05,active
+P540,Camila Tan,dept:consulting,P028,Richmond,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2015-04-06,active
+P541,Mina Ward,dept:technology,P042,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2015-07-06,active
+P542,Anika Zhou,dept:operations,P073,Richmond,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2015-10-05,active
+P543,Malcolm Archer,dept:sales,P174,Philadelphia HQ,Sales operations,Sales Operations Analyst,Reconcile forecast stages and signed opportunity handoffs.,2016-01-04,active
+P544,Vera Chandra,dept:consulting,P029,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2016-04-04,active
+P545,Leila Davis,dept:technology,P043,Raleigh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2016-07-04,active
+P546,Simon Garcia,dept:operations,P074,Philadelphia HQ,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2016-10-03,active
+P547,Jordan Ibarra,dept:sales,P182,Boston,Account management,Account Manager,Own client account plans and qualify follow-on work.,2017-01-02,active
+P548,Samira King,dept:consulting,P030,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2017-04-03,active
+P549,Isabel Martin,dept:technology,P044,Pittsburgh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2017-07-03,active
+P550,Renata Okafor,dept:operations,P075,Boston,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2017-10-02,active
+P551,Hana Reed,dept:sales,P087,Philadelphia HQ,Account management,Account Manager,Own client account plans and qualify follow-on work.,2018-01-01,active
+P552,Petra Singh,dept:consulting,P031,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2018-04-02,active
+P553,Elena Turner,dept:technology,P045,Richmond,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2018-07-02,active
+P554,Noor Weaver,dept:operations,P076,Raleigh,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2018-10-01,active
+P555,Cedric Aguilar,dept:sales,P088,Boston,Business development,Business Development Consultant,Qualify opportunities and confirm sponsors and projected fees.,2018-12-31,active
+P556,Miriam Bowen,dept:consulting,P032,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2019-04-01,active
+P557,Avery Coleman,dept:technology,P046,Philadelphia HQ,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2019-07-01,active
+P558,Marina Duarte,dept:operations,P077,Pittsburgh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2019-09-30,active
+P559,Yasmin Haddad,dept:sales,P089,Raleigh,Sales operations,Sales Operations Analyst,Reconcile forecast stages and signed opportunity handoffs.,2019-12-30,active
+P560,Leon Jordan,dept:consulting,P009,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2020-03-30,active
+P561,Talia Leung,dept:technology,P047,Boston,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2020-06-29,active
+P562,Kavya Morgan,dept:operations,P078,Richmond,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2020-09-28,active
+P563,Sasha Patel,dept:sales,P090,Pittsburgh,Account management,Account Manager,Own client account plans and qualify follow-on work.,2020-12-28,active
+P564,Janelle Rossi,dept:consulting,P010,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2021-03-29,active
+P565,Riley Soto,dept:technology,P048,Raleigh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2021-06-28,active
+P566,Helena Walsh,dept:operations,P079,Philadelphia HQ,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2021-09-27,active
+P567,Quinn Yamamoto,dept:consulting,P011,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2021-12-27,active
+P568,Esme Anand,dept:technology,P049,Pittsburgh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2022-03-28,active
+P569,Olivia Campbell,dept:operations,P069,Philadelphia HQ,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2022-06-27,active
+P570,Dalia Dalton,dept:consulting,P012,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2022-09-26,active
+P571,Nikhil Franco,dept:technology,P050,Richmond,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2022-12-26,active
+P572,Beatrice Hughes,dept:operations,P070,Boston,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2023-03-27,active
+P573,Mateo Kim,dept:consulting,P013,Richmond,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2023-06-26,active
+P574,Amara Malik,dept:technology,P051,Philadelphia HQ,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2023-09-25,active
+P575,Luca Novak,dept:operations,P071,Raleigh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2023-12-25,active
+P576,Theo Porter,dept:consulting,P014,Philadelphia HQ,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2024-03-25,active
+P577,Kenji Shah,dept:technology,P052,Boston,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2014-03-24,active
+P578,Selina Tan,dept:operations,P072,Pittsburgh,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2014-06-23,active
+P579,Joaquin Warren,dept:consulting,P015,Boston,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2014-09-22,active
+P580,Rowan Zhou,dept:technology,P053,Raleigh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2014-12-22,active
+P581,Isaac Barker,dept:operations,P073,Richmond,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2015-03-23,active
+P582,Rafael Chen,dept:consulting,P016,Raleigh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2015-06-22,active
+P583,Gabriel Desai,dept:technology,P054,Pittsburgh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2015-09-21,active
+P584,Oscar Grant,dept:operations,P074,Philadelphia HQ,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2015-12-21,active
+P585,Darius Ito,dept:consulting,P017,Pittsburgh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2016-03-21,active
+P586,Nolan Laurent,dept:technology,P055,Richmond,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2016-06-20,active
+P587,Camila Meyer,dept:operations,P075,Boston,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2016-09-19,active
+P588,Mina Ortiz,dept:consulting,P018,Richmond,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2016-12-19,active
+P589,Anika Rivera,dept:technology,P056,Philadelphia HQ,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2017-03-20,active
+P590,Malcolm Silva,dept:operations,P076,Raleigh,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2017-06-19,active
+P591,Vera Turner,dept:consulting,P019,Philadelphia HQ,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2017-09-18,active
+P592,Leila Wright,dept:technology,P057,Boston,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2017-12-18,active
+P593,Simon Aguilar,dept:operations,P077,Pittsburgh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2018-03-19,active
+P594,Jordan Brooks,dept:consulting,P020,Boston,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2018-06-18,active
+P595,Samira Coleman,dept:technology,P058,Raleigh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2018-09-17,active
+P596,Isabel Flores,dept:operations,P078,Richmond,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2018-12-17,active
+P597,Renata Hart,dept:consulting,P021,Raleigh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2019-03-18,active
+P598,Hana Keller,dept:technology,P059,Pittsburgh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2019-06-17,active
+P599,Petra Lin,dept:operations,P079,Philadelphia HQ,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2019-09-16,active
+P600,Elena Nguyen,dept:consulting,P022,Pittsburgh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2019-12-16,active
+P601,Noor Perry,dept:technology,P060,Richmond,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2020-03-16,active
+P602,Cedric Santos,dept:operations,P069,Philadelphia HQ,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2020-06-15,active
+P603,Miriam Stewart,dept:consulting,P023,Richmond,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2020-09-14,active
+P604,Avery Ward,dept:technology,P061,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2020-12-14,active
+P605,Marina Young,dept:operations,P070,Boston,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2021-03-15,active
+P606,Yasmin Anand,dept:consulting,P024,Philadelphia HQ,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2021-06-14,active
+P607,Leon Chandra,dept:technology,P062,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2021-09-13,active
+P608,Talia Dalton,dept:operations,P071,Raleigh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2021-12-13,active
+P609,Kavya Garcia,dept:consulting,P025,Boston,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2022-03-14,active
+P610,Sasha Hughes,dept:technology,P041,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2022-06-13,active
+P611,Janelle King,dept:operations,P072,Pittsburgh,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2022-09-12,active
+P612,Riley Malik,dept:consulting,P026,Raleigh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2022-12-12,active
+P613,Helena Okafor,dept:technology,P042,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2023-03-13,active
+P614,Quinn Rahman,dept:operations,P073,Richmond,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2023-06-12,active
+P615,Esme Singh,dept:consulting,P027,Pittsburgh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2023-09-11,active
+P616,Olivia Tran,dept:technology,P043,Raleigh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2023-12-11,active
+P617,Dalia Weaver,dept:operations,P074,Philadelphia HQ,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2024-03-11,active
+P618,Nikhil Abbott,dept:consulting,P028,Richmond,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2014-03-10,active
+P619,Beatrice Bowen,dept:technology,P044,Pittsburgh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2014-06-09,active
+P620,Mateo Clarke,dept:operations,P075,Boston,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2014-09-08,active
+P621,Amara Duarte,dept:consulting,P029,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2014-12-08,active
+P622,Luca Haddad,dept:technology,P045,Richmond,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2015-03-09,active
+P623,Theo Ito,dept:operations,P076,Raleigh,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2015-06-08,active
+P624,Kenji Leung,dept:consulting,P030,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2015-09-07,active
+P625,Selina Meyer,dept:technology,P046,Philadelphia HQ,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2015-12-07,active
+P626,Joaquin Patel,dept:operations,P077,Pittsburgh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2016-03-07,active
+P627,Rowan Rivera,dept:consulting,P031,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2016-06-06,active
+P628,Isaac Soto,dept:technology,P047,Boston,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2016-09-05,active
+P629,Rafael Wallace,dept:operations,P078,Richmond,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2016-12-05,active
+P630,Gabriel Yamamoto,dept:consulting,P032,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2017-03-06,active
+P631,Oscar Alvarez,dept:technology,P048,Raleigh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2017-06-05,active
+P632,Darius Campbell,dept:operations,P079,Philadelphia HQ,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2017-09-04,active
+P633,Nolan Costa,dept:consulting,P009,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2017-12-04,active
+P634,Camila Franco,dept:technology,P049,Pittsburgh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2018-03-05,active
+P635,Mina Hayes,dept:operations,P069,Philadelphia HQ,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2018-06-04,active
+P636,Anika Kim,dept:consulting,P010,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2018-09-03,active
+P637,Malcolm Lopez,dept:technology,P050,Richmond,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2018-12-03,active
+P638,Vera Nguyen,dept:operations,P070,Boston,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2019-03-04,active
+P639,Leila Porter,dept:consulting,P011,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2019-06-03,active
+P640,Simon Santos,dept:technology,P051,Philadelphia HQ,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2019-09-02,active
+P641,Jordan Tan,dept:operations,P071,Raleigh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2019-12-02,active
+P642,Samira Ward,dept:consulting,P012,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2020-03-02,active
+P643,Isabel Zhou,dept:technology,P052,Boston,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2020-06-01,active
+P644,Renata Archer,dept:operations,P072,Pittsburgh,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2020-08-31,active
+P645,Hana Chen,dept:consulting,P013,Richmond,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2020-11-30,active
+P646,Petra Davis,dept:technology,P053,Raleigh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2021-03-01,active
+P647,Elena Grant,dept:operations,P073,Richmond,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2021-05-31,active
+P648,Noor Ibarra,dept:consulting,P014,Philadelphia HQ,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2021-08-30,active
+P649,Cedric Laurent,dept:technology,P054,Pittsburgh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2021-11-29,active
+P650,Miriam Martin,dept:operations,P074,Philadelphia HQ,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2022-02-28,active
+P651,Avery Ortiz,dept:consulting,P015,Boston,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2022-05-30,active
+P652,Marina Reed,dept:technology,P055,Richmond,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2022-08-29,active
+P653,Yasmin Singh,dept:operations,P075,Boston,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2022-11-28,active
+P654,Leon Turner,dept:consulting,P016,Raleigh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2023-02-27,active
+P655,Talia Weaver,dept:technology,P056,Philadelphia HQ,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2023-05-29,active
+P656,Kavya Aguilar,dept:operations,P076,Raleigh,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2023-08-28,active
+P657,Sasha Bowen,dept:consulting,P017,Pittsburgh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2023-11-27,active
+P658,Janelle Coleman,dept:technology,P057,Boston,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2024-02-26,active
+P659,Riley Duarte,dept:operations,P077,Pittsburgh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2014-02-24,active
+P660,Helena Hart,dept:consulting,P018,Richmond,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2014-05-26,active
+P661,Quinn Jordan,dept:technology,P058,Raleigh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2014-08-25,active
+P662,Esme Lin,dept:operations,P078,Richmond,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2014-11-24,active
+P663,Olivia Morgan,dept:consulting,P019,Philadelphia HQ,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2015-02-23,active
+P664,Dalia Perry,dept:technology,P059,Pittsburgh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2015-05-25,active
+P665,Nikhil Rossi,dept:operations,P079,Philadelphia HQ,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2015-08-24,active
+P666,Beatrice Stewart,dept:consulting,P020,Boston,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2015-11-23,active
+P667,Mateo Walsh,dept:technology,P060,Richmond,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2016-02-22,active
+P668,Amara Young,dept:operations,P069,Philadelphia HQ,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2016-05-23,active
+P669,Luca Anand,dept:consulting,P021,Raleigh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2016-08-22,active
+P670,Theo Campbell,dept:technology,P061,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2016-11-21,active
+P671,Kenji Dalton,dept:operations,P070,Boston,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2017-02-20,active
+P672,Selina Franco,dept:consulting,P022,Pittsburgh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2017-05-22,active
+P673,Joaquin Hughes,dept:technology,P062,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2017-08-21,active
+P674,Rowan Kim,dept:operations,P071,Raleigh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2017-11-20,active
+P675,Isaac Malik,dept:consulting,P023,Richmond,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2018-02-19,active
+P676,Rafael Novak,dept:technology,P041,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2018-05-21,active
+P677,Gabriel Rahman,dept:operations,P072,Pittsburgh,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2018-08-20,active
+P678,Oscar Shah,dept:consulting,P024,Philadelphia HQ,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2018-11-19,active
+P679,Darius Tran,dept:technology,P042,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2019-02-18,active
+P680,Nolan Warren,dept:operations,P073,Richmond,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2019-05-20,active
+P681,Jordan Brooks,dept:consulting,P025,Boston,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2019-08-19,active
+P682,Jordan Brooks,dept:technology,P043,Raleigh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2019-11-18,active
+P683,Anika Clarke,dept:operations,P074,Philadelphia HQ,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2020-02-17,active
+P684,Malcolm Desai,dept:consulting,P026,Raleigh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2020-05-18,active
+P685,Vera Grant,dept:technology,P044,Pittsburgh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2020-08-17,active
+P686,Leila Ito,dept:operations,P075,Boston,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2020-11-16,active
+P687,Simon Laurent,dept:consulting,P027,Pittsburgh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2021-02-15,active
+P688,Jordan Meyer,dept:technology,P045,Richmond,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2021-05-17,active
+P689,Samira Ortiz,dept:operations,P076,Raleigh,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2021-08-16,active
+P690,Isabel Rivera,dept:consulting,P028,Richmond,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2021-11-15,active
+P691,Renata Silva,dept:technology,P046,Philadelphia HQ,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2022-02-14,active
+P692,Hana Wallace,dept:operations,P077,Pittsburgh,Client success,Client Success Consultant,Run client service reviews and follow through on action items.,2022-05-16,active
+P693,Petra Wright,dept:consulting,P029,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2022-08-15,active
+P694,Elena Alvarez,dept:technology,P047,Boston,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2022-11-14,active
+P695,Noor Brooks,dept:operations,P078,Richmond,Client support,Client Support Specialist,Triage client incidents and confirm service restoration.,2023-02-13,active
+P696,Cedric Costa,dept:consulting,P030,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2023-05-15,active
+P697,Miriam Flores,dept:technology,P048,Raleigh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2023-08-14,active
+P698,Avery Hayes,dept:operations,P079,Philadelphia HQ,Service operations,Service Analyst,Review customer service trends and coordinate escalations.,2023-11-13,active
+P699,Marina Keller,dept:consulting,P031,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2024-02-12,active
+P700,Yasmin Lin,dept:technology,P049,Pittsburgh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2014-02-10,active
+P701,Leon Nguyen,dept:consulting,P032,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2014-05-12,active
+P702,Talia Perry,dept:technology,P050,Richmond,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2014-08-11,active
+P703,Kavya Santos,dept:consulting,P009,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2014-11-10,active
+P704,Sasha Stewart,dept:technology,P051,Philadelphia HQ,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2015-02-09,active
+P705,Janelle Ward,dept:consulting,P010,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2015-05-11,active
+P706,Riley Young,dept:technology,P052,Boston,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2015-08-10,active
+P707,Helena Archer,dept:consulting,P011,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2015-11-09,active
+P708,Quinn Chandra,dept:technology,P053,Raleigh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2016-02-08,active
+P709,Esme Davis,dept:consulting,P012,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2016-05-09,active
+P710,Olivia Garcia,dept:technology,P054,Pittsburgh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2016-08-08,active
+P711,Dalia Ibarra,dept:consulting,P013,Richmond,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2016-11-07,active
+P712,Nikhil King,dept:technology,P055,Richmond,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2017-02-06,active
+P713,Beatrice Martin,dept:consulting,P014,Philadelphia HQ,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2017-05-08,active
+P714,Mateo Okafor,dept:technology,P056,Philadelphia HQ,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2017-08-07,active
+P715,Amara Reed,dept:consulting,P015,Boston,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2017-11-06,active
+P716,Luca Singh,dept:technology,P057,Boston,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2018-02-05,active
+P717,Theo Tran,dept:consulting,P016,Raleigh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2018-05-07,active
+P718,Kenji Weaver,dept:technology,P058,Raleigh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2018-08-06,active
+P719,Selina Abbott,dept:consulting,P017,Pittsburgh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2018-11-05,active
+P720,Joaquin Bowen,dept:technology,P059,Pittsburgh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2019-02-04,active
+P721,Rowan Clarke,dept:consulting,P018,Richmond,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2019-05-06,active
+P722,Isaac Duarte,dept:technology,P060,Richmond,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2019-08-05,active
+P723,Rafael Haddad,dept:consulting,P019,Philadelphia HQ,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2019-11-04,active
+P724,Gabriel Jordan,dept:technology,P061,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2020-02-03,active
+P725,Oscar Leung,dept:consulting,P020,Boston,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2020-05-04,active
+P726,Darius Morgan,dept:technology,P062,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2020-08-03,active
+P727,Nolan Patel,dept:consulting,P021,Raleigh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2020-11-02,active
+P728,Camila Rossi,dept:technology,P041,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2021-02-01,active
+P729,Mina Soto,dept:consulting,P022,Pittsburgh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2021-05-03,active
+P730,Anika Walsh,dept:technology,P042,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2021-08-02,active
+P731,Malcolm Yamamoto,dept:consulting,P023,Richmond,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2021-11-01,active
+P732,Vera Alvarez,dept:technology,P043,Raleigh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2022-01-31,active
+P733,Leila Campbell,dept:consulting,P024,Philadelphia HQ,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2022-05-02,active
+P734,Simon Costa,dept:technology,P044,Pittsburgh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2022-08-01,active
+P735,Jordan Franco,dept:consulting,P025,Boston,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2022-10-31,active
+P736,Samira Hayes,dept:technology,P045,Richmond,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2023-01-30,active
+P737,Isabel Kim,dept:consulting,P026,Raleigh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2023-05-01,active
+P738,Renata Lopez,dept:technology,P046,Philadelphia HQ,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2023-07-31,active
+P739,Hana Novak,dept:consulting,P027,Pittsburgh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2023-10-30,active
+P740,Petra Porter,dept:technology,P047,Boston,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2024-01-29,active
+P741,Elena Shah,dept:consulting,P028,Richmond,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2014-01-27,active
+P742,Noor Tan,dept:technology,P048,Raleigh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2014-04-28,active
+P743,Cedric Warren,dept:consulting,P029,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2014-07-28,active
+P744,Miriam Zhou,dept:technology,P049,Pittsburgh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2014-10-27,active
+P745,Avery Barker,dept:consulting,P030,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2015-01-26,active
+P746,Marina Chen,dept:technology,P050,Richmond,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2015-04-27,active
+P747,Yasmin Davis,dept:consulting,P031,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2015-07-27,active
+P748,Leon Grant,dept:technology,P051,Philadelphia HQ,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2015-10-26,active
+P749,Talia Ibarra,dept:consulting,P032,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2016-01-25,active
+P750,Kavya Laurent,dept:technology,P052,Boston,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2016-04-25,active
+P751,Sasha Martin,dept:consulting,P009,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2016-07-25,active
+P752,Janelle Ortiz,dept:technology,P053,Raleigh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2016-10-24,active
+P753,Riley Reed,dept:consulting,P010,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2017-01-23,active
+P754,Helena Silva,dept:technology,P054,Pittsburgh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2017-04-24,active
+P755,Quinn Turner,dept:consulting,P011,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2017-07-24,active
+P756,Esme Wright,dept:technology,P055,Richmond,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2017-10-23,active
+P757,Olivia Aguilar,dept:consulting,P012,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2018-01-22,active
+P758,Dalia Brooks,dept:technology,P056,Philadelphia HQ,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2018-04-23,active
+P759,Nikhil Coleman,dept:consulting,P013,Richmond,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2018-07-23,active
+P760,Beatrice Flores,dept:technology,P057,Boston,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2018-10-22,active
+P761,Mateo Hart,dept:consulting,P014,Philadelphia HQ,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2019-01-21,active
+P762,Amara Keller,dept:technology,P058,Raleigh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2019-04-22,active
+P763,Luca Lin,dept:consulting,P015,Boston,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2019-07-22,active
+P764,Theo Morgan,dept:technology,P059,Pittsburgh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2019-10-21,active
+P765,Kenji Perry,dept:consulting,P016,Raleigh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2020-01-20,active
+P766,Selina Rossi,dept:technology,P060,Richmond,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2020-04-20,active
+P767,Joaquin Stewart,dept:consulting,P017,Pittsburgh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2020-07-20,active
+P768,Rowan Walsh,dept:technology,P061,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2020-10-19,active
+P769,Isaac Young,dept:consulting,P018,Richmond,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2021-01-18,active
+P770,Rafael Anand,dept:technology,P062,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2021-04-19,active
+P771,Gabriel Chandra,dept:consulting,P019,Philadelphia HQ,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2021-07-19,active
+P772,Oscar Dalton,dept:technology,P041,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2021-10-18,active
+P773,Darius Garcia,dept:consulting,P020,Boston,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2022-01-17,active
+P774,Nolan Hughes,dept:technology,P042,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2022-04-18,active
+P775,Camila King,dept:consulting,P021,Raleigh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2022-07-18,active
+P776,Mina Malik,dept:technology,P043,Raleigh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2022-10-17,active
+P777,Anika Okafor,dept:consulting,P022,Pittsburgh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2023-01-16,active
+P778,Malcolm Rahman,dept:technology,P044,Pittsburgh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2023-04-17,active
+P779,Vera Shah,dept:consulting,P023,Richmond,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2023-07-17,active
+P780,Leila Tran,dept:technology,P045,Richmond,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2023-10-16,active
+P781,Simon Warren,dept:consulting,P024,Philadelphia HQ,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2024-01-15,active
+P782,Jordan Abbott,dept:technology,P046,Philadelphia HQ,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2014-01-13,active
+P783,Samira Barker,dept:consulting,P025,Boston,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2014-04-14,active
+P784,Isabel Clarke,dept:technology,P047,Boston,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2014-07-14,active
+P785,Renata Desai,dept:consulting,P026,Raleigh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2014-10-13,active
+P786,Hana Haddad,dept:technology,P048,Raleigh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2015-01-12,active
+P787,Petra Ito,dept:consulting,P027,Pittsburgh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2015-04-13,active
+P788,Elena Leung,dept:technology,P049,Pittsburgh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2015-07-13,active
+P789,Noor Meyer,dept:consulting,P028,Richmond,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2015-10-12,active
+P790,Cedric Patel,dept:technology,P050,Richmond,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2016-01-11,active
+P791,Miriam Rivera,dept:consulting,P029,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2016-04-11,active
+P792,Avery Soto,dept:technology,P051,Philadelphia HQ,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2016-07-11,active
+P793,Marina Wallace,dept:consulting,P030,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2016-10-10,active
+P794,Yasmin Wright,dept:technology,P052,Boston,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2017-01-09,active
+P795,Leon Alvarez,dept:consulting,P031,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2017-04-10,active
+P796,Talia Brooks,dept:technology,P053,Raleigh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2017-07-10,active
+P797,Kavya Costa,dept:consulting,P032,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2017-10-09,active
+P798,Sasha Flores,dept:technology,P054,Pittsburgh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2018-01-08,active
+P799,Janelle Hayes,dept:consulting,P009,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2018-04-09,active
+P800,Riley Keller,dept:technology,P055,Richmond,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2018-07-09,active
+P801,Helena Lopez,dept:consulting,P010,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2018-10-08,active
+P802,Quinn Nguyen,dept:technology,P056,Philadelphia HQ,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2019-01-07,active
+P803,Esme Porter,dept:consulting,P011,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2019-04-08,active
+P804,Olivia Santos,dept:technology,P057,Boston,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2019-07-08,active
+P805,Dalia Tan,dept:consulting,P012,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2019-10-07,active
+P806,Nikhil Ward,dept:technology,P058,Raleigh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2020-01-06,active
+P807,Beatrice Zhou,dept:consulting,P013,Richmond,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2020-04-06,active
+P808,Mateo Archer,dept:technology,P059,Pittsburgh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2020-07-06,active
+P809,Amara Chen,dept:consulting,P014,Philadelphia HQ,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2020-10-05,active
+P810,Luca Davis,dept:technology,P060,Richmond,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2021-01-04,active
+P811,Theo Garcia,dept:consulting,P015,Boston,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2021-04-05,active
+P812,Kenji Ibarra,dept:technology,P061,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2021-07-05,active
+P813,Selina King,dept:consulting,P016,Raleigh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2021-10-04,active
+P814,Joaquin Martin,dept:technology,P062,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2022-01-03,active
+P815,Rowan Okafor,dept:consulting,P017,Pittsburgh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2022-04-04,active
+P816,Isaac Reed,dept:technology,P041,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2022-07-04,active
+P817,Rafael Singh,dept:consulting,P018,Richmond,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2022-10-03,active
+P818,Gabriel Turner,dept:technology,P042,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2023-01-02,active
+P819,Oscar Weaver,dept:consulting,P019,Philadelphia HQ,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2023-04-03,active
+P820,Darius Aguilar,dept:technology,P043,Raleigh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2023-07-03,active
+P821,Nolan Bowen,dept:consulting,P020,Boston,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2023-10-02,active
+P822,Camila Coleman,dept:technology,P044,Pittsburgh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2024-01-01,active
+P823,Mina Duarte,dept:consulting,P021,Raleigh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2024-04-01,active
+P824,Anika Hart,dept:technology,P045,Richmond,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2014-03-31,active
+P825,Malcolm Jordan,dept:consulting,P022,Pittsburgh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2014-06-30,active
+P826,Vera Leung,dept:technology,P046,Philadelphia HQ,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2014-09-29,active
+P827,Leila Morgan,dept:consulting,P023,Richmond,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2014-12-29,active
+P828,Simon Patel,dept:technology,P047,Boston,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2015-03-30,active
+P829,Jordan Rossi,dept:consulting,P024,Philadelphia HQ,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2015-06-29,active
+P830,Samira Soto,dept:technology,P048,Raleigh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2015-09-28,active
+P831,Isabel Walsh,dept:consulting,P025,Boston,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2015-12-28,active
+P832,Renata Yamamoto,dept:technology,P049,Pittsburgh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2016-03-28,active
+P833,Hana Anand,dept:consulting,P026,Raleigh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2016-06-27,active
+P834,Petra Campbell,dept:technology,P050,Richmond,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2016-09-26,active
+P835,Elena Dalton,dept:consulting,P027,Pittsburgh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2016-12-26,active
+P836,Noor Franco,dept:technology,P051,Philadelphia HQ,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2017-03-27,active
+P837,Cedric Hughes,dept:consulting,P028,Richmond,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2017-06-26,active
+P838,Miriam Kim,dept:technology,P052,Boston,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2017-09-25,active
+P839,Avery Malik,dept:consulting,P029,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2017-12-25,active
+P840,Marina Novak,dept:technology,P053,Raleigh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2018-03-26,active
+P841,Yasmin Porter,dept:consulting,P030,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2018-06-25,active
+P842,Leon Shah,dept:technology,P054,Pittsburgh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2018-09-24,active
+P843,Talia Tan,dept:consulting,P031,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2018-12-24,active
+P844,Kavya Warren,dept:technology,P055,Richmond,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2019-03-25,active
+P845,Sasha Zhou,dept:consulting,P032,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2019-06-24,active
+P846,Janelle Barker,dept:technology,P056,Philadelphia HQ,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2019-09-23,active
+P847,Riley Chen,dept:consulting,P009,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2019-12-23,active
+P848,Helena Desai,dept:technology,P057,Boston,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2020-03-23,active
+P849,Quinn Grant,dept:consulting,P010,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2020-06-22,active
+P850,Esme Ito,dept:technology,P058,Raleigh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2020-09-21,active
+P851,Olivia Laurent,dept:consulting,P011,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2020-12-21,active
+P852,Dalia Meyer,dept:technology,P059,Pittsburgh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2021-03-22,active
+P853,Nikhil Ortiz,dept:consulting,P012,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2021-06-21,active
+P854,Beatrice Rivera,dept:technology,P060,Richmond,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2021-09-20,active
+P855,Mateo Silva,dept:consulting,P013,Richmond,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2021-12-20,active
+P856,Amara Wallace,dept:technology,P061,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2022-03-21,active
+P857,Luca Wright,dept:consulting,P014,Philadelphia HQ,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2022-06-20,active
+P858,Theo Aguilar,dept:technology,P062,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2022-09-19,active
+P859,Kenji Brooks,dept:consulting,P015,Boston,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2022-12-19,active
+P860,Selina Coleman,dept:technology,P041,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2023-03-20,active
+P861,Joaquin Flores,dept:consulting,P016,Raleigh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2023-06-19,active
+P862,Rowan Hart,dept:technology,P042,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2023-09-18,active
+P863,Isaac Keller,dept:consulting,P017,Pittsburgh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2023-12-18,active
+P864,Rafael Lin,dept:technology,P043,Raleigh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2024-03-18,active
+P865,Gabriel Nguyen,dept:consulting,P018,Richmond,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2014-03-17,active
+P866,Oscar Perry,dept:technology,P044,Pittsburgh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2014-06-16,active
+P867,Darius Santos,dept:consulting,P019,Philadelphia HQ,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2014-09-15,active
+P868,Nolan Stewart,dept:technology,P045,Richmond,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2014-12-15,active
+P869,Camila Ward,dept:consulting,P020,Boston,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2015-03-16,active
+P870,Mina Young,dept:technology,P046,Philadelphia HQ,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2015-06-15,active
+P871,Anika Archer,dept:consulting,P021,Raleigh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2015-09-14,active
+P872,Malcolm Chandra,dept:technology,P047,Boston,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2015-12-14,active
+P873,Vera Dalton,dept:consulting,P022,Pittsburgh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2016-03-14,active
+P874,Leila Garcia,dept:technology,P048,Raleigh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2016-06-13,active
+P875,Simon Hughes,dept:consulting,P023,Richmond,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2016-09-12,active
+P876,Jordan King,dept:technology,P049,Pittsburgh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2016-12-12,active
+P877,Samira Malik,dept:consulting,P024,Philadelphia HQ,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2017-03-13,active
+P878,Isabel Okafor,dept:technology,P050,Richmond,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2017-06-12,active
+P879,Renata Rahman,dept:consulting,P025,Boston,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2017-09-11,active
+P880,Hana Singh,dept:technology,P051,Philadelphia HQ,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2017-12-11,active
+P881,Petra Tran,dept:consulting,P026,Raleigh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2018-03-12,active
+P882,Elena Weaver,dept:technology,P052,Boston,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2018-06-11,active
+P883,Noor Abbott,dept:consulting,P027,Pittsburgh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2018-09-10,active
+P884,Cedric Bowen,dept:technology,P053,Raleigh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2018-12-10,active
+P885,Miriam Clarke,dept:consulting,P028,Richmond,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2019-03-11,active
+P886,Avery Duarte,dept:technology,P054,Pittsburgh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2019-06-10,active
+P887,Marina Haddad,dept:consulting,P029,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2019-09-09,active
+P888,Yasmin Ito,dept:technology,P055,Richmond,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2019-12-09,active
+P889,Leon Leung,dept:consulting,P030,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2020-03-09,active
+P890,Talia Meyer,dept:technology,P056,Philadelphia HQ,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2020-06-08,active
+P891,Kavya Patel,dept:consulting,P031,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2020-09-07,active
+P892,Sasha Rivera,dept:technology,P057,Boston,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2020-12-07,active
+P893,Janelle Soto,dept:consulting,P032,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2021-03-08,active
+P894,Riley Wallace,dept:technology,P058,Raleigh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2021-06-07,active
+P895,Helena Yamamoto,dept:consulting,P009,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2021-09-06,active
+P896,Quinn Alvarez,dept:technology,P059,Pittsburgh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2021-12-06,active
+P897,Esme Campbell,dept:consulting,P010,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2022-03-07,active
+P898,Olivia Costa,dept:technology,P060,Richmond,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2022-06-06,active
+P899,Dalia Franco,dept:consulting,P011,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2022-09-05,active
+P900,Nikhil Hayes,dept:technology,P061,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2022-12-05,active
+P901,Beatrice Kim,dept:consulting,P012,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2023-03-06,active
+P902,Mateo Lopez,dept:technology,P062,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2023-06-05,active
+P903,Amara Novak,dept:consulting,P013,Richmond,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2023-09-04,active
+P904,Luca Porter,dept:technology,P041,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2023-12-04,active
+P905,Theo Santos,dept:consulting,P014,Philadelphia HQ,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2024-03-04,active
+P906,Kenji Tan,dept:technology,P042,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2014-03-03,active
+P907,Selina Ward,dept:consulting,P015,Boston,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2014-06-02,active
+P908,Joaquin Zhou,dept:technology,P043,Raleigh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2014-09-01,active
+P909,Rowan Archer,dept:consulting,P016,Raleigh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2014-12-01,active
+P910,Isaac Chen,dept:technology,P044,Pittsburgh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2015-03-02,active
+P911,Rafael Davis,dept:consulting,P017,Pittsburgh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2015-06-01,active
+P912,Gabriel Grant,dept:technology,P045,Richmond,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2015-08-31,active
+P913,Oscar Ibarra,dept:consulting,P018,Richmond,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2015-11-30,active
+P914,Darius Laurent,dept:technology,P046,Philadelphia HQ,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2016-02-29,active
+P915,Nolan Martin,dept:consulting,P019,Philadelphia HQ,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2016-05-30,active
+P916,Camila Ortiz,dept:technology,P047,Boston,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2016-08-29,active
+P917,Mina Reed,dept:consulting,P020,Boston,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2016-11-28,active
+P918,Anika Silva,dept:technology,P048,Raleigh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2017-02-27,active
+P919,Malcolm Turner,dept:consulting,P021,Raleigh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2017-05-29,active
+P920,Vera Weaver,dept:technology,P049,Pittsburgh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2017-08-28,active
+P921,Leila Aguilar,dept:consulting,P022,Pittsburgh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2017-11-27,active
+P922,Simon Bowen,dept:technology,P050,Richmond,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2018-02-26,active
+P923,Jordan Coleman,dept:consulting,P023,Richmond,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2018-05-28,active
+P924,Samira Duarte,dept:technology,P051,Philadelphia HQ,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2018-08-27,active
+P925,Isabel Hart,dept:consulting,P024,Philadelphia HQ,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2018-11-26,active
+P926,Renata Jordan,dept:technology,P052,Boston,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2019-02-25,active
+P927,Hana Lin,dept:consulting,P025,Boston,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2019-05-27,active
+P928,Petra Morgan,dept:technology,P053,Raleigh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2019-08-26,active
+P929,Elena Perry,dept:consulting,P026,Raleigh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2019-11-25,active
+P930,Noor Rossi,dept:technology,P054,Pittsburgh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2020-02-24,active
+P931,Cedric Stewart,dept:consulting,P027,Pittsburgh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2020-05-25,active
+P932,Miriam Walsh,dept:technology,P055,Richmond,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2020-08-24,active
+P933,Avery Young,dept:consulting,P028,Richmond,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2020-11-23,active
+P934,Marina Anand,dept:technology,P056,Philadelphia HQ,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2021-02-22,active
+P935,Yasmin Campbell,dept:consulting,P029,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2021-05-24,active
+P936,Leon Dalton,dept:technology,P057,Boston,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2021-08-23,active
+P937,Talia Franco,dept:consulting,P030,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2021-11-22,active
+P938,Kavya Hughes,dept:technology,P058,Raleigh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2022-02-21,active
+P939,Sasha Kim,dept:consulting,P031,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2022-05-23,active
+P940,Janelle Malik,dept:technology,P059,Pittsburgh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2022-08-22,active
+P941,Riley Novak,dept:consulting,P032,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2022-11-21,active
+P942,Helena Rahman,dept:technology,P060,Richmond,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2023-02-20,active
+P943,Quinn Shah,dept:consulting,P009,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2023-05-22,active
+P944,Esme Tran,dept:technology,P061,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2023-08-21,active
+P945,Olivia Warren,dept:consulting,P010,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2023-11-20,active
+P946,Dalia Abbott,dept:technology,P062,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2024-02-19,active
+P947,Nikhil Barker,dept:consulting,P011,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2014-02-17,active
+P948,Beatrice Clarke,dept:technology,P041,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2014-05-19,active
+P949,Mateo Desai,dept:consulting,P012,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2014-08-18,active
+P950,Amara Haddad,dept:technology,P042,Boston,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2014-11-17,active
+P951,Luca Ito,dept:consulting,P013,Richmond,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2015-02-16,active
+P952,Theo Laurent,dept:technology,P043,Raleigh,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2015-05-18,active
+P953,Kenji Meyer,dept:consulting,P014,Philadelphia HQ,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2015-08-17,active
+P954,Selina Ortiz,dept:technology,P044,Pittsburgh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2015-11-16,active
+P955,Joaquin Rivera,dept:consulting,P015,Boston,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2016-02-15,active
+P956,Rowan Silva,dept:technology,P045,Richmond,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2016-05-16,active
+P957,Isaac Wallace,dept:consulting,P016,Raleigh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2016-08-15,active
+P958,Rafael Wright,dept:technology,P046,Philadelphia HQ,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2016-11-14,active
+P959,Gabriel Alvarez,dept:consulting,P017,Pittsburgh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2017-02-13,active
+P960,Oscar Brooks,dept:technology,P047,Boston,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2017-05-15,active
+P961,Darius Costa,dept:consulting,P018,Richmond,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2017-08-14,active
+P962,Nolan Flores,dept:technology,P048,Raleigh,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2017-11-13,active
+P963,Camila Hayes,dept:consulting,P019,Philadelphia HQ,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2018-02-12,active
+P964,Mina Keller,dept:technology,P049,Pittsburgh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2018-05-14,active
+P965,Anika Lopez,dept:consulting,P020,Boston,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2018-08-13,active
+P966,Malcolm Nguyen,dept:technology,P050,Richmond,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2018-11-12,active
+P967,Vera Perry,dept:consulting,P021,Raleigh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2019-02-11,active
+P968,Leila Santos,dept:technology,P051,Philadelphia HQ,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2019-05-13,active
+P969,Simon Stewart,dept:consulting,P022,Pittsburgh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2019-08-12,active
+P970,Jordan Ward,dept:technology,P052,Boston,Quality engineering,Quality Analyst,Translate client acceptance criteria into release checks.,2019-11-11,active
+P971,Samira Young,dept:consulting,P023,Richmond,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2020-02-10,active
+P972,Isabel Archer,dept:technology,P053,Raleigh,Implementation consulting,Implementation Consultant,Configure client platforms and verify changes with client product owners.,2020-05-11,active
+P973,Renata Chandra,dept:consulting,P024,Philadelphia HQ,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2020-08-10,active
+P974,Hana Davis,dept:technology,P054,Pittsburgh,Software engineering,Software Engineer,Deliver and test integrations in client environments.,2020-11-09,active
+P975,Petra Garcia,dept:consulting,P025,Boston,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2021-02-08,active
+P976,Elena Ibarra,dept:technology,P055,Richmond,Data engineering,Data Engineer,Build and reconcile client migration pipelines.,2021-05-10,active
+P977,Noor King,dept:consulting,P026,Raleigh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2021-08-09,active
+P978,Cedric Martin,dept:consulting,P027,Pittsburgh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2021-11-08,active
+P979,Miriam Okafor,dept:consulting,P028,Richmond,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2022-02-07,active
+P980,Avery Reed,dept:consulting,P029,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2022-05-09,active
+P981,Marina Singh,dept:consulting,P030,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2022-08-08,active
+P982,Yasmin Tran,dept:consulting,P031,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2022-11-07,active
+P983,Leon Weaver,dept:consulting,P032,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2023-02-06,active
+P984,Talia Abbott,dept:consulting,P009,Philadelphia HQ,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2023-05-08,active
+P985,Kavya Bowen,dept:consulting,P010,Boston,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2023-08-07,active
+P986,Sasha Clarke,dept:consulting,P011,Raleigh,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2023-11-06,active
+P987,Janelle Duarte,dept:consulting,P012,Pittsburgh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2024-02-05,active
+P988,Riley Haddad,dept:consulting,P013,Richmond,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2014-02-03,active
+P989,Helena Jordan,dept:consulting,P014,Philadelphia HQ,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2014-05-05,active
+P990,Quinn Leung,dept:consulting,P015,Boston,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2014-08-04,active
+P991,Esme Morgan,dept:consulting,P016,Raleigh,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2014-11-03,active
+P992,Olivia Patel,dept:consulting,P017,Pittsburgh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2015-02-02,active
+P993,Dalia Rossi,dept:consulting,P018,Richmond,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2015-05-04,active
+P994,Nikhil Soto,dept:consulting,P019,Philadelphia HQ,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2015-08-03,active
+P995,Beatrice Walsh,dept:consulting,P020,Boston,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2015-11-02,active
+P996,Mateo Yamamoto,dept:consulting,P021,Raleigh,Business analysis,Business Analyst,Elicit process requirements and reconcile client observations with operating data.,2016-02-01,active
+P997,Amara Anand,dept:consulting,P022,Pittsburgh,Operations advisory,Operations Consultant,Design operating procedures with client teams and pilot improvement measures.,2016-05-02,active
+P998,Luca Campbell,dept:consulting,P023,Richmond,Change management,Change Consultant,Map stakeholder impacts and prepare client adoption plans.,2016-08-01,active
+P999,Theo Costa,dept:consulting,P024,Philadelphia HQ,Engagement management,Engagement Consultant,"Track client scope, milestones and decisions against the engagement plan.",2016-10-31,active
+P1000,Mara Chen,dept:technology,P041,Philadelphia HQ,Implementation consulting,Implementation Consultant,Configure the Northmill intake workflow and verify client acceptance on ENG-042.,2027-03-15,active

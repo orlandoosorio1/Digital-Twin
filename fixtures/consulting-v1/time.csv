@@ -1,0 +1,3 @@
+id,title,status,personId,applicationId,projectCode,occurredOn,detail,minutes,rateCents,amountCents
+time:approved,Intake configuration and test,approved,P1000,app:engagements,ENG-042,2027-03-24,Mara recorded 7 hours 30 minutes of chargeable client configuration. The engagement lead approved the entry.,450,,
+time:pending,Additional handover notes,submitted,P1000,app:engagements,ENG-042,2027-03-25,Thirty minutes awaiting engagement lead review. Billing has no approval to charge this time.,30,,
