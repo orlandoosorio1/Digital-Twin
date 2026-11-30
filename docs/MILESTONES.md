@@ -14,4 +14,6 @@ Approval proceeds one milestone at a time. This index partitions the [authoritat
 
 **First prototype scope.** The Director approved [M05 revision 1](../tracking/milestone-plans/M05.md) to package and verify the browser prototype. P05-01 covers the renewal journey, P05-02 the clean Docker checkout and P05-03 continuous integration. The original table above preserves the Release 1 roadmap. The investigator, its evaluations and the live-provider gate are deferred. Its [design contract](enterprise-twin-build-plan.md#investigator-contract) is available for a future decision about AI.
 
+After M05 acceptance, the Director approved the [M06 UI iteration](../tracking/milestone-plans/M06.md). U06-01 through U06-03 cover the procurement review sheet, source navigation and integrated accessibility, performance and regression checks.
+
 Run `scripts\python.cmd scripts\baseline.py M02` to display a milestone's exact task definitions, including dependencies from earlier milestones. The mapping changes scheduling boundaries only. For example, T03 has no T01 prerequisite, and T12 depends on T05 even though delivery is grouped into M03. Preserve independent authorship for T02 and the original V01–V12 oracles. Live-provider execution, Git writes and infrastructure changes have additional approval gates.

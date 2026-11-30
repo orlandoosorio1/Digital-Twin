@@ -152,6 +152,14 @@
       "milestone": "M05",
       "iteration": 0,
       "next": "M06"
+    },
+    {
+      "decision": "plan",
+      "quote": "Approve M06 revision 1 for implementation",
+      "reference": "Director's explicit reply to the presented M06 U06-01 through U06-03 plan in this conversation.",
+      "at": "2026-11-30T03:08:44.328Z",
+      "milestone": "M06",
+      "iteration": 0
     }
   ],
   "validations": [
@@ -1002,152 +1010,111 @@
       "at": "2026-11-30T03:07:14.941Z"
     }
   ],
-  "milestone": "M05",
-  "scope": "Package and verify the first non-AI prototype, approved revision 1.",
+  "milestone": "M06",
+  "scope": "Approved non-AI renewal UI iteration, revision 1",
   "tasks": {
-    "P05-01": {
-      "id": "P05-01",
-      "title": "Verify the complete renewal journey",
-      "acceptance": "Extend the existing 20 browser checks where needed to walk one reviewer through the decision from start to finish. Verify real 3D picking and repeat by keyboard with WebGL disabled. Check that 126 seats costs $18,144, 120 costs $17,280 with six further clearances, and S121 opens the original conflicting records and P091's question. Reopen the saved comparison by URL. Derive expected values from the frozen oracle.",
-      "dependencies": [
-        "T19",
-        "T20"
-      ],
-      "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-30T02:47:54.287Z",
-      "note": "Both native Chrome and containerized Chromium passed all 22 tests."
-    },
-    "P05-02": {
-      "id": "P05-02",
-      "title": "Package the clean-checkout demo",
-      "acceptance": "Add the web service to the existing database, seed and API stack. Document the prerequisites, start, verify and stop commands. On a fresh checkout and isolated volume, build with locked dependencies, start on loopback, re-run the seed, and verify the dataset digest, stable scenario ID, 126 supported seats, $3,456 supported savings and $4,320 signed ceiling. At integration, run P05-01 against this stack. A reviewer needs neither host Node/Python nor a provider account for this path.",
-      "dependencies": [
-        "T05",
-        "T10",
-        "T15"
-      ],
-      "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-30T02:47:54.287Z",
-      "note": "Git clone 292e927, fresh volume, golden before and after reseed, 22 Linux browser tests and one-cent negative control passed. Readiness refinement 04b4bbb independently warmed the case."
-    },
-    "P05-03": {
-      "id": "P05-03",
-      "title": "Automate the release checks",
-      "acceptance": "Add a Linux pull-request workflow that uses the documented commands for startup, fixed-result checks, API and browser regressions. Keep failure traces and logs. Rehearse the job commands locally and demonstrate a nonzero exit on a deliberately wrong expected result in an isolated test copy. The first hosted result is verified after authorized publication.",
+    "U06-01": {
+      "id": "U06-01",
+      "title": "Lead with the renewal decision",
+      "acceptance": "Present the recommendation, annual cost and next review action clearly on desktop and mobile with a responsive procurement review sheet.",
       "dependencies": [
         "P05-01",
         "P05-02"
       ],
       "stage": "work",
-      "status": "validated",
-      "updated_at": "2026-11-30T02:57:21.257Z",
-      "note": "CI shell commands, positive and negative financial controls, diagnostics and browser suite verified; hosted result follows accepted publication."
+      "status": "integrated",
+      "updated_at": "2026-11-30T03:15:05.041Z",
+      "note": "Opening, responsive styles and map composed."
+    },
+    "U06-02": {
+      "id": "U06-02",
+      "title": "Refine comparison, seat review and evidence navigation",
+      "acceptance": "Make the seven financial scenarios and saved URLs agree with the frozen expectations while refining comparisons, seat review and navigation to the original sources.",
+      "dependencies": [
+        "P05-01",
+        "P05-02"
+      ],
+      "stage": "work",
+      "status": "integrated",
+      "updated_at": "2026-11-30T03:15:05.041Z",
+      "note": "Compared scenario and source behaviors for integrated checks."
+    },
+    "U06-03": {
+      "id": "U06-03",
+      "title": "Audit the integrated reviewer journey",
+      "acceptance": "Verify keyboard and real 3D journeys, desktop and mobile screenshots, performance, repeated logic and the full regression suite. Obtain independent review.",
+      "dependencies": [
+        "U06-01",
+        "U06-02"
+      ],
+      "stage": "work",
+      "status": "queued"
     }
   },
   "agents": {
-    "/root/m05_journey": {
-      "id": "/root/m05_journey",
+    "/root/m06_sheet": {
+      "id": "/root/m06_sheet",
       "mode": "worker",
-      "role": "QA Engineer",
-      "task": "P05-01",
-      "responsibility": "Verify the complete review journey in both navigation modes.",
+      "role": "Frontend Engineer",
+      "task": "U06-01",
+      "responsibility": "Opening sheet and safe workspace navigation",
       "files": [
-        "tests/e2e/"
-      ],
-      "dependencies": [
-        "T19",
-        "T20"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T02:28:27.787Z",
-      "updated_at": "2026-11-30T02:47:54.287Z",
-      "iteration": 0,
-      "note": "Browser scope verified."
-    },
-    "/root/m05_pack": {
-      "id": "/root/m05_pack",
-      "mode": "worker",
-      "role": "DevOps Engineer",
-      "task": "P05-02",
-      "responsibility": "Package web and checks for isolated clean Docker Compose startup.",
-      "files": [
-        "compose.yaml",
-        "apps/web/Dockerfile",
-        "apps/web/Dockerfile.dockerignore"
-      ],
-      "dependencies": [
-        "T05",
-        "T10",
-        "T15"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T02:28:27.787Z",
-      "updated_at": "2026-11-30T02:47:54.287Z",
-      "iteration": 0,
-      "note": "Packaging scope verified."
-    },
-    "/root/m05_audit": {
-      "id": "/root/m05_audit",
-      "mode": "worker",
-      "role": "Cybersecurity Risk Reviewer",
-      "task": "P05-02",
-      "responsibility": "Read-only audit of seeded evidence, API integrity, error handling, service boundaries and costly data paths per Director follow-up.",
-      "files": [],
-      "dependencies": [
-        "T05",
-        "T10",
-        "T15"
-      ],
-      "status": "closed",
-      "started_at": "2026-11-30T02:29:05.784Z",
-      "updated_at": "2026-11-30T02:40:11.161Z",
-      "iteration": 0,
-      "note": "Read-only audit delivered."
-    },
-    "/root/m05_ci": {
-      "id": "/root/m05_ci",
-      "mode": "worker",
-      "role": "DevOps Engineer",
-      "task": "P05-03",
-      "responsibility": "Linux PR and main CI using the documented startup, fixed figures, stable reseed, isolated API regression and browser commands with retained failure diagnostics.",
-      "files": [
-        ".github/workflows/"
+        "apps/web/app/"
       ],
       "dependencies": [
         "P05-01",
         "P05-02"
       ],
-      "status": "closed",
-      "started_at": "2026-11-30T02:47:54.287Z",
-      "updated_at": "2026-11-30T02:57:21.257Z",
+      "status": "integrated",
+      "started_at": "2026-11-30T03:10:02.400Z",
+      "updated_at": "2026-11-30T03:15:05.040Z",
       "iteration": 0,
-      "note": "CI scope verified locally."
+      "note": "Inspected summary, blocked cases, DOM order, cold response checks, hash navigation and styling."
     },
-    "/root/m05_review": {
-      "id": "/root/m05_review",
-      "mode": "reviewer",
-      "role": "Independent Code Reviewer",
-      "task": "P05-03",
-      "responsibility": "Review all integrated M05 changes against approved tasks, audit findings, clean-clone and CI evidence, and handoff; return independent read-only findings.",
-      "files": [],
+    "/root/m06_proposal": {
+      "id": "/root/m06_proposal",
+      "mode": "worker",
+      "role": "Frontend Engineer",
+      "task": "U06-02",
+      "responsibility": "Proposal interaction and comparison ledger",
+      "files": [
+        "apps/web/features/comparison/"
+      ],
       "dependencies": [
         "P05-01",
         "P05-02"
       ],
-      "status": "closed",
-      "started_at": "2026-11-30T02:57:21.258Z",
-      "updated_at": "2026-11-30T02:58:50.213Z",
+      "status": "integrated",
+      "started_at": "2026-11-30T03:10:02.400Z",
+      "updated_at": "2026-11-30T03:15:05.040Z",
       "iteration": 0,
-      "note": "Independent review completed."
+      "note": "Integrated ledger and proposal state with case opening, worklist and original citations."
+    },
+    "/root/m06_sources": {
+      "id": "/root/m06_sources",
+      "mode": "worker",
+      "role": "Frontend Engineer",
+      "task": "U06-02",
+      "responsibility": "Seat review and evidence presentation",
+      "files": [
+        "apps/web/features/assignments/",
+        "apps/web/features/evidence/"
+      ],
+      "dependencies": [
+        "P05-01",
+        "P05-02"
+      ],
+      "status": "integrated",
+      "started_at": "2026-11-30T03:10:02.400Z",
+      "updated_at": "2026-11-30T03:13:25.418Z",
+      "iteration": 0,
+      "note": "Integrated regulated-source labeling, keyboard pagination and original document navigation."
     }
   },
-  "phase": "milestone_closure",
+  "phase": "implementation",
   "defects": {},
   "iteration": 0,
-  "lead_status": "M05 accepted. Advance to the M06 UI iteration. Director separately approved the presented M06 revision 1 implementation plan.",
-  "seq": 785,
-  "last_update": "2026-11-30T03:07:14.941Z",
-  "advance_to": "M06"
+  "lead_status": "M05 GitHub Actions run 46345128632 passed at accepted commit 8da95c4, including Linux build, fixed figures, backend suites, Chromium and cleanup.",
+  "seq": 816,
+  "last_update": "2026-11-30T03:15:05.041Z"
 }

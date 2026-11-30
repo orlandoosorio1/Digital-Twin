@@ -49,21 +49,25 @@ def load_plan():
 
 def approved_tasks(milestone):
     original = load_plan().get(milestone)
-    if milestone != "M05":
+    amendments = {
+        "M05": ("P05-", "6aba085d0e88c6d6d498fd2b37a903133496336b57ae932e93213081ba668d91"),
+        "M06": ("U06-", "efcc3db606ec22e539fd6b999f50647a0e6c5a8cb13f7952ad9e391fc03a9578"),
+    }
+    if milestone not in amendments:
         return original
-    # Only M05 has an approved amendment. Hash the task rows independently of status prose.
-    amendment = ROOT / "tracking" / "milestone-plans" / "M05.md"
+    prefix, expected = amendments[milestone]
+    amendment = ROOT / "tracking" / "milestone-plans" / f"{milestone}.md"
     rows = [line for line in amendment.read_text(encoding="utf-8").splitlines()
-            if line.startswith("| P05-")]
+            if line.startswith(f"| {prefix}")]
     digest = hashlib.sha256("\n".join(rows).encode("utf-8")).hexdigest()
-    if digest != "6aba085d0e88c6d6d498fd2b37a903133496336b57ae932e93213081ba668d91":
-        raise ValueError("Approved M05 prototype task rows have changed")
+    if digest != expected:
+        raise ValueError(f"Approved {milestone} prototype task rows have changed")
     result = []
     for row in rows:
         label, prerequisites, _, acceptance = (s.strip() for s in row.strip("|").split("|"))
         task_id, title = label.split(" · ", 1)
         result.append(dict(id=task_id, title=title, acceptance=acceptance,
-                           dependencies=re.findall(r"T\d{2}|P05-\d{2}", prerequisites)))
+                           dependencies=re.findall(r"T\d{2}|[PU]\d{2}-\d{2}", prerequisites)))
     return result
 
 
