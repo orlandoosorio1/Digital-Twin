@@ -30,6 +30,8 @@ def _canonical(data):
 
 def _bootstrap(tx, ds, alias, manifest_hash, cached):
     meta = verified_metadata(tx, ds, alias, manifest_hash)
+    if meta["schemaVersion"] != 1:
+        raise HTTPException(404, "This snapshot has no historical renewal case")
     key = (ds, alias, manifest_hash, meta["asOf"], meta["renewalOn"], ENGINE_VERSION)
     if cached is not None and cached[0] == key:
         return cached
@@ -137,6 +139,8 @@ def _check_case_inputs(tx, ds, request):
 
 def _evaluate(tx, ds, request):
     meta = metadata(tx, ds)
+    if meta["schemaVersion"] != 1:
+        raise HTTPException(404, "This snapshot has no historical renewal case")
     _check_case_inputs(tx, ds, request)
     inputs = dict(request.model_dump(), appId=APP, sku=SKU, asOf=meta["asOf"], renewalOn=meta["renewalOn"])
     identity = dict(ds=ds, engineVersion=ENGINE_VERSION, inputs=inputs)

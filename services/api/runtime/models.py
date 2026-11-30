@@ -49,25 +49,26 @@ def fail(identifier, reason):
     raise ValueError(f"{identifier}: {reason}")
 
 
-def _validate_node(node):
-    if not isinstance(node.id, str) or not node.id.strip() or node.label not in REQUIRED:
+def _validate_node(node, required, dates, integers):
+    if not isinstance(node.id, str) or not node.id.strip() or node.label not in required:
         fail(node.id, f"invalid identity or unsupported label {node.label!r}")
     p = node.properties
     if not isinstance(p, dict):
         fail(node.id, "properties must be a map")
     if {"ds", "id"} & p.keys():
         fail(node.id, "id and ds are assigned by the snapshot writer")
-    missing = set(REQUIRED[node.label].split()) - p.keys()
+    fields = set(required[node.label].split())
+    missing = fields - p.keys()
     if missing:
         fail(node.id, f"missing {', '.join(sorted(missing))}")
     for key, value in p.items():
-        if key in DATES:
+        if key in dates:
             if type(value) is not date:
                 fail(node.id, f"{key} requires a date")
-        elif key in INTEGERS:
+        elif key in integers:
             if type(value) is not int or not 0 <= value <= 2**63-1:
                 fail(node.id, f"{key} requires a nonnegative integer")
-        elif key in REQUIRED[node.label].split():
+        elif key in fields:
             if not isinstance(value, str) or not value.strip():
                 fail(node.id, f"{key} requires non-empty text")
         elif type(value) not in {int, str, bool, date}:
@@ -134,17 +135,24 @@ class Snapshot:
     def validate(self):
         if not re.fullmatch(r"[0-9a-f]{64}", self.ds):
             fail(self.ds, "invalid dataset digest")
+        datasets = [n for n in self.nodes if n.label == "Dataset"]
+        if len(datasets) != 1:
+            fail(self.ds, "exactly one Dataset is required")
+        version = datasets[0].properties.get("schemaVersion")
+        if type(version) is not int or version not in (1, 2):
+            fail(self.ds, "unsupported schema version")
+        required, rules, dates, integers = REQUIRED, RULES, DATES, INTEGERS
+        if version == 2:
+            from .consulting_ingest import schema
+            required, rules, dates, integers = schema.REQUIRED, schema.RULES, schema.DATES, schema.INTEGERS
         by_id = {}
         by_label = defaultdict(list)
         for node in self.nodes:
-            _validate_node(node)
+            _validate_node(node, required, dates, integers)
             if node.id in by_id:
                 fail(node.id, "duplicate node ID")
             by_id[node.id] = node
             by_label[node.label].append(node)
-        if len(by_label["Dataset"]) != 1:
-            fail(self.ds, "exactly one Dataset is required")
-
         outgoing = defaultdict(list)
         incoming = defaultdict(list)
         seen = set()
@@ -153,14 +161,14 @@ class Snapshot:
                 if identifier not in by_id:
                     fail(identifier, f"unresolved endpoint of {edge}")
             pattern = (by_id[edge.start].label, edge.type, by_id[edge.end].label)
-            if pattern not in RULES:
+            if pattern not in rules:
                 fail(edge.start, f"invalid relationship {pattern} to {edge.end}")
             if edge in seen:
                 fail(edge.start, f"duplicate edge {edge}")
             seen.add(edge)
             outgoing[edge.start, edge.type].append(edge.end)
             incoming[edge.end, edge.type].append(edge.start)
-        for (source, rel, target), (out_limit, in_limit) in RULES.items():
+        for (source, rel, target), (out_limit, in_limit) in rules.items():
             if out_limit != "*":
                 for node in by_label[source]:
                     _check_count(node.id, rel, len(outgoing[node.id, rel]), out_limit)
@@ -173,6 +181,11 @@ class Snapshot:
 
         def inc(identifier, rel):
             return incoming[identifier, rel][0]
+
+        if version == 2:
+            from .consulting_ingest.validation import validate_firm
+            validate_firm(by_id, by_label, outgoing, incoming)
+            return
 
         # Keep one observation per assignment/window even when record IDs differ.
         pairs = set()

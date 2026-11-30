@@ -31,9 +31,9 @@ services:
 
   seed:
     extends: runtime
-    command: ["python", "-m", "runtime.seed", "/fixtures/renewal-v1", "--migrations", "/migrations"]
+    command: ["python", "-m", "runtime.seed", "/fixtures/renewal-v1", "/fixtures/consulting-v1", "--migrations", "/migrations"]
     volumes:
-      - ./fixtures/renewal-v1:/fixtures/renewal-v1:ro
+      - ./fixtures:/fixtures:ro
       - ./db/migrations:/migrations:ro
 
   api:
@@ -69,11 +69,12 @@ services:
           (async () => {
             const root = 'http://127.0.0.1:3000';
             const ds = '8f6838ffd7abf12fe2006b1145c6cb2fdf6a5df42a8b97f311e65a0193823b62';
-            const [page, snapshot] = await Promise.all([
-              fetch(root), fetch(root + '/api/v1/snapshot')
+            const [page, snapshot, firm] = await Promise.all([
+              fetch(root), fetch(root + '/api/v1/snapshot'), fetch(root + '/api/v1/snapshot?alias=consulting-v1')
             ]);
             if (!page.ok || !(await page.text()).includes('Portfolio') ||
-                !snapshot.ok || (await snapshot.json()).ds !== ds) {
+                !snapshot.ok || (await snapshot.json()).ds !== ds ||
+                !firm.ok || (await firm.json()).alias !== 'consulting-v1') {
               throw Error('Portfolio workspace or seeded dataset is unavailable');
             }
           })().catch(error => { console.error(error.message); process.exitCode = 1; });
@@ -111,7 +112,7 @@ services:
       RENEWAL_WEB_URL: http://web:3000
     volumes:
       - ./tests:/workspace/tests:ro
-      - ./fixtures/renewal-v1:/workspace/fixtures/renewal-v1:ro
+      - ./fixtures:/workspace/fixtures:ro
       - ${RENEWAL_ARTIFACT_DIR:-./artifacts/browser}:/results
 
   # Run this suite under its own Compose project to isolate its synthetic variants.

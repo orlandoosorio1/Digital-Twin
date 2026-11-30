@@ -42,6 +42,9 @@ def write_snapshot(tx, snapshot: Snapshot) -> dict:
     if not created:
         return result
 
+    if metadata.properties["schemaVersion"] == 2:
+        verify_historical_hosts(tx, snapshot)
+
     # Snapshot.validate() restricts labels and edge types to the schema vocabulary.
     # Source IDs, dates, excerpts and other property values stay in parameters.
     nodes_by_label = defaultdict(list)
@@ -71,6 +74,25 @@ def write_snapshot(tx, snapshot: Snapshot) -> dict:
     return result
 
 
+def verify_historical_hosts(tx, snapshot):
+    """Resolve every external seat reference against the immutable historical register."""
+    names = {node.id: node.properties["displayName"] for node in snapshot.nodes if node.label == "Person"}
+    rows = [dict(ds=n.properties["historicalDataset"], seat=n.properties["historicalSeatId"],
+                 person=n.properties["historicalPersonId"], name=names[n.properties["historicalPersonId"]])
+            for n in snapshot.nodes if n.label == "HostSeat"]
+    result = tx.run("""
+        MATCH (d:Dataset {ds:$historical, alias:'renewal-v1', schemaVersion:1})
+        MATCH (a:Application {ds:d.ds,id:'app:meet'})<-[:LICENSES]-(s:Assignment {ds:d.ds,sku:'MEET-NAMED-HOST'})
+        WITH d, count(s) AS purchased
+        UNWIND $rows AS row
+        MATCH (a:Application {ds:d.ds,id:'app:meet'})<-[:LICENSES]-(s:Assignment {ds:d.ds,id:row.seat,sku:'MEET-NAMED-HOST'})
+              -[:HELD_BY]->(:Person {ds:d.ds,id:row.person,displayName:row.name})
+        RETURN purchased,count(s) AS matched
+        """, historical=rows[0]["ds"], rows=rows).single()
+    if result is None or result["purchased"] != len(rows) or result["matched"] != len(rows):
+        raise ValueError("Host seats must map exactly to the published renewal-v1 people and paid assignments")
+
+
 def publish_snapshot(driver, database: str, snapshot: Snapshot) -> dict:
     """Atomically publish a snapshot after its schema migrations have been applied."""
     with driver.session(database=database) as session:
@@ -79,15 +101,16 @@ def publish_snapshot(driver, database: str, snapshot: Snapshot) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("fixture_directory", type=Path, nargs="?", default=Path("/fixtures/renewal-v1"))
+    parser.add_argument("fixture_directories", type=Path, nargs="*", default=[Path("/fixtures/renewal-v1")])
     parser.add_argument("--migrations", type=Path, default=Path("/migrations"))
     args = parser.parse_args()
-    snapshot = load_snapshot(args.fixture_directory)
+    snapshots = [load_snapshot(directory) for directory in args.fixture_directories]
     database = os.environ.get("NEO4J_DATABASE", "neo4j")
     with GraphDatabase.driver(os.environ["NEO4J_URI"], auth=None) as driver:
         apply_migrations(driver, database, args.migrations)
-        result = publish_snapshot(driver, database, snapshot)
-    print(json.dumps(result, sort_keys=True))
+        for snapshot in snapshots:
+            result = publish_snapshot(driver, database, snapshot)
+            print(json.dumps(result, sort_keys=True))
 
 
 if __name__ == "__main__":

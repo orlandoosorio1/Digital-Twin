@@ -1,6 +1,36 @@
 {
   "components": {
     "schemas": {
+      "AccessCohort": {
+        "properties": {
+          "evidenceIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidenceids",
+            "type": "array"
+          },
+          "examplePerson": {
+            "$ref": "#/components/schemas/NamedRecord"
+          },
+          "people": {
+            "title": "People",
+            "type": "integer"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "people",
+          "examplePerson",
+          "evidenceIds"
+        ],
+        "title": "AccessCohort",
+        "type": "object"
+      },
       "AssignmentPage": {
         "properties": {
           "items": {
@@ -32,6 +62,54 @@
           "nextCursor"
         ],
         "title": "AssignmentPage",
+        "type": "object"
+      },
+      "BillingCheck": {
+        "properties": {
+          "approvedMinutes": {
+            "title": "Approvedminutes",
+            "type": "integer"
+          },
+          "billedMinutes": {
+            "title": "Billedminutes",
+            "type": "integer"
+          },
+          "contractRateCents": {
+            "title": "Contractratecents",
+            "type": "integer"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "differenceCents": {
+            "title": "Differencecents",
+            "type": "integer"
+          },
+          "postedCents": {
+            "title": "Postedcents",
+            "type": "integer"
+          },
+          "postedRateCents": {
+            "title": "Postedratecents",
+            "type": "integer"
+          },
+          "supportedCents": {
+            "title": "Supportedcents",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "currency",
+          "billedMinutes",
+          "approvedMinutes",
+          "postedRateCents",
+          "contractRateCents",
+          "postedCents",
+          "supportedCents",
+          "differenceCents"
+        ],
+        "title": "BillingCheck",
         "type": "object"
       },
       "Blocker": {
@@ -186,6 +264,29 @@
           "blockers"
         ],
         "title": "Case",
+        "type": "object"
+      },
+      "DepartmentCount": {
+        "properties": {
+          "headcount": {
+            "title": "Headcount",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "headcount"
+        ],
+        "title": "DepartmentCount",
         "type": "object"
       },
       "Dependency": {
@@ -396,6 +497,574 @@
         "title": "Fact",
         "type": "object"
       },
+      "FirmAccess": {
+        "properties": {
+          "application": {
+            "$ref": "#/components/schemas/NamedRecord"
+          },
+          "evidenceIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidenceids",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "validFrom": {
+            "format": "date",
+            "title": "Validfrom",
+            "type": "string"
+          },
+          "validTo": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Validto"
+          }
+        },
+        "required": [
+          "id",
+          "application",
+          "role",
+          "reason",
+          "validFrom",
+          "validTo",
+          "evidenceIds"
+        ],
+        "title": "FirmAccess",
+        "type": "object"
+      },
+      "FirmApplication": {
+        "properties": {
+          "evidenceIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidenceids",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/FirmEmployee"
+          },
+          "purpose": {
+            "title": "Purpose",
+            "type": "string"
+          },
+          "typicalUsers": {
+            "title": "Typicalusers",
+            "type": "string"
+          },
+          "vendor": {
+            "title": "Vendor",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "vendor",
+          "kind",
+          "purpose",
+          "typicalUsers",
+          "owner",
+          "evidenceIds"
+        ],
+        "title": "FirmApplication",
+        "type": "object"
+      },
+      "FirmApplicationDetail": {
+        "properties": {
+          "activeGrantCount": {
+            "title": "Activegrantcount",
+            "type": "integer"
+          },
+          "asOf": {
+            "format": "date",
+            "title": "Asof",
+            "type": "string"
+          },
+          "dependencies": {
+            "items": {
+              "$ref": "#/components/schemas/FirmDependency"
+            },
+            "title": "Dependencies",
+            "type": "array"
+          },
+          "ds": {
+            "title": "Ds",
+            "type": "string"
+          },
+          "evidenceIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidenceids",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/FirmEmployee"
+          },
+          "paidHostSeats": {
+            "title": "Paidhostseats",
+            "type": "integer"
+          },
+          "peopleWithAccess": {
+            "title": "Peoplewithaccess",
+            "type": "integer"
+          },
+          "purpose": {
+            "title": "Purpose",
+            "type": "string"
+          },
+          "roles": {
+            "items": {
+              "$ref": "#/components/schemas/AccessCohort"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "typicalUsers": {
+            "title": "Typicalusers",
+            "type": "string"
+          },
+          "vendor": {
+            "title": "Vendor",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "vendor",
+          "kind",
+          "purpose",
+          "typicalUsers",
+          "owner",
+          "evidenceIds",
+          "ds",
+          "asOf",
+          "peopleWithAccess",
+          "activeGrantCount",
+          "paidHostSeats",
+          "roles",
+          "dependencies"
+        ],
+        "title": "FirmApplicationDetail",
+        "type": "object"
+      },
+      "FirmDependency": {
+        "properties": {
+          "consumer": {
+            "$ref": "#/components/schemas/NamedRecord"
+          },
+          "evidenceIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidenceids",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/NamedRecord"
+          },
+          "purpose": {
+            "title": "Purpose",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "consumer",
+          "provider",
+          "purpose",
+          "evidenceIds"
+        ],
+        "title": "FirmDependency",
+        "type": "object"
+      },
+      "FirmEmployee": {
+        "properties": {
+          "departmentId": {
+            "title": "Departmentid",
+            "type": "string"
+          },
+          "departmentName": {
+            "title": "Departmentname",
+            "type": "string"
+          },
+          "displayName": {
+            "title": "Displayname",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "jobFamily": {
+            "title": "Jobfamily",
+            "type": "string"
+          },
+          "jobTitle": {
+            "title": "Jobtitle",
+            "type": "string"
+          },
+          "office": {
+            "title": "Office",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "displayName",
+          "departmentId",
+          "departmentName",
+          "office",
+          "jobFamily",
+          "jobTitle"
+        ],
+        "title": "FirmEmployee",
+        "type": "object"
+      },
+      "FirmHostSeat": {
+        "properties": {
+          "evidenceIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidenceids",
+            "type": "array"
+          },
+          "historicalDataset": {
+            "title": "Historicaldataset",
+            "type": "string"
+          },
+          "historicalPersonId": {
+            "title": "Historicalpersonid",
+            "type": "string"
+          },
+          "historicalSeatId": {
+            "title": "Historicalseatid",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "historicalDataset",
+          "historicalSeatId",
+          "historicalPersonId",
+          "evidenceIds"
+        ],
+        "title": "FirmHostSeat",
+        "type": "object"
+      },
+      "FirmJourney": {
+        "properties": {
+          "billing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BillingCheck"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ds": {
+            "title": "Ds",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "onboarding",
+              "billing"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "rootId": {
+            "title": "Rootid",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/JourneyStep"
+            },
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ds",
+          "kind",
+          "rootId",
+          "steps",
+          "billing"
+        ],
+        "title": "FirmJourney",
+        "type": "object"
+      },
+      "FirmPeoplePage": {
+        "properties": {
+          "departments": {
+            "items": {
+              "$ref": "#/components/schemas/DepartmentCount"
+            },
+            "title": "Departments",
+            "type": "array"
+          },
+          "ds": {
+            "title": "Ds",
+            "type": "string"
+          },
+          "jobFamilies": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Jobfamilies",
+            "type": "array"
+          },
+          "offices": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Offices",
+            "type": "array"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "pageSize": {
+            "title": "Pagesize",
+            "type": "integer"
+          },
+          "people": {
+            "items": {
+              "$ref": "#/components/schemas/FirmEmployee"
+            },
+            "title": "People",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ds",
+          "total",
+          "page",
+          "pageSize",
+          "people",
+          "departments",
+          "offices",
+          "jobFamilies"
+        ],
+        "title": "FirmPeoplePage",
+        "type": "object"
+      },
+      "FirmProfile": {
+        "properties": {
+          "asOf": {
+            "format": "date",
+            "title": "Asof",
+            "type": "string"
+          },
+          "departmentId": {
+            "title": "Departmentid",
+            "type": "string"
+          },
+          "departmentName": {
+            "title": "Departmentname",
+            "type": "string"
+          },
+          "displayName": {
+            "title": "Displayname",
+            "type": "string"
+          },
+          "ds": {
+            "title": "Ds",
+            "type": "string"
+          },
+          "evidenceIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidenceids",
+            "type": "array"
+          },
+          "grants": {
+            "items": {
+              "$ref": "#/components/schemas/FirmAccess"
+            },
+            "title": "Grants",
+            "type": "array"
+          },
+          "hostSeats": {
+            "items": {
+              "$ref": "#/components/schemas/FirmHostSeat"
+            },
+            "title": "Hostseats",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "jobFamily": {
+            "title": "Jobfamily",
+            "type": "string"
+          },
+          "jobTitle": {
+            "title": "Jobtitle",
+            "type": "string"
+          },
+          "manager": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FirmEmployee"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "office": {
+            "title": "Office",
+            "type": "string"
+          },
+          "ownedApplications": {
+            "items": {
+              "$ref": "#/components/schemas/NamedRecord"
+            },
+            "title": "Ownedapplications",
+            "type": "array"
+          },
+          "responsibility": {
+            "title": "Responsibility",
+            "type": "string"
+          },
+          "startDate": {
+            "format": "date",
+            "title": "Startdate",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "displayName",
+          "departmentId",
+          "departmentName",
+          "office",
+          "jobFamily",
+          "jobTitle",
+          "ds",
+          "asOf",
+          "responsibility",
+          "startDate",
+          "status",
+          "manager",
+          "evidenceIds",
+          "grants",
+          "hostSeats",
+          "ownedApplications"
+        ],
+        "title": "FirmProfile",
+        "type": "object"
+      },
+      "FirmSummary": {
+        "properties": {
+          "applications": {
+            "items": {
+              "$ref": "#/components/schemas/FirmApplication"
+            },
+            "title": "Applications",
+            "type": "array"
+          },
+          "asOf": {
+            "format": "date",
+            "title": "Asof",
+            "type": "string"
+          },
+          "departments": {
+            "items": {
+              "$ref": "#/components/schemas/DepartmentCount"
+            },
+            "title": "Departments",
+            "type": "array"
+          },
+          "ds": {
+            "title": "Ds",
+            "type": "string"
+          },
+          "headcount": {
+            "title": "Headcount",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ds",
+          "asOf",
+          "headcount",
+          "departments",
+          "applications"
+        ],
+        "title": "FirmSummary",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -502,6 +1171,218 @@
           "assignments"
         ],
         "title": "ImpactPerson",
+        "type": "object"
+      },
+      "JourneyLink": {
+        "properties": {
+          "evidenceIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidenceids",
+            "type": "array"
+          },
+          "relationship": {
+            "title": "Relationship",
+            "type": "string"
+          },
+          "targetEvidenceIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Targetevidenceids",
+            "type": "array"
+          },
+          "targetId": {
+            "title": "Targetid",
+            "type": "string"
+          },
+          "targetKind": {
+            "enum": [
+              "record",
+              "person",
+              "grant",
+              "hostSeat"
+            ],
+            "title": "Targetkind",
+            "type": "string"
+          },
+          "targetName": {
+            "title": "Targetname",
+            "type": "string"
+          }
+        },
+        "required": [
+          "relationship",
+          "targetId",
+          "targetKind",
+          "targetName",
+          "evidenceIds",
+          "targetEvidenceIds"
+        ],
+        "title": "JourneyLink",
+        "type": "object"
+      },
+      "JourneyStep": {
+        "properties": {
+          "amountCents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amountcents"
+          },
+          "application": {
+            "$ref": "#/components/schemas/NamedRecord"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "evidenceIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidenceids",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/JourneyLink"
+            },
+            "title": "Links",
+            "type": "array"
+          },
+          "minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minutes"
+          },
+          "occurredOn": {
+            "format": "date",
+            "title": "Occurredon",
+            "type": "string"
+          },
+          "person": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NamedRecord"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "projectCode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Projectcode"
+          },
+          "rateCents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ratecents"
+          },
+          "sourceRegister": {
+            "title": "Sourceregister",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "validFrom": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Validfrom"
+          },
+          "validTo": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Validto"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "status",
+          "occurredOn",
+          "sourceRegister",
+          "detail",
+          "application",
+          "person",
+          "projectCode",
+          "minutes",
+          "rateCents",
+          "amountCents",
+          "validFrom",
+          "validTo",
+          "evidenceIds",
+          "links"
+        ],
+        "title": "JourneyStep",
+        "type": "object"
+      },
+      "NamedRecord": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "NamedRecord",
         "type": "object"
       },
       "OutageImpact": {
@@ -1795,6 +2676,305 @@
           }
         },
         "summary": "Evidence Detail"
+      }
+    },
+    "/api/v1/datasets/{ds}/firm": {
+      "get": {
+        "operationId": "consulting_summary_api_v1_datasets__ds__firm_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ds",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Ds",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FirmSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Consulting Summary"
+      }
+    },
+    "/api/v1/datasets/{ds}/firm/applications/{id}": {
+      "get": {
+        "operationId": "consulting_application_api_v1_datasets__ds__firm_applications__id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ds",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Ds",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FirmApplicationDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Consulting Application"
+      }
+    },
+    "/api/v1/datasets/{ds}/firm/journeys/{kind}": {
+      "get": {
+        "operationId": "consulting_journey_api_v1_datasets__ds__firm_journeys__kind__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ds",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Ds",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "onboarding",
+                "billing"
+              ],
+              "title": "Kind",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FirmJourney"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Consulting Journey"
+      }
+    },
+    "/api/v1/datasets/{ds}/firm/people": {
+      "get": {
+        "operationId": "consulting_people_api_v1_datasets__ds__firm_people_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ds",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Ds",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "default": "",
+              "maxLength": 200,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "department",
+            "required": false,
+            "schema": {
+              "default": "",
+              "maxLength": 200,
+              "title": "Department",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "office",
+            "required": false,
+            "schema": {
+              "default": "",
+              "maxLength": 200,
+              "title": "Office",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "jobFamily",
+            "required": false,
+            "schema": {
+              "default": "",
+              "maxLength": 200,
+              "title": "Jobfamily",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "maximum": 2147483647,
+              "minimum": 1,
+              "title": "Page",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Pagesize",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FirmPeoplePage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Consulting People"
+      }
+    },
+    "/api/v1/datasets/{ds}/firm/people/{id}": {
+      "get": {
+        "operationId": "consulting_profile_api_v1_datasets__ds__firm_people__id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ds",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Ds",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FirmProfile"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Consulting Profile"
       }
     },
     "/api/v1/datasets/{ds}/impact": {

@@ -40,7 +40,8 @@ def _manifest(raw: bytes) -> dict:
     manifest = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_keys)
     ds = manifest.pop("datasetSha256")
     canonical = json.dumps(manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-    if digest(canonical.encode()) != ds or manifest.get("schemaVersion") != 1:
+    version = manifest.get("schemaVersion")
+    if digest(canonical.encode()) != ds or type(version) is not int or version not in {1, 2}:
         raise ValueError("Manifest identity mismatch")
     manifest["datasetSha256"] = ds
     return manifest
@@ -87,7 +88,7 @@ def _document_bytes(ds: str, row):
     raw = safe_path(root, document["relativePath"]).read_bytes()
     if digest(raw) != document["sha256"]:
         raise ValueError("Document digest mismatch")
-    return document, raw
+    return document, raw, manifest["schemaVersion"]
 
 
 _DOCUMENT = """
@@ -131,7 +132,7 @@ def _read_citation(tx, ds, evidence_id, fact_id, scenario_id):
 def original_document(ds: DatasetId, document_id: str, session: SessionDep):
     row = session.execute_read(_read, _DOCUMENT, ds, document_id)
     try:
-        document, raw = _document_bytes(ds, row)
+        document, raw, _ = _document_bytes(ds, row)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise HTTPException(503, f"Could not verify original document {document_id}") from exc
     return Response(raw, media_type=document["mediaType"],
@@ -147,12 +148,12 @@ def evidence_detail(ds: DatasetId, evidence_id: str, session: SessionDep,
     """Follow an original source citation or verify a saved fact using scenarioId and factId together."""
     row = session.execute_read(_read_citation, ds, evidence_id, fact_id, scenario_id)
     try:
-        doc, raw = _document_bytes(ds, row)
+        doc, raw, version = _document_bytes(ds, row)
         content = raw.decode("utf-8")
         anchor = row["anchor"]
         headers = []
         if doc["mediaType"] == "text/csv":
-            records = csv_records(doc, content)
+            records = csv_records(doc, content, schema_version=version)
             headers = next(csv.reader(StringIO(content, newline="")))
         else:
             records = clause_records(doc, content)

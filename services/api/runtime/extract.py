@@ -58,30 +58,42 @@ INCOMING = {
 }
 
 
-def properties(values, names):
+def properties(values, names, dates=DATES, integers=INTEGERS):
     result = {}
     for key in names.split():
         raw = values.get(key)
         if raw is None or raw == "":
             continue
-        if key in DATES:
+        if key in dates:
             result[key] = date.fromisoformat(raw)
-        elif key in INTEGERS:
+        elif key in integers:
             result[key] = int(raw)
         else:
             result[key] = raw
     return result
 
 
-def assemble(ds, manifest, manifest_hash, docs, records):
+def snapshot_entities(manifest, manifest_hash, docs, records):
     dataset_id = "dataset:" + manifest["alias"]
     dataset = Node(dataset_id, "Dataset", {
         "alias": manifest["alias"], "schemaVersion": manifest["schemaVersion"],
-        "asOf": date.fromisoformat(manifest["asOf"]), "renewalOn": date.fromisoformat(manifest["renewalOn"]),
+        "asOf": date.fromisoformat(manifest["asOf"]),
         "manifestSha256": manifest_hash,
     })
+    if "renewalOn" in manifest:
+        dataset.properties["renewalOn"] = date.fromisoformat(manifest["renewalOn"])
     nodes = [dataset, *docs]
     edges = []
+    for record in records:
+        evidence = {"locatorKind": record.kind, "locator": record.locator, "excerpt": record.excerpt,
+                    "excerptSha256": sha256(record.excerpt.encode()).hexdigest()}
+        nodes.append(Node(record.anchor, "Evidence", evidence))
+        edges.append(Edge(record.anchor, "IN_DOCUMENT", record.document_id))
+    return dataset, nodes, edges
+
+
+def assemble(ds, manifest, manifest_hash, docs, records):
+    dataset, nodes, edges = snapshot_entities(manifest, manifest_hash, docs, records)
     by_label = defaultdict(list)
     required_docs = CSV_LABELS.keys() - {d.id for d in docs if d.properties["mediaType"] == "text/csv"}
     if required_docs:
@@ -90,10 +102,6 @@ def assemble(ds, manifest, manifest_hash, docs, records):
         values = record.values
         identifier = values["id"]
         anchor = record.anchor
-        evidence = {"locatorKind": record.kind, "locator": record.locator, "excerpt": record.excerpt,
-                    "excerptSha256": sha256(record.excerpt.encode()).hexdigest()}
-        nodes.append(Node(anchor, "Evidence", evidence))
-        edges.append(Edge(anchor, "IN_DOCUMENT", record.document_id))
         try:
             if record.kind == "row":
                 label = CSV_LABELS[record.document_id]
@@ -111,7 +119,7 @@ def assemble(ds, manifest, manifest_hash, docs, records):
                 for field in ("assignmentId", "windowId"):
                     edges.append(Edge(values[field], "SUPPORTED_BY", anchor))
             elif label == "DecisionScope":
-                edges.append(Edge(dataset_id, "SUPPORTED_BY", anchor))
+                edges.append(Edge(dataset.id, "SUPPORTED_BY", anchor))
             else:
                 nodes.append(Node(identifier, label, properties(values, PROPERTIES[label])))
                 edges.append(Edge(identifier, "SUPPORTED_BY", anchor))

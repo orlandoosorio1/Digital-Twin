@@ -1,4 +1,4 @@
-"""Read and verify the bytes of a version-one renewal evidence pack."""
+"""Read and verify a manifest and every source used to publish its snapshot."""
 
 import csv
 from dataclasses import dataclass
@@ -11,6 +11,7 @@ import re
 
 from .extract import CSV_COLUMNS, assemble
 from .models import Node, Snapshot
+from .consulting_ingest import schema as firm_schema
 
 
 @dataclass
@@ -39,7 +40,7 @@ def unique_keys(pairs):
     return result
 
 
-def csv_records(document, content):
+def csv_records(document, content, schema_version=1):
     """Use the CSV reader's physical line position for exact multiline excerpts."""
     doc_id = document["id"]
     if document.get("rowKey") != "id":
@@ -49,9 +50,13 @@ def csv_records(document, content):
     header = next(reader, [])
     if not header or "id" not in header or len(set(header)) != len(header) or "" in header:
         raise ValueError(f"{doc_id}: missing or ambiguous CSV header")
-    if doc_id not in CSV_COLUMNS:
+    columns = CSV_COLUMNS if schema_version == 1 else firm_schema.CSV_COLUMNS
+    if doc_id not in columns:
         raise ValueError(f"{doc_id}: unsupported CSV register")
-    missing = set(CSV_COLUMNS[doc_id].split()) - set(header)
+    expected = columns[doc_id].split()
+    if schema_version == 2 and header != expected:
+        raise ValueError(f"{doc_id}: columns must match the versioned source contract")
+    missing = set(expected) - set(header)
     if missing:
         raise ValueError(f"{doc_id}: missing CSV columns {sorted(missing)}")
     seen = set()
@@ -104,7 +109,10 @@ def load_snapshot(directory: Path) -> Snapshot:
     manifest = json.loads(raw_manifest.decode("utf-8"), object_pairs_hook=unique_keys)
     if not isinstance(manifest, dict):
         raise ValueError("manifest.json: expected a JSON object")
-    for field in ("alias", "asOf", "renewalOn"):
+    version = manifest.get("schemaVersion")
+    if type(version) is not int or version not in (1, 2):
+        raise ValueError("manifest.json: unsupported schema version")
+    for field in (("alias", "asOf", "renewalOn") if version == 1 else ("alias", "asOf")):
         if not isinstance(manifest.get(field), str) or not manifest[field].strip():
             raise ValueError(f"manifest.json: missing {field}")
     if not isinstance(manifest.get("documents"), list):
@@ -113,8 +121,6 @@ def load_snapshot(directory: Path) -> Snapshot:
     canonical = json.dumps(manifest, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     if digest(canonical.encode()) != ds:
         raise ValueError("manifest.json: canonical dataset digest mismatch")
-    if type(manifest.get("schemaVersion")) is not int or manifest["schemaVersion"] != 1:
-        raise ValueError("manifest.json: unsupported schema version")
     docs = []
     records = []
     seen_paths = set()
@@ -143,11 +149,15 @@ def load_snapshot(directory: Path) -> Snapshot:
             if props["mediaType"] == "text/markdown":
                 records.extend(clause_records(document, content))
             elif props["mediaType"] == "text/csv":
-                records.extend(csv_records(document, content))
+                records.extend(csv_records(document, content, version))
             else:
                 raise ValueError("unsupported document type")
         except (KeyError, OSError, TypeError, ValueError, csv.Error) as exc:
             raise ValueError(f"{doc_id}: {exc}") from exc
-    snapshot = assemble(ds, manifest, digest(raw_manifest), docs, records)
+    assembler = assemble
+    if version == 2:
+        from .consulting_ingest.assemble import assemble_firm
+        assembler = assemble_firm
+    snapshot = assembler(ds, manifest, digest(raw_manifest), docs, records)
     snapshot.validate()
     return snapshot
