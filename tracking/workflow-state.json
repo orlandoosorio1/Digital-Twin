@@ -226,6 +226,14 @@
       "at": "2026-11-30T17:35:06.857Z",
       "milestone": "M08",
       "iteration": 0
+    },
+    {
+      "decision": "accept",
+      "quote": "Accept M08, advance to M09, and approve the employee profile plan.",
+      "reference": "Technical Director reply to the proposed P09-01 through P09-03 profile plan after the verified M08 handoff at 13542ed.",
+      "at": "2026-11-30T18:00:11.267Z",
+      "milestone": "M08",
+      "iteration": 0
     }
   ],
   "validations": [
@@ -1614,6 +1622,16 @@
         "F07-07"
       ],
       "at": "2026-11-30T17:22:42.373Z"
+    },
+    {
+      "id": "M08",
+      "tasks": [
+        "W08-01",
+        "W08-02",
+        "W08-03",
+        "W08-04"
+      ],
+      "at": "2026-11-30T18:00:11.267Z"
     }
   ],
   "milestone": "M08",
@@ -1766,7 +1784,7 @@
       "note": "Read-only reviewer inspected staged and working code and source results. Independent 320px Chromium checks verified overlapping delayed selections, out-of-range recovery and manager return to page two with focus; schema and whitespace passed."
     }
   },
-  "phase": "awaiting_human_acceptance",
+  "phase": "milestone_closure",
   "defects": {
     "M08-D1": {
       "id": "M08-D1",
@@ -1778,7 +1796,7 @@
     }
   },
   "iteration": 0,
-  "lead_status": "M08 dashboard verified at http://127.0.0.1:3618/firm/people. Four tasks validated. Independent review and final combined browser suite passed. Report ready for Technical Director acceptance.",
-  "seq": 1276,
-  "last_update": "2026-11-30T17:54:38.316Z"
+  "lead_status": "M08 accepted by the Technical Director for publication to main.",
+  "seq": 1279,
+  "last_update": "2026-11-30T18:00:11.267Z"
 }
