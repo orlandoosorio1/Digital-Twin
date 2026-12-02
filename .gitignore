@@ -6,7 +6,7 @@ __pycache__/
 # Local rebuilds (see docs/development.md)
 scratch/
 
-# Explorer app (coming next)
+# Explorer app (apps/explorer)
 node_modules/
 dist/
 
