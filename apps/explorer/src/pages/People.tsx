@@ -1,0 +1,123 @@
+import { useSearchParams } from "react-router";
+import { DepartmentLink, EngagementLink, OfficeName, PersonLink } from "../components/links";
+import { usePageTitle } from "../components/Page";
+import { JOB_LEVEL, people, STAFFING_STATUS } from "../data/labels";
+import type { Employee, StaffingStatus } from "../data/model";
+import { hasLeft, sortByName, statusLabel } from "../data/queries";
+import { company } from "../data/snapshot";
+
+/** Filters live in the URL, so a filtered list can be linked to, e.g. /people?department=TECH. */
+type Filter = "department" | "office" | "status";
+
+const LEFT = "left";
+
+function matches(employee: Employee, params: URLSearchParams): boolean {
+  const department = params.get("department");
+  const office = params.get("office");
+  const status = params.get("status");
+  if (department && employee.departmentId !== department) return false;
+  if (office && employee.officeId !== office) return false;
+  if (status === LEFT) return hasLeft(employee);
+  if (!company.isEmployed(employee)) return false;
+  return !status || employee.staffingStatus === status;
+}
+
+export function People() {
+  usePageTitle("People");
+  const [params, setParams] = useSearchParams();
+  const rows = sortByName(company.employees.filter((employee) => matches(employee, params)));
+
+  function setFilter(name: Filter, value: string) {
+    const next = new URLSearchParams(params);
+    if (value) next.set(name, value);
+    else next.delete(name);
+    setParams(next, { replace: true });
+  }
+
+  return (
+    <>
+      <h1>People</h1>
+      <form onSubmit={(event) => event.preventDefault()}>
+        <label>
+          Department{" "}
+          <select value={params.get("department") ?? ""} onChange={(e) => setFilter("department", e.target.value)}>
+            <option value="">All departments</option>
+            {company.departments.map((d) => (
+              <option key={d.departmentId} value={d.departmentId}>
+                {d.name}
+              </option>
+            ))}
+          </select>
+        </label>{" "}
+        <label>
+          Office{" "}
+          <select value={params.get("office") ?? ""} onChange={(e) => setFilter("office", e.target.value)}>
+            <option value="">All offices</option>
+            {company.offices.map((o) => (
+              <option key={o.officeId} value={o.officeId}>
+                {o.name}
+              </option>
+            ))}
+          </select>
+        </label>{" "}
+        <label>
+          Status{" "}
+          <select value={params.get("status") ?? ""} onChange={(e) => setFilter("status", e.target.value)}>
+            <option value="">Everyone employed</option>
+            {(Object.keys(STAFFING_STATUS) as StaffingStatus[]).map((status) => (
+              <option key={status} value={status}>
+                {STAFFING_STATUS[status]}
+              </option>
+            ))}
+            <option value={LEFT}>Left this quarter</option>
+          </select>
+        </label>{" "}
+        {params.size > 0 && (
+          <button type="button" onClick={() => setParams({}, { replace: true })}>
+            Clear filters
+          </button>
+        )}
+      </form>
+
+      <p>
+        {people(rows.length)}
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Job title</th>
+            <th>Department</th>
+            <th>Level</th>
+            <th>Office</th>
+            <th>Status</th>
+            <th>Engagement</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((employee) => {
+            const assignment = company.currentAssignmentByEmployee.get(employee.employeeId);
+            return (
+              <tr key={employee.employeeId}>
+                <td>
+                  <PersonLink id={employee.employeeId} />
+                </td>
+                <td>{employee.jobTitle}</td>
+                <td>
+                  <DepartmentLink id={employee.departmentId} />
+                </td>
+                <td>{JOB_LEVEL[employee.jobLevel]}</td>
+                <td>
+                  <OfficeName id={employee.officeId} />
+                </td>
+                <td>{statusLabel(employee)}</td>
+                <td>{assignment ? <EngagementLink id={assignment.engagementId} /> : "—"}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </>
+  );
+}

@@ -1,0 +1,115 @@
+import { useSearchParams } from "react-router";
+import { DepartmentLink, PersonLink, SystemLink } from "../components/links";
+import { usePageTitle } from "../components/Page";
+import { formatUsd, TIER } from "../data/labels";
+import { company } from "../data/snapshot";
+
+type Filter = "department" | "capability" | "tier";
+
+export function Systems() {
+  usePageTitle("Systems");
+  const [params, setParams] = useSearchParams();
+  const department = params.get("department");
+  const capability = params.get("capability");
+  const tier = params.get("tier");
+
+  const rows = company.systems.filter(
+    (s) =>
+      (!department || s.ownerDepartmentId === department) &&
+      (!capability || s.capability === capability) &&
+      (!tier || String(s.tier) === tier),
+  );
+  const owningDepartments = company.departments.filter((d) => company.systemsByDepartment.has(d.departmentId));
+  const capabilities = [...new Set(company.systems.map((s) => s.capability))].sort();
+
+  function setFilter(name: Filter, value: string) {
+    const next = new URLSearchParams(params);
+    if (value) next.set(name, value);
+    else next.delete(name);
+    setParams(next, { replace: true });
+  }
+
+  return (
+    <>
+      <h1>Systems</h1>
+      <form onSubmit={(event) => event.preventDefault()}>
+        <label>
+          Owning department{" "}
+          <select value={department ?? ""} onChange={(e) => setFilter("department", e.target.value)}>
+            <option value="">All departments</option>
+            {owningDepartments.map((d) => (
+              <option key={d.departmentId} value={d.departmentId}>
+                {d.name}
+              </option>
+            ))}
+          </select>
+        </label>{" "}
+        <label>
+          Capability{" "}
+          <select value={capability ?? ""} onChange={(e) => setFilter("capability", e.target.value)}>
+            <option value="">All capabilities</option>
+            {capabilities.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+        </label>{" "}
+        <label>
+          Tier{" "}
+          <select value={tier ?? ""} onChange={(e) => setFilter("tier", e.target.value)}>
+            <option value="">All tiers</option>
+            {([1, 2, 3] as const).map((t) => (
+              <option key={t} value={t}>
+                {TIER[t]}
+              </option>
+            ))}
+          </select>
+        </label>{" "}
+        {params.size > 0 && (
+          <button type="button" onClick={() => setParams({}, { replace: true })}>
+            Clear filters
+          </button>
+        )}
+      </form>
+
+      <p>
+        {rows.length} {rows.length === 1 ? "system" : "systems"}, costing{" "}
+        {formatUsd(rows.reduce((sum, s) => sum + s.annualCostUsd, 0))} a year
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>System</th>
+            <th>Capability</th>
+            <th>Owner</th>
+            <th>Owning department</th>
+            <th>Tier</th>
+            <th>Vendor</th>
+            <th align="right">Annual cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((system) => (
+            <tr key={system.systemId}>
+              <td>
+                <SystemLink id={system.systemId} />
+              </td>
+              <td>{system.capability}</td>
+              <td>
+                <PersonLink id={system.ownerEmployeeId} />
+              </td>
+              <td>
+                <DepartmentLink id={system.ownerDepartmentId} />
+              </td>
+              <td>{TIER[system.tier]}</td>
+              <td>{system.vendor}</td>
+              <td align="right">{formatUsd(system.annualCostUsd)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}

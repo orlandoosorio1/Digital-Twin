@@ -1,0 +1,78 @@
+import { Link, useParams } from "react-router";
+import { Blocks } from "../components/Blocks";
+import { EngagementLink, PersonLink } from "../components/links";
+import { Breadcrumbs, Facts, NotFound, usePageTitle } from "../components/Page";
+import { formatDate } from "../data/dates";
+import { statementOfWork } from "../data/queries";
+import { company, SNAPSHOT_FOLDER } from "../data/snapshot";
+
+export function Documents() {
+  usePageTitle("Documents");
+  return (
+    <>
+      <h1>Documents</h1>
+      <p>The statement of work agreed with each client.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Statement of work</th>
+            <th>Client</th>
+            <th>Agreed</th>
+            <th>Delivery period</th>
+          </tr>
+        </thead>
+        <tbody>
+          {company.engagements.map((engagement) => {
+            const sow = statementOfWork(engagement.engagementId);
+            if (!sow) return null;
+            return (
+              <tr key={engagement.engagementId}>
+                <td>
+                  <Link to={`/documents/${engagement.engagementId}`}>{engagement.name}</Link>
+                </td>
+                <td>{company.clientById.get(engagement.clientId)?.name}</td>
+                <td>{formatDate(sow.agreementDate)}</td>
+                <td>
+                  {formatDate(sow.deliveryStart)} – {formatDate(sow.deliveryLastDay)}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </>
+  );
+}
+
+export function Document() {
+  const { engagementId = "" } = useParams();
+  const engagement = company.engagementById.get(engagementId);
+  const sow = engagement ? statementOfWork(engagement.engagementId) : null;
+  usePageTitle(sow ? `Statement of work: ${engagement?.name}` : "Not found");
+  if (!engagement || !sow) return <NotFound what="document" />;
+
+  const sponsor = company.sponsorById.get(engagement.sponsorId);
+
+  return (
+    <>
+      <Breadcrumbs trail={[{ label: "Documents", to: "/documents" }, { label: engagement.name }]} />
+      <aside>
+        <h2>Related</h2>
+        <Facts
+          rows={[
+            ["Engagement", <EngagementLink id={engagement.engagementId} />],
+            ["Client", company.clientById.get(engagement.clientId)?.name],
+            ["Client sponsor", sponsor ? `${sponsor.displayName}, ${sponsor.jobTitle}` : undefined],
+            ["Accountable partner", <PersonLink id={engagement.partnerEmployeeId} />],
+            ["Delivery lead", <PersonLink id={engagement.deliveryLeadEmployeeId} />],
+            ["Source file", `${SNAPSHOT_FOLDER}/${engagement.sowPath}`],
+          ]}
+        />
+        <hr />
+      </aside>
+      <article>
+        <Blocks blocks={sow.blocks} />
+      </article>
+    </>
+  );
+}

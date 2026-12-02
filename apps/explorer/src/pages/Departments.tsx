@@ -1,0 +1,212 @@
+import { Link, useParams } from "react-router";
+import { EngagementLink, PersonLink, SystemLink, WorkstreamLink } from "../components/links";
+import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
+import { formatUsd, JOB_LEVEL, JOB_LEVELS, STAFFING_STATUS, TIER } from "../data/labels";
+import type { StaffingStatus } from "../data/model";
+import { hasLeft, sortByName } from "../data/queries";
+import { company } from "../data/snapshot";
+
+const kindLabel = (kind: "practice" | "internal") => (kind === "practice" ? "Client practice" : "Internal department");
+
+export function Departments() {
+  usePageTitle("Departments");
+  return (
+    <>
+      <h1>Departments</h1>
+      <table>
+        <thead>
+          <tr>
+            <th>Department</th>
+            <th>Kind</th>
+            <th>Head</th>
+            <th align="right">Headcount</th>
+          </tr>
+        </thead>
+        <tbody>
+          {company.departments.map((department) => (
+            <tr key={department.departmentId}>
+              <td>
+                <Link to={`/departments/${department.departmentId}`}>{department.name}</Link>
+              </td>
+              <td>{kindLabel(department.kind)}</td>
+              <td>
+                <PersonLink id={department.headEmployeeId} />
+              </td>
+              <td align="right">
+                {(company.employeesByDepartment.get(department.departmentId) ?? []).filter(company.isEmployed).length}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}
+
+export function Department() {
+  const { departmentId = "" } = useParams();
+  const department = company.departmentById.get(departmentId);
+  usePageTitle(department?.name ?? "Not found");
+  if (!department) return <NotFound what="department" />;
+
+  const everyone = company.employeesByDepartment.get(department.departmentId) ?? [];
+  const members = everyone.filter(company.isEmployed);
+  const leftCount = everyone.filter(hasLeft).length;
+  const managers = sortByName(members.filter((e) => company.reportsByManager.has(e.employeeId))).sort(
+    (a, b) =>
+      (company.reportsByManager.get(b.employeeId)?.length ?? 0) -
+      (company.reportsByManager.get(a.employeeId)?.length ?? 0),
+  );
+  const systems = company.systemsByDepartment.get(department.departmentId) ?? [];
+
+  const byLevel = JOB_LEVELS.map((level) => [level, members.filter((e) => e.jobLevel === level).length] as const).filter(
+    ([, count]) => count > 0,
+  );
+  const byStatus = (Object.keys(STAFFING_STATUS) as StaffingStatus[])
+    .map((status) => [status, members.filter((e) => e.staffingStatus === status).length] as const)
+    .filter(([, count]) => count > 0);
+
+  // Where this practice's people work: active assignments grouped by engagement and workstream.
+  const memberIds = new Set(members.map((e) => e.employeeId));
+  const placements = new Map<string, { engagementId: string; workstreamId: string | null; count: number }>();
+  for (const assignment of company.activeAssignments) {
+    if (!memberIds.has(assignment.employeeId)) continue;
+    const key = `${assignment.engagementId}/${assignment.workstreamId ?? ""}`;
+    const entry = placements.get(key) ?? { engagementId: assignment.engagementId, workstreamId: assignment.workstreamId, count: 0 };
+    entry.count++;
+    placements.set(key, entry);
+  }
+  const placementRows = [...placements.values()].sort(
+    (a, b) => a.engagementId.localeCompare(b.engagementId) || (a.workstreamId ?? "").localeCompare(b.workstreamId ?? ""),
+  );
+
+  return (
+    <>
+      <Breadcrumbs trail={[{ label: "Departments", to: "/departments" }, { label: department.name }]} />
+      <h1>{department.name}</h1>
+      <Facts
+        rows={[
+          ["Kind", kindLabel(department.kind)],
+          ["Head", <PersonLink id={department.headEmployeeId} />],
+          ["Headcount", <Link to={`/people?department=${department.departmentId}`}>{members.length} people</Link>],
+          [
+            "Left this quarter",
+            leftCount > 0 ? (
+              <Link to={`/people?department=${department.departmentId}&status=left`}>{leftCount}</Link>
+            ) : (
+              "None"
+            ),
+          ],
+        ]}
+      />
+
+      <h2>Headcount</h2>
+      <table>
+        <caption>By level</caption>
+        <tbody>
+          {byLevel.map(([level, count]) => (
+            <tr key={level}>
+              <th align="left">{JOB_LEVEL[level]}</th>
+              <td align="right">{count}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <table>
+        <caption>By staffing status</caption>
+        <tbody>
+          {byStatus.map(([status, count]) => (
+            <tr key={status}>
+              <th align="left">
+                <Link to={`/people?department=${department.departmentId}&status=${status}`}>{STAFFING_STATUS[status]}</Link>
+              </th>
+              <td align="right">{count}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <h2>Managers</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Manager</th>
+            <th>Job title</th>
+            <th align="right">Direct reports</th>
+          </tr>
+        </thead>
+        <tbody>
+          {managers.map((manager) => (
+            <tr key={manager.employeeId}>
+              <td>
+                <PersonLink id={manager.employeeId} />
+              </td>
+              <td>{manager.jobTitle}</td>
+              <td align="right">{company.reportsByManager.get(manager.employeeId)?.length}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <h2>Systems it owns</h2>
+      {systems.length === 0 ? (
+        <None>Owns no systems.</None>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th>System</th>
+              <th>Owner</th>
+              <th>Tier</th>
+              <th align="right">Annual cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            {systems.map((system) => (
+              <tr key={system.systemId}>
+                <td>
+                  <SystemLink id={system.systemId} />
+                </td>
+                <td>
+                  <PersonLink id={system.ownerEmployeeId} />
+                </td>
+                <td>{TIER[system.tier]}</td>
+                <td align="right">{formatUsd(system.annualCostUsd)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+
+      {department.kind === "practice" && (
+        <>
+          <h2>Client work</h2>
+          {placementRows.length === 0 ? (
+            <None>No one from this practice is on client work.</None>
+          ) : (
+            <table>
+              <thead>
+                <tr>
+                  <th>Engagement</th>
+                  <th>Workstream</th>
+                  <th align="right">People from this practice</th>
+                </tr>
+              </thead>
+              <tbody>
+                {placementRows.map((row) => (
+                  <tr key={`${row.engagementId}/${row.workstreamId}`}>
+                    <td>
+                      <EngagementLink id={row.engagementId} />
+                    </td>
+                    <td>{row.workstreamId ? <WorkstreamLink id={row.workstreamId} /> : "Engagement leadership"}</td>
+                    <td align="right">{row.count}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </>
+      )}
+    </>
+  );
+}
