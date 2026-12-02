@@ -2,7 +2,7 @@
 
 A web app for browsing the Alderwick Consulting Group snapshot: its people, reporting lines, departments, client engagements, workstreams, systems and statements of work. Every name links to its own page, so you can follow a client agreement down to the people and systems doing the work.
 
-The pages are deliberately plain HTML for now. They settle what each page shows before any visual design is applied.
+The pages are plain HTML with one small stylesheet (`src/styles.css`): a low-fidelity design of type, spacing and thin rules, with light and dark themes. It is a starting point for the visual design.
 
 ## Run it
 
@@ -47,4 +47,5 @@ src/
   components/  Layout, links between records, breadcrumbs and fact lists
   pages/       One component per page
   test/        Unit tests, checks against the published figures, and page rendering
+  styles.css   The whole design: type, spacing, rules, light and dark themes
 ```

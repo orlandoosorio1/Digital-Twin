@@ -16,7 +16,7 @@ export function Organization() {
         Line reporting from the managing partner down. Open a name to see their direct reports. Delivery reporting on
         client work is shown on each engagement and person page.
       </p>
-      <ul>
+      <ul className="tree">
         {roots.map((root) => (
           <ReportingLine key={root.employeeId} employee={root} initiallyOpen />
         ))}

@@ -31,23 +31,18 @@ export function Layout() {
           · As of {formatLongDate(company.snapshotDate)}
         </p>
         <nav aria-label="Main">
-          {MENU.map((item, index) => (
-            <span key={item.to}>
-              {index > 0 && " | "}
-              <NavLink to={item.to} end={item.to === "/"}>
-                {item.label}
-              </NavLink>
-            </span>
+          {MENU.map((item) => (
+            <NavLink key={item.to} to={item.to} end={item.to === "/"}>
+              {item.label}
+            </NavLink>
           ))}
         </nav>
         <SearchBox />
-        <hr />
       </header>
       <main>
         <Outlet />
       </main>
       <footer>
-        <hr />
         <p>
           <small>Synthetic company. All names and figures are fictional.</small>
         </p>

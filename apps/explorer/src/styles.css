@@ -1,0 +1,406 @@
+/*
+ * Low-fidelity design: one typeface, one accent colour for links, thin rules instead of boxes.
+ * The pages stay plain HTML; this file only styles elements, plus one class for the org tree.
+ */
+
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --ink: #1c1f23;
+  --muted: #5c636b;
+  --rule: #e3e5e8;
+  --rule-strong: #c4c8cd;
+  --link: #1d5aa8;
+  --hover: #f4f5f6;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --width: 72rem;
+  --gutter: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181b;
+    --ink: #e6e8ea;
+    --muted: #9aa1a9;
+    --rule: #2b2f34;
+    --rule-strong: #41464d;
+    --link: #8db8f0;
+    --hover: #1f2226;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Short pages and long pages keep the same width, so the header does not shift. */
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+#root > header,
+#root > main,
+#root > footer {
+  max-width: var(--width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Text ---------- */
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin: 0.25rem 0 1rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 2.5rem 0 0.75rem;
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 1.75rem 0 0.5rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  max-width: 70ch;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 1.5rem 0;
+}
+
+ul {
+  padding-left: 1.25rem;
+  margin: 0 0 1rem;
+}
+
+li + li {
+  margin-top: 0.2rem;
+}
+
+/* ---------- Header and footer ---------- */
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+header > p {
+  margin: 0;
+  color: var(--muted);
+}
+
+header > p a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* The main menu runs along the header's bottom rule; the current page is underlined. */
+header > nav {
+  order: 2;
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+header > nav a {
+  display: inline-block;
+  padding: 0.25rem 0 0.6rem;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+header > nav a:hover {
+  color: var(--ink);
+}
+
+header > nav a.active {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+header form label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+}
+
+header form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+main {
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+footer {
+  margin-top: 3rem;
+  padding-block: 1rem 2rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ---------- Breadcrumbs ---------- */
+
+nav[aria-label="Breadcrumb"] {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Key facts ---------- */
+
+dl {
+  margin: 0 0 1rem;
+}
+
+dl > div {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 1rem;
+  padding: 0.3rem 0;
+}
+
+dt {
+  color: var(--muted);
+}
+
+dd {
+  margin: 0;
+}
+
+/* ---------- Tables ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1rem;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small summary tables, such as headcount by level, stay compact. */
+table:has(caption) {
+  width: auto;
+  min-width: 20rem;
+  display: inline-table;
+  margin-right: 2.5rem;
+  vertical-align: top;
+}
+
+caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.4rem;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.45rem 1rem 0.45rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+
+thead th {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom-color: var(--rule-strong);
+  white-space: nowrap;
+}
+
+tbody th {
+  font-weight: normal;
+}
+
+th[align="right"],
+td[align="right"] {
+  text-align: right;
+}
+
+th[align="center"],
+td[align="center"] {
+  text-align: center;
+}
+
+tbody tr:hover {
+  background: var(--hover);
+}
+
+/* ---------- Forms ---------- */
+
+main form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+main form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+input,
+select,
+button {
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--rule-strong);
+  border-radius: 4px;
+  padding: 0.35rem 0.6rem;
+}
+
+input[type="search"] {
+  width: 14rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--hover);
+}
+
+/* ---------- Organization tree ---------- */
+
+.tree,
+.tree ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.tree ul {
+  margin: 0.2rem 0 0.4rem 0.35rem;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--rule);
+}
+
+/* Leaves line up with the names of people who have a disclosure marker. */
+.tree li:not(:has(> details)) {
+  padding-left: 1.1em;
+}
+
+.tree summary {
+  cursor: pointer;
+}
+
+/* ---------- Statement of work ---------- */
+
+article {
+  max-width: 48rem;
+}
+
+article h1 {
+  margin-top: 1rem;
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 720px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  header form,
+  input[type="search"] {
+    width: 100%;
+  }
+
+  header form label {
+    flex: 1;
+  }
+
+  header form input[type="search"] {
+    flex: 1;
+    width: auto;
+  }
+
+  dl > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  /* Wide tables scroll sideways inside themselves rather than widening the page. */
+  table,
+  table:has(caption) {
+    display: block;
+    overflow-x: auto;
+    min-width: 0;
+    margin-right: 0;
+  }
+
+  td,
+  th {
+    white-space: nowrap;
+  }
+}
