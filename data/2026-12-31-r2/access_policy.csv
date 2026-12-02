@@ -1,0 +1,71 @@
+systemId,appliesTo,value
+SYS-001,all,
+SYS-002,all,
+SYS-003,all,
+SYS-004,all,
+SYS-005,department,RESOURCE
+SYS-005,department,EXEC
+SYS-005,practice_level,partner
+SYS-005,practice_level,director
+SYS-005,practice_level,manager
+SYS-006,all,
+SYS-007,department,RESOURCE
+SYS-007,department,FIN
+SYS-007,department,EXEC
+SYS-007,practice_level,partner
+SYS-007,practice_level,director
+SYS-008,department,FIN
+SYS-009,department,IT
+SYS-010,department,FIN
+SYS-011,department,IT
+SYS-012,department,LEGAL
+SYS-012,department,RISK
+SYS-013,all,
+SYS-014,department,IT
+SYS-015,all,
+SYS-016,all,
+SYS-017,department,SALES
+SYS-017,practice_level,partner
+SYS-017,practice_level,director
+SYS-018,department,SALES
+SYS-018,department,EXEC
+SYS-018,practice_level,partner
+SYS-018,practice_level,director
+SYS-019,department,SALES
+SYS-019,practice_level,partner
+SYS-019,practice_level,director
+SYS-019,practice_level,manager
+SYS-020,department,SALES
+SYS-020,department,EXEC
+SYS-021,department,HR
+SYS-021,specialty,Procurement
+SYS-022,department,TECH
+SYS-022,department,OPS
+SYS-022,department,DATA
+SYS-022,department,IT
+SYS-023,department,CHANGE
+SYS-023,department,OPS
+SYS-023,department,HR
+SYS-023,department,SALES
+SYS-024,department,DATA
+SYS-024,specialty,Management accounting
+SYS-024,engagement,ENG-004
+SYS-024,workstream,WS-001-MAR
+SYS-025,department,LEGAL
+SYS-025,department,FINADV
+SYS-025,department,RISK
+SYS-025,engagement,ENG-003
+SYS-026,all,
+SYS-027,specialty,General accounting
+SYS-027,specialty,People systems
+SYS-028,department_kind,practice
+SYS-028,department,SALES
+SYS-028,department,EXEC
+SYS-029,department,EXEC
+SYS-029,specialty,Marketing
+SYS-029,practice_level,partner
+SYS-030,specialty,Integration engineering
+SYS-030,specialty,Enterprise applications
+SYS-030,specialty,Data migration
+SYS-030,department,IT
+SYS-030,workstream,WS-006-FLEET

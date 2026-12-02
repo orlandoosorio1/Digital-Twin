@@ -1,0 +1,9 @@
+jobLevel,billRateUsd,costRateUsd
+executive,,320
+partner,550,260
+director,450,205
+manager,345,150
+senior,265,110
+consultant,210,85
+associate,160,65
+professional,,60

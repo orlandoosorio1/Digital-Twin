@@ -1,0 +1,31 @@
+systemId,name,ownerDepartmentId,ownerEmployeeId,purpose,vendor,capability,tier,pricingModel,annualCostUsd,seatsPurchased,renewalDate,noticeDays,cancelByDate
+SYS-001,HR directory,HR,EMP-000552,"Maintains employee identities, employment periods and permanent reporting lines.",Pellham HR Cloud,HR records,2,per_user,149760,1040,2027-08-31,90,2027-06-02
+SYS-002,Identity and access,IT,EMP-000778,Manages workforce sign-in and the lifecycle of application access.,Keyvane Identity,Single sign-on,1,per_user,99840,1040,2027-06-30,90,2027-04-01
+SYS-003,Email and calendar,IT,EMP-000270,Routes firm email and maintains employee calendars and meeting invitations.,Larchmont Workplace,Email,1,per_user,249600,1040,2027-09-30,60,2027-07-30
+SYS-004,Document management,RISK,EMP-000452,"Controls versions, retention and publication of client documents and firm policies.",Folio Arc Content,Document management,1,per_user,468000,1300,2027-07-01,90,2027-04-02
+SYS-005,Engagement and staffing,RESOURCE,EMP-000693,"Maintains engagement records, workstreams and consultant staffing decisions.",Tessellate PSA,Engagement management,2,flat,180000,,2027-10-31,90,2027-08-02
+SYS-006,Time and expense,FIN,EMP-000867,Collects and approves project time entries and reimbursable expenses.,Tessellate PSA,Time and expense,1,per_user,124800,1040,2027-10-31,90,2027-08-02
+SYS-007,Chargeability reporting,RESOURCE,EMP-000645,Publishes management reports from approved time and working calendars.,Built in-house,Management reporting,3,flat,40000,,,,
+SYS-008,Finance and billing,FIN,EMP-000296,"Maintains the ledger, issues client invoices and tracks receivables.",Meridale Financials,Finance,1,flat,420000,,2028-03-31,180,2027-10-01
+SYS-009,IT service desk,IT,EMP-000052,Routes employee support requests and records service incident ownership.,Helpwell Service Desk,Service desk,2,per_user,42000,35,2027-05-31,60,2027-04-01
+SYS-010,Procurement and vendors,FIN,EMP-000500,"Tracks suppliers, purchase orders, software commitments and renewal dates.",Meridale Financials,Procurement,3,flat,55000,,2028-03-31,180,2027-10-01
+SYS-011,License management,IT,EMP-000043,Reconciles purchased entitlements with assigned seats and recorded use.,Countwell Software,Software asset management,3,flat,45000,,2027-04-30,60,2027-03-01
+SYS-012,Legal research platform,LEGAL,EMP-000261,Provides reference material for legal operations and document review teams.,Statute & Source,Legal research,3,per_user,144000,120,2027-12-31,90,2027-10-01
+SYS-013,Remote access,IT,EMP-000110,Connects remote and travelling staff to firm systems over an encrypted tunnel.,Gatehaven Remote,Remote access,1,per_user,62400,1040,2027-06-30,60,2027-04-30
+SYS-014,Device management,IT,EMP-000110,"Enrolls laptops and phones, applies security policy and pushes updates.",Shieldmere Devices,Device management,2,per_device,55200,1150,2027-03-31,60,2027-01-29
+SYS-015,Team chat,IT,EMP-000270,Hosts firm chat channels and direct messages.,Larchmont Workplace,Team chat,2,per_user,99840,1040,2027-09-30,60,2027-07-30
+SYS-016,Video meetings,IT,EMP-000270,Hosts firm video calls and webinars.,Larchmont Workplace,Video meetings,2,per_user,124800,1040,2027-09-30,60,2027-07-30
+SYS-017,Marketing video meetings,SALES,EMP-000746,Video calls the marketing team bought for client webinars.,Lumicast Video,Video meetings,3,per_user,60000,400,2027-02-01,30,2026-12-31
+SYS-018,Client relationship management,SALES,EMP-000656,"Tracks client contacts, opportunities and account plans.",Relaywell CRM,Client relationship management,2,per_user,132000,110,2027-11-30,90,2027-09-01
+SYS-019,Proposal library,SALES,EMP-000394,"Stores proposal templates, credentials and past bids.",Quindlemere Proposals,Proposal content,3,flat,36000,,2027-08-31,60,2027-07-02
+SYS-020,E-signature,SALES,EMP-000249,"Collects client signatures on proposals, statements of work and change orders.",Sealmark Sign,E-signature,3,per_user,24000,80,2027-10-31,30,2027-10-01
+SYS-021,HR and procurement e-signature,HR,EMP-000726,Collects signatures on offer letters and supplier agreements.,Penline Sign,E-signature,3,per_user,21600,45,2027-05-31,30,2027-04-30
+SYS-022,Diagramming,IT,EMP-000270,"Process maps, architecture diagrams and whiteboards.",Vellum Diagrams,Diagramming,3,per_user,47520,495,2027-04-30,30,2027-03-31
+SYS-023,Survey tool,CHANGE,EMP-000363,Runs adoption pulse surveys and training feedback.,Pollinate Surveys,Surveys,3,per_user,192000,400,2027-02-28,30,2027-01-29
+SYS-024,Analytics workspace,DATA,EMP-000350,Shared notebooks and dashboards for client data analysis.,Corvane Analytics,Analytics,2,per_user,150000,250,2027-04-30,60,2027-03-01
+SYS-025,Client file transfer,RISK,EMP-000452,Exchanges large or sensitive files with clients under retention rules.,Tarrowick Transfer,File transfer,2,flat,30000,,2027-06-30,60,2027-04-30
+SYS-026,Learning platform,HR,EMP-000891,Hosts mandatory compliance and skills courses.,Coursemere Learning,Learning,3,per_user,37440,1040,2027-08-31,60,2027-07-02
+SYS-027,Payroll,FIN,EMP-000369,"Calculates pay, tax withholding and benefit deductions.",Pellham HR Cloud,Payroll,2,flat,90000,,2027-08-31,90,2027-06-02
+SYS-028,Travel booking,FIN,EMP-000500,"Books flights, hotels and rail under the firm travel policy.",Farewise Travel,Travel,3,flat,25000,,2027-12-31,60,2027-11-01
+SYS-029,Industry research subscription,EXEC,EMP-000774,Sector reports and market data for proposals and planning.,Sextant Market Research,Market research,3,flat,120000,,2027-03-15,60,2027-01-14
+SYS-030,Code repository,IT,EMP-000839,Version control and build pipelines for client integration code.,Kettlebrook Code,Code hosting,2,per_user,68040,270,2027-05-31,30,2027-04-30

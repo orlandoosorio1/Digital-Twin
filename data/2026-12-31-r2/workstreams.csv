@@ -1,0 +1,35 @@
+workstreamId,engagementId,name,departmentId,purpose,leadEmployeeId,eligibleSpecialties,contributorRole
+WS-001-ERP,ENG-001,Branch platform configuration,TECH,"Set up branch ordering, inventory posting and location defaults for both acquired distributors.",EMP-000618,Enterprise applications,Branch application configuration specialist
+WS-001-INT,ENG-001,Order and inventory interfaces,TECH,Connect the ordering and inventory feeds and support cutover replay.,EMP-000040,Integration engineering,Order interface engineer
+WS-001-TEST,ENG-001,Branch acceptance testing,TECH,Run order-to-post acceptance scripts with branches awaiting cutover.,EMP-000479,Quality engineering|Enterprise applications,Branch acceptance tester
+WS-001-DEP,ENG-001,Deployment environments,TECH,Prepare tenant settings and deployment packages for the two regional teams.,EMP-000550,Enterprise applications|Integration engineering,Deployment configuration specialist
+WS-001-LED,ENG-001,Ledger reconciliation,FINADV,Match converted opening balances to branch trial balances.,EMP-000940,Reconciliation,Ledger reconciliation consultant
+WS-001-CTL,ENG-001,Posting controls,FINADV,"Test cutover approvals, exception handling and posting authority.",EMP-000267,Financial controls,Posting controls reviewer
+WS-001-MAR,ENG-001,Branch margin mapping,FINADV,Align margin categories and cost mappings from the two acquired businesses.,EMP-000556,Management accounting|Reconciliation,Margin mapping consultant
+WS-001-EAST,ENG-001,East regional rollout,OPS,Schedule the next eastern branches and clear local operational blockers.,EMP-000376,Field operations|Operational readiness,East branch rollout coordinator
+WS-001-CENT,ENG-001,Central regional rollout,OPS,Run branch readiness reviews and coordinate the central wave cutovers.,EMP-000874,Operational readiness|Field operations,Central branch rollout coordinator
+WS-001-TRN,ENG-001,Branch user training,CHANGE,Rehearse branch tasks and equip local trainers for the next wave.,EMP-000149,Learning design|Change adoption,Branch training consultant
+WS-001-ADP,ENG-001,Branch adoption,CHANGE,Collect feedback from live branches and coach local managers through handover.,EMP-000890,Change adoption|Learning design,Branch adoption consultant
+WS-001-MAP,ENG-001,Product and customer migration,DATA,Map acquired product and customer records into the shared platform.,EMP-000557,Data migration,Master data migration consultant
+WS-001-VAL,ENG-001,Converted data quality,DATA,Isolate duplicate items and reconcile post-load control totals.,EMP-000350,Data quality|Data migration,Conversion validation analyst
+WS-002-MOB,ENG-002,Dispatch and mobile configuration,TECH,"Configure dispatcher screens, mobile forms and status transitions.",EMP-000388,Enterprise applications|Integration engineering,Field platform configuration specialist
+WS-002-SYNC,ENG-002,Offline work-order synchronization,TECH,Reconcile queued updates and duplicate messages after devices reconnect.,EMP-000244,Integration engineering,Mobile synchronization engineer
+WS-002-TEST,ENG-002,Field validation,TECH,Reproduce winter-route offline failures with crew devices and verify the fixes.,EMP-000136,Quality engineering,Field validation tester
+WS-002-PROC,ENG-002,Dispatch workflow design,OPS,"Standardize release, dispatch, completion and exception handoffs.",EMP-000188,Process design|Field operations,Dispatch workflow consultant
+WS-002-FIELD,ENG-002,Operating company rollout,OPS,Sequence site launches and confirm local operating coverage.,EMP-000518,Field operations|Operational readiness,Field rollout coordinator
+WS-002-RDY,ENG-002,Winter release readiness,OPS,Collect evidence from field tests and prepare the go-live decision.,EMP-000574,Operational readiness|Process design,Release readiness consultant
+WS-002-ADP,ENG-002,Crew adoption,CHANGE,Help supervisors bring crews onto the new mobile workflow.,EMP-000363,Change adoption|Learning design,Crew adoption consultant
+WS-002-TRN,ENG-002,Dispatcher learning,CHANGE,Train dispatchers on queue changes and offline exceptions.,EMP-000697,Learning design|Change adoption,Dispatcher training consultant
+WS-002-LOAD,ENG-002,Service territory conversion,DATA,"Convert territories, crews and outstanding work orders.",EMP-000486,Data migration,Field data migration consultant
+WS-002-AUD,ENG-002,Work-order data assurance,DATA,Check each converted order and reconcile test discrepancies with field operations.,EMP-000337,Data quality|Data migration,Work-order quality analyst
+WS-003-INT,ENG-003,Servicing interfaces,TECH,Map servicing events and validate the conversion interface with the bank.,EMP-000689,Integration engineering|Enterprise applications,Servicing integration engineer
+WS-003-BAL,ENG-003,Loan balance reconciliation,FINADV,"Tie principal, accrued interest and fees to the servicing ledger.",EMP-000781,Reconciliation|Management accounting,Loan reconciliation consultant
+WS-003-CTL,ENG-003,Conversion controls,FINADV,"Prepare sign-off evidence, control totals and exception tolerances.",EMP-000755,Financial controls|Reconciliation,Conversion controls consultant
+WS-003-OPS,ENG-003,Servicing handover,OPS,Design the servicing handoffs and assemble the bank decision pack.,EMP-000418,Process design|Operational readiness,Servicing handover consultant
+WS-003-FILE,ENG-003,Loan document exceptions,LEGAL,Match executed instruments to loan files and flag missing documentation.,EMP-000159,Document review|Contract operations,Loan file reviewer
+WS-003-TERM,ENG-003,Terms and amendments,LEGAL,Index amendments and route inconsistent provisions to the bank's counsel.,EMP-000595,Contract operations|Document review,Loan terms analyst
+WS-003-DQ,ENG-003,Servicing data quality,DATA,Check field-level mapping exceptions and trace reconciliation differences to source records.,EMP-000505,Data quality|Data migration,Servicing data quality analyst
+WS-004-COST,ENG-004,Plant standard costing,FINADV,Rebuild standard costs and trace inventory valuation differences to plant counts.,EMP-000432,Management accounting|Reconciliation|Financial controls,Plant costing consultant
+WS-005-REV,ENG-005,Lease abstraction and exceptions,LEGAL,"Record renewal terms and notice dates, flag missing amendments and refer ambiguity to client counsel.",EMP-000364,Contract operations|Document review,Lease-file reviewer
+WS-006-FLEET,ENG-006,Depot interface delivery,TECH,"Configure, test and reconcile work-order and parts messages at the three depots.",EMP-000221,Integration engineering|Quality engineering|Enterprise applications,Depot integration specialist
+WS-007-TRN,ENG-007,Supervisor learning and rollout,CHANGE,Adapt the exercises after the pilot and prepare trainers for the January sessions.,EMP-000171,Learning design|Change adoption,Supervisor learning consultant

@@ -1,0 +1,33 @@
+engagementId,workstreamId,systemId,effect,reason
+ENG-001,,SYS-002,stops,The team signs in to the client's branch platform with firm credentials.
+ENG-001,WS-001-INT,SYS-030,stops,Interface code and replay scripts are built from the firm repository.
+ENG-001,WS-001-DEP,SYS-030,stops,Deployment packages are versioned in the firm repository.
+ENG-001,WS-001-MAR,SYS-024,stops,Margin models run in the analytics workspace.
+ENG-001,WS-001-VAL,SYS-024,slows,Converted-data checks run as shared notebooks.
+ENG-001,,SYS-004,slows,Cutover runbooks and branch acceptance scripts.
+ENG-001,,SYS-016,slows,Regional rollout teams hold daily cutover calls.
+ENG-001,,SYS-003,slows,Client and branch coordination.
+ENG-002,,SYS-002,stops,The team configures the client's field platform with firm credentials.
+ENG-002,WS-002-SYNC,SYS-030,stops,Synchronization adapters are built from the firm repository.
+ENG-002,WS-002-LOAD,SYS-024,slows,Territory conversion checks run in shared notebooks.
+ENG-002,WS-002-TRN,SYS-016,stops,Dispatcher training sessions are delivered by video.
+ENG-002,,SYS-004,slows,Rollout checklists and test evidence.
+ENG-002,,SYS-003,slows,Client and crew coordination.
+ENG-003,,SYS-003,slows,Exception queries to the bank go by email.
+ENG-003,,SYS-004,slows,Working papers are filed in firm document management after each review.
+ENG-003,,SYS-025,slows,Loan tapes and exception files are exchanged by secure transfer.
+ENG-004,,SYS-004,stops,Plant cost models and reconciliation packs are kept in document management.
+ENG-004,,SYS-024,slows,Inventory valuation comparisons.
+ENG-004,,SYS-003,slows,Plant controller coordination.
+ENG-005,,SYS-004,stops,Lease files are reviewed inside document management.
+ENG-005,,SYS-012,slows,Reference material for notice periods and renewal terms.
+ENG-005,,SYS-025,slows,The client sends scanned lease batches by secure transfer.
+ENG-005,,SYS-003,slows,Questions for client counsel.
+ENG-006,,SYS-002,stops,Interfaces are tested in the client's depot systems through firm sign-in.
+ENG-006,WS-006-FLEET,SYS-030,stops,Interface and replay code is built from the firm repository.
+ENG-006,,SYS-004,slows,Depot test packs.
+ENG-006,,SYS-003,slows,Depot supervisor coordination.
+ENG-007,,SYS-004,slows,Trainer guides and exercises.
+ENG-007,,SYS-023,slows,Observation checklists and session feedback.
+ENG-007,,SYS-016,slows,Remote coaching for client trainers.
+ENG-007,,SYS-003,slows,Session scheduling.

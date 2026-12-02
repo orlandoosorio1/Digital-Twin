@@ -1,0 +1,13 @@
+systemId,name,ownerDepartmentId,ownerEmployeeId,purpose
+SYS-001,HR directory,HR,EMP-000552,"Maintains employee identities, employment periods and permanent reporting lines."
+SYS-002,Identity and access,IT,EMP-000778,Manages workforce sign-in and the lifecycle of application access.
+SYS-003,Email and calendar,IT,EMP-000270,Routes firm email and maintains employee calendars and meeting invitations.
+SYS-004,Document management,RISK,EMP-000452,"Controls versions, retention and publication of client documents and firm policies."
+SYS-005,Engagement and staffing,RESOURCE,EMP-000693,"Maintains engagement records, workstreams and consultant staffing decisions."
+SYS-006,Time and expense,FIN,EMP-000867,Collects and approves project time entries and reimbursable expenses.
+SYS-007,Chargeability reporting,RESOURCE,EMP-000645,Publishes management reports from approved time and working calendars.
+SYS-008,Finance and billing,FIN,EMP-000296,"Maintains the ledger, issues client invoices and tracks receivables."
+SYS-009,IT service desk,IT,EMP-000052,Routes employee support requests and records service incident ownership.
+SYS-010,Procurement and vendors,FIN,EMP-000500,"Tracks suppliers, purchase orders, software commitments and renewal dates."
+SYS-011,License management,IT,EMP-000043,Reconciles purchased entitlements with assigned seats and recorded use.
+SYS-012,Legal research platform,LEGAL,EMP-000261,Provides reference material for legal operations and document review teams.

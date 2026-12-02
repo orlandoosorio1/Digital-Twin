@@ -1,0 +1,32 @@
+systemId,dependsOnSystemId,effect,note
+SYS-001,SYS-002,stops,Users sign in with firm credentials.
+SYS-002,SYS-001,slows,Joiners and leavers are not provisioned until the directory returns.
+SYS-003,SYS-002,stops,Users sign in with firm credentials.
+SYS-004,SYS-002,stops,Users sign in with firm credentials.
+SYS-005,SYS-002,stops,Users sign in with firm credentials.
+SYS-006,SYS-002,stops,Users sign in with firm credentials.
+SYS-006,SYS-005,slows,New assignments cannot get charge codes.
+SYS-007,SYS-002,stops,Users sign in with firm credentials.
+SYS-007,SYS-006,stops,Reports are built from approved time.
+SYS-008,SYS-002,stops,Users sign in with firm credentials.
+SYS-008,SYS-006,slows,Time and materials invoices need approved time.
+SYS-009,SYS-002,stops,Users sign in with firm credentials.
+SYS-010,SYS-002,stops,Users sign in with firm credentials.
+SYS-011,SYS-002,stops,Users sign in with firm credentials.
+SYS-011,SYS-010,slows,Entitlements come from purchase records.
+SYS-012,SYS-002,stops,Users sign in with firm credentials.
+SYS-013,SYS-002,stops,Users sign in with firm credentials.
+SYS-014,SYS-002,stops,Devices enroll with firm credentials.
+SYS-015,SYS-002,stops,Users sign in with firm credentials.
+SYS-016,SYS-002,stops,Users sign in with firm credentials.
+SYS-018,SYS-002,stops,Users sign in with firm credentials.
+SYS-019,SYS-002,stops,Users sign in with firm credentials.
+SYS-020,SYS-002,stops,Users sign in with firm credentials.
+SYS-022,SYS-002,stops,Users sign in with firm credentials.
+SYS-024,SYS-002,stops,Users sign in with firm credentials.
+SYS-025,SYS-002,stops,Users sign in with firm credentials.
+SYS-026,SYS-002,stops,Users sign in with firm credentials.
+SYS-027,SYS-001,slows,Pay changes wait for directory updates.
+SYS-027,SYS-002,stops,Users sign in with firm credentials.
+SYS-028,SYS-002,stops,Users sign in with firm credentials.
+SYS-030,SYS-002,stops,Users sign in with firm credentials.

@@ -1,0 +1,6 @@
+officeId,name,kind,city
+OFF-NYC,New York,headquarters,"New York, NY"
+OFF-BOS,Boston,office,"Boston, MA"
+OFF-PHL,Philadelphia,office,"Philadelphia, PA"
+OFF-PIT,Pittsburgh,office,"Pittsburgh, PA"
+OFF-REM,Remote,remote,

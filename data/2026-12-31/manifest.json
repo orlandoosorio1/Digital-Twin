@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "companyName": "Alderwick Consulting Group",
+  "snapshotDate": "2026-12-31",
+  "quarterStart": "2026-10-01",
+  "timeZone": "America/New_York",
+  "synthetic": true,
+  "files": [
+    {
+      "path": "assignments.csv",
+      "sha256": "160a7d40cd9d6e5bfd5551e8bb79096510cbb94ce8227da446fa00c7c61c099d",
+      "bytes": 67977,
+      "rowCount": 650
+    },
+    {
+      "path": "clients.csv",
+      "sha256": "9187a4150a410d02a4e4a45b7ea2b7abb9eabddf414c4930439a722744978216",
+      "bytes": 449,
+      "rowCount": 7
+    },
+    {
+      "path": "departments.csv",
+      "sha256": "ccd54c0423e608c86f12303d8f18193c23d24159f4fce90fdcd3488ce753a339",
+      "bytes": 750,
+      "rowCount": 13
+    },
+    {
+      "path": "employees.csv",
+      "sha256": "c44796283199b0c379a70cb2972af58c11817c5b13c0f45b41962c3b02ebcdb7",
+      "bytes": 125117,
+      "rowCount": 1000
+    },
+    {
+      "path": "engagements.csv",
+      "sha256": "3f47f0500bd92c18a3a413fbab3040496e43a2e6fe9ae7ee91105ddf447bbe67",
+      "bytes": 3798,
+      "rowCount": 7
+    },
+    {
+      "path": "sows/ENG-001.md",
+      "sha256": "82d8ef0326bcac3eafc5c6b833d70747031d6c73d85bf2c6ffc9d83930cd4f49",
+      "bytes": 959
+    },
+    {
+      "path": "sows/ENG-002.md",
+      "sha256": "08d4176d5e8f204b7fb0bccb519489d107eb218beb7ac3028436c7a12404e0fa",
+      "bytes": 1031
+    },
+    {
+      "path": "sows/ENG-003.md",
+      "sha256": "b5035502d66a0fa3681b7a43dde37c8ed286b916686b143158a8222875ce632c",
+      "bytes": 971
+    },
+    {
+      "path": "sows/ENG-004.md",
+      "sha256": "1773e0d440b023ce86e87fcf897b211ee3ae30e5ee2c60b10e181228766b916e",
+      "bytes": 825
+    },
+    {
+      "path": "sows/ENG-005.md",
+      "sha256": "e977d722a0b208c75d7b2be21b46c7cd4857676668a80cd7adc9e0e177d75b68",
+      "bytes": 932
+    },
+    {
+      "path": "sows/ENG-006.md",
+      "sha256": "3918016f86e2cc8dc3facf20059add569f7a641beb3f0f7e2216397e252b2ada",
+      "bytes": 886
+    },
+    {
+      "path": "sows/ENG-007.md",
+      "sha256": "f6ad0490edf928aca8554fc9f381b8c68b4b823d5a66229a3680ded31c9abe0c",
+      "bytes": 834
+    },
+    {
+      "path": "sponsors.csv",
+      "sha256": "5bf3233ed8b8db8270c2f2d7a5311e58d162f7e7d12318c2a4424361977ee9fd",
+      "bytes": 472,
+      "rowCount": 7
+    },
+    {
+      "path": "staffing_plan.csv",
+      "sha256": "5c44b2ac11d298f7746b0641280dded557cb5c0a91650139f8a89c3010923ada",
+      "bytes": 715,
+      "rowCount": 42
+    },
+    {
+      "path": "systems.csv",
+      "sha256": "b484cc43af207fe4e3aca148ee353c9e2700d66785dfe6a7c76f6f5c782afd87",
+      "bytes": 1481,
+      "rowCount": 12
+    },
+    {
+      "path": "workstreams.csv",
+      "sha256": "ee750d740982bc458ce5eee4163c150ce18d4c5f5dba2414c460cce2de57cbab",
+      "bytes": 6783,
+      "rowCount": 34
+    }
+  ]
+}

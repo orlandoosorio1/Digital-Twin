@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 2,
+  "companyName": "Alderwick Consulting Group",
+  "snapshotDate": "2026-12-31",
+  "quarterStart": "2026-10-01",
+  "timeZone": "America/New_York",
+  "synthetic": true,
+  "release": 2,
+  "currency": "USD",
+  "hoursPerWorkingDay": 8,
+  "files": [
+    {
+      "path": "access_policy.csv",
+      "sha256": "09615714099df190424b351bbaa5ce95703b9a583855fd6b842f721f442f07d7",
+      "bytes": 1825,
+      "rowCount": 70
+    },
+    {
+      "path": "assignments.csv",
+      "sha256": "99bf1defbdbf2dc9df07292c833af8b0714ce41f85e53c3250b213001f294ec7",
+      "bytes": 70338,
+      "rowCount": 671
+    },
+    {
+      "path": "billing_milestones.csv",
+      "sha256": "8596d516979341d40f39c92eab2c2f06c3b37ffa17905e4b9cc1e8187b093965",
+      "bytes": 2406,
+      "rowCount": 28
+    },
+    {
+      "path": "clients.csv",
+      "sha256": "9187a4150a410d02a4e4a45b7ea2b7abb9eabddf414c4930439a722744978216",
+      "bytes": 449,
+      "rowCount": 7
+    },
+    {
+      "path": "departments.csv",
+      "sha256": "ccd54c0423e608c86f12303d8f18193c23d24159f4fce90fdcd3488ce753a339",
+      "bytes": 750,
+      "rowCount": 13
+    },
+    {
+      "path": "employees.csv",
+      "sha256": "688170e0c75add27ecca1755464adaa531bfa6601179c40b5a612b3b95f5b53a",
+      "bytes": 137610,
+      "rowCount": 1035
+    },
+    {
+      "path": "engagement_systems.csv",
+      "sha256": "54b36bd31ca141bb1d2a7921eff5f704be275295ca12b70c7fcd4b4888b9c071",
+      "bytes": 2433,
+      "rowCount": 32
+    },
+    {
+      "path": "engagements.csv",
+      "sha256": "1baefd9eca6d6e814acecf568f956024a82242af736d0f569847d04c5a959f0b",
+      "bytes": 4103,
+      "rowCount": 7
+    },
+    {
+      "path": "holidays.csv",
+      "sha256": "0c8ce30f4c96facd8b95ec747a2eb48aa6bcc54fd2b25f8160a11c5828a2170e",
+      "bytes": 592,
+      "rowCount": 20
+    },
+    {
+      "path": "invoices.csv",
+      "sha256": "e7e6c6ec9a4d034f89521d984d2549474ebb66d29b3ca96715c8274930e12181",
+      "bytes": 3039,
+      "rowCount": 32
+    },
+    {
+      "path": "offices.csv",
+      "sha256": "e9ab7d44d3b7ed82375fb111d4f299759d6bab6836c016c99ce3d9185c8809c5",
+      "bytes": 217,
+      "rowCount": 5
+    },
+    {
+      "path": "rate_card.csv",
+      "sha256": "06675ddd899ee82e8843cfef3c1a8d4fa481b942e44dc8071acc83444f320586",
+      "bytes": 164,
+      "rowCount": 8
+    },
+    {
+      "path": "sows/ENG-001.md",
+      "sha256": "b971d1ef18ba7538f239f8348f17e9d795f3dc4d5ae809313b46f138f2b4fbc4",
+      "bytes": 1256
+    },
+    {
+      "path": "sows/ENG-002.md",
+      "sha256": "7e24c15e7b90b368d1ce6cbebca1eb9badb21a0742439bf7076bebccfb22c702",
+      "bytes": 2182
+    },
+    {
+      "path": "sows/ENG-003.md",
+      "sha256": "a956afdfbf16741decbdabbf2e473534754aa032047571635c403358e46db315",
+      "bytes": 1250
+    },
+    {
+      "path": "sows/ENG-004.md",
+      "sha256": "453880f82e134f9df2960f2550cd33f025ae288fc031e16afd47caa2f5eb3dcf",
+      "bytes": 1477
+    },
+    {
+      "path": "sows/ENG-005.md",
+      "sha256": "7678a5cc9c99d02e1b7d7737147ad1cb18fcbc971ff008dab83c322796954217",
+      "bytes": 1226
+    },
+    {
+      "path": "sows/ENG-006.md",
+      "sha256": "b34903c9fa890c2d7217bbe5240619fe10168939ee27d592e5c40e4160c4b568",
+      "bytes": 1430
+    },
+    {
+      "path": "sows/ENG-007.md",
+      "sha256": "cc65329744e911645de49cc9758c706948fc8ee8bb39dd35db00045b003f5c7d",
+      "bytes": 1253
+    },
+    {
+      "path": "sponsors.csv",
+      "sha256": "5bf3233ed8b8db8270c2f2d7a5311e58d162f7e7d12318c2a4424361977ee9fd",
+      "bytes": 472,
+      "rowCount": 7
+    },
+    {
+      "path": "staffing_plan.csv",
+      "sha256": "5c44b2ac11d298f7746b0641280dded557cb5c0a91650139f8a89c3010923ada",
+      "bytes": 715,
+      "rowCount": 42
+    },
+    {
+      "path": "system_access.csv",
+      "sha256": "bc49806e281752837b237c80adb4c538888de10b8485535421bf9f7774f2fd91",
+      "bytes": 374305,
+      "rowCount": 12483
+    },
+    {
+      "path": "system_dependencies.csv",
+      "sha256": "a6bacad883680635c6c3e2cde34011c4be63602f7d2039f1827cd5c7df6aae97",
+      "bytes": 1924,
+      "rowCount": 31
+    },
+    {
+      "path": "systems.csv",
+      "sha256": "9b1c4b5b11ff0c551c206d20e0b9fb6f64d35134bfeae769d22fa0a14df79ecc",
+      "bytes": 5680,
+      "rowCount": 30
+    },
+    {
+      "path": "workstreams.csv",
+      "sha256": "ee750d740982bc458ce5eee4163c150ce18d4c5f5dba2414c460cce2de57cbab",
+      "bytes": 6783,
+      "rowCount": 34
+    }
+  ]
+}
