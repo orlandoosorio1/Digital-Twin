@@ -1,3 +1,0 @@
-id,title,status,personId,applicationId,projectCode,occurredOn,detail,minutes,rateCents,amountCents
-rate:standard,Northmill implementation rate,signed,P207,app:contracts,ENG-042,2027-02-15,Signed SOW NM-042 section 1 sets the billable implementation rate and effective service period.,,18000,
-rate:other,Separate Northmill advisory rate,draft,P207,app:contracts,ENG-081,2027-03-26,Unexecuted advisory proposal for ENG-081. Its rate does not govern implementation under ENG-042.,,21500,

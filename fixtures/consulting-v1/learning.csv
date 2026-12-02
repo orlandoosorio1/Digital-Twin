@@ -1,3 +1,0 @@
-id,title,status,personId,applicationId,projectCode,occurredOn,detail,minutes,rateCents,amountCents
-learning:assigned,Consultant foundations assigned,assigned,P1000,app:academy,,2027-03-15,People & HR assigned the consultant foundations learning path before the live workshop.,,,
-learning:completed,Consultant foundations completed,completed,P1000,app:academy,,2027-03-17,Mara completed the assigned course and passed its case assessment.,,,
