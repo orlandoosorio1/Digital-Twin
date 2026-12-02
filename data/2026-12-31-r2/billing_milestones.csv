@@ -1,0 +1,29 @@
+milestoneId,engagementId,name,plannedDate,amountUsd,status,achievedDate
+MS-002-MOB,ENG-002,Mobilization and design sign-off,2026-06-12,11600000,achieved,2026-06-12
+MS-002-W01,ENG-002,Operating company 1 live and accepted,2026-08-14,8700000,achieved,2026-09-02
+MS-002-W02,ENG-002,Operating company 2 live and accepted,2026-09-14,8700000,achieved,2026-10-09
+MS-002-W03,ENG-002,Operating company 3 live and accepted,2026-10-14,8700000,achieved,2026-11-12
+MS-002-W04,ENG-002,Operating company 4 live and accepted,2026-11-13,8700000,achieved,2026-12-18
+MS-002-W05,ENG-002,Operating company 5 live and accepted,2026-12-14,8700000,pending,
+MS-002-W06,ENG-002,Operating company 6 live and accepted,2027-01-14,8700000,pending,
+MS-002-W07,ENG-002,Operating company 7 live and accepted,2027-02-12,8700000,pending,
+MS-002-W08,ENG-002,Operating company 8 live and accepted,2027-03-12,8700000,pending,
+MS-002-W09,ENG-002,Operating company 9 live and accepted,2027-04-14,8700000,pending,
+MS-002-W10,ENG-002,Operating company 10 live and accepted,2027-05-14,8700000,pending,
+MS-002-W11,ENG-002,Operating company 11 live and accepted,2027-06-14,8700000,pending,
+MS-002-W12,ENG-002,Operating company 12 live and accepted,2027-07-14,8700000,pending,
+MS-004-P01,ENG-004,Plant 1 costing signed off,2026-11-13,786000,achieved,2026-11-13
+MS-004-P02,ENG-004,Plant 2 costing signed off,2026-11-25,786000,achieved,2026-11-30
+MS-004-P03,ENG-004,Plant 3 costing signed off,2026-12-04,786000,achieved,2026-12-09
+MS-004-P04,ENG-004,Plant 4 costing signed off,2026-12-16,786000,achieved,2026-12-30
+MS-004-P05,ENG-004,Plant 5 costing signed off,2027-01-15,786000,pending,
+MS-004-P06,ENG-004,Plant 6 costing signed off,2027-01-29,786000,pending,
+MS-004-ACC,ENG-004,Group controller acceptance,2027-02-12,524000,pending,
+MS-006-MOB,ENG-006,Mobilization and interface design,2026-11-20,328000,achieved,2026-11-20
+MS-006-D01,ENG-006,Depot 1 interfaces accepted,2026-12-04,820000,achieved,2026-12-18
+MS-006-D02,ENG-006,Depot 2 interfaces accepted,2026-12-18,820000,pending,
+MS-006-D03,ENG-006,Depot 3 interfaces accepted,2027-01-22,820000,pending,
+MS-006-HND,ENG-006,Supervisor handover,2027-03-05,492000,pending,
+MS-007-MAT,ENG-007,Training materials accepted,2026-12-04,618000,achieved,2026-12-04
+MS-007-PIL,ENG-007,Pilot sessions complete,2026-12-16,618000,achieved,2026-12-16
+MS-007-HND,ENG-007,Trainer handover,2027-02-26,824000,pending,

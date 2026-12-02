@@ -1,0 +1,14 @@
+departmentId,name,kind,headEmployeeId
+EXEC,Executive Office & Corporate Operations,internal,EMP-000055
+TECH,Technology Consulting,practice,EMP-000842
+FINADV,Finance & Accounting Advisory,practice,EMP-000860
+OPS,Strategy & Operations,practice,EMP-000217
+LEGAL,Legal Operations & Regulatory Advisory,practice,EMP-000796
+CHANGE,People & Change Consulting,practice,EMP-000487
+DATA,Data & Analytics,practice,EMP-000433
+SALES,"Sales, Marketing & Client Accounts",internal,EMP-000396
+RESOURCE,Resource Management & Delivery Operations,internal,EMP-000379
+HR,People & Talent,internal,EMP-000536
+FIN,Finance & Accounting,internal,EMP-000296
+IT,Internal Technology & Security,internal,EMP-000839
+RISK,"General Counsel, Risk & Independence",internal,EMP-000326

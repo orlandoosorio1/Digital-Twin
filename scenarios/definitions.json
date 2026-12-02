@@ -1,0 +1,168 @@
+{
+  "release": "data/2026-12-31-r2",
+  "assumptions": {
+    "slowedShareLost": 0.25,
+    "stoppedWhenShareLost": 0.5,
+    "activeWithinDays": 90,
+    "minimumSeatUse": 0.8,
+    "seatHeadroom": 1.1,
+    "notes": [
+      "The December 31 roster is assumed to hold for January outages.",
+      "A person loses all hours in the window when a system their work stops without is down, and a quarter of them when only systems that slow their work are down.",
+      "Staff not on client work lose all hours only when they cannot sign in at all.",
+      "Staff in the Remote location reach every firm sign-in system through Remote access.",
+      "Hours lost on time and materials work are revenue lost. Hours lost on fixed fee work are cost the firm absorbs, because the work must still be delivered.",
+      "Invoices are delayed only by a firm-wide outage of the systems needed to issue them: Finance and billing for every invoice, plus Time and expense while monthly time is approved.",
+      "An engagement counts as stopped when at least half of its team hours in the window are lost.",
+      "An outage window runs from its start date to its end date, both included, in Eastern Time. It covers only working days: a window with no working day loses no work. This differs from the data's period rule, where end dates are excluded.",
+      "Staff are assumed to work from their home office or Remote location on the outage day. The data records no travel, client-site attendance or incident-day location.",
+      "Staff not on client work are not otherwise modeled: the data does not say which internal tasks need which systems.",
+      "A milestone is at risk when its date falls inside the window and its engagement loses any hours.",
+      "Each working day of missed time approval needs a working day with Time and expense available before the invoice can go out. An invoice whose issue date falls inside a Finance and billing outage goes out on the first working day after it.",
+      "Delayed invoices are reported at face value as billing that goes out later. When the cash arrives also depends on each client's payment habits, which the scenarios do not forecast.",
+      "Fallbacks list systems with the same capability that stay up, and how many of the affected people already hold an account on them.",
+      "Money is valued at standard rates: bill rates less the engagement discount for time and materials work, and cost rates for fixed fee work and internal staff. Neither is recognized revenue.",
+      "A user is active on a system if they used it on or after the date 90 days before the snapshot (October 2, 2026).",
+      "Savings retire the less-used of two systems with the same capability, moving its active users to the other and buying seats only beyond spare ones. Per-user systems used by fewer than 80% of paid seats are cut to active users plus 10%. Flat-fee systems nobody used in 90 days are cancelled. Each finding also gives the saving if every current employee keeps the access they hold, and says whether reaching the full saving means withdrawing access.",
+      "The act-by date is the systems file's cancelByDate: the renewal date less the notice period, moved back to a working day.",
+      "Dollar amounts are rounded to whole dollars for each engagement before totals are added."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "Identity and access down in Pittsburgh for one day",
+      "type": "outage",
+      "question": "Pittsburgh staff cannot sign in on January 12, 2027. Which engagements stall, and what does it cost?",
+      "systems": ["Identity and access"],
+      "office": "OFF-PIT",
+      "start": "2027-01-12",
+      "end": "2027-01-12",
+      "hoursPerDay": 8,
+      "expect": {
+        "stopped": ["ENG-002"],
+        "slowed": ["ENG-001", "ENG-007"],
+        "unaffected": ["ENG-003", "ENG-004", "ENG-005", "ENG-006"],
+        "milestonesAtRisk": ["ENG-002"],
+        "invoicesDelayed": []
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Identity and access down firm-wide for four hours",
+      "type": "outage",
+      "question": "Nobody can sign in for four hours on January 13, 2027. Which engagements keep working?",
+      "systems": ["Identity and access"],
+      "start": "2027-01-13",
+      "end": "2027-01-13",
+      "hoursPerDay": 4,
+      "expect": {
+        "stopped": ["ENG-001", "ENG-002", "ENG-004", "ENG-005", "ENG-006"],
+        "slowed": ["ENG-003", "ENG-007"],
+        "unaffected": [],
+        "milestonesAtRisk": [],
+        "invoicesDelayed": []
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Remote access down for one day",
+      "type": "outage",
+      "question": "Remote access fails on January 14, 2027. Who is cut off, and which milestones fall that day?",
+      "systems": ["Remote access"],
+      "start": "2027-01-14",
+      "end": "2027-01-14",
+      "hoursPerDay": 8,
+      "expect": {
+        "stopped": [],
+        "slowed": ["ENG-001", "ENG-002", "ENG-003", "ENG-004", "ENG-005", "ENG-006", "ENG-007"],
+        "unaffected": [],
+        "milestonesAtRisk": ["ENG-002", "ENG-005"],
+        "invoicesDelayed": [],
+        "fallbacks": {"E-signature": ["HR and procurement e-signature"], "Video meetings": ["Marketing video meetings"]}
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Finance and billing down for the first week of January",
+      "type": "outage",
+      "question": "Finance and billing is down from January 4 to 8, 2027. Which invoices are held up, and how much cash arrives late?",
+      "systems": ["Finance and billing"],
+      "start": "2027-01-04",
+      "end": "2027-01-08",
+      "hoursPerDay": 8,
+      "expect": {
+        "stopped": [],
+        "slowed": [],
+        "unaffected": ["ENG-001", "ENG-002", "ENG-003", "ENG-004", "ENG-005", "ENG-006", "ENG-007"],
+        "milestonesAtRisk": [],
+        "invoicesDelayed": ["ENG-001", "ENG-003", "ENG-004", "ENG-005"]
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Time and expense down while December time is approved",
+      "type": "outage",
+      "question": "Time and expense is down from January 4 to 6, 2027. Which invoices slip?",
+      "systems": ["Time and expense"],
+      "start": "2027-01-04",
+      "end": "2027-01-06",
+      "hoursPerDay": 8,
+      "expect": {
+        "stopped": [],
+        "slowed": [],
+        "unaffected": ["ENG-001", "ENG-002", "ENG-003", "ENG-004", "ENG-005", "ENG-006", "ENG-007"],
+        "milestonesAtRisk": [],
+        "invoicesDelayed": ["ENG-001", "ENG-003", "ENG-005"]
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Document management down for two days",
+      "type": "outage",
+      "question": "Document management is down on January 19 and 20, 2027. Which engagements stop?",
+      "systems": ["Document management"],
+      "start": "2027-01-19",
+      "end": "2027-01-20",
+      "hoursPerDay": 8,
+      "expect": {
+        "stopped": ["ENG-004", "ENG-005"],
+        "slowed": ["ENG-001", "ENG-002", "ENG-003", "ENG-006", "ENG-007"],
+        "unaffected": [],
+        "milestonesAtRisk": ["ENG-003", "ENG-006"],
+        "invoicesDelayed": []
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Where can the firm save on software?",
+      "type": "savings",
+      "question": "Which software services is the firm paying for without needing them, and by when must it act?",
+      "expect": {
+        "retire": ["HR and procurement e-signature", "Marketing video meetings"],
+        "rightSize": ["Analytics workspace", "Document management", "Survey tool"],
+        "cancel": ["Industry research subscription"],
+        "requiresAccessChange": ["Analytics workspace", "Survey tool"],
+        "orphanedAccounts": ["EMP-001003", "EMP-001008", "EMP-001013", "EMP-001020", "EMP-001027", "EMP-001033"]
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Collaboration vendor outage for one day",
+      "type": "outage",
+      "question": "Larchmont Workplace fails on January 21, 2027, taking email, chat and video with it. What still works?",
+      "vendor": "Larchmont Workplace",
+      "start": "2027-01-21",
+      "end": "2027-01-21",
+      "hoursPerDay": 8,
+      "expect": {
+        "stopped": [],
+        "slowed": ["ENG-001", "ENG-002", "ENG-003", "ENG-004", "ENG-005", "ENG-006", "ENG-007"],
+        "unaffected": [],
+        "milestonesAtRisk": [],
+        "invoicesDelayed": [],
+        "fallbacks": {"Video meetings": ["Marketing video meetings"]}
+      }
+    }
+  ]
+}

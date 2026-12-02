@@ -1,3 +1,0 @@
-id,title,status,personId,applicationId,projectCode,occurredOn,detail,minutes,rateCents,amountCents
-schedule:induction,First-week induction schedule,sent,P1000,app:workspace,,2027-03-15,People Operations sent the schedule for foundational learning and the live induction.,,,
-invitation:induction,Invitation to live induction,invited,P1000,app:workspace,,2027-03-16,The calendar invitation linked Mara to Priya Ellis's March 18 Meridian Meet room.,,,

@@ -1,3 +1,3 @@
-docs/enterprise-twin-build-plan.md text eol=lf
-fixtures/consulting-v1/** text eol=lf
-tests/oracles/consulting-v1.json text eol=lf
+# Published files are hashed in each manifest, so their bytes must not change on checkout.
+* text=auto eol=lf
+*.cmd text eol=crlf

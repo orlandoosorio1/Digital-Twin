@@ -1,4 +1,0 @@
-CREATE CONSTRAINT entity_identity IF NOT EXISTS
-FOR (n:Entity) REQUIRE (n.ds, n.id) IS UNIQUE;
-CREATE CONSTRAINT one_dataset IF NOT EXISTS
-FOR (d:Dataset) REQUIRE d.ds IS UNIQUE;

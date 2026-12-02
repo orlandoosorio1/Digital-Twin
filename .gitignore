@@ -1,16 +1,17 @@
-# Local interpreter output and workflow writer scratch files
+# Python
 __pycache__/
 *.py[cod]
-tracking/*.lock
-tracking/*.tmp
-
-# Local credentials and machine settings
-.env
-.env.*
-!.env.example
-*.pem
-*.key
 .venv/
+
+# Local rebuilds (see docs/development.md)
+scratch/
+
+# Explorer app (coming next)
+node_modules/
+dist/
+
+# Editors and operating systems
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
-/artifacts/

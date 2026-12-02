@@ -1,0 +1,1251 @@
+{
+  "release": "data/2026-12-31-r2",
+  "realism": {
+    "basis": "Annualized from the December 31 roster at 2008 working hours a year.",
+    "annualRevenueRunRateUsd": 288015472,
+    "annualPeopleCostUsd": 196251880,
+    "checks": {
+      "revenuePerEmployeeUsd": {
+        "value": 288015,
+        "low": 200000,
+        "high": 300000,
+        "withinRange": true
+      },
+      "peopleCostShareOfRevenue": {
+        "value": 0.681,
+        "low": 0.55,
+        "high": 0.7,
+        "withinRange": true
+      },
+      "softwareSpendPerEmployeeUsd": {
+        "value": 3394,
+        "low": 2000,
+        "high": 4000,
+        "withinRange": true
+      },
+      "itSpendShareOfRevenue": {
+        "value": 0.031,
+        "low": 0.03,
+        "high": 0.06,
+        "withinRange": true
+      },
+      "annualAttrition": {
+        "value": 0.139,
+        "low": 0.12,
+        "high": 0.18,
+        "withinRange": true
+      },
+      "practiceUtilization": {
+        "value": 0.844,
+        "low": 0.7,
+        "high": 0.85,
+        "withinRange": true
+      }
+    }
+  },
+  "scenarios": {
+    "S1": {
+      "title": "Identity and access down in Pittsburgh for one day",
+      "question": "Pittsburgh staff cannot sign in on January 12, 2027. Which engagements stall, and what does it cost?",
+      "systemsDown": [
+        "Analytics workspace",
+        "Chargeability reporting",
+        "Client file transfer",
+        "Client relationship management",
+        "Code repository",
+        "Device management",
+        "Diagramming",
+        "Document management",
+        "E-signature",
+        "Email and calendar",
+        "Engagement and staffing",
+        "Finance and billing",
+        "HR directory",
+        "IT service desk",
+        "Identity and access",
+        "Learning platform",
+        "Legal research platform",
+        "License management",
+        "Payroll",
+        "Procurement and vendors",
+        "Proposal library",
+        "Remote access",
+        "Team chat",
+        "Time and expense",
+        "Travel booking",
+        "Video meetings"
+      ],
+      "remoteStaffAlsoLose": [],
+      "workingDays": 1,
+      "hoursPerPerson": 8,
+      "totals": {
+        "peopleAffected": 179,
+        "clientHoursLost": 1108.0,
+        "revenueLostUsd": 42979,
+        "costAbsorbedUsd": 85230,
+        "internalHoursLost": 312.0,
+        "internalCostUsd": 31320,
+        "invoicesDelayed": 0,
+        "billingDelayedUsd": 0
+      },
+      "peopleAffectedByOffice": {
+        "OFF-PIT": 179
+      },
+      "engagements": {
+        "ENG-001": {
+          "name": "Branch systems consolidation",
+          "billingType": "time_and_materials",
+          "status": "slowed",
+          "teamSize": 230,
+          "peopleAffected": 24,
+          "hoursLost": 192.0,
+          "shareOfTeamHoursLost": 0.104,
+          "revenueLostUsd": 42979,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-002": {
+          "name": "Field service platform rollout",
+          "billingType": "fixed_fee",
+          "status": "stopped",
+          "teamSize": 185,
+          "peopleAffected": 114,
+          "hoursLost": 912.0,
+          "shareOfTeamHoursLost": 0.616,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 84800,
+          "milestonesAtRisk": [
+            "2027-01-12: Field crews repeat the low-connectivity test before the sponsor releases the next operating companies."
+          ]
+        },
+        "ENG-003": {
+          "name": "Commercial loan integration",
+          "billingType": "time_and_materials",
+          "status": "unaffected",
+          "teamSize": 150,
+          "peopleAffected": 0,
+          "hoursLost": 0.0,
+          "shareOfTeamHoursLost": 0.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-004": {
+          "name": "Plant cost accounting reset",
+          "billingType": "fixed_fee",
+          "status": "unaffected",
+          "teamSize": 28,
+          "peopleAffected": 0,
+          "hoursLost": 0.0,
+          "shareOfTeamHoursLost": 0.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-005": {
+          "name": "Lease-file review",
+          "billingType": "time_and_materials",
+          "status": "unaffected",
+          "teamSize": 24,
+          "peopleAffected": 0,
+          "hoursLost": 0.0,
+          "shareOfTeamHoursLost": 0.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-006": {
+          "name": "Fleet maintenance integration",
+          "billingType": "fixed_fee",
+          "status": "unaffected",
+          "teamSize": 18,
+          "peopleAffected": 0,
+          "hoursLost": 0.0,
+          "shareOfTeamHoursLost": 0.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-007": {
+          "name": "Distribution supervisor training",
+          "billingType": "fixed_fee",
+          "status": "slowed",
+          "teamSize": 15,
+          "peopleAffected": 2,
+          "hoursLost": 4.0,
+          "shareOfTeamHoursLost": 0.033,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 430,
+          "milestonesAtRisk": []
+        }
+      },
+      "invoicesDelayed": [],
+      "fallbacks": {
+        "E-signature": [
+          "HR and procurement e-signature"
+        ],
+        "Video meetings": [
+          "Marketing video meetings"
+        ]
+      },
+      "fallbackHolders": {
+        "E-signature": {
+          "HR and procurement e-signature": 0
+        },
+        "Video meetings": {
+          "Marketing video meetings": 9
+        }
+      }
+    },
+    "S2": {
+      "title": "Identity and access down firm-wide for four hours",
+      "question": "Nobody can sign in for four hours on January 13, 2027. Which engagements keep working?",
+      "systemsDown": [
+        "Analytics workspace",
+        "Chargeability reporting",
+        "Client file transfer",
+        "Client relationship management",
+        "Code repository",
+        "Device management",
+        "Diagramming",
+        "Document management",
+        "E-signature",
+        "Email and calendar",
+        "Engagement and staffing",
+        "Finance and billing",
+        "HR directory",
+        "IT service desk",
+        "Identity and access",
+        "Learning platform",
+        "Legal research platform",
+        "License management",
+        "Payroll",
+        "Procurement and vendors",
+        "Proposal library",
+        "Remote access",
+        "Team chat",
+        "Time and expense",
+        "Travel booking",
+        "Video meetings"
+      ],
+      "remoteStaffAlsoLose": [],
+      "workingDays": 1,
+      "hoursPerPerson": 4,
+      "totals": {
+        "peopleAffected": 1000,
+        "clientHoursLost": 2105.0,
+        "revenueLostUsd": 244742,
+        "costAbsorbedUsd": 91490,
+        "internalHoursLost": 1400.0,
+        "internalCostUsd": 137400,
+        "invoicesDelayed": 0,
+        "billingDelayedUsd": 0
+      },
+      "peopleAffectedByOffice": {
+        "OFF-BOS": 182,
+        "OFF-NYC": 337,
+        "OFF-PHL": 158,
+        "OFF-PIT": 179,
+        "OFF-REM": 144
+      },
+      "engagements": {
+        "ENG-001": {
+          "name": "Branch systems consolidation",
+          "billingType": "time_and_materials",
+          "status": "stopped",
+          "teamSize": 230,
+          "peopleAffected": 230,
+          "hoursLost": 920.0,
+          "shareOfTeamHoursLost": 1.0,
+          "revenueLostUsd": 189341,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-002": {
+          "name": "Field service platform rollout",
+          "billingType": "fixed_fee",
+          "status": "stopped",
+          "teamSize": 185,
+          "peopleAffected": 185,
+          "hoursLost": 740.0,
+          "shareOfTeamHoursLost": 1.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 70420,
+          "milestonesAtRisk": []
+        },
+        "ENG-003": {
+          "name": "Commercial loan integration",
+          "billingType": "time_and_materials",
+          "status": "slowed",
+          "teamSize": 150,
+          "peopleAffected": 150,
+          "hoursLost": 150.0,
+          "shareOfTeamHoursLost": 0.25,
+          "revenueLostUsd": 32145,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-004": {
+          "name": "Plant cost accounting reset",
+          "billingType": "fixed_fee",
+          "status": "stopped",
+          "teamSize": 28,
+          "peopleAffected": 28,
+          "hoursLost": 112.0,
+          "shareOfTeamHoursLost": 1.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 11300,
+          "milestonesAtRisk": []
+        },
+        "ENG-005": {
+          "name": "Lease-file review",
+          "billingType": "time_and_materials",
+          "status": "stopped",
+          "teamSize": 24,
+          "peopleAffected": 24,
+          "hoursLost": 96.0,
+          "shareOfTeamHoursLost": 1.0,
+          "revenueLostUsd": 23256,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-006": {
+          "name": "Fleet maintenance integration",
+          "billingType": "fixed_fee",
+          "status": "stopped",
+          "teamSize": 18,
+          "peopleAffected": 18,
+          "hoursLost": 72.0,
+          "shareOfTeamHoursLost": 1.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 8080,
+          "milestonesAtRisk": []
+        },
+        "ENG-007": {
+          "name": "Distribution supervisor training",
+          "billingType": "fixed_fee",
+          "status": "slowed",
+          "teamSize": 15,
+          "peopleAffected": 15,
+          "hoursLost": 15.0,
+          "shareOfTeamHoursLost": 0.25,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 1690,
+          "milestonesAtRisk": []
+        }
+      },
+      "invoicesDelayed": [],
+      "fallbacks": {
+        "E-signature": [
+          "HR and procurement e-signature"
+        ],
+        "Video meetings": [
+          "Marketing video meetings"
+        ]
+      },
+      "fallbackHolders": {
+        "E-signature": {
+          "HR and procurement e-signature": 0
+        },
+        "Video meetings": {
+          "Marketing video meetings": 90
+        }
+      }
+    },
+    "S3": {
+      "title": "Remote access down for one day",
+      "question": "Remote access fails on January 14, 2027. Who is cut off, and which milestones fall that day?",
+      "systemsDown": [
+        "Remote access"
+      ],
+      "remoteStaffAlsoLose": [
+        "Analytics workspace",
+        "Chargeability reporting",
+        "Client file transfer",
+        "Client relationship management",
+        "Code repository",
+        "Device management",
+        "Diagramming",
+        "Document management",
+        "E-signature",
+        "Email and calendar",
+        "Engagement and staffing",
+        "Finance and billing",
+        "HR directory",
+        "IT service desk",
+        "Identity and access",
+        "Learning platform",
+        "Legal research platform",
+        "License management",
+        "Payroll",
+        "Procurement and vendors",
+        "Proposal library",
+        "Team chat",
+        "Time and expense",
+        "Travel booking",
+        "Video meetings"
+      ],
+      "workingDays": 1,
+      "hoursPerPerson": 8,
+      "totals": {
+        "peopleAffected": 144,
+        "clientHoursLost": 704.0,
+        "revenueLostUsd": 95168,
+        "costAbsorbedUsd": 27750,
+        "internalHoursLost": 304.0,
+        "internalCostUsd": 31160,
+        "invoicesDelayed": 0,
+        "billingDelayedUsd": 0
+      },
+      "peopleAffectedByOffice": {
+        "OFF-REM": 144
+      },
+      "engagements": {
+        "ENG-001": {
+          "name": "Branch systems consolidation",
+          "billingType": "time_and_materials",
+          "status": "slowed",
+          "teamSize": 230,
+          "peopleAffected": 46,
+          "hoursLost": 368.0,
+          "shareOfTeamHoursLost": 0.2,
+          "revenueLostUsd": 76701,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-002": {
+          "name": "Field service platform rollout",
+          "billingType": "fixed_fee",
+          "status": "slowed",
+          "teamSize": 185,
+          "peopleAffected": 25,
+          "hoursLost": 200.0,
+          "shareOfTeamHoursLost": 0.135,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 19960,
+          "milestonesAtRisk": [
+            "2027-01-14: Operating company 6 live and accepted ($8,700,000 billing milestone)"
+          ]
+        },
+        "ENG-003": {
+          "name": "Commercial loan integration",
+          "billingType": "time_and_materials",
+          "status": "slowed",
+          "teamSize": 150,
+          "peopleAffected": 22,
+          "hoursLost": 44.0,
+          "shareOfTeamHoursLost": 0.037,
+          "revenueLostUsd": 10221,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-004": {
+          "name": "Plant cost accounting reset",
+          "billingType": "fixed_fee",
+          "status": "slowed",
+          "teamSize": 28,
+          "peopleAffected": 4,
+          "hoursLost": 32.0,
+          "shareOfTeamHoursLost": 0.143,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 4200,
+          "milestonesAtRisk": []
+        },
+        "ENG-005": {
+          "name": "Lease-file review",
+          "billingType": "time_and_materials",
+          "status": "slowed",
+          "teamSize": 24,
+          "peopleAffected": 4,
+          "hoursLost": 32.0,
+          "shareOfTeamHoursLost": 0.167,
+          "revenueLostUsd": 8246,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": [
+            "2027-01-14: Servicing operations samples the next batch and client counsel reviews the ambiguous terms queue."
+          ]
+        },
+        "ENG-006": {
+          "name": "Fleet maintenance integration",
+          "billingType": "fixed_fee",
+          "status": "slowed",
+          "teamSize": 18,
+          "peopleAffected": 3,
+          "hoursLost": 24.0,
+          "shareOfTeamHoursLost": 0.167,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 3200,
+          "milestonesAtRisk": []
+        },
+        "ENG-007": {
+          "name": "Distribution supervisor training",
+          "billingType": "fixed_fee",
+          "status": "slowed",
+          "teamSize": 15,
+          "peopleAffected": 2,
+          "hoursLost": 4.0,
+          "shareOfTeamHoursLost": 0.033,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 390,
+          "milestonesAtRisk": []
+        }
+      },
+      "invoicesDelayed": [],
+      "fallbacks": {
+        "E-signature": [
+          "HR and procurement e-signature"
+        ],
+        "Video meetings": [
+          "Marketing video meetings"
+        ]
+      },
+      "fallbackHolders": {
+        "E-signature": {
+          "HR and procurement e-signature": 0
+        },
+        "Video meetings": {
+          "Marketing video meetings": 12
+        }
+      }
+    },
+    "S4": {
+      "title": "Finance and billing down for the first week of January",
+      "question": "Finance and billing is down from January 4 to 8, 2027. Which invoices are held up, and how much cash arrives late?",
+      "systemsDown": [
+        "Finance and billing"
+      ],
+      "remoteStaffAlsoLose": [],
+      "workingDays": 5,
+      "hoursPerPerson": 40,
+      "totals": {
+        "peopleAffected": 0,
+        "clientHoursLost": 0.0,
+        "revenueLostUsd": 0,
+        "costAbsorbedUsd": 0,
+        "internalHoursLost": 0.0,
+        "internalCostUsd": 0,
+        "invoicesDelayed": 4,
+        "billingDelayedUsd": 15772348.8
+      },
+      "peopleAffectedByOffice": {},
+      "engagements": {
+        "ENG-001": {
+          "name": "Branch systems consolidation",
+          "billingType": "time_and_materials",
+          "status": "unaffected",
+          "teamSize": 230,
+          "peopleAffected": 0,
+          "hoursLost": 0.0,
+          "shareOfTeamHoursLost": 0.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-002": {
+          "name": "Field service platform rollout",
+          "billingType": "fixed_fee",
+          "status": "unaffected",
+          "teamSize": 185,
+          "peopleAffected": 0,
+          "hoursLost": 0.0,
+          "shareOfTeamHoursLost": 0.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-003": {
+          "name": "Commercial loan integration",
+          "billingType": "time_and_materials",
+          "status": "unaffected",
+          "teamSize": 150,
+          "peopleAffected": 0,
+          "hoursLost": 0.0,
+          "shareOfTeamHoursLost": 0.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-004": {
+          "name": "Plant cost accounting reset",
+          "billingType": "fixed_fee",
+          "status": "unaffected",
+          "teamSize": 28,
+          "peopleAffected": 0,
+          "hoursLost": 0.0,
+          "shareOfTeamHoursLost": 0.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-005": {
+          "name": "Lease-file review",
+          "billingType": "time_and_materials",
+          "status": "unaffected",
+          "teamSize": 24,
+          "peopleAffected": 0,
+          "hoursLost": 0.0,
+          "shareOfTeamHoursLost": 0.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-006": {
+          "name": "Fleet maintenance integration",
+          "billingType": "fixed_fee",
+          "status": "unaffected",
+          "teamSize": 18,
+          "peopleAffected": 0,
+          "hoursLost": 0.0,
+          "shareOfTeamHoursLost": 0.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-007": {
+          "name": "Distribution supervisor training",
+          "billingType": "fixed_fee",
+          "status": "unaffected",
+          "teamSize": 15,
+          "peopleAffected": 0,
+          "hoursLost": 0.0,
+          "shareOfTeamHoursLost": 0.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        }
+      },
+      "invoicesDelayed": [
+        {
+          "invoiceId": "INV-0029",
+          "engagementId": "ENG-004",
+          "basis": "milestone",
+          "amountUsd": 786000.0,
+          "issueDate": "2027-01-04",
+          "newIssueDate": "2027-01-11",
+          "daysLate": 7
+        },
+        {
+          "invoiceId": "INV-0030",
+          "engagementId": "ENG-001",
+          "basis": "time",
+          "amountUsd": 8296252.8,
+          "issueDate": "2027-01-06",
+          "newIssueDate": "2027-01-11",
+          "daysLate": 5
+        },
+        {
+          "invoiceId": "INV-0031",
+          "engagementId": "ENG-003",
+          "basis": "time",
+          "amountUsd": 5666832.0,
+          "issueDate": "2027-01-06",
+          "newIssueDate": "2027-01-11",
+          "daysLate": 5
+        },
+        {
+          "invoiceId": "INV-0032",
+          "engagementId": "ENG-005",
+          "basis": "time",
+          "amountUsd": 1023264.0,
+          "issueDate": "2027-01-06",
+          "newIssueDate": "2027-01-11",
+          "daysLate": 5
+        }
+      ],
+      "fallbacks": {},
+      "fallbackHolders": {}
+    },
+    "S5": {
+      "title": "Time and expense down while December time is approved",
+      "question": "Time and expense is down from January 4 to 6, 2027. Which invoices slip?",
+      "systemsDown": [
+        "Chargeability reporting",
+        "Time and expense"
+      ],
+      "remoteStaffAlsoLose": [],
+      "workingDays": 3,
+      "hoursPerPerson": 24,
+      "totals": {
+        "peopleAffected": 0,
+        "clientHoursLost": 0.0,
+        "revenueLostUsd": 0,
+        "costAbsorbedUsd": 0,
+        "internalHoursLost": 0.0,
+        "internalCostUsd": 0,
+        "invoicesDelayed": 3,
+        "billingDelayedUsd": 14986348.8
+      },
+      "peopleAffectedByOffice": {},
+      "engagements": {
+        "ENG-001": {
+          "name": "Branch systems consolidation",
+          "billingType": "time_and_materials",
+          "status": "unaffected",
+          "teamSize": 230,
+          "peopleAffected": 0,
+          "hoursLost": 0.0,
+          "shareOfTeamHoursLost": 0.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-002": {
+          "name": "Field service platform rollout",
+          "billingType": "fixed_fee",
+          "status": "unaffected",
+          "teamSize": 185,
+          "peopleAffected": 0,
+          "hoursLost": 0.0,
+          "shareOfTeamHoursLost": 0.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-003": {
+          "name": "Commercial loan integration",
+          "billingType": "time_and_materials",
+          "status": "unaffected",
+          "teamSize": 150,
+          "peopleAffected": 0,
+          "hoursLost": 0.0,
+          "shareOfTeamHoursLost": 0.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-004": {
+          "name": "Plant cost accounting reset",
+          "billingType": "fixed_fee",
+          "status": "unaffected",
+          "teamSize": 28,
+          "peopleAffected": 0,
+          "hoursLost": 0.0,
+          "shareOfTeamHoursLost": 0.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-005": {
+          "name": "Lease-file review",
+          "billingType": "time_and_materials",
+          "status": "unaffected",
+          "teamSize": 24,
+          "peopleAffected": 0,
+          "hoursLost": 0.0,
+          "shareOfTeamHoursLost": 0.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-006": {
+          "name": "Fleet maintenance integration",
+          "billingType": "fixed_fee",
+          "status": "unaffected",
+          "teamSize": 18,
+          "peopleAffected": 0,
+          "hoursLost": 0.0,
+          "shareOfTeamHoursLost": 0.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-007": {
+          "name": "Distribution supervisor training",
+          "billingType": "fixed_fee",
+          "status": "unaffected",
+          "teamSize": 15,
+          "peopleAffected": 0,
+          "hoursLost": 0.0,
+          "shareOfTeamHoursLost": 0.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        }
+      },
+      "invoicesDelayed": [
+        {
+          "invoiceId": "INV-0030",
+          "engagementId": "ENG-001",
+          "basis": "time",
+          "amountUsd": 8296252.8,
+          "issueDate": "2027-01-06",
+          "newIssueDate": "2027-01-11",
+          "daysLate": 5
+        },
+        {
+          "invoiceId": "INV-0031",
+          "engagementId": "ENG-003",
+          "basis": "time",
+          "amountUsd": 5666832.0,
+          "issueDate": "2027-01-06",
+          "newIssueDate": "2027-01-11",
+          "daysLate": 5
+        },
+        {
+          "invoiceId": "INV-0032",
+          "engagementId": "ENG-005",
+          "basis": "time",
+          "amountUsd": 1023264.0,
+          "issueDate": "2027-01-06",
+          "newIssueDate": "2027-01-11",
+          "daysLate": 5
+        }
+      ],
+      "fallbacks": {},
+      "fallbackHolders": {}
+    },
+    "S6": {
+      "title": "Document management down for two days",
+      "question": "Document management is down on January 19 and 20, 2027. Which engagements stop?",
+      "systemsDown": [
+        "Document management"
+      ],
+      "remoteStaffAlsoLose": [],
+      "workingDays": 2,
+      "hoursPerPerson": 16,
+      "totals": {
+        "peopleAffected": 650,
+        "clientHoursLost": 3224.0,
+        "revenueLostUsd": 410944,
+        "costAbsorbedUsd": 130460,
+        "internalHoursLost": 0.0,
+        "internalCostUsd": 0,
+        "invoicesDelayed": 0,
+        "billingDelayedUsd": 0
+      },
+      "peopleAffectedByOffice": {
+        "OFF-BOS": 141,
+        "OFF-NYC": 156,
+        "OFF-PHL": 107,
+        "OFF-PIT": 140,
+        "OFF-REM": 106
+      },
+      "engagements": {
+        "ENG-001": {
+          "name": "Branch systems consolidation",
+          "billingType": "time_and_materials",
+          "status": "slowed",
+          "teamSize": 230,
+          "peopleAffected": 230,
+          "hoursLost": 920.0,
+          "shareOfTeamHoursLost": 0.25,
+          "revenueLostUsd": 189341,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-002": {
+          "name": "Field service platform rollout",
+          "billingType": "fixed_fee",
+          "status": "slowed",
+          "teamSize": 185,
+          "peopleAffected": 185,
+          "hoursLost": 740.0,
+          "shareOfTeamHoursLost": 0.25,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 70420,
+          "milestonesAtRisk": []
+        },
+        "ENG-003": {
+          "name": "Commercial loan integration",
+          "billingType": "time_and_materials",
+          "status": "slowed",
+          "teamSize": 150,
+          "peopleAffected": 150,
+          "hoursLost": 600.0,
+          "shareOfTeamHoursLost": 0.25,
+          "revenueLostUsd": 128579,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": [
+            "2027-01-20: Bank conversion committee reviews outstanding exceptions and decides whether to release the first portfolio."
+          ]
+        },
+        "ENG-004": {
+          "name": "Plant cost accounting reset",
+          "billingType": "fixed_fee",
+          "status": "stopped",
+          "teamSize": 28,
+          "peopleAffected": 28,
+          "hoursLost": 448.0,
+          "shareOfTeamHoursLost": 1.0,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 45200,
+          "milestonesAtRisk": []
+        },
+        "ENG-005": {
+          "name": "Lease-file review",
+          "billingType": "time_and_materials",
+          "status": "stopped",
+          "teamSize": 24,
+          "peopleAffected": 24,
+          "hoursLost": 384.0,
+          "shareOfTeamHoursLost": 1.0,
+          "revenueLostUsd": 93024,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-006": {
+          "name": "Fleet maintenance integration",
+          "billingType": "fixed_fee",
+          "status": "slowed",
+          "teamSize": 18,
+          "peopleAffected": 18,
+          "hoursLost": 72.0,
+          "shareOfTeamHoursLost": 0.25,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 8080,
+          "milestonesAtRisk": [
+            "2027-01-19: The two remaining depot supervisors witness parts posting and replay tests."
+          ]
+        },
+        "ENG-007": {
+          "name": "Distribution supervisor training",
+          "billingType": "fixed_fee",
+          "status": "slowed",
+          "teamSize": 15,
+          "peopleAffected": 15,
+          "hoursLost": 60.0,
+          "shareOfTeamHoursLost": 0.25,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 6760,
+          "milestonesAtRisk": []
+        }
+      },
+      "invoicesDelayed": [],
+      "fallbacks": {},
+      "fallbackHolders": {}
+    },
+    "S7": {
+      "title": "Where can the firm save on software?",
+      "question": "Which software services is the firm paying for without needing them, and by when must it act?",
+      "softwareSpendUsd": 3393840,
+      "annualSavingUsd": 521220,
+      "shareOfSpend": 0.154,
+      "savingKeepingAccessUsd": 391860,
+      "shareKeepingAccess": 0.115,
+      "findings": [
+        {
+          "action": "retire",
+          "system": "Marketing video meetings",
+          "keep": "Video meetings",
+          "activeUsers": 35,
+          "usersNeedingSeats": 0,
+          "seatsToBuy": 0,
+          "annualSavingUsd": 60000,
+          "savingKeepingAccessUsd": 60000,
+          "requiresAccessChange": false,
+          "actBy": "2026-12-31"
+        },
+        {
+          "action": "cancel",
+          "system": "Industry research subscription",
+          "accountHolders": 38,
+          "activeUsers": 0,
+          "annualSavingUsd": 120000,
+          "savingKeepingAccessUsd": 120000,
+          "requiresAccessChange": false,
+          "actBy": "2027-01-14"
+        },
+        {
+          "action": "right_size",
+          "system": "Survey tool",
+          "seatsPurchased": 400,
+          "activeUsers": 42,
+          "accountHolders": 299,
+          "targetSeats": 47,
+          "annualSavingUsd": 169440,
+          "savingKeepingAccessUsd": 48480,
+          "requiresAccessChange": true,
+          "actBy": "2027-01-29"
+        },
+        {
+          "action": "right_size",
+          "system": "Analytics workspace",
+          "seatsPurchased": 250,
+          "activeUsers": 99,
+          "accountHolders": 123,
+          "targetSeats": 109,
+          "annualSavingUsd": 84600,
+          "savingKeepingAccessUsd": 76200,
+          "requiresAccessChange": true,
+          "actBy": "2027-03-01"
+        },
+        {
+          "action": "right_size",
+          "system": "Document management",
+          "seatsPurchased": 1300,
+          "activeUsers": 988,
+          "accountHolders": 1000,
+          "targetSeats": 1087,
+          "annualSavingUsd": 76680,
+          "savingKeepingAccessUsd": 76680,
+          "requiresAccessChange": false,
+          "actBy": "2027-04-02"
+        },
+        {
+          "action": "retire",
+          "system": "HR and procurement e-signature",
+          "keep": "E-signature",
+          "activeUsers": 42,
+          "usersNeedingSeats": 42,
+          "seatsToBuy": 37,
+          "annualSavingUsd": 10500,
+          "savingKeepingAccessUsd": 10500,
+          "requiresAccessChange": false,
+          "actBy": "2027-04-30"
+        }
+      ],
+      "orphanedAccounts": [
+        {
+          "employeeId": "EMP-001003",
+          "name": "Celeste Varga",
+          "left": "2026-11-17",
+          "openAccounts": 12,
+          "systems": [
+            "Code repository",
+            "Diagramming",
+            "Document management",
+            "Email and calendar",
+            "HR directory",
+            "Identity and access",
+            "Learning platform",
+            "Remote access",
+            "Team chat",
+            "Time and expense",
+            "Travel booking",
+            "Video meetings"
+          ]
+        },
+        {
+          "employeeId": "EMP-001008",
+          "name": "Quentin Marsh",
+          "left": "2026-12-08",
+          "openAccounts": 12,
+          "systems": [
+            "Code repository",
+            "Diagramming",
+            "Document management",
+            "Email and calendar",
+            "HR directory",
+            "Identity and access",
+            "Learning platform",
+            "Remote access",
+            "Team chat",
+            "Time and expense",
+            "Travel booking",
+            "Video meetings"
+          ]
+        },
+        {
+          "employeeId": "EMP-001013",
+          "name": "Imogen Pryce",
+          "left": "2026-11-17",
+          "openAccounts": 11,
+          "systems": [
+            "Client file transfer",
+            "Document management",
+            "Email and calendar",
+            "HR directory",
+            "Identity and access",
+            "Learning platform",
+            "Remote access",
+            "Team chat",
+            "Time and expense",
+            "Travel booking",
+            "Video meetings"
+          ]
+        },
+        {
+          "employeeId": "EMP-001020",
+          "name": "Ivan Sokolov",
+          "left": "2026-10-30",
+          "openAccounts": 14,
+          "systems": [
+            "Diagramming",
+            "Document management",
+            "Email and calendar",
+            "Engagement and staffing",
+            "HR directory",
+            "Identity and access",
+            "Learning platform",
+            "Proposal library",
+            "Remote access",
+            "Survey tool",
+            "Team chat",
+            "Time and expense",
+            "Travel booking",
+            "Video meetings"
+          ]
+        },
+        {
+          "employeeId": "EMP-001027",
+          "name": "Jasper Kowalczyk",
+          "left": "2026-10-13",
+          "openAccounts": 13,
+          "systems": [
+            "Analytics workspace",
+            "Code repository",
+            "Diagramming",
+            "Document management",
+            "Email and calendar",
+            "HR directory",
+            "Identity and access",
+            "Learning platform",
+            "Remote access",
+            "Team chat",
+            "Time and expense",
+            "Travel booking",
+            "Video meetings"
+          ]
+        },
+        {
+          "employeeId": "EMP-001033",
+          "name": "Keira Doyle",
+          "left": "2026-12-02",
+          "openAccounts": 14,
+          "systems": [
+            "Code repository",
+            "Device management",
+            "Diagramming",
+            "Document management",
+            "Email and calendar",
+            "HR directory",
+            "IT service desk",
+            "Identity and access",
+            "Learning platform",
+            "License management",
+            "Remote access",
+            "Team chat",
+            "Time and expense",
+            "Video meetings"
+          ]
+        }
+      ]
+    },
+    "S8": {
+      "title": "Collaboration vendor outage for one day",
+      "question": "Larchmont Workplace fails on January 21, 2027, taking email, chat and video with it. What still works?",
+      "systemsDown": [
+        "Email and calendar",
+        "Team chat",
+        "Video meetings"
+      ],
+      "remoteStaffAlsoLose": [],
+      "workingDays": 1,
+      "hoursPerPerson": 8,
+      "totals": {
+        "peopleAffected": 650,
+        "clientHoursLost": 1396.0,
+        "revenueLostUsd": 170588,
+        "costAbsorbedUsd": 56890,
+        "internalHoursLost": 0.0,
+        "internalCostUsd": 0,
+        "invoicesDelayed": 0,
+        "billingDelayedUsd": 0
+      },
+      "peopleAffectedByOffice": {
+        "OFF-BOS": 141,
+        "OFF-NYC": 156,
+        "OFF-PHL": 107,
+        "OFF-PIT": 140,
+        "OFF-REM": 106
+      },
+      "engagements": {
+        "ENG-001": {
+          "name": "Branch systems consolidation",
+          "billingType": "time_and_materials",
+          "status": "slowed",
+          "teamSize": 230,
+          "peopleAffected": 230,
+          "hoursLost": 460.0,
+          "shareOfTeamHoursLost": 0.25,
+          "revenueLostUsd": 94670,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-002": {
+          "name": "Field service platform rollout",
+          "billingType": "fixed_fee",
+          "status": "slowed",
+          "teamSize": 185,
+          "peopleAffected": 185,
+          "hoursLost": 466.0,
+          "shareOfTeamHoursLost": 0.315,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 43820,
+          "milestonesAtRisk": []
+        },
+        "ENG-003": {
+          "name": "Commercial loan integration",
+          "billingType": "time_and_materials",
+          "status": "slowed",
+          "teamSize": 150,
+          "peopleAffected": 150,
+          "hoursLost": 300.0,
+          "shareOfTeamHoursLost": 0.25,
+          "revenueLostUsd": 64290,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-004": {
+          "name": "Plant cost accounting reset",
+          "billingType": "fixed_fee",
+          "status": "slowed",
+          "teamSize": 28,
+          "peopleAffected": 28,
+          "hoursLost": 56.0,
+          "shareOfTeamHoursLost": 0.25,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 5650,
+          "milestonesAtRisk": []
+        },
+        "ENG-005": {
+          "name": "Lease-file review",
+          "billingType": "time_and_materials",
+          "status": "slowed",
+          "teamSize": 24,
+          "peopleAffected": 24,
+          "hoursLost": 48.0,
+          "shareOfTeamHoursLost": 0.25,
+          "revenueLostUsd": 11628,
+          "costAbsorbedUsd": 0,
+          "milestonesAtRisk": []
+        },
+        "ENG-006": {
+          "name": "Fleet maintenance integration",
+          "billingType": "fixed_fee",
+          "status": "slowed",
+          "teamSize": 18,
+          "peopleAffected": 18,
+          "hoursLost": 36.0,
+          "shareOfTeamHoursLost": 0.25,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 4040,
+          "milestonesAtRisk": []
+        },
+        "ENG-007": {
+          "name": "Distribution supervisor training",
+          "billingType": "fixed_fee",
+          "status": "slowed",
+          "teamSize": 15,
+          "peopleAffected": 15,
+          "hoursLost": 30.0,
+          "shareOfTeamHoursLost": 0.25,
+          "revenueLostUsd": 0,
+          "costAbsorbedUsd": 3380,
+          "milestonesAtRisk": []
+        }
+      },
+      "invoicesDelayed": [],
+      "fallbacks": {
+        "Video meetings": [
+          "Marketing video meetings"
+        ]
+      },
+      "fallbackHolders": {
+        "Video meetings": {
+          "Marketing video meetings": 90
+        }
+      }
+    }
+  }
+}

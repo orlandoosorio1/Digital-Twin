@@ -1,0 +1,1001 @@
+employeeId,displayName,departmentId,managerId,jobTitle,jobLevel,specialty,employmentStart,employmentEnd,staffingStatus
+EMP-000001,Ada Asher,IT,EMP-000270,Collaboration Engineer,professional,Collaboration services,2019-06-27,,internal_operations
+EMP-000002,Tony Blackwell,TECH,EMP-000680,Integration Engineering Manager,manager,Integration engineering,2015-10-20,,presales
+EMP-000003,Amal Mansour,OPS,EMP-000376,Field Operations Consultant,consultant,Field operations,2025-10-06,,client_assigned
+EMP-000004,Jay Fernandes,FINADV,EMP-000871,Financial Controls Consultant,consultant,Financial controls,2026-05-19,,client_assigned
+EMP-000005,Hala Hassan,CHANGE,EMP-000890,Senior Change Consultant,senior,Change adoption,2024-02-06,,client_assigned
+EMP-000006,María Elena García,FINADV,EMP-000940,Reconciliation Consultant,consultant,Reconciliation,2018-04-02,,client_assigned
+EMP-000007,Avery Wood,FIN,EMP-000946,Billing Specialist,professional,Billing and collections,2020-08-31,,internal_operations
+EMP-000008,Diana Underwood,FINADV,EMP-000761,Reconciliation Consultant,consultant,Reconciliation,2022-02-15,,client_assigned
+EMP-000009,Luis Pearson,OPS,EMP-000418,Process Design Consultant,consultant,Process design,2026-08-04,,client_assigned
+EMP-000010,Judy Buckley,TECH,EMP-000136,Quality Engineer,consultant,Quality engineering,2022-02-21,,client_assigned
+EMP-000011,Jason Williams,HR,EMP-000891,Talent Development Specialist,professional,Talent development,2025-06-05,,internal_operations
+EMP-000012,Cameron León,FINADV,EMP-000432,Management Accounting Consultant,consultant,Management accounting,2023-05-25,,client_assigned
+EMP-000013,Stephanie Farrell,CHANGE,EMP-000890,Change Adoption Consultant,consultant,Change adoption,2024-06-17,,client_assigned
+EMP-000014,Taylor Simmons,OPS,EMP-000345,Operational Readiness Consultant,consultant,Operational readiness,2024-05-16,,client_assigned
+EMP-000015,Yvonne O'Connell,TECH,EMP-000037,Integration Engineer,consultant,Integration engineering,2026-01-27,,client_assigned
+EMP-000016,Martin Lang,HR,EMP-000552,HR Systems Analyst,professional,People systems,2024-02-07,,internal_operations
+EMP-000017,Danny González,SALES,EMP-000249,Senior Client Account Executive,senior,Client accounts,2020-05-21,,internal_operations
+EMP-000018,Maeve Williams,FINADV,EMP-000432,Management Accounting Consultant,consultant,Management accounting,2025-09-23,,client_assigned
+EMP-000019,Jon Wright,FINADV,EMP-000761,Reconciliation Consultant,consultant,Reconciliation,2022-06-30,,client_assigned
+EMP-000020,Dalia Darwish,TECH,EMP-000689,Integration Analyst,associate,Integration engineering,2025-06-02,,client_assigned
+EMP-000021,Pooja Kapoor,TECH,EMP-000002,Integration Engineer,consultant,Integration engineering,2026-07-31,,client_assigned
+EMP-000022,Ricardo Castillo,TECH,EMP-000221,Senior Integration Engineer,senior,Integration engineering,2022-12-09,,client_assigned
+EMP-000023,Mariana Hunt,TECH,EMP-000263,Quality Engineer,consultant,Quality engineering,2022-12-05,,presales
+EMP-000024,Zoe Hamilton,SALES,EMP-000656,Sales Operations Analyst,professional,Sales operations,2024-12-31,,internal_operations
+EMP-000025,Cynthia Cannon,CHANGE,EMP-000697,Instructional Designer,consultant,Learning design,2026-06-12,,client_assigned
+EMP-000026,Esther Rawlings,IT,EMP-000778,Identity Engineer,professional,Identity services,2023-05-31,,internal_operations
+EMP-000027,Eleanor Randall,FINADV,EMP-000755,Financial Controls Consultant,consultant,Financial controls,2020-02-10,,client_assigned
+EMP-000028,Matthew Ayala,FINADV,EMP-000267,Senior Controls Consultant,senior,Financial controls,2020-05-18,,client_assigned
+EMP-000029,Danielle Bowers,FINADV,EMP-000871,Financial Controls Consultant,consultant,Financial controls,2025-03-17,,client_assigned
+EMP-000030,Jessica Nguyen,FINADV,EMP-000718,Management Accounting Consultant,consultant,Management accounting,2018-01-15,,training_or_leave
+EMP-000031,Jim Herrera,FINADV,EMP-000432,Senior Cost Accounting Consultant,senior,Management accounting,2020-12-08,,client_assigned
+EMP-000032,Kevin Wilson,LEGAL,EMP-000712,Document Review Specialist,consultant,Document review,2022-06-15,,between_assignments
+EMP-000033,Will Nolan,CHANGE,EMP-000890,Change Analyst,associate,Change adoption,2024-10-08,,client_assigned
+EMP-000034,Jill Simmons,CHANGE,EMP-000171,Instructional Designer,consultant,Learning design,2021-10-12,,client_assigned
+EMP-000035,Jennifer Baldwin,FINADV,EMP-000718,Senior Cost Accounting Consultant,senior,Management accounting,2017-03-09,,client_assigned
+EMP-000036,Julia DeLuca,IT,EMP-000270,Senior Collaboration Engineer,senior,Collaboration services,2022-07-19,,internal_operations
+EMP-000037,Colin Koch,TECH,EMP-000680,Integration Engineering Manager,manager,Integration engineering,2014-01-31,,client_assigned
+EMP-000038,Hugo Bridges,FINADV,EMP-000987,Reconciliation Consultant,consultant,Reconciliation,2019-01-31,,client_assigned
+EMP-000039,Omar Beltrán,OPS,EMP-000345,Senior Readiness Consultant,senior,Operational readiness,2021-03-10,,client_assigned
+EMP-000040,Phong Nguyen,TECH,EMP-000343,"Director, Integration Engineering",director,Integration engineering,2012-12-18,,client_assigned
+EMP-000041,Emily Wang,IT,EMP-000052,Senior Service Desk Analyst,senior,Service desk,2016-01-13,,internal_operations
+EMP-000042,Lucía Rivera,TECH,EMP-000037,Integration Engineer,consultant,Integration engineering,2018-08-30,,client_assigned
+EMP-000043,Daniel Ngo,IT,EMP-000839,Software Asset Manager,manager,Software assets,2013-07-17,,internal_operations
+EMP-000044,Colin Brown,DATA,EMP-000355,Data Migration Engineer,consultant,Data migration,2023-01-31,,client_assigned
+EMP-000045,Jennifer Vasquez,DATA,EMP-000079,Data Quality Consultant,consultant,Data quality,2022-02-15,,client_assigned
+EMP-000046,Thao Ho,LEGAL,EMP-000530,Senior Contract Operations Consultant,senior,Contract operations,2021-09-24,,client_assigned
+EMP-000047,Gabriela Ortiz,LEGAL,EMP-000364,Contract Operations Consultant,consultant,Contract operations,2019-01-24,,client_assigned
+EMP-000048,Vivian Jiang,IT,EMP-000778,Identity Engineer,professional,Identity services,2026-05-25,,internal_operations
+EMP-000049,Kavita Kapoor,DATA,EMP-000079,Data Quality Consultant,consultant,Data quality,2018-02-05,,client_assigned
+EMP-000050,Andrea Amato,FINADV,EMP-000788,Financial Controls Consultant,consultant,Financial controls,2023-11-10,,client_assigned
+EMP-000051,Colin Spears,FINADV,EMP-000788,Financial Controls Consultant,consultant,Financial controls,2022-10-25,,client_assigned
+EMP-000052,Nikhil Patel,IT,EMP-000839,Service Desk Manager,manager,Service desk,2022-04-27,,internal_operations
+EMP-000053,Paige Williams,CHANGE,EMP-000890,Change Adoption Consultant,consultant,Change adoption,2020-04-21,,client_assigned
+EMP-000054,Rose Marie Pham,EXEC,EMP-000055,Chief Operating Officer,executive,Corporate operations,2009-10-19,,internal_operations
+EMP-000055,Brett McDaniel,EXEC,,Managing Partner,executive,Corporate operations,2011-09-16,,internal_operations
+EMP-000056,Felix Weber,OPS,EMP-000518,Senior Operations Consultant,senior,Field operations,2016-01-25,,between_assignments
+EMP-000057,Brianna Gutierrez,SALES,EMP-000394,Proposal Specialist,professional,Proposals,2021-05-31,,internal_operations
+EMP-000058,Brandon Miller,FINADV,EMP-000940,Reconciliation Consultant,consultant,Reconciliation,2022-04-04,,between_assignments
+EMP-000059,Mariana Bauer,FINADV,EMP-000781,Reconciliation Consultant,consultant,Reconciliation,2026-01-27,,client_assigned
+EMP-000060,Daniel Lee,OPS,EMP-000485,Senior Process Consultant,senior,Process design,2024-03-15,,client_assigned
+EMP-000061,John Holland,DATA,EMP-000337,Data Quality Consultant,consultant,Data quality,2026-01-05,,client_assigned
+EMP-000062,Nick Zimmerman,LEGAL,EMP-000227,Document Review Specialist,consultant,Document review,2023-01-02,,client_assigned
+EMP-000063,Jonathan Serrano,FINADV,EMP-000718,Management Accounting Consultant,consultant,Management accounting,2019-02-25,,client_assigned
+EMP-000064,Angela Wong,CHANGE,EMP-000974,Change Adoption Consultant,consultant,Change adoption,2022-11-18,,client_assigned
+EMP-000065,Ashley Richardson,TECH,EMP-000106,Quality Engineer,consultant,Quality engineering,2021-11-08,,client_assigned
+EMP-000066,Simone Roy,OPS,EMP-000358,Process Design Consultant,consultant,Process design,2026-01-05,,client_assigned
+EMP-000067,Ian Garcia,TECH,EMP-000106,Senior Quality Engineer,senior,Quality engineering,2019-06-24,,client_assigned
+EMP-000068,Angela Miller,CHANGE,EMP-000171,Senior Instructional Designer,senior,Learning design,2016-06-30,,client_assigned
+EMP-000069,Camila Hawkins,SALES,EMP-000656,Sales Operations Analyst,professional,Sales operations,2019-03-13,,internal_operations
+EMP-000070,Layla Darwish,FIN,EMP-000867,Project Accountant,professional,Project accounting,2026-05-29,,internal_operations
+EMP-000071,Vivian Huang,TECH,EMP-000353,Senior ERP Consultant,senior,Enterprise applications,2019-04-15,,client_assigned
+EMP-000072,Trinh Phan,TECH,EMP-000618,ERP Implementation Consultant,consultant,Enterprise applications,2023-11-29,,client_assigned
+EMP-000073,Holly Jiménez,LEGAL,EMP-000739,Senior Contract Operations Consultant,senior,Contract operations,2025-08-04,,client_assigned
+EMP-000074,Catherine Bauer,LEGAL,EMP-000530,Contract Operations Consultant,consultant,Contract operations,2018-11-09,,client_assigned
+EMP-000075,Rick Fraser,FINADV,EMP-000112,Senior Reconciliation Consultant,senior,Reconciliation,2025-06-02,,client_assigned
+EMP-000076,Matt Terrell,FINADV,EMP-000267,Financial Controls Consultant,consultant,Financial controls,2021-07-26,,client_assigned
+EMP-000077,John Costa,RESOURCE,EMP-000693,Resource Planner,professional,Resource planning,2023-01-11,,internal_operations
+EMP-000078,Linh Dinh,EXEC,EMP-000055,"Managing Partner, Delivery Practices",partner,Corporate operations,2010-08-26,,internal_operations
+EMP-000079,Nadia Mansour,DATA,EMP-000350,Data Quality Manager,manager,Data quality,2019-11-08,,presales
+EMP-000080,Kevin Jiang,OPS,EMP-000132,Operational Readiness Manager,manager,Operational readiness,2014-01-27,,client_assigned
+EMP-000081,Beth Valdez,FINADV,EMP-000940,Senior Reconciliation Consultant,senior,Reconciliation,2017-05-12,,client_assigned
+EMP-000082,Ana Knight,TECH,EMP-000493,ERP Implementation Consultant,consultant,Enterprise applications,2019-02-11,,client_assigned
+EMP-000083,Melissa Harrington,DATA,EMP-000350,Data Quality Manager,manager,Data quality,2018-12-07,,client_assigned
+EMP-000084,Christopher Patel,OPS,EMP-000322,Field Operations Consultant,consultant,Field operations,2018-11-26,,client_assigned
+EMP-000085,Ana Gomez,FINADV,EMP-000987,Senior Reconciliation Consultant,senior,Reconciliation,2016-09-27,,client_assigned
+EMP-000086,Mei Cheng,FIN,EMP-000500,Procurement Specialist,professional,Procurement,2021-10-18,,internal_operations
+EMP-000087,Rafael Ramírez,FINADV,EMP-000781,Senior Reconciliation Consultant,senior,Reconciliation,2021-10-21,,client_assigned
+EMP-000088,Sabrina Henderson,SALES,EMP-000746,Marketing Specialist,professional,Marketing,2022-09-15,,internal_operations
+EMP-000089,Gregory Barrett,FIN,EMP-000867,Project Accountant,professional,Project accounting,2026-02-25,,internal_operations
+EMP-000090,Whitney Sawyer,OPS,EMP-000358,Process Analyst,associate,Process design,2025-01-13,,client_assigned
+EMP-000091,Priya Ellis,CHANGE,EMP-000149,Senior Instructional Designer,senior,Learning design,2025-11-27,,client_assigned
+EMP-000092,Amelia Daly,TECH,EMP-000388,ERP Implementation Consultant,consultant,Enterprise applications,2023-01-20,,client_assigned
+EMP-000093,Jessica Paul,DATA,EMP-000323,Data Migration Engineer,consultant,Data migration,2019-06-25,,client_assigned
+EMP-000094,Carlos García,CHANGE,EMP-000466,Change Adoption Consultant,consultant,Change adoption,2025-06-23,,client_assigned
+EMP-000095,Keith Baxter,FINADV,EMP-000761,Reconciliation Consultant,consultant,Reconciliation,2022-10-10,,client_assigned
+EMP-000096,Teresa Cabrera,FINADV,EMP-000432,Management Accounting Consultant,consultant,Management accounting,2023-07-24,,client_assigned
+EMP-000097,Carlos Delgado,CHANGE,EMP-000399,Learning Design Manager,manager,Learning design,2019-07-02,,client_assigned
+EMP-000098,Caroline Nguyen,CHANGE,EMP-000466,Change Adoption Consultant,consultant,Change adoption,2025-09-08,,client_assigned
+EMP-000099,Oscar Walker,TECH,EMP-000002,Integration Engineer,consultant,Integration engineering,2025-09-11,,client_assigned
+EMP-000100,Nikhil Iyer,TECH,EMP-000981,Integration Analyst,associate,Integration engineering,2026-06-19,,client_assigned
+EMP-000101,Mai Do,DATA,EMP-000669,Senior Data Engineer,senior,Data migration,2017-08-22,,client_assigned
+EMP-000102,Kim Berman,LEGAL,EMP-000530,Contract Operations Consultant,consultant,Contract operations,2022-07-28,,client_assigned
+EMP-000103,Angela Chan,TECH,EMP-000606,Quality Engineer,consultant,Quality engineering,2026-09-11,,client_assigned
+EMP-000104,Lynn Hill,FINADV,EMP-000788,Financial Controls Consultant,consultant,Financial controls,2023-08-01,,client_assigned
+EMP-000105,Emily Palacios,RESOURCE,EMP-000645,Delivery Reporting Analyst,professional,Delivery analytics,2018-02-26,,internal_operations
+EMP-000106,Ben Zhang,TECH,EMP-000510,Quality Engineering Manager,manager,Quality engineering,2017-11-16,,presales
+EMP-000107,Erica Montoya,TECH,EMP-000263,Senior Quality Engineer,senior,Quality engineering,2019-12-23,,client_assigned
+EMP-000108,Anjali Bhat,LEGAL,EMP-000712,Document Review Analyst,associate,Document review,2025-04-29,,client_assigned
+EMP-000109,Camila Cooper,FINADV,EMP-000860,"Client Partner, Finance Advisory",partner,Financial controls,2012-05-25,,client_assigned
+EMP-000110,Kathleen Hayes,IT,EMP-000839,Endpoint Security Manager,manager,Endpoint security,2019-09-25,,internal_operations
+EMP-000111,Michael Callahan,OPS,EMP-000080,Operational Readiness Consultant,consultant,Operational readiness,2018-01-08,,between_assignments
+EMP-000112,Cameron Pérez,FINADV,EMP-000506,Reconciliation Manager,manager,Reconciliation,2020-07-29,,presales
+EMP-000113,Rafael Delgado,TECH,EMP-000244,Integration Engineer,consultant,Integration engineering,2018-05-15,,client_assigned
+EMP-000114,Samir Haddad,OPS,EMP-000376,Field Operations Consultant,consultant,Field operations,2018-08-13,,client_assigned
+EMP-000115,Emily White,OPS,EMP-000574,Senior Readiness Consultant,senior,Operational readiness,2022-01-27,,client_assigned
+EMP-000116,Yvonne Velasco,SALES,EMP-000346,Senior Account Development Specialist,senior,Account development,2025-06-26,,internal_operations
+EMP-000117,Sean Okafor,TECH,EMP-000130,Integration Analyst,associate,Integration engineering,2025-08-28,,client_assigned
+EMP-000118,Tracy Mehta,RESOURCE,EMP-000884,Engagement Operations Specialist,professional,Engagement operations,2021-04-12,,internal_operations
+EMP-000119,Manuela Ruiz,SALES,EMP-000690,Business Development Representative,professional,Business development,2025-01-27,,internal_operations
+EMP-000120,Erin García,TECH,EMP-000002,Senior Integration Engineer,senior,Integration engineering,2025-02-11,,client_assigned
+EMP-000121,Keith Grady,TECH,EMP-000263,Quality Engineer,consultant,Quality engineering,2019-12-30,,client_assigned
+EMP-000122,Elizabeth Rosario,OPS,EMP-000418,Process Design Consultant,consultant,Process design,2023-02-07,,client_assigned
+EMP-000123,Katherine Suárez,IT,EMP-000043,Senior Software Asset Analyst,senior,Software assets,2018-04-24,,internal_operations
+EMP-000124,Richard Bloom,FINADV,EMP-000267,Financial Controls Consultant,consultant,Financial controls,2024-07-08,,client_assigned
+EMP-000125,James Sanders,LEGAL,EMP-000301,Document Review Specialist,consultant,Document review,2023-06-19,,presales
+EMP-000126,Alex Young,SALES,EMP-000346,Account Development Specialist,professional,Account development,2024-01-25,,internal_operations
+EMP-000127,Thomas Ho,FINADV,EMP-000112,Reconciliation Consultant,consultant,Reconciliation,2024-12-20,,client_assigned
+EMP-000128,Lucía Torres,OPS,EMP-000518,Field Operations Consultant,consultant,Field operations,2025-05-19,,client_assigned
+EMP-000129,Cheryl Duong,LEGAL,EMP-000227,Document Review Specialist,consultant,Document review,2026-03-23,,client_assigned
+EMP-000130,Shannon Reese,TECH,EMP-000680,Integration Engineering Manager,manager,Integration engineering,2019-07-16,,presales
+EMP-000131,Nick Gomez,LEGAL,EMP-000712,Document Review Specialist,consultant,Document review,2019-06-03,,presales
+EMP-000132,Mariana Glass,OPS,EMP-000217,"Director, Operational Readiness",director,Operational readiness,2020-01-17,,presales
+EMP-000133,Celeste Delgado,TECH,EMP-000040,Integration Engineering Manager,manager,Integration engineering,2019-03-15,,presales
+EMP-000134,David Bui,TECH,EMP-000606,Quality Engineer,consultant,Quality engineering,2023-10-02,,client_assigned
+EMP-000135,Becky Burton,OPS,EMP-000322,Senior Operations Consultant,senior,Field operations,2020-11-16,,between_assignments
+EMP-000136,Patricia Segal,TECH,EMP-000510,Quality Engineering Manager,manager,Quality engineering,2016-08-29,,client_assigned
+EMP-000137,Angela Wang,EXEC,EMP-000774,Corporate Planning Analyst,associate,Corporate operations,2024-01-23,,internal_operations
+EMP-000138,Denise Barrett,FINADV,EMP-000761,Senior Reconciliation Consultant,senior,Reconciliation,2017-11-08,,client_assigned
+EMP-000139,Stacy Finley,FIN,EMP-000867,Senior Project Accountant,senior,Project accounting,2018-12-14,,internal_operations
+EMP-000140,Emily Rowe,DATA,EMP-000323,Data Migration Engineer,consultant,Data migration,2018-06-28,,client_assigned
+EMP-000141,Meera Iyer,LEGAL,EMP-000364,Contract Operations Consultant,consultant,Contract operations,2020-11-09,,client_assigned
+EMP-000142,Ethan Lang,CHANGE,EMP-000149,Instructional Designer,consultant,Learning design,2025-10-27,,client_assigned
+EMP-000143,Aaron Nguyen,RISK,EMP-000452,Records Governance Specialist,professional,Information governance,2021-02-16,,internal_operations
+EMP-000144,Raj Kennedy,FINADV,EMP-000755,Financial Controls Consultant,consultant,Financial controls,2024-10-29,,client_assigned
+EMP-000145,Renée Ferraro,OPS,EMP-000574,Operational Readiness Consultant,consultant,Operational readiness,2026-03-17,,client_assigned
+EMP-000146,Emily Wu,FINADV,EMP-000940,Senior Reconciliation Consultant,senior,Reconciliation,2021-06-11,,client_assigned
+EMP-000147,Amy Ferraro,CHANGE,EMP-000487,"Client Partner, People and Change",partner,Change adoption,2015-03-16,,client_assigned
+EMP-000148,Joel Lawrence,TECH,EMP-000353,Enterprise Applications Analyst,associate,Enterprise applications,2023-11-24,,client_assigned
+EMP-000149,Isabel Ortiz,CHANGE,EMP-000399,Learning Design Manager,manager,Learning design,2014-07-10,,client_assigned
+EMP-000150,Dennis Buckley,CHANGE,EMP-000171,Instructional Designer,consultant,Learning design,2020-04-09,,client_assigned
+EMP-000151,Amara Abbott,TECH,EMP-000342,Enterprise Applications Analyst,associate,Enterprise applications,2025-02-20,,client_assigned
+EMP-000152,Hassan Ibrahim,TECH,EMP-000618,Senior ERP Consultant,senior,Enterprise applications,2023-10-23,,client_assigned
+EMP-000153,Samuel Yates,DATA,EMP-000486,Data Migration Engineer,consultant,Data migration,2022-06-17,,client_assigned
+EMP-000154,An Le,TECH,EMP-000689,Senior Integration Engineer,senior,Integration engineering,2024-09-16,,client_assigned
+EMP-000155,Charles Sullivan,EXEC,EMP-000055,Chief Financial Officer,executive,Corporate operations,2011-04-22,,internal_operations
+EMP-000156,Molly Kowalski,TECH,EMP-000263,Quality Engineer,consultant,Quality engineering,2025-10-27,,client_assigned
+EMP-000157,Stephanie Valdez,TECH,EMP-000106,Quality Engineer,consultant,Quality engineering,2026-06-01,,client_assigned
+EMP-000158,Cheryl Barker,TECH,EMP-000842,"Client Partner, Technology",partner,Integration engineering,2011-06-30,,client_assigned
+EMP-000159,Jorge Brewer,LEGAL,EMP-000261,Document Review Manager,manager,Document review,2018-05-16,,client_assigned
+EMP-000160,Aisha Coleman,TECH,EMP-000625,Enterprise Applications Manager,manager,Enterprise applications,2016-05-19,,client_assigned
+EMP-000161,Heather DeWitt,TECH,EMP-000002,Senior Integration Engineer,senior,Integration engineering,2017-12-25,,client_assigned
+EMP-000162,María Elena Torres,RESOURCE,EMP-000693,Senior Resource Planner,senior,Resource planning,2023-12-25,,internal_operations
+EMP-000163,Nicole Garcia,OPS,EMP-000188,Process Analyst,associate,Process design,2023-11-06,,between_assignments
+EMP-000164,Linh Phan,OPS,EMP-000574,Senior Readiness Consultant,senior,Operational readiness,2025-05-26,,client_assigned
+EMP-000165,Vivian Wang,RESOURCE,EMP-000659,Capacity Planning Analyst,professional,Capacity planning,2025-12-19,,internal_operations
+EMP-000166,Carlos Medina,TECH,EMP-000106,Test Analyst,associate,Quality engineering,2024-09-03,,client_assigned
+EMP-000167,Elena de la Cruz,SALES,EMP-000394,Proposal Specialist,professional,Proposals,2022-09-05,,internal_operations
+EMP-000168,Meera Sharma,CHANGE,EMP-000697,Instructional Designer,consultant,Learning design,2020-01-03,,client_assigned
+EMP-000169,Elizabeth Velasco,OPS,EMP-000345,Readiness Analyst,associate,Operational readiness,2025-01-20,,client_assigned
+EMP-000170,Andrea Antonelli,TECH,EMP-000738,Senior Integration Engineer,senior,Integration engineering,2024-04-15,,client_assigned
+EMP-000171,Miguel Quigley,CHANGE,EMP-000399,Learning Design Manager,manager,Learning design,2020-07-24,,client_assigned
+EMP-000172,Patricia Vera,HR,EMP-000726,Recruiter,professional,Recruitment,2026-02-16,,internal_operations
+EMP-000173,Karim Mansour,OPS,EMP-000188,Process Design Consultant,consultant,Process design,2022-02-07,,client_assigned
+EMP-000174,Deborah Roberts,OPS,EMP-000874,Operational Readiness Consultant,consultant,Operational readiness,2018-02-23,,presales
+EMP-000175,Victor Fernández,LEGAL,EMP-000712,Document Review Specialist,consultant,Document review,2018-04-24,,client_assigned
+EMP-000176,Samir Hassan,FINADV,EMP-000501,Management Accounting Manager,manager,Management accounting,2021-12-07,,presales
+EMP-000177,Linda Corrigan,FINADV,EMP-000718,Management Accounting Consultant,consultant,Management accounting,2018-04-19,,client_assigned
+EMP-000178,Lindsay Wilson,CHANGE,EMP-000097,Instructional Designer,consultant,Learning design,2022-06-13,,client_assigned
+EMP-000179,Mei Liu,CHANGE,EMP-000171,Instructional Designer,consultant,Learning design,2020-01-30,,client_assigned
+EMP-000180,Nadia Aziz,FINADV,EMP-000176,Cost Accounting Analyst,associate,Management accounting,2024-08-15,,client_assigned
+EMP-000181,Neil Vargas,DATA,EMP-000486,Senior Data Engineer,senior,Data migration,2019-03-12,,client_assigned
+EMP-000182,Alice Wang,TECH,EMP-000136,Quality Engineer,consultant,Quality engineering,2023-02-22,,client_assigned
+EMP-000183,David Hall,TECH,EMP-000244,Integration Engineer,consultant,Integration engineering,2023-09-18,,client_assigned
+EMP-000184,Priya Kapoor,LEGAL,EMP-000227,Document Review Specialist,consultant,Document review,2025-12-17,,client_assigned
+EMP-000185,Joe Gomez,FINADV,EMP-000112,Reconciliation Consultant,consultant,Reconciliation,2018-09-24,,client_assigned
+EMP-000186,Francisco McClain,TECH,EMP-000981,Senior Integration Engineer,senior,Integration engineering,2021-05-24,,client_assigned
+EMP-000187,Elena Ramírez,RESOURCE,EMP-000884,Senior Engagement Operations Specialist,senior,Engagement operations,2022-02-17,,internal_operations
+EMP-000188,Cynthia Spence,OPS,EMP-000203,Process Design Manager,manager,Process design,2017-06-19,,client_assigned
+EMP-000189,Jordan Baker,CHANGE,EMP-000097,Senior Instructional Designer,senior,Learning design,2025-06-09,,client_assigned
+EMP-000190,Thomas Bui,DATA,EMP-000079,Data Quality Consultant,consultant,Data quality,2021-06-17,,client_assigned
+EMP-000191,Tamara Gaines,TECH,EMP-000888,Quality Engineer,consultant,Quality engineering,2024-09-06,,client_assigned
+EMP-000192,Jason Wong,DATA,EMP-000079,Senior Data Quality Consultant,senior,Data quality,2023-07-19,,client_assigned
+EMP-000193,Matthew Alston,TECH,EMP-000221,Integration Analyst,associate,Integration engineering,2025-05-19,,client_assigned
+EMP-000194,Mariam Rahman,TECH,EMP-000550,ERP Implementation Consultant,consultant,Enterprise applications,2026-06-18,,client_assigned
+EMP-000195,Michael Kendrick,IT,EMP-000778,Senior Identity Engineer,senior,Identity services,2021-03-12,,internal_operations
+EMP-000196,Adrian Rossi,SALES,EMP-000746,Marketing Specialist,professional,Marketing,2024-03-22,,internal_operations
+EMP-000197,Maria Garcia,HR,EMP-000726,Recruiter,professional,Recruitment,2020-10-01,,internal_operations
+EMP-000198,Natalie Ochoa,DATA,EMP-000079,Data Quality Consultant,consultant,Data quality,2025-02-10,,client_assigned
+EMP-000199,Anjali Iyer,OPS,EMP-000322,Operations Analyst,associate,Field operations,2024-10-03,,client_assigned
+EMP-000200,María José King,CHANGE,EMP-000466,Change Adoption Consultant,consultant,Change adoption,2022-06-09,,client_assigned
+EMP-000201,Minh Ngo,OPS,EMP-000188,Process Design Consultant,consultant,Process design,2026-06-29,,client_assigned
+EMP-000202,Alice Abbott,FINADV,EMP-000438,Management Accounting Consultant,consultant,Management accounting,2021-08-23,,client_assigned
+EMP-000203,Rick Brown,OPS,EMP-000217,"Director, Process Design",director,Process design,2018-12-03,,training_or_leave
+EMP-000204,Jay Tate,FINADV,EMP-000871,Senior Controls Consultant,senior,Financial controls,2022-01-03,,client_assigned
+EMP-000205,Jeff Dugan,OPS,EMP-000188,Process Design Consultant,consultant,Process design,2021-11-03,,client_assigned
+EMP-000206,Alicia Gardiner,LEGAL,EMP-000739,Contract Operations Consultant,consultant,Contract operations,2023-08-11,,client_assigned
+EMP-000207,Arjun Sharma,TECH,EMP-000493,ERP Implementation Consultant,consultant,Enterprise applications,2019-10-02,,client_assigned
+EMP-000208,Sara Saleh,IT,EMP-000052,Service Desk Analyst,professional,Service desk,2019-07-08,,internal_operations
+EMP-000209,Arjun Kulkarni,SALES,EMP-000746,Marketing Specialist,professional,Marketing,2018-12-28,,internal_operations
+EMP-000210,An Phan,DATA,EMP-000323,Senior Data Engineer,senior,Data migration,2024-11-11,,client_assigned
+EMP-000211,Daniel Doyle,EXEC,EMP-000762,Executive Assistant,professional,Corporate operations,2024-12-10,,internal_operations
+EMP-000212,Kate Whitfield,OPS,EMP-000220,Field Operations Consultant,consultant,Field operations,2018-07-10,,client_assigned
+EMP-000213,Michael Guzmán,FINADV,EMP-000176,Management Accounting Consultant,consultant,Management accounting,2020-07-31,,client_assigned
+EMP-000214,Omar Mansour,CHANGE,EMP-000904,Change Analyst,associate,Change adoption,2023-03-21,,client_assigned
+EMP-000215,Marie Walsh,LEGAL,EMP-000364,Senior Contract Operations Consultant,senior,Contract operations,2025-07-18,,client_assigned
+EMP-000216,Isabel de la Cruz,TECH,EMP-000133,Integration Engineer,consultant,Integration engineering,2023-07-06,,client_assigned
+EMP-000217,Jenny Norris,OPS,EMP-000078,Operations Advisory Practice Partner,partner,Process design,2018-09-14,,presales
+EMP-000218,Emily Ibrahim,LEGAL,EMP-000796,"Director, Contract Operations",director,Contract operations,2020-04-22,,client_assigned
+EMP-000219,Mary Beth Hahn,TECH,EMP-000002,Integration Engineer,consultant,Integration engineering,2026-01-13,,client_assigned
+EMP-000220,Emily Shelton,OPS,EMP-000908,Field Operations Advisory Manager,manager,Field operations,2021-01-12,,client_assigned
+EMP-000221,Helen Hassan,TECH,EMP-000040,Integration Engineering Manager,manager,Integration engineering,2018-10-22,,client_assigned
+EMP-000222,Celeste Fields,TECH,EMP-000106,Quality Engineer,consultant,Quality engineering,2026-08-24,,between_assignments
+EMP-000223,Neha Bhat,OPS,EMP-000345,Operational Readiness Consultant,consultant,Operational readiness,2023-11-14,,between_assignments
+EMP-000224,William Brown,CHANGE,EMP-000974,Senior Change Consultant,senior,Change adoption,2016-04-18,,client_assigned
+EMP-000225,Carrie Antonelli,SALES,EMP-000690,Business Development Representative,professional,Business development,2026-12-02,,internal_operations
+EMP-000226,Rami Aziz,TECH,EMP-000106,Senior Quality Engineer,senior,Quality engineering,2018-12-17,,between_assignments
+EMP-000227,James Buckley,LEGAL,EMP-000261,Document Review Manager,manager,Document review,2020-03-11,,training_or_leave
+EMP-000228,Nora Aziz,TECH,EMP-000981,Integration Engineer,consultant,Integration engineering,2021-01-06,,client_assigned
+EMP-000229,Wei Lau,HR,EMP-000520,Employee Relations Specialist,professional,Employee relations,2019-07-29,,internal_operations
+EMP-000230,Kim Skinner,CHANGE,EMP-000904,Change Adoption Consultant,consultant,Change adoption,2019-04-15,,client_assigned
+EMP-000231,Hugo Soto,FIN,EMP-000369,Financial Accountant,professional,General accounting,2025-05-05,,internal_operations
+EMP-000232,Jane Le,OPS,EMP-000220,Field Operations Consultant,consultant,Field operations,2023-06-01,,client_assigned
+EMP-000233,Isaac Smith,FINADV,EMP-000781,Senior Reconciliation Consultant,senior,Reconciliation,2019-10-21,,client_assigned
+EMP-000234,Colin Simmons,TECH,EMP-000618,ERP Implementation Consultant,consultant,Enterprise applications,2024-08-02,,between_assignments
+EMP-000235,Jane Solís,TECH,EMP-000133,Integration Engineer,consultant,Integration engineering,2019-03-11,,client_assigned
+EMP-000236,Miriam Quigley,FINADV,EMP-000438,Management Accounting Consultant,consultant,Management accounting,2023-04-24,,client_assigned
+EMP-000237,Lauren Kaur,FINADV,EMP-000940,Reconciliation Analyst,associate,Reconciliation,2024-04-05,,presales
+EMP-000238,Oscar Patel,HR,EMP-000552,HR Systems Analyst,professional,People systems,2019-02-22,,internal_operations
+EMP-000239,Priya Nair,FINADV,EMP-000112,Reconciliation Consultant,consultant,Reconciliation,2025-10-02,,client_assigned
+EMP-000240,Emily Reyes,FINADV,EMP-000267,Financial Controls Consultant,consultant,Financial controls,2021-06-28,,client_assigned
+EMP-000241,Sam Christian,HR,EMP-000552,HR Systems Analyst,professional,People systems,2025-06-23,,internal_operations
+EMP-000242,Minh Huynh,TECH,EMP-000160,Senior ERP Consultant,senior,Enterprise applications,2024-11-14,,client_assigned
+EMP-000243,Gail Solís,FINADV,EMP-000987,Reconciliation Consultant,consultant,Reconciliation,2018-06-08,,client_assigned
+EMP-000244,Emily Nguyen,TECH,EMP-000040,Integration Engineering Manager,manager,Integration engineering,2017-04-11,,client_assigned
+EMP-000245,Beatriz Glass,DATA,EMP-000083,Data Quality Analyst,associate,Data quality,2023-12-26,,client_assigned
+EMP-000246,Daniel Guerra,HR,EMP-000520,Employee Relations Specialist,professional,Employee relations,2024-07-12,,internal_operations
+EMP-000247,Amir Darwish,LEGAL,EMP-000530,Contract Operations Consultant,consultant,Contract operations,2022-06-17,,client_assigned
+EMP-000248,Katie Monahan,OPS,EMP-000345,Operational Readiness Consultant,consultant,Operational readiness,2023-12-26,,client_assigned
+EMP-000249,Shawn Gaines,SALES,EMP-000396,Client Accounts Manager,manager,Client accounts,2018-06-18,,internal_operations
+EMP-000250,Nadia Mason,FINADV,EMP-000820,Financial Controls Consultant,consultant,Financial controls,2018-03-07,,client_assigned
+EMP-000251,Michael Watkins,CHANGE,EMP-000097,Learning Analyst,associate,Learning design,2023-01-16,,client_assigned
+EMP-000252,Luis Bowers,SALES,EMP-000346,Account Development Specialist,professional,Account development,2026-11-24,,internal_operations
+EMP-000253,Maureen Reed,TECH,EMP-000298,Enterprise Applications Manager,manager,Enterprise applications,2022-05-02,,presales
+EMP-000254,Thomas Huynh,TECH,EMP-000130,Integration Engineer,consultant,Integration engineering,2022-06-13,,client_assigned
+EMP-000255,Karim Haddad,FINADV,EMP-000788,Financial Controls Consultant,consultant,Financial controls,2025-09-18,,client_assigned
+EMP-000256,Megan Morales,SALES,EMP-000746,Marketing Specialist,professional,Marketing,2026-05-14,,internal_operations
+EMP-000257,Alice Wu,FIN,EMP-000369,Financial Accountant,professional,General accounting,2020-02-17,,internal_operations
+EMP-000258,Nora Farah,FINADV,EMP-000788,Financial Controls Consultant,consultant,Financial controls,2024-01-25,,client_assigned
+EMP-000259,Kevin Córdova,TECH,EMP-000990,ERP Implementation Consultant,consultant,Enterprise applications,2018-05-22,,client_assigned
+EMP-000260,Aaron Byrne,TECH,EMP-000130,Senior Integration Engineer,senior,Integration engineering,2018-09-24,,client_assigned
+EMP-000261,Cheryl Cruz,LEGAL,EMP-000829,Director of Legal Research and Review,director,Document review,2014-06-11,,presales
+EMP-000262,Patrick Espinosa,TECH,EMP-000353,ERP Implementation Consultant,consultant,Enterprise applications,2026-06-29,,client_assigned
+EMP-000263,Vijay Menon,TECH,EMP-000510,Quality Engineering Manager,manager,Quality engineering,2017-06-22,,client_assigned
+EMP-000264,Daisy Berg,FINADV,EMP-000267,Financial Controls Consultant,consultant,Financial controls,2024-11-19,,presales
+EMP-000265,Nikhil Kulkarni,TECH,EMP-000040,Integration Engineering Manager,manager,Integration engineering,2019-10-23,,presales
+EMP-000266,Melissa Barton,RISK,EMP-000452,Records Governance Specialist,professional,Information governance,2018-01-15,,internal_operations
+EMP-000267,Jean-Paul Dalton,FINADV,EMP-000469,Financial Controls Manager,manager,Financial controls,2020-07-23,,client_assigned
+EMP-000268,Thao Pham,TECH,EMP-000618,ERP Implementation Consultant,consultant,Enterprise applications,2024-11-11,,client_assigned
+EMP-000269,Khalil Cole,TECH,EMP-000160,ERP Implementation Consultant,consultant,Enterprise applications,2018-06-04,,between_assignments
+EMP-000270,Zahra Granados,IT,EMP-000839,Collaboration Services Manager,manager,Collaboration services,2022-05-09,,internal_operations
+EMP-000271,Beatriz Jones,RESOURCE,EMP-000645,Delivery Reporting Analyst,professional,Delivery analytics,2018-10-29,,internal_operations
+EMP-000272,Minh Duong,TECH,EMP-000037,Integration Engineer,consultant,Integration engineering,2026-08-06,,client_assigned
+EMP-000273,Melissa Quinn,TECH,EMP-000342,ERP Implementation Consultant,consultant,Enterprise applications,2020-08-26,,between_assignments
+EMP-000274,Joanna Reed,OPS,EMP-000518,Field Operations Consultant,consultant,Field operations,2024-05-30,,client_assigned
+EMP-000275,Manuel Medina,SALES,EMP-000656,Sales Operations Analyst,professional,Sales operations,2024-02-05,,internal_operations
+EMP-000276,Jordan Warren,SALES,EMP-000249,Client Account Executive,professional,Client accounts,2019-04-22,,internal_operations
+EMP-000277,Rahul Rao,SALES,EMP-000249,Client Account Executive,professional,Client accounts,2020-08-14,,internal_operations
+EMP-000278,David Dinh,IT,EMP-000052,Service Desk Analyst,professional,Service desk,2020-12-15,,internal_operations
+EMP-000279,Mark Russo,FINADV,EMP-000781,Reconciliation Consultant,consultant,Reconciliation,2026-09-21,,client_assigned
+EMP-000280,Ben Fuller,OPS,EMP-000574,Operational Readiness Consultant,consultant,Operational readiness,2021-01-11,,client_assigned
+EMP-000281,Brandon Phillips,HR,EMP-000891,Talent Development Specialist,professional,Talent development,2018-04-24,,internal_operations
+EMP-000282,Arjun Desai,EXEC,EMP-000055,Chief of Staff,director,Corporate operations,2013-09-23,,internal_operations
+EMP-000283,Anita Kapoor,DATA,EMP-000079,Senior Data Quality Consultant,senior,Data quality,2016-01-06,,client_assigned
+EMP-000284,Michael Roy,DATA,EMP-000337,Data Quality Analyst,associate,Data quality,2025-06-30,,client_assigned
+EMP-000285,Sanjay Nair,TECH,EMP-000388,ERP Implementation Consultant,consultant,Enterprise applications,2022-09-05,,client_assigned
+EMP-000286,Gina Abbott,TECH,EMP-000263,Quality Engineer,consultant,Quality engineering,2019-06-25,,client_assigned
+EMP-000287,Sara Schneider,LEGAL,EMP-000408,Contract Operations Analyst,associate,Contract operations,2025-10-30,,client_assigned
+EMP-000288,Neha Sharma,OPS,EMP-000485,Process Design Consultant,consultant,Process design,2026-10-07,,client_assigned
+EMP-000289,Leila Mansour,DATA,EMP-000669,Data Migration Engineer,consultant,Data migration,2021-04-08,,presales
+EMP-000290,Oscar Fisher,TECH,EMP-000133,Integration Engineer,consultant,Integration engineering,2025-02-25,,client_assigned
+EMP-000291,Jenny Tang,LEGAL,EMP-000712,Senior Document Review Consultant,senior,Document review,2022-11-04,,client_assigned
+EMP-000292,Daniela Thompson,EXEC,EMP-000055,Chief Growth Officer,executive,Corporate operations,2007-05-25,,internal_operations
+EMP-000293,Andrew Wang,HR,EMP-000552,HR Systems Analyst,professional,People systems,2024-04-15,,internal_operations
+EMP-000294,Jessica Le,FINADV,EMP-000432,Senior Cost Accounting Consultant,senior,Management accounting,2017-01-09,,client_assigned
+EMP-000295,David Dugan,TECH,EMP-000353,ERP Implementation Consultant,consultant,Enterprise applications,2022-08-26,,client_assigned
+EMP-000296,Kavita Sharma,FIN,EMP-000155,Financial Controller,director,Finance & Accounting,2020-08-11,,internal_operations
+EMP-000297,Jessica Wolfe,CHANGE,EMP-000890,Senior Change Consultant,senior,Change adoption,2020-07-16,,client_assigned
+EMP-000298,Helen Chou,TECH,EMP-000158,"Director, Enterprise Applications",director,Enterprise applications,2019-11-11,,client_assigned
+EMP-000299,Rafael Medina,LEGAL,EMP-000227,Document Review Analyst,associate,Document review,2023-12-05,,training_or_leave
+EMP-000300,James Wu,TECH,EMP-000253,ERP Implementation Consultant,consultant,Enterprise applications,2023-11-20,,client_assigned
+EMP-000301,Eric Zhang,LEGAL,EMP-000261,Document Review Manager,manager,Document review,2022-05-23,,presales
+EMP-000302,Kim Anh Truong,SALES,EMP-000394,Senior Proposal Specialist,senior,Proposals,2017-05-01,,internal_operations
+EMP-000303,Malik Hughes,LEGAL,EMP-000408,Contract Operations Consultant,consultant,Contract operations,2022-09-26,,client_assigned
+EMP-000304,Juan Carlos Ramírez,TECH,EMP-000160,Enterprise Applications Analyst,associate,Enterprise applications,2023-04-28,,client_assigned
+EMP-000305,Pooja Shah,TECH,EMP-000253,ERP Implementation Consultant,consultant,Enterprise applications,2022-02-18,,client_assigned
+EMP-000306,Mariam Nasser,OPS,EMP-000725,Process Design Consultant,consultant,Process design,2023-04-24,,client_assigned
+EMP-000307,Tiana Dunn,LEGAL,EMP-000595,Contract Operations Consultant,consultant,Contract operations,2024-09-25,,client_assigned
+EMP-000308,Jeff Tran,OPS,EMP-000322,Field Operations Consultant,consultant,Field operations,2026-07-21,,client_assigned
+EMP-000309,Jennifer Chen,FINADV,EMP-000755,Senior Controls Consultant,senior,Financial controls,2020-03-11,,client_assigned
+EMP-000310,Holly Cameron,FINADV,EMP-000432,Cost Accounting Analyst,associate,Management accounting,2024-11-01,,client_assigned
+EMP-000311,Jason Li,FIN,EMP-000500,Procurement Specialist,professional,Procurement,2026-03-16,,internal_operations
+EMP-000312,Emily Pena,TECH,EMP-000253,ERP Implementation Consultant,consultant,Enterprise applications,2020-12-29,,client_assigned
+EMP-000313,Whitney Dugan,LEGAL,EMP-000622,Senior Document Review Consultant,senior,Document review,2021-10-08,,client_assigned
+EMP-000314,Andrés López,CHANGE,EMP-000974,Change Adoption Consultant,consultant,Change adoption,2020-10-12,,client_assigned
+EMP-000315,Kathleen Smith,CHANGE,EMP-000171,Instructional Designer,consultant,Learning design,2025-07-21,,client_assigned
+EMP-000316,Manuel López,FIN,EMP-000946,Billing Specialist,professional,Billing and collections,2024-02-05,,internal_operations
+EMP-000317,Nathan Roy,LEGAL,EMP-000739,Contract Operations Consultant,consultant,Contract operations,2023-08-21,,client_assigned
+EMP-000318,Kerry Jones,TECH,EMP-000037,Integration Analyst,associate,Integration engineering,2025-06-25,,client_assigned
+EMP-000319,Karina King,LEGAL,EMP-000595,Senior Contract Operations Consultant,senior,Contract operations,2018-12-11,,client_assigned
+EMP-000320,Ray Tucker,FIN,EMP-000369,Senior Financial Accountant,senior,General accounting,2016-09-08,,internal_operations
+EMP-000321,Neha Desai,FINADV,EMP-000755,Controls Analyst,associate,Financial controls,2023-08-01,,client_assigned
+EMP-000322,Mai Bui,OPS,EMP-000908,Field Operations Advisory Manager,manager,Field operations,2021-05-18,,presales
+EMP-000323,Matthew Nichols,DATA,EMP-000557,Data Migration Manager,manager,Data migration,2018-09-19,,presales
+EMP-000324,Hannah Ho,TECH,EMP-000689,Integration Engineer,consultant,Integration engineering,2022-06-23,,client_assigned
+EMP-000325,David Vasquez,TECH,EMP-000981,Integration Engineer,consultant,Integration engineering,2020-08-17,,client_assigned
+EMP-000326,Jennifer Richards,RISK,EMP-000055,General Counsel,director,"General Counsel, Risk & Independence",2016-02-01,,internal_operations
+EMP-000327,Robin Jones,OPS,EMP-000418,Process Design Consultant,consultant,Process design,2018-06-13,,client_assigned
+EMP-000328,Holly Webb,CHANGE,EMP-000466,Change Adoption Consultant,consultant,Change adoption,2026-08-26,,training_or_leave
+EMP-000329,Rohan Mehta,RISK,EMP-000577,Senior Commercial Counsel,senior,Commercial contracts,2020-11-09,,internal_operations
+EMP-000330,María Elena Ortiz,TECH,EMP-000990,ERP Implementation Consultant,consultant,Enterprise applications,2021-11-10,,client_assigned
+EMP-000331,Sara Lawson,OPS,EMP-000220,Senior Operations Consultant,senior,Field operations,2025-02-03,,client_assigned
+EMP-000332,Kathleen Córdova,OPS,EMP-000220,Operations Analyst,associate,Field operations,2024-02-12,,client_assigned
+EMP-000333,Elena Delgado,RISK,EMP-000577,Commercial Counsel,professional,Commercial contracts,2020-04-27,,internal_operations
+EMP-000334,Richard Beckett,TECH,EMP-000990,Senior ERP Consultant,senior,Enterprise applications,2018-04-11,,client_assigned
+EMP-000335,Pam Wiley,LEGAL,EMP-000227,Senior Document Review Consultant,senior,Document review,2025-06-26,,client_assigned
+EMP-000336,Allison Tate,OPS,EMP-000376,Field Operations Consultant,consultant,Field operations,2023-12-26,,client_assigned
+EMP-000337,Amir Aziz,DATA,EMP-000350,Data Quality Manager,manager,Data quality,2019-09-13,,client_assigned
+EMP-000338,Samir Mansour,TECH,EMP-000353,Senior ERP Consultant,senior,Enterprise applications,2020-04-09,,client_assigned
+EMP-000339,Hala Nasser,FINADV,EMP-000871,Controls Analyst,associate,Financial controls,2024-04-05,,client_assigned
+EMP-000340,Megan Mehta,SALES,EMP-000249,Client Account Executive,professional,Client accounts,2019-10-16,,internal_operations
+EMP-000341,Joseph Lin,OPS,EMP-000485,Process Design Consultant,consultant,Process design,2023-08-07,,client_assigned
+EMP-000342,Rose Sheridan,TECH,EMP-000625,Enterprise Applications Manager,manager,Enterprise applications,2022-06-27,,presales
+EMP-000343,Keisha Richardson,TECH,EMP-000842,"Client Partner, Technology",partner,Quality engineering,2012-11-07,,presales
+EMP-000344,Ava Gomez,FINADV,EMP-000940,Reconciliation Consultant,consultant,Reconciliation,2025-01-08,,client_assigned
+EMP-000345,Helen Ruiz,OPS,EMP-000132,Operational Readiness Manager,manager,Operational readiness,2016-06-13,,client_assigned
+EMP-000346,Chloe Myers,SALES,EMP-000396,Account Development Manager,manager,Account development,2021-06-02,,internal_operations
+EMP-000347,Sanjay Patel,LEGAL,EMP-000530,Contract Operations Analyst,associate,Contract operations,2025-07-28,,client_assigned
+EMP-000348,Quynh Dang,OPS,EMP-000080,Operational Readiness Consultant,consultant,Operational readiness,2026-08-03,,client_assigned
+EMP-000349,Liz Stone,TECH,EMP-000342,ERP Implementation Consultant,consultant,Enterprise applications,2020-01-13,,presales
+EMP-000350,Teresa Ramírez,DATA,EMP-000391,"Director, Data Quality",director,Data quality,2019-05-22,,client_assigned
+EMP-000351,Jeff Miller,OPS,EMP-000376,Senior Operations Consultant,senior,Field operations,2021-07-05,,client_assigned
+EMP-000352,Robert Higgins,FINADV,EMP-000458,Reconciliation Consultant,consultant,Reconciliation,2019-02-26,,client_assigned
+EMP-000353,Grace Lee,TECH,EMP-000625,Enterprise Applications Manager,manager,Enterprise applications,2020-02-17,,training_or_leave
+EMP-000354,Quynh Vu,LEGAL,EMP-000622,Document Review Specialist,consultant,Document review,2022-10-26,,client_assigned
+EMP-000355,George Morales,DATA,EMP-000557,Data Migration Manager,manager,Data migration,2022-09-19,,client_assigned
+EMP-000356,Dev Rao,CHANGE,EMP-000904,Change Adoption Consultant,consultant,Change adoption,2021-06-21,,client_assigned
+EMP-000357,Ibrahim King,TECH,EMP-000550,ERP Implementation Consultant,consultant,Enterprise applications,2019-04-19,,client_assigned
+EMP-000358,Carlos Gómez,OPS,EMP-000203,Process Design Manager,manager,Process design,2021-11-29,,presales
+EMP-000359,Kiara Melton,TECH,EMP-000618,Senior ERP Consultant,senior,Enterprise applications,2024-05-21,,client_assigned
+EMP-000360,Jerry Castillo,RISK,EMP-000577,Commercial Counsel,professional,Commercial contracts,2026-12-07,,internal_operations
+EMP-000361,Will Alexander,FINADV,EMP-000820,Financial Controls Consultant,consultant,Financial controls,2022-02-21,,between_assignments
+EMP-000362,Anh Dinh,FINADV,EMP-000871,Financial Controls Consultant,consultant,Financial controls,2024-07-12,,client_assigned
+EMP-000363,Alejandro Christian,CHANGE,EMP-000147,"Director, Change Adoption",director,Change adoption,2012-10-23,,client_assigned
+EMP-000364,Dennis Costello,LEGAL,EMP-000218,Contract Operations Manager,manager,Contract operations,2022-01-17,,client_assigned
+EMP-000365,Andrea Mendez,TECH,EMP-000265,Integration Engineer,consultant,Integration engineering,2024-07-01,,client_assigned
+EMP-000366,Ricardo Ramírez,TECH,EMP-000479,Quality Engineer,consultant,Quality engineering,2022-02-07,,presales
+EMP-000367,Diego Ford,FINADV,EMP-000556,Cost Accounting Analyst,associate,Management accounting,2025-09-01,,client_assigned
+EMP-000368,Alejandro Torres,LEGAL,EMP-000530,Contract Operations Consultant,consultant,Contract operations,2024-03-27,,client_assigned
+EMP-000369,Fiona Weber,FIN,EMP-000296,Accounting Operations Manager,manager,General accounting,2017-03-13,,internal_operations
+EMP-000370,Helen Abrams,RISK,EMP-000915,Senior Client Acceptance Analyst,senior,Client acceptance,2018-04-09,,internal_operations
+EMP-000371,Trang Cao,FINADV,EMP-000556,Management Accounting Consultant,consultant,Management accounting,2024-03-28,,presales
+EMP-000372,Ricardo López,OPS,EMP-000418,Process Design Consultant,consultant,Process design,2024-04-18,,client_assigned
+EMP-000373,Molly Doyle,CHANGE,EMP-000904,Change Adoption Consultant,consultant,Change adoption,2023-06-06,,client_assigned
+EMP-000374,Katherine Feldman,DATA,EMP-000337,Data Quality Consultant,consultant,Data quality,2021-10-25,,between_assignments
+EMP-000375,Nadia Abbas,FINADV,EMP-000438,Management Accounting Consultant,consultant,Management accounting,2024-02-26,,client_assigned
+EMP-000376,Vijay Kulkarni,OPS,EMP-000908,Field Operations Advisory Manager,manager,Field operations,2016-06-22,,client_assigned
+EMP-000377,Angela Chang,TECH,EMP-000550,ERP Implementation Consultant,consultant,Enterprise applications,2021-12-06,,client_assigned
+EMP-000378,Denise Hendricks,OPS,EMP-000345,Operational Readiness Consultant,consultant,Operational readiness,2021-04-20,,client_assigned
+EMP-000379,Rami Saleh,RESOURCE,EMP-000054,Director of Delivery Operations,director,Resource Management & Delivery Operations,2013-06-24,,internal_operations
+EMP-000380,José Luis García,FINADV,EMP-000432,Management Accounting Consultant,consultant,Management accounting,2022-09-21,,between_assignments
+EMP-000381,Jasmine Romero,TECH,EMP-000738,Integration Engineer,consultant,Integration engineering,2020-04-29,,client_assigned
+EMP-000382,Elizabeth Jacobs,OPS,EMP-000345,Operational Readiness Consultant,consultant,Operational readiness,2020-11-13,,client_assigned
+EMP-000383,Alejandro Rosenthal,FINADV,EMP-000820,Financial Controls Consultant,consultant,Financial controls,2020-08-21,,client_assigned
+EMP-000384,Richard Cox,DATA,EMP-000505,Data Quality Consultant,consultant,Data quality,2019-07-08,,client_assigned
+EMP-000385,Yasmin Nasser,OPS,EMP-000080,Operational Readiness Consultant,consultant,Operational readiness,2023-03-09,,client_assigned
+EMP-000386,Alejandro Díaz,TECH,EMP-000002,Integration Engineer,consultant,Integration engineering,2025-09-22,,client_assigned
+EMP-000387,Angela Lam,RESOURCE,EMP-000645,Delivery Reporting Analyst,professional,Delivery analytics,2022-07-18,,internal_operations
+EMP-000388,Jo Ann Hanley,TECH,EMP-000298,Enterprise Applications Manager,manager,Enterprise applications,2019-01-21,,client_assigned
+EMP-000389,Justin Boyle,FINADV,EMP-000788,Controls Analyst,associate,Financial controls,2023-04-17,,client_assigned
+EMP-000390,Philip Kramer,OPS,EMP-000485,Process Design Consultant,consultant,Process design,2026-01-16,,client_assigned
+EMP-000391,Anthony Acosta,DATA,EMP-000433,"Client Partner, Data and Analytics",partner,Data quality,2009-05-18,,presales
+EMP-000392,Tiana Pearson,FINADV,EMP-000755,Financial Controls Consultant,consultant,Financial controls,2024-06-20,,client_assigned
+EMP-000393,Arjun Patel,LEGAL,EMP-000739,Senior Contract Operations Consultant,senior,Contract operations,2024-11-18,,client_assigned
+EMP-000394,Nolan Smith,SALES,EMP-000396,Proposals Manager,manager,Proposals,2016-10-24,,internal_operations
+EMP-000395,Lara Gibson,TECH,EMP-000493,ERP Implementation Consultant,consultant,Enterprise applications,2020-07-27,,client_assigned
+EMP-000396,Chris McKee,SALES,EMP-000292,Commercial Director,director,"Sales, Marketing & Client Accounts",2014-05-05,,internal_operations
+EMP-000397,Samir Ibrahim,SALES,EMP-000394,Proposal Specialist,professional,Proposals,2026-11-09,,internal_operations
+EMP-000398,Paul Wang,FIN,EMP-000867,Project Accountant,professional,Project accounting,2019-08-23,,internal_operations
+EMP-000399,Keisha Torres,CHANGE,EMP-000487,"Director, Learning Design",director,Learning design,2015-07-23,,client_assigned
+EMP-000400,Rohan Menon,TECH,EMP-000263,Senior Quality Engineer,senior,Quality engineering,2019-09-02,,client_assigned
+EMP-000401,Andrew Wu,HR,EMP-000520,Employee Relations Specialist,professional,Employee relations,2024-06-14,,internal_operations
+EMP-000402,Nathan Barros,HR,EMP-000552,HR Systems Analyst,professional,People systems,2022-05-16,,internal_operations
+EMP-000403,Quynh Cao,CHANGE,EMP-000149,Instructional Designer,consultant,Learning design,2025-10-08,,client_assigned
+EMP-000404,Hassan Nasser,FINADV,EMP-000718,Management Accounting Consultant,consultant,Management accounting,2021-01-04,,client_assigned
+EMP-000405,Joyce Booker,TECH,EMP-000479,Quality Engineer,consultant,Quality engineering,2020-10-29,,client_assigned
+EMP-000406,Lauren Osborne,FINADV,EMP-000820,Senior Controls Consultant,senior,Financial controls,2025-09-01,,client_assigned
+EMP-000407,Alexandra Foley,IT,EMP-000270,Collaboration Engineer,professional,Collaboration services,2022-04-13,,internal_operations
+EMP-000408,Lucía López,LEGAL,EMP-000218,Contract Operations Manager,manager,Contract operations,2016-09-08,,presales
+EMP-000409,Ibrahim Reed,DATA,EMP-000669,Data Migration Engineer,consultant,Data migration,2023-12-15,,client_assigned
+EMP-000410,Karina Colbert,LEGAL,EMP-000530,Contract Operations Consultant,consultant,Contract operations,2026-06-18,,client_assigned
+EMP-000411,Philip Patel,EXEC,EMP-000762,Executive Assistant,professional,Corporate operations,2026-08-10,,internal_operations
+EMP-000412,Rose Frazier,RESOURCE,EMP-000645,Delivery Reporting Analyst,professional,Delivery analytics,2023-02-14,,internal_operations
+EMP-000413,Rafael Cabrera,HR,EMP-000891,Talent Development Specialist,professional,Talent development,2025-06-13,,internal_operations
+EMP-000414,Thomas Harding,TECH,EMP-000221,Integration Engineer,consultant,Integration engineering,2018-10-22,,client_assigned
+EMP-000415,Layla Abbas,LEGAL,EMP-000159,Document Review Specialist,consultant,Document review,2020-03-31,,client_assigned
+EMP-000416,Erin Lee,DATA,EMP-000323,Data Migration Engineer,consultant,Data migration,2020-03-09,,training_or_leave
+EMP-000417,Natalie Fox,FINADV,EMP-000781,Reconciliation Consultant,consultant,Reconciliation,2020-03-17,,client_assigned
+EMP-000418,David Reyes,OPS,EMP-000203,Process Design Manager,manager,Process design,2016-11-30,,client_assigned
+EMP-000419,Joanna Berg,IT,EMP-000270,Collaboration Engineer,professional,Collaboration services,2020-01-06,,internal_operations
+EMP-000420,Diego Rawlings,TECH,EMP-000479,Quality Engineer,consultant,Quality engineering,2024-02-12,,client_assigned
+EMP-000421,Mariana Johnson,RESOURCE,EMP-000659,Capacity Planning Analyst,professional,Capacity planning,2018-01-11,,internal_operations
+EMP-000422,Bill Carlson,IT,EMP-000778,Identity Engineer,professional,Identity services,2023-03-31,,internal_operations
+EMP-000423,Jenny Hsu,HR,EMP-000891,Talent Development Specialist,professional,Talent development,2020-08-03,,internal_operations
+EMP-000424,Teresa Cortés,RESOURCE,EMP-000884,Engagement Operations Specialist,professional,Engagement operations,2021-06-25,,internal_operations
+EMP-000425,Evan Luna,CHANGE,EMP-000466,Senior Change Consultant,senior,Change adoption,2022-06-27,,client_assigned
+EMP-000426,Zoe Warner,FINADV,EMP-000871,Financial Controls Consultant,consultant,Financial controls,2023-11-16,,client_assigned
+EMP-000427,Evan Crawford,FIN,EMP-000946,Billing Specialist,professional,Billing and collections,2023-01-06,,internal_operations
+EMP-000428,Matthew Padilla,TECH,EMP-000888,Quality Engineer,consultant,Quality engineering,2018-06-04,,client_assigned
+EMP-000429,Liz Galván,CHANGE,EMP-000904,Change Adoption Consultant,consultant,Change adoption,2026-08-10,,client_assigned
+EMP-000430,Deepa Patel,RESOURCE,EMP-000693,Resource Planner,professional,Resource planning,2025-06-17,,internal_operations
+EMP-000431,Chloe Tate,HR,EMP-000891,Talent Development Specialist,professional,Talent development,2023-07-14,,internal_operations
+EMP-000432,Jessica Goldman,FINADV,EMP-000501,Management Accounting Manager,manager,Management accounting,2017-12-18,,client_assigned
+EMP-000433,Allison Walters,DATA,EMP-000078,Data and Analytics Practice Partner,partner,Data migration,2009-11-13,,presales
+EMP-000434,Eduardo Russell,LEGAL,EMP-000301,Document Review Specialist,consultant,Document review,2018-07-18,,client_assigned
+EMP-000435,Vijay Mehta,DATA,EMP-000486,Data Migration Engineer,consultant,Data migration,2024-07-29,,client_assigned
+EMP-000436,Raj Scott,TECH,EMP-000265,Senior Integration Engineer,senior,Integration engineering,2024-03-21,,client_assigned
+EMP-000437,Layla Saleh,TECH,EMP-000353,ERP Implementation Consultant,consultant,Enterprise applications,2023-11-27,,client_assigned
+EMP-000438,Linh Ngo,FINADV,EMP-000501,Management Accounting Manager,manager,Management accounting,2019-07-23,,training_or_leave
+EMP-000439,Eduardo Wilson,SALES,EMP-000249,Client Account Executive,professional,Client accounts,2018-08-20,,internal_operations
+EMP-000440,Tamara Velez,OPS,EMP-000874,Readiness Analyst,associate,Operational readiness,2025-01-27,,client_assigned
+EMP-000441,John Matos,TECH,EMP-000888,Quality Engineer,consultant,Quality engineering,2023-08-08,,client_assigned
+EMP-000442,Francisco López,OPS,EMP-000376,Operations Analyst,associate,Field operations,2026-03-16,,client_assigned
+EMP-000443,Yasmin Rahman,TECH,EMP-000550,Senior ERP Consultant,senior,Enterprise applications,2017-11-22,,client_assigned
+EMP-000444,Esther West,CHANGE,EMP-000466,Senior Change Consultant,senior,Change adoption,2016-03-07,,client_assigned
+EMP-000445,Jessica Schmidt,LEGAL,EMP-000364,Contract Operations Consultant,consultant,Contract operations,2020-04-27,,client_assigned
+EMP-000446,Matthew Johnston,TECH,EMP-000731,ERP Implementation Consultant,consultant,Enterprise applications,2024-08-22,,client_assigned
+EMP-000447,Sue Cotton,TECH,EMP-000136,Senior Quality Engineer,senior,Quality engineering,2022-11-11,,client_assigned
+EMP-000448,Derek Berman,OPS,EMP-000874,Senior Readiness Consultant,senior,Operational readiness,2019-01-03,,client_assigned
+EMP-000449,George Williams,FINADV,EMP-000788,Financial Controls Consultant,consultant,Financial controls,2018-08-09,,client_assigned
+EMP-000450,Anh Ngo,FINADV,EMP-000718,Management Accounting Consultant,consultant,Management accounting,2019-04-08,,client_assigned
+EMP-000451,Rafael Moreno,TECH,EMP-000618,ERP Implementation Consultant,consultant,Enterprise applications,2025-09-01,,client_assigned
+EMP-000452,Linda Stephens,RISK,EMP-000326,Information Governance Manager,manager,Information governance,2015-11-23,,internal_operations
+EMP-000453,Pam Soto,OPS,EMP-000080,Senior Readiness Consultant,senior,Operational readiness,2021-07-06,,client_assigned
+EMP-000454,Maya Martínez,OPS,EMP-000080,Operational Readiness Consultant,consultant,Operational readiness,2020-10-21,,client_assigned
+EMP-000455,Kathleen Warner,OPS,EMP-000874,Operational Readiness Consultant,consultant,Operational readiness,2018-06-04,,between_assignments
+EMP-000456,Alice Li,OPS,EMP-000574,Operational Readiness Consultant,consultant,Operational readiness,2024-04-10,,client_assigned
+EMP-000457,Allison Patel,HR,EMP-000726,Senior Recruiter,senior,Recruitment,2017-04-10,,internal_operations
+EMP-000458,Richard Morris,FINADV,EMP-000506,Reconciliation Manager,manager,Reconciliation,2020-07-13,,client_assigned
+EMP-000459,Amara Keane,LEGAL,EMP-000408,Contract Operations Consultant,consultant,Contract operations,2019-12-02,,client_assigned
+EMP-000460,Caleb Nguyen,DATA,EMP-000669,Data Migration Engineer,consultant,Data migration,2021-03-29,,client_assigned
+EMP-000461,Mike Price,FIN,EMP-000946,Billing Specialist,professional,Billing and collections,2021-09-14,,internal_operations
+EMP-000462,Josh Fitzgerald,DATA,EMP-000355,Data Migration Engineer,consultant,Data migration,2020-02-13,,client_assigned
+EMP-000463,Maya Christian,TECH,EMP-000479,Test Analyst,associate,Quality engineering,2025-09-22,,client_assigned
+EMP-000464,Elizabeth Clark,TECH,EMP-000493,ERP Implementation Consultant,consultant,Enterprise applications,2021-12-31,,training_or_leave
+EMP-000465,Valeria Gill,OPS,EMP-000518,Field Operations Consultant,consultant,Field operations,2020-08-31,,client_assigned
+EMP-000466,Camila Spence,CHANGE,EMP-000363,Change Adoption Manager,manager,Change adoption,2020-12-18,,client_assigned
+EMP-000467,Jennifer Nolan,OPS,EMP-000574,Operational Readiness Consultant,consultant,Operational readiness,2022-07-27,,training_or_leave
+EMP-000468,Fatima Sawyer,CHANGE,EMP-000149,Senior Instructional Designer,senior,Learning design,2019-08-08,,client_assigned
+EMP-000469,José Williams,FINADV,EMP-000109,"Director, Financial Controls",director,Financial controls,2012-11-06,,presales
+EMP-000470,Tiana Calderón,HR,EMP-000520,Employee Relations Specialist,professional,Employee relations,2023-02-16,,internal_operations
+EMP-000471,Kristen Lombardi,FINADV,EMP-000556,Management Accounting Consultant,consultant,Management accounting,2024-10-21,,training_or_leave
+EMP-000472,Jennifer Lawson,HR,EMP-000891,Senior Talent Development Specialist,senior,Talent development,2022-08-31,,internal_operations
+EMP-000473,Francisco Lee,DATA,EMP-000486,Senior Data Engineer,senior,Data migration,2017-12-29,,between_assignments
+EMP-000474,Justin León,RESOURCE,EMP-000659,Capacity Planning Analyst,professional,Capacity planning,2020-06-29,,internal_operations
+EMP-000475,Kelly Carpenter,TECH,EMP-000130,Integration Engineer,consultant,Integration engineering,2020-06-19,,client_assigned
+EMP-000476,David Pham,TECH,EMP-000002,Integration Analyst,associate,Integration engineering,2023-11-20,,client_assigned
+EMP-000477,Frances Conley,OPS,EMP-000188,Senior Process Consultant,senior,Process design,2021-02-22,,client_assigned
+EMP-000478,Elena O'Connell,OPS,EMP-000518,Operations Analyst,associate,Field operations,2026-05-28,,client_assigned
+EMP-000479,Julian Guzmán,TECH,EMP-000510,Quality Engineering Manager,manager,Quality engineering,2018-08-20,,client_assigned
+EMP-000480,Gabriela Moreno,TECH,EMP-000981,Integration Engineer,consultant,Integration engineering,2019-02-13,,client_assigned
+EMP-000481,Judy Carlisle,OPS,EMP-000358,Process Design Consultant,consultant,Process design,2019-11-27,,client_assigned
+EMP-000482,Lisa Madden,OPS,EMP-000485,Process Analyst,associate,Process design,2025-11-13,,client_assigned
+EMP-000483,Brett Garza,LEGAL,EMP-000712,Document Review Specialist,consultant,Document review,2022-02-02,,client_assigned
+EMP-000484,Iris Barr,RESOURCE,EMP-000884,Engagement Operations Specialist,professional,Engagement operations,2020-11-13,,internal_operations
+EMP-000485,Yasmin Khalil,OPS,EMP-000203,Process Design Manager,manager,Process design,2020-02-03,,client_assigned
+EMP-000486,Amelia Preston,DATA,EMP-000557,Data Migration Manager,manager,Data migration,2020-07-17,,client_assigned
+EMP-000487,Cameron Oakes,CHANGE,EMP-000630,People and Change Practice Partner,partner,Learning design,2013-01-28,,presales
+EMP-000488,Teresa Díaz,LEGAL,EMP-000408,Contract Operations Consultant,consultant,Contract operations,2018-12-28,,client_assigned
+EMP-000489,Elena Feldman,LEGAL,EMP-000408,Senior Contract Operations Consultant,senior,Contract operations,2020-11-23,,client_assigned
+EMP-000490,Josh Gomez,OPS,EMP-000418,Senior Process Consultant,senior,Process design,2016-01-18,,client_assigned
+EMP-000491,Amanda Coughlin,TECH,EMP-000388,Senior ERP Consultant,senior,Enterprise applications,2023-06-07,,client_assigned
+EMP-000492,Daniel Hunt,LEGAL,EMP-000595,Contract Operations Consultant,consultant,Contract operations,2023-07-24,,client_assigned
+EMP-000493,Deepa Desai,TECH,EMP-000625,Enterprise Applications Manager,manager,Enterprise applications,2013-06-28,,between_assignments
+EMP-000494,Bridget Rosenthal,CHANGE,EMP-000097,Instructional Designer,consultant,Learning design,2022-07-18,,client_assigned
+EMP-000495,Lara Logan,LEGAL,EMP-000159,Document Review Specialist,consultant,Document review,2020-02-18,,client_assigned
+EMP-000496,Andrés Ortiz,FINADV,EMP-000176,Senior Cost Accounting Consultant,senior,Management accounting,2021-09-02,,presales
+EMP-000497,Sara Nasser,TECH,EMP-000160,Senior ERP Consultant,senior,Enterprise applications,2017-06-26,,client_assigned
+EMP-000498,Sophia Ramos,LEGAL,EMP-000739,Contract Operations Consultant,consultant,Contract operations,2022-10-04,,client_assigned
+EMP-000499,Elise Smith,HR,EMP-000891,Talent Development Specialist,professional,Talent development,2025-05-16,,internal_operations
+EMP-000500,Vijay Shah,FIN,EMP-000296,Procurement Manager,manager,Procurement,2013-07-09,,internal_operations
+EMP-000501,Anh Pham,FINADV,EMP-000860,"Director, Management Accounting",director,Management accounting,2019-10-17,,client_assigned
+EMP-000502,Amara Burke,HR,EMP-000552,HR Systems Analyst,professional,People systems,2025-01-03,,internal_operations
+EMP-000503,Emily Wilson,TECH,EMP-000353,ERP Implementation Consultant,consultant,Enterprise applications,2018-02-16,,training_or_leave
+EMP-000504,Jennifer Tierney,SALES,EMP-000746,Senior Marketing Specialist,senior,Marketing,2020-10-22,,internal_operations
+EMP-000505,Eric Chang,DATA,EMP-000350,Data Quality Manager,manager,Data quality,2015-11-23,,client_assigned
+EMP-000506,Kelly Scott,FINADV,EMP-000860,"Director, Reconciliation",director,Reconciliation,2019-12-18,,client_assigned
+EMP-000507,Matthew Domínguez,SALES,EMP-000656,Sales Operations Analyst,professional,Sales operations,2026-09-17,,internal_operations
+EMP-000508,David Nguyen,CHANGE,EMP-000697,Instructional Designer,consultant,Learning design,2025-07-09,,client_assigned
+EMP-000509,Elizabeth Park,TECH,EMP-000253,ERP Implementation Consultant,consultant,Enterprise applications,2022-03-21,,client_assigned
+EMP-000510,Mary Ann Harrington,TECH,EMP-000158,"Director, Quality Engineering",director,Quality engineering,2020-09-29,,presales
+EMP-000511,Marcus Herrera,RESOURCE,EMP-000693,Resource Planner,professional,Resource planning,2022-04-22,,internal_operations
+EMP-000512,David Robinson,SALES,EMP-000656,Sales Operations Analyst,professional,Sales operations,2020-04-01,,internal_operations
+EMP-000513,Elizabeth Figueroa,FINADV,EMP-000718,Management Accounting Consultant,consultant,Management accounting,2022-07-04,,client_assigned
+EMP-000514,María José Miller,RISK,EMP-000915,Client Acceptance Analyst,professional,Client acceptance,2024-03-04,,internal_operations
+EMP-000515,Yvonne King,OPS,EMP-000574,Operational Readiness Consultant,consultant,Operational readiness,2025-04-07,,client_assigned
+EMP-000516,An Truong,SALES,EMP-000346,Account Development Specialist,professional,Account development,2022-12-19,,internal_operations
+EMP-000517,Carrie Goldman,FINADV,EMP-000556,Senior Cost Accounting Consultant,senior,Management accounting,2022-06-22,,client_assigned
+EMP-000518,Lucía Cabrera,OPS,EMP-000908,Field Operations Advisory Manager,manager,Field operations,2014-08-25,,client_assigned
+EMP-000519,Ellen Bernal,TECH,EMP-000618,ERP Implementation Consultant,consultant,Enterprise applications,2021-11-08,,client_assigned
+EMP-000520,Anna Rawlings,HR,EMP-000536,Employee Relations Manager,manager,Employee relations,2019-12-23,,internal_operations
+EMP-000521,Rahul Kulkarni,DATA,EMP-000079,Data Quality Consultant,consultant,Data quality,2019-12-11,,client_assigned
+EMP-000522,Samuel McDaniel,TECH,EMP-000738,Senior Integration Engineer,senior,Integration engineering,2017-03-16,,client_assigned
+EMP-000523,Neha Mehta,TECH,EMP-000265,Integration Analyst,associate,Integration engineering,2023-10-19,,client_assigned
+EMP-000524,Frank Palacios,SALES,EMP-000394,Proposal Specialist,professional,Proposals,2020-04-10,,internal_operations
+EMP-000525,Elena López,FINADV,EMP-000176,Management Accounting Consultant,consultant,Management accounting,2026-06-29,,client_assigned
+EMP-000526,Rose Marie Corrigan,DATA,EMP-000323,Data Migration Analyst,associate,Data migration,2025-06-18,,client_assigned
+EMP-000527,Elena García,FINADV,EMP-000871,Financial Controls Consultant,consultant,Financial controls,2019-02-01,,client_assigned
+EMP-000528,Emma Fleming,FINADV,EMP-000267,Financial Controls Consultant,consultant,Financial controls,2018-11-20,,client_assigned
+EMP-000529,Lauren Manning,TECH,EMP-000606,Senior Quality Engineer,senior,Quality engineering,2018-06-25,,client_assigned
+EMP-000530,Sara Aziz,LEGAL,EMP-000218,Contract Operations Manager,manager,Contract operations,2019-07-24,,client_assigned
+EMP-000531,Gabriel Smith,FINADV,EMP-000438,Management Accounting Consultant,consultant,Management accounting,2020-06-10,,training_or_leave
+EMP-000532,Maeve Keating,LEGAL,EMP-000622,Document Review Specialist,consultant,Document review,2019-02-26,,client_assigned
+EMP-000533,Pete Tobin,LEGAL,EMP-000408,Contract Operations Consultant,consultant,Contract operations,2022-01-07,,client_assigned
+EMP-000534,David White,FINADV,EMP-000432,Management Accounting Consultant,consultant,Management accounting,2022-02-22,,client_assigned
+EMP-000535,Jay Callahan,SALES,EMP-000746,Marketing Specialist,professional,Marketing,2024-07-22,,internal_operations
+EMP-000536,Michelle Stone,HR,EMP-000054,People Director,director,People & Talent,2012-12-17,,internal_operations
+EMP-000537,Zahra Fleming,HR,EMP-000726,Recruiter,professional,Recruitment,2021-02-15,,internal_operations
+EMP-000538,Albert Rodríguez,SALES,EMP-000394,Proposal Specialist,professional,Proposals,2019-06-25,,internal_operations
+EMP-000539,Matthew Cunningham,LEGAL,EMP-000739,Contract Operations Analyst,associate,Contract operations,2023-07-21,,client_assigned
+EMP-000540,Daniel Phan,FIN,EMP-000369,Financial Accountant,professional,General accounting,2022-11-14,,internal_operations
+EMP-000541,Trang Pham,FIN,EMP-000867,Project Accountant,professional,Project accounting,2022-01-20,,internal_operations
+EMP-000542,Holly McDaniel,OPS,EMP-000080,Operational Readiness Consultant,consultant,Operational readiness,2023-04-27,,client_assigned
+EMP-000543,Ana Davis,DATA,EMP-000669,Senior Data Engineer,senior,Data migration,2025-09-29,,client_assigned
+EMP-000544,Robert Miranda,DATA,EMP-000337,Senior Data Quality Consultant,senior,Data quality,2025-12-15,,client_assigned
+EMP-000545,Ben Lin,HR,EMP-000726,Recruiter,professional,Recruitment,2022-07-11,,internal_operations
+EMP-000546,Angela Chen,CHANGE,EMP-000974,Change Adoption Consultant,consultant,Change adoption,2020-07-06,,client_assigned
+EMP-000547,Jenna Jefferson,TECH,EMP-000388,ERP Implementation Consultant,consultant,Enterprise applications,2018-12-28,,client_assigned
+EMP-000548,Ellen Katz,DATA,EMP-000669,Data Migration Analyst,associate,Data migration,2023-03-27,,client_assigned
+EMP-000549,Michelle Austin,IT,EMP-000778,Identity Engineer,professional,Identity services,2022-02-24,,internal_operations
+EMP-000550,Mariana Sutton,TECH,EMP-000298,Enterprise Applications Manager,manager,Enterprise applications,2020-06-16,,client_assigned
+EMP-000551,Riley Joseph,SALES,EMP-000394,Proposal Specialist,professional,Proposals,2022-08-30,,internal_operations
+EMP-000552,Anthony Reed,HR,EMP-000536,People Systems Manager,manager,People systems,2016-06-27,,internal_operations
+EMP-000553,An Vu,RESOURCE,EMP-000693,Resource Planner,professional,Resource planning,2025-06-02,,internal_operations
+EMP-000554,An Ho,CHANGE,EMP-000974,Change Analyst,associate,Change adoption,2026-02-09,,client_assigned
+EMP-000555,Benjamin Vera,TECH,EMP-000738,Integration Engineer,consultant,Integration engineering,2020-09-01,,client_assigned
+EMP-000556,Rob Denton,FINADV,EMP-000501,Management Accounting Manager,manager,Management accounting,2018-06-05,,client_assigned
+EMP-000557,Thomas Vu,DATA,EMP-000433,"Director, Data Migration",director,Data migration,2015-06-26,,client_assigned
+EMP-000558,Elena Swanson,FINADV,EMP-000267,Senior Controls Consultant,senior,Financial controls,2019-06-27,,client_assigned
+EMP-000559,Anne Marie Watkins,DATA,EMP-000505,Data Quality Consultant,consultant,Data quality,2024-10-16,,client_assigned
+EMP-000560,Daisy Duffy,LEGAL,EMP-000408,Contract Operations Consultant,consultant,Contract operations,2018-12-10,,client_assigned
+EMP-000561,Andrew Chan,TECH,EMP-000253,ERP Implementation Consultant,consultant,Enterprise applications,2023-07-06,,presales
+EMP-000562,Jim Gentry,FIN,EMP-000946,Billing Specialist,professional,Billing and collections,2023-12-08,,internal_operations
+EMP-000563,Dennis Jones,FINADV,EMP-000871,Financial Controls Consultant,consultant,Financial controls,2020-05-04,,client_assigned
+EMP-000564,An Nguyen,FIN,EMP-000946,Billing Specialist,professional,Billing and collections,2024-04-16,,internal_operations
+EMP-000565,Terence Park,TECH,EMP-000133,Senior Integration Engineer,senior,Integration engineering,2025-09-22,,client_assigned
+EMP-000566,Juan Carlos de la Cruz,CHANGE,EMP-000149,Instructional Designer,consultant,Learning design,2024-03-04,,client_assigned
+EMP-000567,Tracy Benítez,TECH,EMP-000990,Senior ERP Consultant,senior,Enterprise applications,2019-08-27,,client_assigned
+EMP-000568,Elise Miller,TECH,EMP-000136,Quality Engineer,consultant,Quality engineering,2020-04-21,,client_assigned
+EMP-000569,Ashley Cohen,RESOURCE,EMP-000659,Senior Capacity Planning Analyst,senior,Capacity planning,2016-03-15,,internal_operations
+EMP-000570,Ricardo Díaz,FINADV,EMP-000781,Reconciliation Consultant,consultant,Reconciliation,2022-01-18,,client_assigned
+EMP-000571,George Kendrick,LEGAL,EMP-000301,Document Review Specialist,consultant,Document review,2021-07-15,,between_assignments
+EMP-000572,Arjun Nair,FIN,EMP-000500,Procurement Specialist,professional,Procurement,2026-09-09,,internal_operations
+EMP-000573,Eduardo Ross,OPS,EMP-000220,Field Operations Consultant,consultant,Field operations,2019-08-02,,client_assigned
+EMP-000574,Anh Duong,OPS,EMP-000132,Operational Readiness Manager,manager,Operational readiness,2018-08-17,,client_assigned
+EMP-000575,Daniela Castillo,HR,EMP-000726,Recruiter,professional,Recruitment,2025-07-04,,internal_operations
+EMP-000576,Deborah Reed,TECH,EMP-000244,Senior Integration Engineer,senior,Integration engineering,2018-12-24,,client_assigned
+EMP-000577,Josh Byrd,RISK,EMP-000326,Commercial Legal Manager,manager,Commercial contracts,2017-09-22,,internal_operations
+EMP-000578,Charles Barry,TECH,EMP-000353,ERP Implementation Consultant,consultant,Enterprise applications,2020-12-15,,client_assigned
+EMP-000579,Jen Velasco,CHANGE,EMP-000171,Learning Analyst,associate,Learning design,2023-07-24,,client_assigned
+EMP-000580,Alicia Wells,OPS,EMP-000376,Field Operations Consultant,consultant,Field operations,2024-09-09,,presales
+EMP-000581,Juan Carlos Ortiz,FINADV,EMP-000438,Management Accounting Consultant,consultant,Management accounting,2026-03-30,,client_assigned
+EMP-000582,Claudia Brooks,LEGAL,EMP-000364,Contract Operations Analyst,associate,Contract operations,2024-06-27,,client_assigned
+EMP-000583,Dev Shah,SALES,EMP-000249,Client Account Executive,professional,Client accounts,2018-11-12,,internal_operations
+EMP-000584,Elizabeth Chang,TECH,EMP-000002,Integration Engineer,consultant,Integration engineering,2022-03-10,,client_assigned
+EMP-000585,Alejandro Medina,TECH,EMP-000888,Test Analyst,associate,Quality engineering,2023-06-06,,client_assigned
+EMP-000586,Nicole Jefferson,RESOURCE,EMP-000693,Resource Planner,professional,Resource planning,2026-06-10,,internal_operations
+EMP-000587,Mai Le,OPS,EMP-000188,Process Design Consultant,consultant,Process design,2025-07-02,,training_or_leave
+EMP-000588,Thao Ngo,TECH,EMP-000342,Senior ERP Consultant,senior,Enterprise applications,2024-10-17,,between_assignments
+EMP-000589,Phong Dang,DATA,EMP-000337,Data Quality Consultant,consultant,Data quality,2025-09-17,,client_assigned
+EMP-000590,Minh Pham,TECH,EMP-000106,Quality Engineer,consultant,Quality engineering,2021-06-21,,client_assigned
+EMP-000591,Robin Phillips,CHANGE,EMP-000149,Instructional Designer,consultant,Learning design,2024-10-15,,client_assigned
+EMP-000592,Thomas Frazier,OPS,EMP-000725,Senior Process Consultant,senior,Process design,2020-03-02,,client_assigned
+EMP-000593,Derek Johnson,OPS,EMP-000188,Senior Process Consultant,senior,Process design,2023-04-28,,client_assigned
+EMP-000594,Jordan Brooks,TECH,EMP-000981,Integration Engineer,consultant,Integration engineering,2021-02-22,,client_assigned
+EMP-000595,Phong Vu,LEGAL,EMP-000218,Contract Operations Manager,manager,Contract operations,2021-10-11,,client_assigned
+EMP-000596,Maria Winters,EXEC,EMP-000054,Director of Corporate Services,director,Corporate operations,2011-06-27,,internal_operations
+EMP-000597,Andrea Madden,OPS,EMP-000485,Senior Process Consultant,senior,Process design,2021-08-18,,client_assigned
+EMP-000598,Karina Dugan,CHANGE,EMP-000697,Senior Instructional Designer,senior,Learning design,2021-11-04,,client_assigned
+EMP-000599,Holly Medina,TECH,EMP-000263,Test Analyst,associate,Quality engineering,2025-03-10,,client_assigned
+EMP-000600,Yasmin Mansour,TECH,EMP-000253,Senior ERP Consultant,senior,Enterprise applications,2025-09-18,,client_assigned
+EMP-000601,Judy Swanson,OPS,EMP-000725,Process Design Consultant,consultant,Process design,2018-05-23,,client_assigned
+EMP-000602,Jennifer Wilson,CHANGE,EMP-000097,Instructional Designer,consultant,Learning design,2025-06-25,,client_assigned
+EMP-000603,Manuel Ortiz,FINADV,EMP-000820,Financial Controls Consultant,consultant,Financial controls,2019-10-08,,client_assigned
+EMP-000604,Rosa Williams,CHANGE,EMP-000466,Change Adoption Consultant,consultant,Change adoption,2023-04-03,,between_assignments
+EMP-000605,Morgan Schneider,TECH,EMP-000136,Quality Engineer,consultant,Quality engineering,2018-06-25,,client_assigned
+EMP-000606,Gabriel Brown,TECH,EMP-000510,Quality Engineering Manager,manager,Quality engineering,2022-11-18,,presales
+EMP-000607,Tony Simmons,RESOURCE,EMP-000659,Capacity Planning Analyst,professional,Capacity planning,2022-01-17,,internal_operations
+EMP-000608,Riley Mathis,OPS,EMP-000874,Operational Readiness Consultant,consultant,Operational readiness,2026-09-14,,client_assigned
+EMP-000609,Miguel James,SALES,EMP-000346,Account Development Specialist,professional,Account development,2025-01-16,,internal_operations
+EMP-000610,Derek Dalton,LEGAL,EMP-000739,Contract Operations Consultant,consultant,Contract operations,2024-09-23,,client_assigned
+EMP-000611,Martin Sun,LEGAL,EMP-000364,Contract Operations Consultant,consultant,Contract operations,2023-12-26,,client_assigned
+EMP-000612,Noah Alvarez,OPS,EMP-000220,Field Operations Consultant,consultant,Field operations,2020-12-14,,client_assigned
+EMP-000613,Yasmin Darwish,FINADV,EMP-000987,Reconciliation Consultant,consultant,Reconciliation,2026-06-03,,client_assigned
+EMP-000614,Deepa Mehta,FINADV,EMP-000987,Reconciliation Consultant,consultant,Reconciliation,2018-12-17,,client_assigned
+EMP-000615,Angela Chou,TECH,EMP-000037,Integration Engineer,consultant,Integration engineering,2026-12-28,,client_assigned
+EMP-000616,Manuel Rivera,FINADV,EMP-000438,Senior Cost Accounting Consultant,senior,Management accounting,2023-06-19,,client_assigned
+EMP-000617,Neha Oakes,IT,EMP-000270,Collaboration Engineer,professional,Collaboration services,2022-05-16,,internal_operations
+EMP-000618,Lily Abbott,TECH,EMP-000625,Enterprise Applications Manager,manager,Enterprise applications,2020-05-01,,client_assigned
+EMP-000619,Margaret Bishop,FIN,EMP-000500,Procurement Specialist,professional,Procurement,2019-07-29,,internal_operations
+EMP-000620,Amal Farah,IT,EMP-000052,Service Desk Analyst,professional,Service desk,2019-07-01,,internal_operations
+EMP-000621,María José Thomas,LEGAL,EMP-000301,Document Review Analyst,associate,Document review,2024-08-01,,client_assigned
+EMP-000622,David Tran,LEGAL,EMP-000261,Document Review Manager,manager,Document review,2019-05-27,,presales
+EMP-000623,Anne Marie Sawyer,TECH,EMP-000037,Senior Integration Engineer,senior,Integration engineering,2024-11-29,,client_assigned
+EMP-000624,Sara Simmons,TECH,EMP-000263,Quality Engineer,consultant,Quality engineering,2026-09-09,,client_assigned
+EMP-000625,Khalil McBride,TECH,EMP-000842,"Director, Enterprise Applications",director,Enterprise applications,2015-11-09,,between_assignments
+EMP-000626,Jennifer Zhang,LEGAL,EMP-000595,Contract Operations Consultant,consultant,Contract operations,2023-04-24,,client_assigned
+EMP-000627,Cynthia Wilson,TECH,EMP-000353,ERP Implementation Consultant,consultant,Enterprise applications,2026-05-04,,client_assigned
+EMP-000628,Jake Webster,FINADV,EMP-000176,Management Accounting Consultant,consultant,Management accounting,2025-12-29,,client_assigned
+EMP-000629,Juan Carlos Cabrera,OPS,EMP-000358,Process Design Consultant,consultant,Process design,2025-03-28,,client_assigned
+EMP-000630,Amir Mansour,EXEC,EMP-000055,"Managing Partner, Advisory Practices",partner,Corporate operations,2015-11-16,,internal_operations
+EMP-000631,Gary Farley,OPS,EMP-000322,Field Operations Consultant,consultant,Field operations,2023-12-26,,client_assigned
+EMP-000632,Kim Anh Le,FINADV,EMP-000755,Financial Controls Consultant,consultant,Financial controls,2024-01-11,,client_assigned
+EMP-000633,Will Dawson,DATA,EMP-000355,Data Migration Analyst,associate,Data migration,2024-11-18,,between_assignments
+EMP-000634,Sara Evans,LEGAL,EMP-000227,Document Review Specialist,consultant,Document review,2024-07-01,,client_assigned
+EMP-000635,Michael Ahmed,FINADV,EMP-000940,Reconciliation Consultant,consultant,Reconciliation,2018-02-12,,client_assigned
+EMP-000636,Luis Schneider,TECH,EMP-000493,ERP Implementation Consultant,consultant,Enterprise applications,2022-11-15,,client_assigned
+EMP-000637,Zahra Chang,OPS,EMP-000345,Senior Readiness Consultant,senior,Operational readiness,2020-01-06,,client_assigned
+EMP-000638,Pam Bernstein,FINADV,EMP-000112,Reconciliation Consultant,consultant,Reconciliation,2025-07-03,,client_assigned
+EMP-000639,Beatriz Wilson,TECH,EMP-000221,Integration Engineer,consultant,Integration engineering,2023-09-29,,client_assigned
+EMP-000640,Iris Price,TECH,EMP-000738,Integration Engineer,consultant,Integration engineering,2022-09-08,,client_assigned
+EMP-000641,Meera Kapoor,FINADV,EMP-000438,Senior Cost Accounting Consultant,senior,Management accounting,2021-10-26,,client_assigned
+EMP-000642,George Morris,FINADV,EMP-000458,Reconciliation Analyst,associate,Reconciliation,2025-04-29,,between_assignments
+EMP-000643,Tracy Moss,LEGAL,EMP-000159,Document Review Specialist,consultant,Document review,2023-09-22,,client_assigned
+EMP-000644,Jenna Burton,CHANGE,EMP-000697,Senior Instructional Designer,senior,Learning design,2021-02-02,,client_assigned
+EMP-000645,Barbara Welch,RESOURCE,EMP-000379,Delivery Analytics Manager,manager,Delivery analytics,2017-07-24,,internal_operations
+EMP-000646,Kelly Kemp,FINADV,EMP-000458,Senior Reconciliation Consultant,senior,Reconciliation,2025-10-22,,client_assigned
+EMP-000647,Sarah Jane Atkins,SALES,EMP-000690,Senior Business Development Representative,senior,Business development,2020-05-11,,internal_operations
+EMP-000648,Melissa Kim,LEGAL,EMP-000159,Document Review Specialist,consultant,Document review,2023-09-25,,between_assignments
+EMP-000649,Leon Khan,TECH,EMP-000253,Senior ERP Consultant,senior,Enterprise applications,2025-02-05,,training_or_leave
+EMP-000650,Rafael Bloom,OPS,EMP-000725,Process Analyst,associate,Process design,2023-04-28,,client_assigned
+EMP-000651,Amanda Long,TECH,EMP-000606,Senior Quality Engineer,senior,Quality engineering,2019-04-02,,client_assigned
+EMP-000652,Kimberly Watson,IT,EMP-000043,Software Asset Analyst,professional,Software assets,2021-09-27,,internal_operations
+EMP-000653,Mary Beth Daly,EXEC,EMP-000596,Workplace Coordinator,professional,Corporate operations,2025-09-01,,internal_operations
+EMP-000654,Liz Tucker,OPS,EMP-000725,Process Design Consultant,consultant,Process design,2024-02-26,,client_assigned
+EMP-000655,Liz Johnson,FINADV,EMP-000755,Financial Controls Consultant,consultant,Financial controls,2018-03-20,,client_assigned
+EMP-000656,Anh Bui,SALES,EMP-000396,Sales Operations Manager,manager,Sales operations,2014-01-28,,internal_operations
+EMP-000657,Anh Truong,TECH,EMP-000136,Quality Engineer,consultant,Quality engineering,2024-04-30,,client_assigned
+EMP-000658,Benjamin Lee,CHANGE,EMP-000697,Instructional Designer,consultant,Learning design,2026-02-11,,client_assigned
+EMP-000659,Marissa Boone,RESOURCE,EMP-000379,Capacity Planning Manager,manager,Capacity planning,2014-08-11,,internal_operations
+EMP-000660,Paul Barlow,FINADV,EMP-000987,Reconciliation Analyst,associate,Reconciliation,2023-05-17,,client_assigned
+EMP-000661,Michael Duncan,LEGAL,EMP-000227,Senior Document Review Consultant,senior,Document review,2021-05-28,,client_assigned
+EMP-000662,Mark Bernal,SALES,EMP-000690,Business Development Representative,professional,Business development,2025-11-07,,internal_operations
+EMP-000663,Bridget O'Connell,TECH,EMP-000244,Senior Integration Engineer,senior,Integration engineering,2025-03-19,,client_assigned
+EMP-000664,Jean Webster,IT,EMP-000052,Service Desk Analyst,professional,Service desk,2018-11-12,,internal_operations
+EMP-000665,Chloe Blackwell,OPS,EMP-000574,Operational Readiness Consultant,consultant,Operational readiness,2022-10-10,,client_assigned
+EMP-000666,Thomas Nguyen,OPS,EMP-000725,Senior Process Consultant,senior,Process design,2018-09-17,,client_assigned
+EMP-000667,Thomas Pham,FINADV,EMP-000718,Senior Cost Accounting Consultant,senior,Management accounting,2021-04-13,,client_assigned
+EMP-000668,Kavita Shah,DATA,EMP-000505,Data Quality Analyst,associate,Data quality,2025-10-30,,client_assigned
+EMP-000669,Christine Nguyen,DATA,EMP-000557,Data Migration Manager,manager,Data migration,2020-01-02,,client_assigned
+EMP-000670,Iris Mathis,LEGAL,EMP-000622,Document Review Specialist,consultant,Document review,2018-07-04,,training_or_leave
+EMP-000671,Mike Baker,OPS,EMP-000358,Process Design Consultant,consultant,Process design,2022-05-12,,client_assigned
+EMP-000672,Wei Wu,TECH,EMP-000130,Integration Engineer,consultant,Integration engineering,2018-11-28,,client_assigned
+EMP-000673,Wei Wong,FIN,EMP-000867,Project Accountant,professional,Project accounting,2025-05-12,,internal_operations
+EMP-000674,Emily Lee,CHANGE,EMP-000171,Instructional Designer,consultant,Learning design,2024-04-10,,client_assigned
+EMP-000675,Elaine Gray,RESOURCE,EMP-000645,Senior Delivery Reporting Analyst,senior,Delivery analytics,2024-10-22,,internal_operations
+EMP-000676,Eva Price,IT,EMP-000110,Endpoint Security Engineer,professional,Endpoint security,2024-02-05,,internal_operations
+EMP-000677,Paul Bowman,TECH,EMP-000888,Senior Quality Engineer,senior,Quality engineering,2025-07-14,,client_assigned
+EMP-000678,Brandon Abbott,RESOURCE,EMP-000645,Delivery Reporting Analyst,professional,Delivery analytics,2018-08-30,,internal_operations
+EMP-000679,Ben Chang,FINADV,EMP-000458,Reconciliation Consultant,consultant,Reconciliation,2024-03-19,,client_assigned
+EMP-000680,Rebecca Haley,TECH,EMP-000842,"Director, Integration Engineering",director,Integration engineering,2015-03-12,,client_assigned
+EMP-000681,Jocelyn Brooks,CHANGE,EMP-000697,Instructional Designer,consultant,Learning design,2018-10-15,,client_assigned
+EMP-000682,Jordan Bellamy,LEGAL,EMP-000622,Document Review Specialist,consultant,Document review,2018-06-18,,client_assigned
+EMP-000683,Melissa Malik,TECH,EMP-000388,ERP Implementation Consultant,consultant,Enterprise applications,2019-03-08,,client_assigned
+EMP-000684,Dalia Farah,IT,EMP-000110,Endpoint Security Engineer,professional,Endpoint security,2021-11-24,,internal_operations
+EMP-000685,Elizabeth Liu,TECH,EMP-000731,Enterprise Applications Analyst,associate,Enterprise applications,2024-03-06,,client_assigned
+EMP-000686,Gabriela Armstrong,TECH,EMP-000738,Integration Engineer,consultant,Integration engineering,2023-11-17,,client_assigned
+EMP-000687,Stephanie Walsh,OPS,EMP-000376,Field Operations Consultant,consultant,Field operations,2024-03-25,,presales
+EMP-000688,Emily Tierney,OPS,EMP-000518,Field Operations Consultant,consultant,Field operations,2018-02-09,,presales
+EMP-000689,Alice Lee,TECH,EMP-000680,Integration Engineering Manager,manager,Integration engineering,2020-11-30,,client_assigned
+EMP-000690,Meera Srinivasan,SALES,EMP-000396,Business Development Manager,manager,Business development,2014-09-12,,internal_operations
+EMP-000691,Tamara Madden,TECH,EMP-000130,Integration Engineer,consultant,Integration engineering,2019-03-08,,client_assigned
+EMP-000692,Thomas Duong,CHANGE,EMP-000466,Change Analyst,associate,Change adoption,2025-01-06,,client_assigned
+EMP-000693,Miriam Shepherd,RESOURCE,EMP-000379,Resource Planning Manager,manager,Resource planning,2020-04-09,,internal_operations
+EMP-000694,Nate Stokes,FINADV,EMP-000267,Financial Controls Consultant,consultant,Financial controls,2021-12-15,,client_assigned
+EMP-000695,Jill Dunham,OPS,EMP-000574,Readiness Analyst,associate,Operational readiness,2024-12-02,,client_assigned
+EMP-000696,Allison Hanley,SALES,EMP-000394,Proposal Specialist,professional,Proposals,2018-07-27,,internal_operations
+EMP-000697,Matthew Gibbons,CHANGE,EMP-000399,Learning Design Manager,manager,Learning design,2017-12-06,,client_assigned
+EMP-000698,Robin Rivera,DATA,EMP-000337,Senior Data Quality Consultant,senior,Data quality,2022-10-18,,client_assigned
+EMP-000699,Sasha Ellis,TECH,EMP-000160,ERP Implementation Consultant,consultant,Enterprise applications,2025-09-04,,presales
+EMP-000700,Thao Nguyen,DATA,EMP-000355,Data Migration Engineer,consultant,Data migration,2020-09-28,,between_assignments
+EMP-000701,Beth Barr,OPS,EMP-000376,Senior Operations Consultant,senior,Field operations,2021-05-14,,client_assigned
+EMP-000702,Leon Ayala,SALES,EMP-000656,Senior Sales Operations Analyst,senior,Sales operations,2016-05-17,,internal_operations
+EMP-000703,Rami Mansour,OPS,EMP-000518,Senior Operations Consultant,senior,Field operations,2023-02-09,,client_assigned
+EMP-000704,Cheryl Díaz,DATA,EMP-000505,Senior Data Quality Consultant,senior,Data quality,2020-12-08,,training_or_leave
+EMP-000705,Candace Malone,RESOURCE,EMP-000659,Capacity Planning Analyst,professional,Capacity planning,2021-02-10,,internal_operations
+EMP-000706,Miriam Lawlor,RESOURCE,EMP-000884,Engagement Operations Specialist,professional,Engagement operations,2018-07-18,,internal_operations
+EMP-000707,Carlos Cabrera,CHANGE,EMP-000697,Instructional Designer,consultant,Learning design,2025-06-02,,client_assigned
+EMP-000708,Marisol Ayala,TECH,EMP-000265,Integration Engineer,consultant,Integration engineering,2022-04-12,,client_assigned
+EMP-000709,Christopher Lawrence,FINADV,EMP-000820,Financial Controls Consultant,consultant,Financial controls,2026-05-27,,training_or_leave
+EMP-000710,Michael Weaver,TECH,EMP-000221,Senior Integration Engineer,senior,Integration engineering,2024-05-27,,client_assigned
+EMP-000711,Keith Miller,LEGAL,EMP-000622,Senior Document Review Consultant,senior,Document review,2020-07-27,,training_or_leave
+EMP-000712,Leslie McLean,LEGAL,EMP-000261,Document Review Manager,manager,Document review,2021-04-26,,client_assigned
+EMP-000713,Nate Costello,DATA,EMP-000355,Senior Data Engineer,senior,Data migration,2023-03-06,,client_assigned
+EMP-000714,Tom Jones,TECH,EMP-000221,Integration Engineer,consultant,Integration engineering,2020-08-25,,client_assigned
+EMP-000715,Kevin Huang,HR,EMP-000520,Employee Relations Specialist,professional,Employee relations,2018-09-03,,internal_operations
+EMP-000716,Nadia Gilmore,DATA,EMP-000486,Data Migration Engineer,consultant,Data migration,2021-08-10,,client_assigned
+EMP-000717,Sean Lawlor,FINADV,EMP-000755,Financial Controls Consultant,consultant,Financial controls,2025-09-25,,client_assigned
+EMP-000718,Karina Novak,FINADV,EMP-000501,Management Accounting Manager,manager,Management accounting,2013-01-14,,between_assignments
+EMP-000719,Brendan Suárez,RESOURCE,EMP-000659,Capacity Planning Analyst,professional,Capacity planning,2020-01-20,,internal_operations
+EMP-000720,Ashley Daly,TECH,EMP-000244,Integration Engineer,consultant,Integration engineering,2025-07-18,,client_assigned
+EMP-000721,Amir Bernard,LEGAL,EMP-000712,Document Review Specialist,consultant,Document review,2020-01-21,,client_assigned
+EMP-000722,Omar Rahman,CHANGE,EMP-000890,Change Adoption Consultant,consultant,Change adoption,2025-08-20,,client_assigned
+EMP-000723,Bethany Grossman,RESOURCE,EMP-000659,Capacity Planning Analyst,professional,Capacity planning,2021-06-24,,internal_operations
+EMP-000724,Vivian Li,LEGAL,EMP-000301,Document Review Specialist,consultant,Document review,2026-03-16,,client_assigned
+EMP-000725,Noah Pérez,OPS,EMP-000203,Process Design Manager,manager,Process design,2018-12-17,,presales
+EMP-000726,Kim Anh Ngo,HR,EMP-000536,Talent Acquisition Manager,manager,Recruitment,2021-06-21,,internal_operations
+EMP-000727,Sanjay Srinivasan,CHANGE,EMP-000974,Change Adoption Consultant,consultant,Change adoption,2024-07-08,,client_assigned
+EMP-000728,Matthew Wilder,TECH,EMP-000990,ERP Implementation Consultant,consultant,Enterprise applications,2022-01-07,,client_assigned
+EMP-000729,Evan Frazier,LEGAL,EMP-000159,Senior Document Review Consultant,senior,Document review,2019-08-19,,client_assigned
+EMP-000730,Linh Nguyen,DATA,EMP-000505,Data Quality Consultant,consultant,Data quality,2026-10-05,,client_assigned
+EMP-000731,Linda Watson,TECH,EMP-000298,Enterprise Applications Manager,manager,Enterprise applications,2015-06-15,,client_assigned
+EMP-000732,Marissa Hammond,FINADV,EMP-000438,Management Accounting Consultant,consultant,Management accounting,2019-02-27,,presales
+EMP-000733,Natalie Foley,DATA,EMP-000505,Data Quality Consultant,consultant,Data quality,2021-10-27,,client_assigned
+EMP-000734,Adriana Cortés,SALES,EMP-000690,Business Development Representative,professional,Business development,2026-10-21,,internal_operations
+EMP-000735,Marissa Kumar,OPS,EMP-000874,Operational Readiness Consultant,consultant,Operational readiness,2020-10-12,,client_assigned
+EMP-000736,Judy Garcia,TECH,EMP-000244,Integration Analyst,associate,Integration engineering,2024-09-05,,client_assigned
+EMP-000737,Beatriz Buckley,LEGAL,EMP-000739,Contract Operations Consultant,consultant,Contract operations,2025-05-23,,client_assigned
+EMP-000738,Erin Harding,TECH,EMP-000040,Integration Engineering Manager,manager,Integration engineering,2016-08-05,,training_or_leave
+EMP-000739,Jennifer Cooper,LEGAL,EMP-000218,Contract Operations Manager,manager,Contract operations,2019-06-03,,client_assigned
+EMP-000740,Ben Cheng,TECH,EMP-000133,Integration Engineer,consultant,Integration engineering,2024-08-15,,client_assigned
+EMP-000741,Carrie Harding,DATA,EMP-000083,Data Quality Consultant,consultant,Data quality,2026-10-29,,client_assigned
+EMP-000742,Daniel Mehta,FIN,EMP-000867,Project Accountant,professional,Project accounting,2020-07-03,,internal_operations
+EMP-000743,Isabel Torres,OPS,EMP-000874,Operational Readiness Consultant,consultant,Operational readiness,2020-04-27,,client_assigned
+EMP-000744,Rohan Nair,HR,EMP-000520,Senior Employee Relations Specialist,senior,Employee relations,2020-04-20,,internal_operations
+EMP-000745,Mai Cao,FINADV,EMP-000556,Management Accounting Consultant,consultant,Management accounting,2019-04-19,,client_assigned
+EMP-000746,Jennifer Lin,SALES,EMP-000396,Marketing Manager,manager,Marketing,2022-12-12,,internal_operations
+EMP-000747,Daniel Wong,TECH,EMP-000731,ERP Implementation Consultant,consultant,Enterprise applications,2026-01-08,,client_assigned
+EMP-000748,John Cruz,LEGAL,EMP-000530,Senior Contract Operations Consultant,senior,Contract operations,2021-08-24,,client_assigned
+EMP-000749,Chris George,IT,EMP-000110,Endpoint Security Engineer,professional,Endpoint security,2020-03-16,,internal_operations
+EMP-000750,Deepa Sharma,TECH,EMP-000342,Senior ERP Consultant,senior,Enterprise applications,2024-03-22,,client_assigned
+EMP-000751,Ann Gilbert,FINADV,EMP-000987,Reconciliation Consultant,consultant,Reconciliation,2023-06-07,,training_or_leave
+EMP-000752,Andrés Rivera,LEGAL,EMP-000364,Contract Operations Consultant,consultant,Contract operations,2018-08-09,,client_assigned
+EMP-000753,José Luis de la Cruz,DATA,EMP-000083,Data Quality Consultant,consultant,Data quality,2018-03-05,,client_assigned
+EMP-000754,Amal Abbas,FINADV,EMP-000718,Cost Accounting Analyst,associate,Management accounting,2026-07-06,,between_assignments
+EMP-000755,Rebecca Bradley,FINADV,EMP-000469,Financial Controls Manager,manager,Financial controls,2020-12-21,,client_assigned
+EMP-000756,Erin Ingram,TECH,EMP-000990,Enterprise Applications Analyst,associate,Enterprise applications,2024-09-09,,client_assigned
+EMP-000757,Patrick Richards,OPS,EMP-000080,Readiness Analyst,associate,Operational readiness,2026-06-29,,training_or_leave
+EMP-000758,Ben Ayala,LEGAL,EMP-000301,Document Review Specialist,consultant,Document review,2022-04-26,,client_assigned
+EMP-000759,Teresa Gibbs,IT,EMP-000778,Identity Engineer,professional,Identity services,2026-09-16,,internal_operations
+EMP-000760,Karen Roy,SALES,EMP-000346,Account Development Specialist,professional,Account development,2024-07-19,,internal_operations
+EMP-000761,Elizabeth Johnson,FINADV,EMP-000506,Reconciliation Manager,manager,Reconciliation,2021-01-20,,presales
+EMP-000762,Kim Anh Duong,EXEC,EMP-000282,Executive Operations Manager,manager,Corporate operations,2022-03-21,,internal_operations
+EMP-000763,Jennifer James,TECH,EMP-000244,Integration Engineer,consultant,Integration engineering,2020-12-07,,client_assigned
+EMP-000764,Ian Horton,TECH,EMP-000263,Quality Engineer,consultant,Quality engineering,2025-03-13,,client_assigned
+EMP-000765,Kelly Berry,OPS,EMP-000322,Field Operations Consultant,consultant,Field operations,2021-09-17,,client_assigned
+EMP-000766,Sarah Ballard,LEGAL,EMP-000301,Senior Document Review Consultant,senior,Document review,2016-10-31,,between_assignments
+EMP-000767,Tony Osborne,DATA,EMP-000083,Senior Data Quality Consultant,senior,Data quality,2025-03-26,,client_assigned
+EMP-000768,Sofia Spence,RESOURCE,EMP-000645,Delivery Reporting Analyst,professional,Delivery analytics,2019-09-10,,internal_operations
+EMP-000769,Khalil Russell,TECH,EMP-000731,ERP Implementation Consultant,consultant,Enterprise applications,2019-04-29,,client_assigned
+EMP-000770,Maureen Gibbs,SALES,EMP-000346,Account Development Specialist,professional,Account development,2021-03-19,,internal_operations
+EMP-000771,Walter Douglas,CHANGE,EMP-000890,Change Adoption Consultant,consultant,Change adoption,2019-01-24,,client_assigned
+EMP-000772,Amelia Pearson,OPS,EMP-000080,Senior Readiness Consultant,senior,Operational readiness,2019-05-06,,presales
+EMP-000773,Michael Kline,TECH,EMP-000689,Integration Engineer,consultant,Integration engineering,2022-09-27,,client_assigned
+EMP-000774,Taylor Miller,EXEC,EMP-000155,Strategic Planning Manager,manager,Corporate operations,2014-12-08,,internal_operations
+EMP-000775,Marcia Hurley,TECH,EMP-000244,Integration Engineer,consultant,Integration engineering,2020-11-09,,client_assigned
+EMP-000776,Alejandro Ortiz,TECH,EMP-000550,ERP Implementation Consultant,consultant,Enterprise applications,2022-02-09,,client_assigned
+EMP-000777,Sara Haddad,LEGAL,EMP-000364,Senior Contract Operations Consultant,senior,Contract operations,2017-02-08,,client_assigned
+EMP-000778,Katie Austin,IT,EMP-000839,Identity and Access Manager,manager,Identity services,2014-09-15,,internal_operations
+EMP-000779,Hannah Dang,LEGAL,EMP-000595,Contract Operations Consultant,consultant,Contract operations,2022-12-26,,client_assigned
+EMP-000780,Kathleen Parrish,OPS,EMP-000518,Field Operations Consultant,consultant,Field operations,2018-04-02,,client_assigned
+EMP-000781,Anna Duffy,FINADV,EMP-000506,Reconciliation Manager,manager,Reconciliation,2019-01-28,,client_assigned
+EMP-000782,Jennifer Flanagan,FINADV,EMP-000176,Management Accounting Consultant,consultant,Management accounting,2020-10-30,,client_assigned
+EMP-000783,Jessica Barber,FINADV,EMP-000267,Controls Analyst,associate,Financial controls,2023-08-22,,client_assigned
+EMP-000784,Sarah Spencer,LEGAL,EMP-000712,Senior Document Review Consultant,senior,Document review,2020-02-06,,client_assigned
+EMP-000785,Max Roberts,OPS,EMP-000358,Senior Process Consultant,senior,Process design,2019-08-06,,between_assignments
+EMP-000786,Jacqueline Horton,TECH,EMP-000493,Senior ERP Consultant,senior,Enterprise applications,2019-04-29,,client_assigned
+EMP-000787,Leon Norris,SALES,EMP-000656,Sales Operations Analyst,professional,Sales operations,2022-05-05,,internal_operations
+EMP-000788,Dylan Denton,FINADV,EMP-000469,Financial Controls Manager,manager,Financial controls,2021-10-11,,client_assigned
+EMP-000789,Jason Barros,OPS,EMP-000322,Field Operations Consultant,consultant,Field operations,2020-12-30,,client_assigned
+EMP-000790,Pete Hanley,TECH,EMP-000388,ERP Implementation Consultant,consultant,Enterprise applications,2026-04-15,,client_assigned
+EMP-000791,Alejandro Vargas,TECH,EMP-000493,Senior ERP Consultant,senior,Enterprise applications,2017-05-05,,client_assigned
+EMP-000792,Teresa Vargas,TECH,EMP-000133,Senior Integration Engineer,senior,Integration engineering,2022-08-01,,client_assigned
+EMP-000793,Kavita Kulkarni,TECH,EMP-000342,ERP Implementation Consultant,consultant,Enterprise applications,2023-12-25,,between_assignments
+EMP-000794,Maria Gilbert,CHANGE,EMP-000097,Instructional Designer,consultant,Learning design,2023-03-22,,client_assigned
+EMP-000795,Jennifer Kline,TECH,EMP-000388,ERP Implementation Consultant,consultant,Enterprise applications,2023-05-02,,client_assigned
+EMP-000796,Ricardo Schneider,LEGAL,EMP-000630,Legal Operations Practice Partner,partner,Contract operations,2010-07-12,,presales
+EMP-000797,Emily Hsu,FIN,EMP-000500,Senior Procurement Specialist,senior,Procurement,2022-03-30,,internal_operations
+EMP-000798,Rohan Iyer,IT,EMP-000110,Senior Endpoint Security Engineer,senior,Endpoint security,2016-05-27,,internal_operations
+EMP-000799,Mariam Mansour,DATA,EMP-000337,Data Quality Consultant,consultant,Data quality,2023-02-22,,client_assigned
+EMP-000800,Brendan DiMarco,TECH,EMP-000342,ERP Implementation Consultant,consultant,Enterprise applications,2021-04-29,,client_assigned
+EMP-000801,Jessica Duong,OPS,EMP-000322,Senior Operations Consultant,senior,Field operations,2025-08-11,,client_assigned
+EMP-000802,Alexandra Ahmed,TECH,EMP-000136,Test Analyst,associate,Quality engineering,2026-08-21,,client_assigned
+EMP-000803,Stacy Archer,FINADV,EMP-000458,Reconciliation Consultant,consultant,Reconciliation,2022-08-29,,client_assigned
+EMP-000804,Ian McLean,TECH,EMP-000221,Integration Engineer,consultant,Integration engineering,2022-05-24,,client_assigned
+EMP-000805,Rose Marie Brady,OPS,EMP-000418,Process Analyst,associate,Process design,2024-10-28,,client_assigned
+EMP-000806,Caitlin Rosen,TECH,EMP-000136,Quality Engineer,consultant,Quality engineering,2020-04-13,,client_assigned
+EMP-000807,Margaret Johnson,LEGAL,EMP-000159,Senior Document Review Consultant,senior,Document review,2021-09-28,,client_assigned
+EMP-000808,Caitlin Walsh,LEGAL,EMP-000159,Document Review Specialist,consultant,Document review,2025-07-02,,client_assigned
+EMP-000809,Daniel Matos,TECH,EMP-000888,Quality Engineer,consultant,Quality engineering,2019-04-12,,client_assigned
+EMP-000810,Audrey Santana,SALES,EMP-000746,Marketing Specialist,professional,Marketing,2021-05-24,,internal_operations
+EMP-000811,Daniela Love,OPS,EMP-000518,Field Operations Consultant,consultant,Field operations,2019-05-20,,training_or_leave
+EMP-000812,Daniel Chen,TECH,EMP-000738,Integration Analyst,associate,Integration engineering,2024-11-20,,client_assigned
+EMP-000813,Kavita Srinivasan,RESOURCE,EMP-000693,Resource Planner,professional,Resource planning,2021-08-13,,internal_operations
+EMP-000814,Marisol Anthony,SALES,EMP-000346,Account Development Specialist,professional,Account development,2022-03-07,,internal_operations
+EMP-000815,James McDaniel,SALES,EMP-000746,Marketing Specialist,professional,Marketing,2026-04-23,,internal_operations
+EMP-000816,Gina Love,CHANGE,EMP-000149,Learning Analyst,associate,Learning design,2026-01-26,,client_assigned
+EMP-000817,Jorge Craig,FIN,EMP-000946,Senior Billing Specialist,senior,Billing and collections,2016-06-20,,internal_operations
+EMP-000818,Melissa Wilson,FIN,EMP-000500,Procurement Specialist,professional,Procurement,2022-03-21,,internal_operations
+EMP-000819,Malik Aguilar,FINADV,EMP-000112,Reconciliation Analyst,associate,Reconciliation,2025-02-26,,client_assigned
+EMP-000820,Stacy Aguilar,FINADV,EMP-000469,Financial Controls Manager,manager,Financial controls,2021-08-18,,presales
+EMP-000821,Heather Bartlett,TECH,EMP-000550,ERP Implementation Consultant,consultant,Enterprise applications,2026-05-25,,client_assigned
+EMP-000822,Allison Fraser,TECH,EMP-000731,ERP Implementation Consultant,consultant,Enterprise applications,2018-01-24,,client_assigned
+EMP-000823,Becky Fernandes,SALES,EMP-000656,Sales Operations Analyst,professional,Sales operations,2024-08-26,,internal_operations
+EMP-000824,Daniel Tran,CHANGE,EMP-000974,Change Adoption Consultant,consultant,Change adoption,2021-08-20,,client_assigned
+EMP-000825,Eric Wu,DATA,EMP-000083,Senior Data Quality Consultant,senior,Data quality,2021-06-14,,training_or_leave
+EMP-000826,Ashley Grant,TECH,EMP-000253,ERP Implementation Consultant,consultant,Enterprise applications,2020-01-02,,between_assignments
+EMP-000827,Rachel Brennan,TECH,EMP-000606,Quality Engineer,consultant,Quality engineering,2024-09-11,,client_assigned
+EMP-000828,Camila Rowe,TECH,EMP-000265,Senior Integration Engineer,senior,Integration engineering,2016-11-21,,client_assigned
+EMP-000829,Daniel Conway,LEGAL,EMP-000796,"Client Partner, Legal Operations",partner,Document review,2015-07-20,,client_assigned
+EMP-000830,Minh Ly,CHANGE,EMP-000466,Change Adoption Consultant,consultant,Change adoption,2022-02-14,,client_assigned
+EMP-000831,Anna Wang,TECH,EMP-000133,Integration Analyst,associate,Integration engineering,2024-03-25,,client_assigned
+EMP-000832,Adriana Cabrera,OPS,EMP-000220,Field Operations Consultant,consultant,Field operations,2026-04-20,,client_assigned
+EMP-000833,Chloe Hall,FINADV,EMP-000755,Senior Controls Consultant,senior,Financial controls,2021-01-11,,client_assigned
+EMP-000834,Deepa Rao,IT,EMP-000043,Software Asset Analyst,professional,Software assets,2019-10-03,,internal_operations
+EMP-000835,Elena Castillo,TECH,EMP-000550,Enterprise Applications Analyst,associate,Enterprise applications,2025-11-07,,training_or_leave
+EMP-000836,Max Calderón,CHANGE,EMP-000974,Senior Change Consultant,senior,Change adoption,2018-08-15,,client_assigned
+EMP-000837,Lara Costa,TECH,EMP-000106,Quality Engineer,consultant,Quality engineering,2026-04-23,,client_assigned
+EMP-000838,Jen Fuller,TECH,EMP-000689,Integration Engineer,consultant,Integration engineering,2022-05-10,,client_assigned
+EMP-000839,Pat Campbell,IT,EMP-000054,Director of Internal Technology,director,Internal Technology & Security,2015-09-24,,internal_operations
+EMP-000840,Daisy Liu,SALES,EMP-000656,Sales Operations Analyst,professional,Sales operations,2025-04-21,,internal_operations
+EMP-000841,Catherine Shea,DATA,EMP-000355,Senior Data Engineer,senior,Data migration,2023-01-03,,client_assigned
+EMP-000842,Bethany Stephens,TECH,EMP-000078,Technology Practice Partner,partner,Enterprise applications,2011-10-17,,client_assigned
+EMP-000843,Javier Yates,TECH,EMP-000888,Quality Engineer,consultant,Quality engineering,2019-09-09,,client_assigned
+EMP-000844,Aisha Miller,SALES,EMP-000249,Client Account Executive,professional,Client accounts,2025-11-24,,internal_operations
+EMP-000845,Pedro Boyle,FINADV,EMP-000438,Cost Accounting Analyst,associate,Management accounting,2023-06-16,,client_assigned
+EMP-000846,Felix Schneider,DATA,EMP-000337,Data Quality Consultant,consultant,Data quality,2026-10-05,,client_assigned
+EMP-000847,Rowan Bennett,TECH,EMP-000731,ERP Implementation Consultant,consultant,Enterprise applications,2019-05-13,,client_assigned
+EMP-000848,Thomas López,DATA,EMP-000355,Data Migration Engineer,consultant,Data migration,2024-03-15,,client_assigned
+EMP-000849,Mary Ann Randall,LEGAL,EMP-000408,Senior Contract Operations Consultant,senior,Contract operations,2021-08-30,,client_assigned
+EMP-000850,Vivian Chan,IT,EMP-000270,Collaboration Engineer,professional,Collaboration services,2021-12-28,,internal_operations
+EMP-000851,Lydia Johnson,FINADV,EMP-000781,Reconciliation Analyst,associate,Reconciliation,2026-10-21,,client_assigned
+EMP-000852,Ken Monroe,FINADV,EMP-000871,Senior Controls Consultant,senior,Financial controls,2025-12-15,,client_assigned
+EMP-000853,Daniel Pham,FINADV,EMP-000458,Reconciliation Consultant,consultant,Reconciliation,2023-04-13,,client_assigned
+EMP-000854,Margaret Terrell,TECH,EMP-000160,ERP Implementation Consultant,consultant,Enterprise applications,2026-01-02,,client_assigned
+EMP-000855,Alice Harrington,TECH,EMP-000888,Senior Quality Engineer,senior,Quality engineering,2024-08-26,,client_assigned
+EMP-000856,Stephanie Smith,LEGAL,EMP-000595,Contract Operations Consultant,consultant,Contract operations,2022-08-03,,client_assigned
+EMP-000857,Jamal Watkins,CHANGE,EMP-000149,Instructional Designer,consultant,Learning design,2024-07-03,,client_assigned
+EMP-000858,Nolan Blanchard,FIN,EMP-000500,Procurement Specialist,professional,Procurement,2021-04-21,,internal_operations
+EMP-000859,Matthew Washington,DATA,EMP-000083,Data Quality Consultant,consultant,Data quality,2021-07-02,,client_assigned
+EMP-000860,Sarah Jane Blackwell,FINADV,EMP-000630,Finance Advisory Practice Partner,partner,Management accounting,2018-04-02,,client_assigned
+EMP-000861,Stephanie Acosta,FINADV,EMP-000788,Senior Controls Consultant,senior,Financial controls,2017-03-20,,client_assigned
+EMP-000862,Patricia Barlow,SALES,EMP-000690,Business Development Representative,professional,Business development,2019-10-30,,internal_operations
+EMP-000863,Emily Chang,DATA,EMP-000505,Data Quality Consultant,consultant,Data quality,2026-07-15,,client_assigned
+EMP-000864,Rahul Srinivasan,TECH,EMP-000133,Integration Engineer,consultant,Integration engineering,2024-11-27,,client_assigned
+EMP-000865,Clara Morales,TECH,EMP-000106,Quality Engineer,consultant,Quality engineering,2019-02-04,,client_assigned
+EMP-000866,Shannon Logan,SALES,EMP-000690,Business Development Representative,professional,Business development,2021-08-23,,internal_operations
+EMP-000867,Jacqueline Hatcher,FIN,EMP-000296,Project Accounting Manager,manager,Project accounting,2017-06-06,,internal_operations
+EMP-000868,Jerry Patterson,RESOURCE,EMP-000884,Engagement Operations Specialist,professional,Engagement operations,2022-09-19,,internal_operations
+EMP-000869,Jennifer Lee,TECH,EMP-000990,ERP Implementation Consultant,consultant,Enterprise applications,2026-01-05,,client_assigned
+EMP-000870,Kristen Miller,LEGAL,EMP-000622,Document Review Specialist,consultant,Document review,2023-11-02,,client_assigned
+EMP-000871,Cameron Monroe,FINADV,EMP-000469,Financial Controls Manager,manager,Financial controls,2013-10-14,,client_assigned
+EMP-000872,Beth Wilson,FINADV,EMP-000820,Senior Controls Consultant,senior,Financial controls,2020-07-08,,client_assigned
+EMP-000873,Mariana Byrd,CHANGE,EMP-000097,Senior Instructional Designer,senior,Learning design,2024-08-02,,client_assigned
+EMP-000874,Lynn Williams,OPS,EMP-000132,Operational Readiness Manager,manager,Operational readiness,2019-02-14,,client_assigned
+EMP-000875,Eric Gibbs,LEGAL,EMP-000622,Document Review Analyst,associate,Document review,2026-08-24,,client_assigned
+EMP-000876,Nolan Fitzgerald,FINADV,EMP-000112,Senior Reconciliation Consultant,senior,Reconciliation,2023-03-07,,client_assigned
+EMP-000877,Elizabeth Robinson,HR,EMP-000552,HR Systems Analyst,professional,People systems,2022-03-10,,internal_operations
+EMP-000878,Angela Lee,TECH,EMP-000618,ERP Implementation Consultant,consultant,Enterprise applications,2023-10-11,,between_assignments
+EMP-000879,Anjali Menon,TECH,EMP-000479,Senior Quality Engineer,senior,Quality engineering,2021-02-10,,training_or_leave
+EMP-000880,Dennis Koch,TECH,EMP-000606,Quality Engineer,consultant,Quality engineering,2023-06-21,,between_assignments
+EMP-000881,Bridget Schultz,SALES,EMP-000249,Client Account Executive,professional,Client accounts,2020-04-02,,internal_operations
+EMP-000882,Jean Craig,RESOURCE,EMP-000645,Delivery Reporting Analyst,professional,Delivery analytics,2024-12-09,,internal_operations
+EMP-000883,Nikhil Desai,TECH,EMP-000606,Test Analyst,associate,Quality engineering,2023-06-30,,client_assigned
+EMP-000884,Joe Goodwin,RESOURCE,EMP-000379,Engagement Operations Manager,manager,Engagement operations,2022-09-20,,internal_operations
+EMP-000885,Jason Kaur,RISK,EMP-000915,Client Acceptance Analyst,professional,Client acceptance,2026-08-13,,internal_operations
+EMP-000886,Alice Chan,TECH,EMP-000342,ERP Implementation Consultant,consultant,Enterprise applications,2018-09-26,,client_assigned
+EMP-000887,Claudia Dunn,FIN,EMP-000369,Financial Accountant,professional,General accounting,2022-07-11,,internal_operations
+EMP-000888,Amy Ferguson,TECH,EMP-000510,Quality Engineering Manager,manager,Quality engineering,2018-11-01,,training_or_leave
+EMP-000889,James Park,TECH,EMP-000618,Enterprise Applications Analyst,associate,Enterprise applications,2024-03-08,,client_assigned
+EMP-000890,David Cruz,CHANGE,EMP-000363,Change Adoption Manager,manager,Change adoption,2017-10-03,,client_assigned
+EMP-000891,Gabriela López,HR,EMP-000536,Talent Development Manager,manager,Talent development,2016-01-26,,internal_operations
+EMP-000892,Andrew Cheng,LEGAL,EMP-000227,Document Review Specialist,consultant,Document review,2020-06-17,,between_assignments
+EMP-000893,Emily Gray,FINADV,EMP-000556,Management Accounting Consultant,consultant,Management accounting,2023-05-05,,client_assigned
+EMP-000894,Bethany Rosenthal,OPS,EMP-000358,Senior Process Consultant,senior,Process design,2017-07-20,,client_assigned
+EMP-000895,Connor Singh,TECH,EMP-000265,Integration Engineer,consultant,Integration engineering,2021-11-15,,client_assigned
+EMP-000896,Nathan Butler,FINADV,EMP-000176,Management Accounting Consultant,consultant,Management accounting,2018-10-26,,between_assignments
+EMP-000897,Martin Rowe,OPS,EMP-000418,Process Design Consultant,consultant,Process design,2019-10-07,,client_assigned
+EMP-000898,Tim Conroy,HR,EMP-000520,Employee Relations Specialist,professional,Employee relations,2024-11-27,,internal_operations
+EMP-000899,Isabel Vargas,OPS,EMP-000217,"Client Partner, Operations Advisory",partner,Field operations,2017-05-18,,client_assigned
+EMP-000900,Daniel Huang,TECH,EMP-000731,Senior ERP Consultant,senior,Enterprise applications,2021-12-14,,client_assigned
+EMP-000901,Kerry Hoffman,DATA,EMP-000323,Data Migration Engineer,consultant,Data migration,2018-03-15,,client_assigned
+EMP-000902,Ben Hsu,FINADV,EMP-000556,Management Accounting Consultant,consultant,Management accounting,2026-06-01,,client_assigned
+EMP-000903,Gabriela Díaz,DATA,EMP-000505,Senior Data Quality Consultant,senior,Data quality,2016-06-20,,client_assigned
+EMP-000904,Jeremy Lee,CHANGE,EMP-000363,Change Adoption Manager,manager,Change adoption,2020-06-17,,between_assignments
+EMP-000905,Nadia Price,CHANGE,EMP-000904,Senior Change Consultant,senior,Change adoption,2020-09-04,,client_assigned
+EMP-000906,Natalie Sloan,FINADV,EMP-000112,Reconciliation Consultant,consultant,Reconciliation,2020-05-14,,client_assigned
+EMP-000907,Pete Stephens,FINADV,EMP-000458,Reconciliation Consultant,consultant,Reconciliation,2020-03-24,,client_assigned
+EMP-000908,Luis Sánchez,OPS,EMP-000899,"Director, Field Operations",director,Field operations,2014-11-28,,client_assigned
+EMP-000909,Vanessa Bowers,FINADV,EMP-000761,Reconciliation Consultant,consultant,Reconciliation,2022-01-31,,client_assigned
+EMP-000910,Robin Kline,OPS,EMP-000322,Field Operations Consultant,consultant,Field operations,2022-02-22,,client_assigned
+EMP-000911,Helen Li,OPS,EMP-000874,Senior Readiness Consultant,senior,Operational readiness,2016-02-25,,client_assigned
+EMP-000912,Diego Johnston,OPS,EMP-000418,Senior Process Consultant,senior,Process design,2025-03-25,,client_assigned
+EMP-000913,Caroline Gardiner,OPS,EMP-000376,Field Operations Consultant,consultant,Field operations,2022-12-12,,client_assigned
+EMP-000914,Manuel Ramírez,FINADV,EMP-000761,Reconciliation Analyst,associate,Reconciliation,2023-02-27,,client_assigned
+EMP-000915,Andrea Costa,RISK,EMP-000326,Independence and Risk Manager,manager,Client acceptance,2015-11-16,,internal_operations
+EMP-000916,Carrie Meadows,CHANGE,EMP-000904,Senior Change Consultant,senior,Change adoption,2024-05-20,,client_assigned
+EMP-000917,Michael Kim,TECH,EMP-000479,Quality Engineer,consultant,Quality engineering,2018-10-25,,training_or_leave
+EMP-000918,Caroline Lawson,LEGAL,EMP-000364,Contract Operations Consultant,consultant,Contract operations,2018-05-21,,client_assigned
+EMP-000919,Valeria Scott,LEGAL,EMP-000595,Senior Contract Operations Consultant,senior,Contract operations,2017-11-02,,client_assigned
+EMP-000920,Amara Barr,TECH,EMP-000689,Integration Engineer,consultant,Integration engineering,2023-01-05,,client_assigned
+EMP-000921,Leila Haddad,OPS,EMP-000220,Field Operations Consultant,consultant,Field operations,2025-11-26,,client_assigned
+EMP-000922,Liz Clements,CHANGE,EMP-000097,Instructional Designer,consultant,Learning design,2021-11-08,,client_assigned
+EMP-000923,Claudia Freeman,TECH,EMP-000990,ERP Implementation Consultant,consultant,Enterprise applications,2021-07-13,,client_assigned
+EMP-000924,Helen Bailey,CHANGE,EMP-000171,Senior Instructional Designer,senior,Learning design,2023-10-04,,client_assigned
+EMP-000925,Carlos Ortiz,LEGAL,EMP-000159,Document Review Analyst,associate,Document review,2024-12-09,,presales
+EMP-000926,Ava Barton,FINADV,EMP-000556,Management Accounting Consultant,consultant,Management accounting,2018-09-03,,client_assigned
+EMP-000927,Nikhil Bhat,IT,EMP-000110,Endpoint Security Engineer,professional,Endpoint security,2025-12-02,,internal_operations
+EMP-000928,Emily Holmes,TECH,EMP-000606,Quality Engineer,consultant,Quality engineering,2025-07-24,,client_assigned
+EMP-000929,Gabriela Hendricks,FINADV,EMP-000176,Management Accounting Consultant,consultant,Management accounting,2024-05-28,,client_assigned
+EMP-000930,Miguel Goldberg,OPS,EMP-000220,Senior Operations Consultant,senior,Field operations,2017-01-31,,client_assigned
+EMP-000931,Karim Aziz,TECH,EMP-000136,Senior Quality Engineer,senior,Quality engineering,2024-07-17,,client_assigned
+EMP-000932,Adam Ahmed,EXEC,EMP-000282,Board Liaison,senior,Corporate operations,2023-10-10,,internal_operations
+EMP-000933,David Ly,IT,EMP-000043,Software Asset Analyst,professional,Software assets,2026-08-24,,internal_operations
+EMP-000934,Melissa Adams,SALES,EMP-000690,Business Development Representative,professional,Business development,2019-08-09,,internal_operations
+EMP-000935,Alison Carey,DATA,EMP-000486,Data Migration Engineer,consultant,Data migration,2026-11-18,,client_assigned
+EMP-000936,Jane Gordon,TECH,EMP-000550,Senior ERP Consultant,senior,Enterprise applications,2022-03-25,,client_assigned
+EMP-000937,Dennis Doyle,FINADV,EMP-000761,Senior Reconciliation Consultant,senior,Reconciliation,2022-11-09,,client_assigned
+EMP-000938,Alice Zhang,DATA,EMP-000083,Data Quality Consultant,consultant,Data quality,2022-10-11,,client_assigned
+EMP-000939,Mina Smith,FINADV,EMP-000432,Management Accounting Consultant,consultant,Management accounting,2021-11-10,,client_assigned
+EMP-000940,Naomi Ferguson,FINADV,EMP-000506,Reconciliation Manager,manager,Reconciliation,2014-07-21,,client_assigned
+EMP-000941,Mary Beth Carpenter,CHANGE,EMP-000890,Change Adoption Consultant,consultant,Change adoption,2024-10-23,,client_assigned
+EMP-000942,Caleb Madden,TECH,EMP-000479,Senior Quality Engineer,senior,Quality engineering,2018-05-02,,client_assigned
+EMP-000943,Eleanor Joyce,FINADV,EMP-000987,Senior Reconciliation Consultant,senior,Reconciliation,2025-01-10,,client_assigned
+EMP-000944,Nicole Kemp,TECH,EMP-000606,Quality Engineer,consultant,Quality engineering,2024-07-29,,client_assigned
+EMP-000945,Colin Ward,TECH,EMP-000388,Senior ERP Consultant,senior,Enterprise applications,2024-12-09,,client_assigned
+EMP-000946,Anthony López,FIN,EMP-000296,Billing Operations Manager,manager,Billing and collections,2022-04-20,,internal_operations
+EMP-000947,Oscar Liu,FINADV,EMP-000556,Senior Cost Accounting Consultant,senior,Management accounting,2019-05-20,,client_assigned
+EMP-000948,Zahra Klein,RESOURCE,EMP-000884,Engagement Operations Specialist,professional,Engagement operations,2024-04-01,,internal_operations
+EMP-000949,David Cannon,TECH,EMP-000160,ERP Implementation Consultant,consultant,Enterprise applications,2019-06-24,,client_assigned
+EMP-000950,Elena Frazier,RESOURCE,EMP-000693,Resource Planner,professional,Resource planning,2023-09-04,,internal_operations
+EMP-000951,Kim DeWitt,TECH,EMP-000689,Senior Integration Engineer,senior,Integration engineering,2025-03-26,,client_assigned
+EMP-000952,Jessica Bloom,HR,EMP-000726,Recruiter,professional,Recruitment,2026-08-12,,internal_operations
+EMP-000953,Samuel Greene,OPS,EMP-000080,Operational Readiness Consultant,consultant,Operational readiness,2026-07-20,,client_assigned
+EMP-000954,Daniel Do,RISK,EMP-000452,Records Governance Specialist,professional,Information governance,2018-05-11,,internal_operations
+EMP-000955,Caroline Colbert,CHANGE,EMP-000697,Learning Analyst,associate,Learning design,2026-10-19,,client_assigned
+EMP-000956,Thomas Bryant,SALES,EMP-000394,Proposal Specialist,professional,Proposals,2024-10-02,,internal_operations
+EMP-000957,Richard Suárez,DATA,EMP-000323,Senior Data Engineer,senior,Data migration,2017-09-11,,client_assigned
+EMP-000958,Nora Arroyo,OPS,EMP-000485,Process Design Consultant,consultant,Process design,2022-02-09,,client_assigned
+EMP-000959,Ricardo de la Cruz,SALES,EMP-000746,Marketing Specialist,professional,Marketing,2025-03-04,,internal_operations
+EMP-000960,Jessica Hatcher,TECH,EMP-000160,ERP Implementation Consultant,consultant,Enterprise applications,2021-06-21,,client_assigned
+EMP-000961,Victor Benson,LEGAL,EMP-000301,Senior Document Review Consultant,senior,Document review,2020-08-31,,training_or_leave
+EMP-000962,Andrea Pollard,SALES,EMP-000690,Business Development Representative,professional,Business development,2020-10-22,,internal_operations
+EMP-000963,Rose Marie Gilbert,OPS,EMP-000874,Operational Readiness Consultant,consultant,Operational readiness,2025-09-18,,between_assignments
+EMP-000964,Jason Chen,DATA,EMP-000486,Data Migration Analyst,associate,Data migration,2024-04-03,,client_assigned
+EMP-000965,Dalia Ibrahim,LEGAL,EMP-000595,Contract Operations Analyst,associate,Contract operations,2025-12-22,,client_assigned
+EMP-000966,Sarah Castro,RISK,EMP-000915,Client Acceptance Analyst,professional,Client acceptance,2019-05-28,,internal_operations
+EMP-000967,Frank Dalton,TECH,EMP-000981,Senior Integration Engineer,senior,Integration engineering,2016-10-31,,client_assigned
+EMP-000968,Helen Tang,FINADV,EMP-000820,Controls Analyst,associate,Financial controls,2026-07-28,,client_assigned
+EMP-000969,Pam Allen,IT,EMP-000043,Software Asset Analyst,professional,Software assets,2021-05-10,,internal_operations
+EMP-000970,Kevin Lau,TECH,EMP-000479,Quality Engineer,consultant,Quality engineering,2019-08-07,,client_assigned
+EMP-000971,Mark Carney,OPS,EMP-000725,Process Design Consultant,consultant,Process design,2023-06-26,,client_assigned
+EMP-000972,Nadia Miller,TECH,EMP-000479,Quality Engineer,consultant,Quality engineering,2018-02-27,,client_assigned
+EMP-000973,Brandon Nolan,CHANGE,EMP-000149,Instructional Designer,consultant,Learning design,2026-02-06,,client_assigned
+EMP-000974,Jessica Bailey,CHANGE,EMP-000363,Change Adoption Manager,manager,Change adoption,2018-12-17,,client_assigned
+EMP-000975,Karen Wilson,TECH,EMP-000388,Enterprise Applications Analyst,associate,Enterprise applications,2026-06-04,,presales
+EMP-000976,Richard Hammond,HR,EMP-000552,Senior HR Systems Analyst,senior,People systems,2019-04-11,,internal_operations
+EMP-000977,Joanna Miller,RISK,EMP-000577,Commercial Counsel,professional,Commercial contracts,2023-11-06,,internal_operations
+EMP-000978,Angela Stone,FINADV,EMP-000176,Senior Cost Accounting Consultant,senior,Management accounting,2017-05-08,,client_assigned
+EMP-000979,Sean Nichols,CHANGE,EMP-000904,Change Adoption Consultant,consultant,Change adoption,2022-04-18,,client_assigned
+EMP-000980,Stephen Barnes,RESOURCE,EMP-000693,Resource Planner,professional,Resource planning,2020-05-07,,internal_operations
+EMP-000981,Sean Terrell,TECH,EMP-000680,Integration Engineering Manager,manager,Integration engineering,2015-02-11,,client_assigned
+EMP-000982,Wei Zhang,TECH,EMP-000731,Senior ERP Consultant,senior,Enterprise applications,2019-01-07,,client_assigned
+EMP-000983,Linh Duong,FIN,EMP-000369,Financial Accountant,professional,General accounting,2025-03-11,,internal_operations
+EMP-000984,Henry Gordon,TECH,EMP-000037,Senior Integration Engineer,senior,Integration engineering,2019-09-26,,client_assigned
+EMP-000985,Marcus Hawkins,TECH,EMP-000265,Integration Engineer,consultant,Integration engineering,2023-08-25,,client_assigned
+EMP-000986,Ian Lewis,RISK,EMP-000452,Records Governance Specialist,professional,Information governance,2018-11-27,,internal_operations
+EMP-000987,Timothy Lee,FINADV,EMP-000506,Reconciliation Manager,manager,Reconciliation,2022-10-06,,between_assignments
+EMP-000988,Jason Ford,RISK,EMP-000915,Client Acceptance Analyst,professional,Client acceptance,2023-09-13,,internal_operations
+EMP-000989,Quynh Ngo,TECH,EMP-000253,Enterprise Applications Analyst,associate,Enterprise applications,2023-03-10,,between_assignments
+EMP-000990,Marcia Roberts,TECH,EMP-000298,Enterprise Applications Manager,manager,Enterprise applications,2017-04-04,,training_or_leave
+EMP-000991,Hassan Abbas,FINADV,EMP-000788,Senior Controls Consultant,senior,Financial controls,2019-12-02,,client_assigned
+EMP-000992,Gabriel Rosario,TECH,EMP-000130,Senior Integration Engineer,senior,Integration engineering,2017-12-19,,client_assigned
+EMP-000993,Maria Harper,DATA,EMP-000079,Data Quality Analyst,associate,Data quality,2026-01-26,,client_assigned
+EMP-000994,Ann Romero,CHANGE,EMP-000974,Change Adoption Consultant,consultant,Change adoption,2024-08-07,,client_assigned
+EMP-000995,James Joyce,TECH,EMP-000493,Enterprise Applications Analyst,associate,Enterprise applications,2023-01-23,,client_assigned
+EMP-000996,Zoe García,SALES,EMP-000249,Client Account Executive,professional,Client accounts,2025-04-28,,internal_operations
+EMP-000997,Trang Dinh,TECH,EMP-000160,ERP Implementation Consultant,consultant,Enterprise applications,2019-01-31,,client_assigned
+EMP-000998,Michael Feldman,FINADV,EMP-000458,Senior Reconciliation Consultant,senior,Reconciliation,2021-11-16,,client_assigned
+EMP-000999,Amy Joyce,RISK,EMP-000452,Senior Records Governance Specialist,senior,Information governance,2016-07-04,,internal_operations
+EMP-001000,Mara Chen,RESOURCE,EMP-000884,Engagement Operations Specialist,professional,Engagement operations,2023-01-30,,internal_operations
