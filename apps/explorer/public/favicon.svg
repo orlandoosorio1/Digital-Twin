@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#1d2024" />
-  <text x="16" y="22.5" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="18" font-weight="700" fill="#fdfcfa">O</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <title>Osorio Consulting Group</title>
+  <rect width="48" height="48" rx="9" fill="#faf9f5"/>
+  <path transform="rotate(18 24 24)" fill="#161614" fill-rule="evenodd"
+    d="M24 3.5c10 0 17 8.5 17 20.5s-7 20.5-17 20.5S7 36 7 24 14 3.5 24 3.5Zm0 2.5c-5.1 0-8.4 7.1-8.4 18S18.9 42 24 42s8.4-7.1 8.4-18S29.1 6 24 6Z"/>
 </svg>

@@ -2,7 +2,17 @@
 
 A web app for browsing the Osorio Consulting Group snapshot: its people, reporting lines, departments, client engagements, workstreams, systems and statements of work. Every name links to its own page, so you can follow a client agreement down to the people and systems doing the work.
 
-The pages are plain HTML with one stylesheet (`src/styles.css`): a warm off-white theme with near-white cards and one blue accent. On wide screens a sticky sidebar holds the menu, the search box and an "On this page" list that marks the section you are reading; on narrow screens the menu becomes a top bar. Press `/` anywhere to jump to search.
+## Design
+
+The Explorer uses warm ivory paper, open tables and hairline rules. Newsreader sets the headings and large figures. Instrument Sans sets the record values and controls. Both families ship as local Latin WOFF2 files. The overview illustration draws one dot for each employed person, grouped by department, with the counts and names alongside.
+
+The masthead condenses to the Osorio monogram as you scroll. Press `/` to search, Enter to open the results, or Escape to dismiss the field. Below 1100 px, Menu opens a keyboard-accessible overlay. Pages with three or more sections have an “On this page” index. On wide screens it sits beside the record. On smaller screens it opens in place.
+
+The People directory opens with 100 rows. **See more ↓** adds the next 100 and the count shows the full filtered total. Wide tables scroll horizontally inside the page. The overview’s engagement cards include a disclosure with every participating practice and its headcount.
+
+Reduced motion keeps the masthead visible, the illustration stationary and the content immediately readable. Browser effects enhance the rendered HTML. The production deployment uses the existing client-side router. The render tests exercise the same route components in Node.
+
+See [the design system](DESIGN.md) for the type scale, spacing, components and motion timings. The [browser screenshots](social/screenshots/) cover every page type at desktop and phone sizes.
 
 ## Run it
 
@@ -71,13 +81,18 @@ Each person's profile shows an illustrated avatar on a circle in their departmen
 
 ```
 src/
-  data/        CSV parsing, typed model, date rules, labels, department colours, search, statement-of-work parsing
-  components/  Layout, links between records, breadcrumbs, fact lists, avatars and menu icons
-  pages/       One component per page
-  test/        Unit tests, checks against the published figures, page rendering and avatar uniqueness
-  styles.css   The whole design: colours, type, spacing, cards, sidebar and top bar
-plugins/       Build steps: the employee avatars and the first names they follow
-public/        Files served as they are: the favicon and the link-preview picture
-social/        The source of the link-preview picture
-vercel.json    Vercel build settings, page routing and caching
+  data/            CSV parsing, typed model, date rules, labels, department colours, search and agreements
+  components/      Masthead, footer, section index, motion hooks, employee dot field, tables, facts and record links
+  pages/           Route components for the overview, directories, records, reporting tree and search
+  test/            Data, page-rendering, editorial content and avatar tests
+  foundation.css   Local fonts, colours, typography, spacing, controls and focus styles
+  styles.css       Responsive masthead, mobile menu, search, section navigation, footer and shared motion
+  overview.css     Employee illustration, figures, engagement cards and closing band
+  directories.css  Index rows, filters, incremental lists and search results
+  records.css      Record sections, profiles, facts, reporting disclosures and agreement articles
+plugins/           Build-time employee avatars and first-name mapping
+public/            Monogram favicon and generated share image
+social/            Share-image source and production-preview screenshots
+DESIGN.md          Design-system reference and phase checklist
+vercel.json        Vercel build settings, routing and caching
 ```

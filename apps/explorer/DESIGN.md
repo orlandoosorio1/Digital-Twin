@@ -32,6 +32,14 @@ Directory tables keep semantic headers, bold first columns, right-aligned number
 
 Browser effects progressively enhance visible HTML. Reveal each marked section once at roughly 15% visibility, fading and rising 16 px in 650 ms. Stagger siblings by 60 ms through six steps. Condense the masthead past 120 px and return it on upward scroll or keyboard focus. Use a view timeline for the picture panel with a frame-throttled fallback. Fade page changes over 200 ms. Reduced motion keeps content immediately visible and the masthead in place. Use a 2 px focus outline with 2 px offset and 44 px control targets.
 
+## Interaction details
+
+Use the 44 px touch target as the minimum control height. Directory filters stay on one line and show shorter default values on phones. Opening a select exposes the complete option labels. Tables that fit the viewport keep their column headings in view during vertical scrolling. Wider tables have a local horizontal scrollport that accepts keyboard focus.
+
+The mobile menu returns focus to its trigger. Other page changes focus the main landmark; changing a directory filter keeps focus on that control. In the reporting tree the record links and disclosure each have their own keyboard target. The tree animates its grid row for 250 ms while retaining native details and summary semantics.
+
+The production preview was checked at 360, 390, 768, 1024, 1280, 1440 and 1920 px. Muted text has 5.28:1 contrast on paper, 4.97:1 on raised surfaces and 4.54:1 on the hover colour. Blue links have 6.46:1 contrast on paper. On the dark footer, paper text has 17.20:1 contrast.
+
 ## Phase checklist
 
 - [x] 0. Read the application and document the design.
@@ -41,4 +49,4 @@ Browser effects progressively enhance visible HTML. Reveal each marked section o
 - [x] 4. Restyle directories, filters and search.
 - [x] 5. Restyle records, reporting tree and statements of work.
 - [x] 6. Verify responsive layouts, interaction, contrast, motion and bundle size.
-- [ ] 7. Update documentation, preview art and monogram.
+- [x] 7. Update documentation, preview art and monogram.

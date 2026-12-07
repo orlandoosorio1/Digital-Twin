@@ -1,142 +1,101 @@
 <!doctype html>
 <!--
-  Source of public/og-image.png, the picture LinkedIn and other sites show when the explorer is shared.
-  1200 x 627 is LinkedIn's recommended size. To regenerate it after editing, from apps/explorer:
+  Source for public/og-image.png. From apps/explorer, after npm install, run in PowerShell:
 
-    "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --disable-gpu --hide-scrollbars ^
-      --force-device-scale-factor=1 --user-data-dir="%TEMP%\preview-card-chrome" --window-size=1200,627 ^
-      --screenshot="%CD%\public\og-image.png" "%CD%\social\preview-card.html"
+    $cardSource = [Uri]::new((Resolve-Path 'social/preview-card.html').Path).AbsoluteUri
+    $cardOutput = Join-Path $PWD 'public/og-image.png'
+    $cardProfile = Join-Path $env:TEMP ('osorio-card-' + [guid]::NewGuid())
+    & 'C:\Program Files\Google\Chrome\Application\chrome.exe' --headless --disable-gpu --hide-scrollbars `
+      --force-device-scale-factor=1 --window-size=1200,627 --virtual-time-budget=2000 `
+      "--user-data-dir=$cardProfile" "--screenshot=$cardOutput" $cardSource
 
-  (That is Windows cmd. On macOS, use "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", $PWD, $TMPDIR
-  and a backslash to continue lines.) The separate --user-data-dir lets it run while Chrome is open.
-  The figures match the overview page for release 2; update them if the data changes.
+  The four figures describe the published release 2 snapshot.
 -->
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Preview card</title>
-    <style>
-      :root {
-        --bg: #f6f5f1;
-        --surface: #fdfcfa;
-        --ink: #1d2024;
-        --muted: #5d636b;
-        --rule: #e6e3dc;
-        --accent: #2753c0;
-        --font: "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial,
-          sans-serif;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html,
-      body {
-        margin: 0;
-        width: 1200px;
-        height: 627px;
-        overflow: hidden;
-      }
-
-      body {
-        position: relative;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: var(--font);
-        -webkit-font-smoothing: antialiased;
-        padding: 64px 72px 56px;
-        display: flex;
-        flex-direction: column;
-      }
-
-      /* A quiet accent band down the left edge. */
-      body::before {
-        content: "";
-        position: absolute;
-        inset: 0 auto 0 0;
-        width: 10px;
-        background: var(--accent);
-      }
-
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        font-size: 24px;
-        font-weight: 650;
-        letter-spacing: -0.01em;
-      }
-
-      .mark {
-        display: grid;
-        place-items: center;
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
-        background: var(--ink);
-        color: var(--surface);
-        font-size: 26px;
-        font-weight: 700;
-      }
-
-      h1 {
-        margin: 40px 0 0;
-        max-width: 900px;
-        font-size: 60px;
-        font-weight: 700;
-        line-height: 1.08;
-        letter-spacing: -0.03em;
-      }
-
-      p {
-        margin: 20px 0 0;
-        max-width: 860px;
-        font-size: 24px;
-        line-height: 1.4;
-        color: var(--muted);
-      }
-
-      .stats {
-        margin-top: auto;
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 16px;
-      }
-
-      .stat {
-        padding: 18px 22px 20px;
-        background: var(--surface);
-        border: 1px solid var(--rule);
-        border-radius: 14px;
-        box-shadow: 0 1px 2px rgb(40 34 22 / 5%);
-      }
-
-      .stat strong {
-        display: block;
-        font-size: 36px;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        font-variant-numeric: tabular-nums;
-      }
-
-      .stat span {
-        display: block;
-        margin-top: 2px;
-        font-size: 18px;
-        color: var(--muted);
-      }
-    </style>
-  </head>
-  <body>
-    <div class="brand"><span class="mark">O</span>Osorio Consulting Group</div>
-    <h1>A digital twin of a 1,000-person consulting firm</h1>
-    <p>Explore its people, client engagements, contracts and the systems the work runs on. Every name and figure is fictional.</p>
-    <div class="stats">
-      <div class="stat"><strong>1,000</strong><span>employees</span></div>
-      <div class="stat"><strong>7</strong><span>client engagements</span></div>
-      <div class="stat"><strong>$355M</strong><span>in contract value</span></div>
-      <div class="stat"><strong>30</strong><span>systems</span></div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Osorio Explorer share image</title>
+  <style>
+    @font-face {
+      font-family: Newsreader;
+      src: url("../node_modules/@fontsource/newsreader/files/newsreader-latin-400-normal.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("../node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("../node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff2") format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 1200px; height: 627px; margin: 0; overflow: hidden; }
+    body {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 30px 48px 32px;
+      background: #faf9f5;
+      color: #161614;
+      font: 400 20px/1.45 "Instrument Sans", Arial, sans-serif;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 17px;
+      border-bottom: 1px solid #d4d0c4;
+    }
+    .wordmark { display: flex; align-items: center; gap: 9px; font-weight: 600; letter-spacing: -.04em; }
+    header img { width: 32px; height: 32px; }
+    header time { font-size: 16px; color: #6b6861; }
+    main { display: grid; grid-template-columns: 1.48fr 1fr; align-items: center; gap: 24px; }
+    h1 { margin: 0; font: 400 76px/1.02 Newsreader, Georgia, serif; letter-spacing: -.025em; text-wrap: balance; }
+    p { max-width: 680px; margin: 22px 0 0; color: #4a4843; font-size: 21px; text-wrap: pretty; }
+    main svg { width: 100%; }
+    dl { display: grid; grid-template-columns: repeat(4,1fr); margin: 0; padding-top: 20px; border-top: 1px solid #d4d0c4; }
+    dl > div { display: flex; flex-direction: column; }
+    dl > div + div { border-left: 1px solid #d4d0c4; padding-left: 28px; }
+    dt { font-size: 17px; color: #4a4843; }
+    dd { order: -1; margin: 0; font: 400 52px/1 Newsreader, Georgia, serif; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="wordmark"><img src="../public/favicon.svg" alt="">Osorio Consulting Group</span>
+    <time datetime="2026-12-31">As of December 31, 2026</time>
+  </header>
+  <main>
+    <div>
+      <h1>A digital twin of a 1,000-person consulting firm</h1>
+      <p>Explore its people, client engagements, contracts and systems. Every name and figure is fictional.</p>
     </div>
-  </body>
+    <!-- A halftone impression of the masthead's tilted O. -->
+    <svg viewBox="0 0 420 350" aria-hidden="true">
+      <defs>
+        <pattern id="halftone" width="6" height="6" patternUnits="userSpaceOnUse">
+          <circle cx="3" cy="3" r="1.9" fill="#4a4843"/>
+        </pattern>
+      </defs>
+      <g fill="none" stroke="#d4d0c4">
+        <path d="M16 175h388M210 8v334" stroke-dasharray="2 6"/>
+        <path d="M16 24h12m-6 -6v12m370 -6h12m-6 -6v12M16 326h12m-6 -6v12m370 -6h12m-6 -6v12"/>
+      </g>
+      <g transform="rotate(26 210 175)">
+        <path fill="url(#halftone)" fill-rule="evenodd"
+          d="M210 17c78 0 134 69 134 158s-56 158-134 158S76 264 76 175 132 17 210 17Zm0 14c-40 0-66 57-66 144s26 144 66 144 66-57 66-144S250 31 210 31Z"/>
+      </g>
+    </svg>
+  </main>
+  <dl>
+    <div><dt>employees</dt><dd>1,000</dd></div>
+    <div><dt>client engagements</dt><dd>7</dd></div>
+    <div><dt>in contract value</dt><dd>$355M</dd></div>
+    <div><dt>systems</dt><dd>30</dd></div>
+  </dl>
+</body>
 </html>
