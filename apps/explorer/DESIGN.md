@@ -1,0 +1,44 @@
+# Osorio Explorer
+
+The Explorer is a field guide to a fictional consulting firm. The overview shows the shape of the firm. Directories let a reader compare records, and detail pages let them follow an individual relationship back to its source.
+
+## Materials and type
+
+| Role | Value |
+| --- | --- |
+| Paper, surface, hover | #faf9f5, #f4f2ec, #ebe8df |
+| Rules | #e3e0d6, #d4d0c4 |
+| Ink, secondary, muted | #161614, #4a4843, #6b6861 |
+| Text links and focus | #2753c0, hover #1c3f96 |
+| Display | Newsreader 400, 40–80 px, 1.05–1.1 leading |
+| Page and section headings | Newsreader 400, 34–48 px and 26–32 px |
+| Body and controls | Instrument Sans 400–600, 17 px body on 1.55 leading, 14 px small |
+| Subheadings | Instrument Sans 600, 20 px |
+| Table column labels | System monospace, 12 px uppercase, .04em tracking |
+
+Load Latin WOFF2 files locally with swap. Set figures in tabular numerals. Department tints and dots accompany a name or legend. Blue identifies links in prose. On dark surfaces, links and text take light tones.
+
+## Layout and components
+
+Use twelve equal tracks within a 1920 px maximum width, with 16–24 px gutters and clamp(16px, 3.2vw, 48px) page margins. Keep prose within 720 px. Separate sections by 96–160 px on desktops and 56–72 px on phones. Use a single warm hairline above each section label.
+
+The sticky masthead centers the wordmark between two groups of navigation pills. Below 1100 px a native modal menu contains all seven destinations. Search opens from its button or the slash key. A local section index accompanies pages with three or more section headings. The footer carries the release and snapshot date.
+
+The overview pairs an inline sans company name with a serif lead and an original department-labelled employee dot field. Four figures and engagement cards lead to the department directory and closing navigation. Cards retain each practice count and lead partner link.
+
+Directory tables keep semantic headers, bold first columns, right-aligned numbers and local horizontal scrolling. People exposes 100 more records per request. Filters remain in the URL. Profile facts use a ruled grid. Only person headers show an avatar. Statements of work have a reading column alongside related facts. The reporting outline uses native disclosures.
+
+## Motion and access
+
+Browser effects progressively enhance visible HTML. Reveal each marked section once at roughly 15% visibility, fading and rising 16 px in 650 ms. Stagger siblings by 60 ms through six steps. Condense the masthead past 120 px and return it on upward scroll or keyboard focus. Use a view timeline for the picture panel with a frame-throttled fallback. Fade page changes over 200 ms. Reduced motion keeps content immediately visible and the masthead in place. Use a 2 px focus outline with 2 px offset and 44 px control targets.
+
+## Phase checklist
+
+- [x] 0. Read the application and document the design.
+- [ ] 1. Establish typography, tokens and controls.
+- [ ] 2. Build the masthead, section navigation, footer and motion.
+- [ ] 3. Compose the overview and employee illustration.
+- [ ] 4. Restyle directories, filters and search.
+- [ ] 5. Restyle records, reporting tree and statements of work.
+- [ ] 6. Verify responsive layouts, interaction, contrast, motion and bundle size.
+- [ ] 7. Update documentation, preview art and monogram.
