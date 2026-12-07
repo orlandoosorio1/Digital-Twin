@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DepartmentLink, PersonLink } from "../components/links";
 import { usePageTitle } from "../components/Page";
 import type { Employee } from "../data/model";
@@ -28,6 +28,14 @@ export function Organization() {
 /** One person and, once opened, their direct reports. Reports render only when opened, keeping the page light. */
 function ReportingLine({ employee, initiallyOpen = false }: { employee: Employee; initiallyOpen?: boolean }) {
   const [open, setOpen] = useState(initiallyOpen);
+  const [mounted, setMounted] = useState(initiallyOpen);
+  useEffect(() => {
+    if (open) { setMounted(true); return; }
+    if (!mounted) return;
+    // Keep descendants during the native close transition, then reset their state.
+    const timer = setTimeout(() => setMounted(false), 250);
+    return () => clearTimeout(timer);
+  }, [open, mounted]);
   const reports = company.reportsByManager.get(employee.employeeId) ?? [];
   const label = (
     <>
@@ -43,7 +51,7 @@ function ReportingLine({ employee, initiallyOpen = false }: { employee: Employee
         <summary>
           {label} ({reports.length} direct {reports.length === 1 ? "report" : "reports"})
         </summary>
-        {open && (
+        {(open || mounted) && (
           <ul>
             {sortReports(reports).map((report) => (
               <ReportingLine key={report.employeeId} employee={report} />

@@ -1,3 +1,4 @@
+import { CellText, Table } from "../components/Table";
 import { useParams } from "react-router";
 import { DepartmentLink, EngagementLink, PersonLink, SystemLink } from "../components/links";
 import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
@@ -50,15 +51,15 @@ export function Workstream() {
         ]}
       />
 
-      <h2>Team</h2>
+      <h2 className="detail-heading" data-reveal>Team</h2>
       <p>{roster.length} people on December 31.</p>
-      <table>
+      <Table>
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Role</th>
-            <th>Delivery manager</th>
-            <th>Started</th>
+            <th scope="col">Name</th>
+            <th scope="col">Role</th>
+            <th scope="col">Delivery manager</th>
+            <th scope="col">Started</th>
           </tr>
         </thead>
         <tbody>
@@ -67,7 +68,7 @@ export function Workstream() {
               <td>
                 <PersonLink id={assignment.employeeId} />
               </td>
-              <td>{assignment.projectRole}</td>
+              <td><CellText value={assignment.projectRole} /></td>
               <td>
                 <PersonLink id={assignment.deliveryManagerId} />
               </td>
@@ -75,18 +76,18 @@ export function Workstream() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </Table>
 
-      <h2>Left the firm while on this workstream</h2>
+      <h2 className="detail-heading" data-reveal>Left the firm while on this workstream</h2>
       {departed.length === 0 ? (
         <None />
       ) : (
-        <table>
+        <Table>
           <thead>
             <tr>
-              <th>Name</th>
-              <th>Role</th>
-              <th>Last day</th>
+              <th scope="col">Name</th>
+              <th scope="col">Role</th>
+              <th scope="col">Last day</th>
             </tr>
           </thead>
           <tbody>
@@ -95,25 +96,25 @@ export function Workstream() {
                 <td>
                   <PersonLink id={assignment.employeeId} />
                 </td>
-                <td>{assignment.projectRole}</td>
+                <td><CellText value={assignment.projectRole} /></td>
                 <td>{assignment.endDate ? formatDate(lastDay(assignment.endDate)) : "—"}</td>
               </tr>
             ))}
           </tbody>
-        </table>
+        </Table>
       )}
 
-      <h2>Systems the work needs</h2>
+      <h2 className="detail-heading" data-reveal>Systems the work needs</h2>
       {needs.length === 0 ? (
         <None>No systems recorded.</None>
       ) : (
-        <table>
+        <Table>
           <thead>
             <tr>
-              <th>System</th>
-              <th>Recorded for</th>
-              <th>If it is down</th>
-              <th>Why</th>
+              <th scope="col">System</th>
+              <th scope="col">Recorded for</th>
+              <th scope="col">If it is down</th>
+              <th scope="col">Why</th>
             </tr>
           </thead>
           <tbody>
@@ -124,11 +125,11 @@ export function Workstream() {
                 </td>
                 <td>{need.workstreamId ? "This workstream" : "The whole engagement team"}</td>
                 <td>{EFFECT[need.effect]}</td>
-                <td>{need.reason}</td>
+                <td><CellText value={need.reason} /></td>
               </tr>
             ))}
           </tbody>
-        </table>
+        </Table>
       )}
     </>
   );

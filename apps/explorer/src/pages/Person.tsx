@@ -1,3 +1,4 @@
+import { CellText, Table } from "../components/Table";
 import { useParams } from "react-router";
 import { Avatar } from "../components/Avatar";
 import { DepartmentLink, EngagementLink, OfficeName, PersonLink, SystemLink, WorkstreamLink } from "../components/links";
@@ -55,7 +56,7 @@ export function Person() {
         ]}
       />
 
-      <h2>Reporting</h2>
+      <h2 className="detail-heading" data-reveal>Reporting</h2>
       <h3>Line management</h3>
       <Facts
         rows={[
@@ -70,15 +71,15 @@ export function Person() {
       {assignments.length === 0 ? (
         <None>No client assignments.</None>
       ) : (
-        <table>
+        <Table>
           <thead>
             <tr>
-              <th>Engagement</th>
-              <th>Workstream</th>
-              <th>Role</th>
-              <th>Delivery manager</th>
-              <th>Started</th>
-              <th>Ends</th>
+              <th scope="col">Engagement</th>
+              <th scope="col">Workstream</th>
+              <th scope="col">Role</th>
+              <th scope="col">Delivery manager</th>
+              <th scope="col">Started</th>
+              <th scope="col">Ends</th>
             </tr>
           </thead>
           <tbody>
@@ -88,7 +89,7 @@ export function Person() {
                   <EngagementLink id={assignment.engagementId} />
                 </td>
                 <td>{assignment.workstreamId ? <WorkstreamLink id={assignment.workstreamId} /> : "Whole engagement"}</td>
-                <td>{assignment.projectRole}</td>
+                <td><CellText value={assignment.projectRole} /></td>
                 <td>
                   <PersonLink id={assignment.deliveryManagerId} />
                 </td>
@@ -97,7 +98,7 @@ export function Person() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </Table>
       )}
       {delivery.length > 0 && (
         <>
@@ -106,7 +107,7 @@ export function Person() {
         </>
       )}
 
-      <h2>Systems</h2>
+      <h2 className="detail-heading" data-reveal>Systems</h2>
       <h3>Owns</h3>
       {owned.length === 0 ? (
         <None>Owns no systems.</None>
@@ -124,11 +125,11 @@ export function Person() {
       {accounts.length === 0 ? (
         <None>No accounts.</None>
       ) : (
-        <table>
+        <Table>
           <thead>
             <tr>
-              <th>System</th>
-              <th>Last used</th>
+              <th scope="col">System</th>
+              <th scope="col">Last used</th>
             </tr>
           </thead>
           <tbody>
@@ -141,20 +142,20 @@ export function Person() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </Table>
       )}
 
       <h3>Their client work needs</h3>
       {needs.length === 0 ? (
         <None>{current ? "No systems recorded for this work." : "Not on client work."}</None>
       ) : (
-        <table>
+        <Table>
           <thead>
             <tr>
-              <th>System</th>
-              <th>Needed by</th>
-              <th>If it is down</th>
-              <th>Why</th>
+              <th scope="col">System</th>
+              <th scope="col">Needed by</th>
+              <th scope="col">If it is down</th>
+              <th scope="col">Why</th>
             </tr>
           </thead>
           <tbody>
@@ -165,11 +166,11 @@ export function Person() {
                 </td>
                 <td>{need.workstreamId ? <WorkstreamLink id={need.workstreamId} /> : "Whole engagement"}</td>
                 <td>{EFFECT[need.effect]}</td>
-                <td>{need.reason}</td>
+                <td><CellText value={need.reason} /></td>
               </tr>
             ))}
           </tbody>
-        </table>
+        </Table>
       )}
     </>
   );

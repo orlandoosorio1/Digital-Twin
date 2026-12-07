@@ -27,13 +27,10 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
   );
 }
 
-/**
- * A labelled list of key facts. Rows with an undefined value are left out.
- * The "tiles" variant lays the facts out side by side as cards, for a page's headline figures.
- */
-export function Facts({ rows, variant }: { rows: [label: string, value: ReactNode][]; variant?: "tiles" }) {
+/** A labelled list of facts, omitting missing values. */
+export function Facts({ rows }: { rows: [label: string, value: ReactNode][] }) {
   return (
-    <dl className={variant}>
+    <dl className="facts">
       {rows
         .filter(([, value]) => value !== undefined)
         .map(([label, value]) => (
@@ -49,12 +46,14 @@ export function Facts({ rows, variant }: { rows: [label: string, value: ReactNod
 export function NotFound({ what = "page" }: { what?: string }) {
   usePageTitle("Not found");
   return (
-    <>
+    <div className="not-found">
       <h1>Not found</h1>
       <p>
-        There is no {what} at this address. <Link to="/">Back to the overview</Link>.
+        There is no {what} at this address.
       </p>
-    </>
+      <Link className="button primary" to="/">Back to the overview <span className="arrow">→</span></Link>{" "}
+      <Link className="button" to="/search">Search the explorer</Link>
+    </div>
   );
 }
 

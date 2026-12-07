@@ -57,23 +57,22 @@ export function Document() {
   return (
     <>
       <Breadcrumbs trail={[{ label: "Documents", to: "/documents" }, { label: engagement.name }]} />
-      <aside>
-        <h2>Related</h2>
-        <Facts
-          rows={[
-            ["Engagement", <EngagementLink id={engagement.engagementId} />],
-            ["Client", company.clientById.get(engagement.clientId)?.name],
-            ["Client sponsor", sponsor ? `${sponsor.displayName}, ${sponsor.jobTitle}` : undefined],
-            ["Accountable partner", <PersonLink id={engagement.partnerEmployeeId} />],
-            ["Delivery lead", <PersonLink id={engagement.deliveryLeadEmployeeId} />],
-            ["Source file", `${SNAPSHOT_FOLDER}/${engagement.sowPath}`],
-          ]}
-        />
-        <hr />
-      </aside>
-      <article>
-        <Blocks blocks={sow.blocks} />
-      </article>
+      <div className="agreement">
+        <article><Blocks blocks={sow.blocks} /></article>
+        <aside>
+          <h2>Related</h2>
+          <Facts
+            rows={[
+              ["Engagement", <EngagementLink id={engagement.engagementId} />],
+              ["Client", company.clientById.get(engagement.clientId)?.name],
+              ["Client sponsor", sponsor ? `${sponsor.displayName}, ${sponsor.jobTitle}` : undefined],
+              ["Accountable partner", <PersonLink id={engagement.partnerEmployeeId} />],
+              ["Delivery lead", <PersonLink id={engagement.deliveryLeadEmployeeId} />],
+              ["Source file", `${SNAPSHOT_FOLDER}/${engagement.sowPath}`],
+            ]}
+          />
+        </aside>
+      </div>
     </>
   );
 }

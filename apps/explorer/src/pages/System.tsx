@@ -1,3 +1,4 @@
+import { CellText, Table } from "../components/Table";
 import { useParams } from "react-router";
 import { DepartmentLink, EngagementLink, PersonLink, SystemLink, WorkstreamLink } from "../components/links";
 import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
@@ -36,7 +37,7 @@ export function System() {
         ]}
       />
 
-      <h2>Owner</h2>
+      <h2 className="detail-heading" data-reveal>Owner</h2>
       <Facts
         rows={[
           ["Business owner", <PersonLink id={system.ownerEmployeeId} />],
@@ -44,7 +45,7 @@ export function System() {
         ]}
       />
 
-      <h2>Accounts</h2>
+      <h2 className="detail-heading" data-reveal>Accounts</h2>
       <Facts
         rows={[
           ["Account holders", formatCount(accounts.length)],
@@ -53,17 +54,17 @@ export function System() {
         ]}
       />
 
-      <h2>Client work that needs it</h2>
+      <h2 className="detail-heading" data-reveal>Client work that needs it</h2>
       {neededBy.length === 0 ? (
         <None>No engagement records a need for it.</None>
       ) : (
-        <table>
+        <Table>
           <thead>
             <tr>
-              <th>Engagement</th>
-              <th>Workstream</th>
-              <th>If it is down</th>
-              <th>Why</th>
+              <th scope="col">Engagement</th>
+              <th scope="col">Workstream</th>
+              <th scope="col">If it is down</th>
+              <th scope="col">Why</th>
             </tr>
           </thead>
           <tbody>
@@ -74,14 +75,14 @@ export function System() {
                 </td>
                 <td>{need.workstreamId ? <WorkstreamLink id={need.workstreamId} /> : "Whole team"}</td>
                 <td>{EFFECT[need.effect]}</td>
-                <td>{need.reason}</td>
+                <td><CellText value={need.reason} /></td>
               </tr>
             ))}
           </tbody>
-        </table>
+        </Table>
       )}
 
-      <h2>Contract</h2>
+      <h2 className="detail-heading" data-reveal>Contract</h2>
       <Facts
         rows={[
           ["Vendor", system.vendor],
@@ -94,22 +95,22 @@ export function System() {
         ]}
       />
 
-      <h2>Dependencies</h2>
+      <h2 className="detail-heading" data-reveal>Dependencies</h2>
       <h3>It depends on</h3>
       <DependencyTable rows={dependsOn} show="dependsOnSystemId" empty="Depends on no other system." />
       <h3>Systems that depend on it</h3>
       <DependencyTable rows={dependents} show="systemId" empty="No system depends on it." />
 
-      <h2>Account holders</h2>
+      <h2 className="detail-heading" data-reveal>Account holders</h2>
       {accounts.length === 0 ? (
         <None>No accounts.</None>
       ) : (
-        <table>
+        <Table>
           <thead>
             <tr>
-              <th>Name</th>
-              <th>Department</th>
-              <th>Last used</th>
+              <th scope="col">Name</th>
+              <th scope="col">Department</th>
+              <th scope="col">Last used</th>
             </tr>
           </thead>
           <tbody>
@@ -126,7 +127,7 @@ export function System() {
               );
             })}
           </tbody>
-        </table>
+        </Table>
       )}
     </>
   );
@@ -143,12 +144,12 @@ function DependencyTable({
 }) {
   if (rows.length === 0) return <None>{empty}</None>;
   return (
-    <table>
+    <Table>
       <thead>
         <tr>
-          <th>System</th>
-          <th>If the dependency is down</th>
-          <th>Why</th>
+          <th scope="col">System</th>
+          <th scope="col">If the dependency is down</th>
+          <th scope="col">Why</th>
         </tr>
       </thead>
       <tbody>
@@ -158,10 +159,10 @@ function DependencyTable({
               <SystemLink id={row[show]} />
             </td>
             <td>{row.effect === "stops" ? "Stops the dependent system" : "Slows the dependent system"}</td>
-            <td>{row.note}</td>
+            <td><CellText value={row.note} /></td>
           </tr>
         ))}
       </tbody>
-    </table>
+    </Table>
   );
 }

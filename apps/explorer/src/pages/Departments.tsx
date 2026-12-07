@@ -86,6 +86,7 @@ export function Department() {
     <>
       <Breadcrumbs trail={[{ label: "Departments", to: "/departments" }, { label: department.name }]} />
       <h1>{department.name}</h1>
+      <p>{kindLabel(department.kind)} · {department.departmentId}</p>
       <Facts
         rows={[
           ["Kind", kindLabel(department.kind)],
@@ -102,39 +103,39 @@ export function Department() {
         ]}
       />
 
-      <h2>Headcount</h2>
-      <table>
+      <h2 className="detail-heading" data-reveal>Headcount</h2>
+      <Table>
         <caption>By level</caption>
         <tbody>
           {byLevel.map(([level, count]) => (
             <tr key={level}>
-              <th align="left">{JOB_LEVEL[level]}</th>
+              <th scope="row" align="left">{JOB_LEVEL[level]}</th>
               <td align="right">{count}</td>
             </tr>
           ))}
         </tbody>
-      </table>
-      <table>
+      </Table>
+      <Table>
         <caption>By staffing status</caption>
         <tbody>
           {byStatus.map(([status, count]) => (
             <tr key={status}>
-              <th align="left">
+              <th scope="row" align="left">
                 <Link to={`/people?department=${department.departmentId}&status=${status}`}>{STAFFING_STATUS[status]}</Link>
               </th>
               <td align="right">{count}</td>
             </tr>
           ))}
         </tbody>
-      </table>
+      </Table>
 
-      <h2>Managers</h2>
-      <table>
+      <h2 className="detail-heading" data-reveal>Managers</h2>
+      <Table>
         <thead>
           <tr>
-            <th>Manager</th>
-            <th>Job title</th>
-            <th align="right">Direct reports</th>
+            <th scope="col">Manager</th>
+            <th scope="col">Job title</th>
+            <th scope="col" align="right">Direct reports</th>
           </tr>
         </thead>
         <tbody>
@@ -148,19 +149,19 @@ export function Department() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </Table>
 
-      <h2>Systems it owns</h2>
+      <h2 className="detail-heading" data-reveal>Systems it owns</h2>
       {systems.length === 0 ? (
         <None>Owns no systems.</None>
       ) : (
-        <table>
+        <Table>
           <thead>
             <tr>
-              <th>System</th>
-              <th>Owner</th>
-              <th>Tier</th>
-              <th align="right">Annual cost</th>
+              <th scope="col">System</th>
+              <th scope="col">Owner</th>
+              <th scope="col">Tier</th>
+              <th scope="col" align="right">Annual cost</th>
             </tr>
           </thead>
           <tbody>
@@ -177,21 +178,21 @@ export function Department() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </Table>
       )}
 
       {department.kind === "practice" && (
         <>
-          <h2>Client work</h2>
+          <h2 className="detail-heading" data-reveal>Client work</h2>
           {placementRows.length === 0 ? (
             <None>No one from this practice is on client work.</None>
           ) : (
-            <table>
+            <Table>
               <thead>
                 <tr>
-                  <th>Engagement</th>
-                  <th>Workstream</th>
-                  <th align="right">People from this practice</th>
+                  <th scope="col">Engagement</th>
+                  <th scope="col">Workstream</th>
+                  <th scope="col" align="right">People from this practice</th>
                 </tr>
               </thead>
               <tbody>
@@ -205,7 +206,7 @@ export function Department() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </Table>
           )}
         </>
       )}

@@ -12,7 +12,7 @@ export function Avatar({ employee }: { employee: Employee }) {
   const style = { "--avatar-bg": departmentColor(employee.departmentId).tint } as CSSProperties;
   return (
     <span className="avatar" style={style}>
-      <img src={`${avatarBase}${employee.employeeId}.svg`} alt="" width={96} height={96} decoding="async" />
+      <img src={`${avatarBase}${employee.employeeId}.svg`} alt="" width={128} height={128} decoding="async" />
     </span>
   );
 }

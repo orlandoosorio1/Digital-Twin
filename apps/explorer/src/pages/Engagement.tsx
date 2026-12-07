@@ -1,3 +1,4 @@
+import { CellText, Table } from "../components/Table";
 import { Link, useParams } from "react-router";
 import { DepartmentLink, PersonLink, SystemLink, WorkstreamLink } from "../components/links";
 import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
@@ -46,7 +47,7 @@ export function Engagement() {
         {engagement.engagementId} · {engagement.engagementCode} · {deliveryPeriod(engagement)}
       </p>
 
-      <h2>Client</h2>
+      <h2 className="detail-heading" data-reveal>Client</h2>
       <Facts
         rows={[
           ["Client", client?.name],
@@ -56,7 +57,7 @@ export function Engagement() {
         ]}
       />
 
-      <h2>Leadership</h2>
+      <h2 className="detail-heading" data-reveal>Leadership</h2>
       <Facts
         rows={[
           ["Accountable partner", <PersonLink id={engagement.partnerEmployeeId} />],
@@ -65,13 +66,13 @@ export function Engagement() {
         ]}
       />
 
-      <h2>Scope</h2>
+      <h2 className="detail-heading" data-reveal>Scope</h2>
       <p>{engagement.scope}</p>
       <p>
         <Link to={`/documents/${engagement.engagementId}`}>Read the statement of work</Link>
       </p>
 
-      <h2>Status</h2>
+      <h2 className="detail-heading" data-reveal>Status</h2>
       <Facts
         rows={[
           [`Position at ${formatDate(engagement.statusDate)}`, engagement.decemberPosition],
@@ -81,14 +82,14 @@ export function Engagement() {
         ]}
       />
 
-      <h2>Workstreams</h2>
-      <table>
+      <h2 className="detail-heading" data-reveal>Workstreams</h2>
+      <Table>
         <thead>
           <tr>
-            <th>Workstream</th>
-            <th>Practice</th>
-            <th>Lead</th>
-            <th align="right">Team</th>
+            <th scope="col">Workstream</th>
+            <th scope="col">Practice</th>
+            <th scope="col">Lead</th>
+            <th scope="col" align="right">Team</th>
           </tr>
         </thead>
         <tbody>
@@ -107,16 +108,16 @@ export function Engagement() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </Table>
 
-      <h2>Staffing</h2>
+      <h2 className="detail-heading" data-reveal>Staffing</h2>
       <p>{team.length} people on the engagement, counted by home practice, against the staffing plan.</p>
-      <table>
+      <Table>
         <thead>
           <tr>
-            <th>Practice</th>
-            <th align="right">Planned</th>
-            <th align="right">On the team</th>
+            <th scope="col">Practice</th>
+            <th scope="col" align="right">Planned</th>
+            <th scope="col" align="right">On the team</th>
           </tr>
         </thead>
         <tbody>
@@ -130,9 +131,9 @@ export function Engagement() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </Table>
 
-      <h2>Commercial terms</h2>
+      <h2 className="detail-heading" data-reveal>Commercial terms</h2>
       <Facts
         rows={[
           ["Billing", BILLING_TYPE[engagement.billingType]],
@@ -152,20 +153,20 @@ export function Engagement() {
       {milestones.length > 0 && (
         <>
           <h3>Milestones</h3>
-          <table>
+          <Table>
             <thead>
               <tr>
-                <th>Milestone</th>
-                <th>Planned</th>
-                <th align="right">Amount</th>
-                <th>Status</th>
-                <th>Accepted</th>
+                <th scope="col">Milestone</th>
+                <th scope="col">Planned</th>
+                <th scope="col" align="right">Amount</th>
+                <th scope="col">Status</th>
+                <th scope="col">Accepted</th>
               </tr>
             </thead>
             <tbody>
               {milestones.map((milestone) => (
                 <tr key={milestone.milestoneId}>
-                  <td>{milestone.name}</td>
+                  <td><CellText value={milestone.name} /></td>
                   <td>{formatDate(milestone.plannedDate)}</td>
                   <td align="right">{formatUsd(milestone.amountUsd)}</td>
                   <td>{MILESTONE_STATUS[milestone.status]}</td>
@@ -173,7 +174,7 @@ export function Engagement() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </Table>
         </>
       )}
 
@@ -181,17 +182,17 @@ export function Engagement() {
       {invoices.length === 0 ? (
         <None>No invoices yet.</None>
       ) : (
-        <table>
+        <Table>
           <thead>
             <tr>
-              <th>Invoice</th>
-              <th>For</th>
-              <th align="right">Hours</th>
-              <th align="right">Amount</th>
-              <th>Issued</th>
-              <th>Due</th>
-              <th>Paid</th>
-              <th>Status</th>
+              <th scope="col">Invoice</th>
+              <th scope="col">For</th>
+              <th scope="col" align="right">Hours</th>
+              <th scope="col" align="right">Amount</th>
+              <th scope="col">Issued</th>
+              <th scope="col">Due</th>
+              <th scope="col">Paid</th>
+              <th scope="col">Status</th>
             </tr>
           </thead>
           <tbody>
@@ -208,20 +209,20 @@ export function Engagement() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </Table>
       )}
 
-      <h2>Systems the work needs</h2>
+      <h2 className="detail-heading" data-reveal>Systems the work needs</h2>
       {needs.length === 0 ? (
         <None>No systems recorded.</None>
       ) : (
-        <table>
+        <Table>
           <thead>
             <tr>
-              <th>System</th>
-              <th>Needed by</th>
-              <th>If it is down</th>
-              <th>Why</th>
+              <th scope="col">System</th>
+              <th scope="col">Needed by</th>
+              <th scope="col">If it is down</th>
+              <th scope="col">Why</th>
             </tr>
           </thead>
           <tbody>
@@ -232,11 +233,11 @@ export function Engagement() {
                 </td>
                 <td>{need.workstreamId ? <WorkstreamLink id={need.workstreamId} /> : "Whole team"}</td>
                 <td>{EFFECT[need.effect]}</td>
-                <td>{need.reason}</td>
+                <td><CellText value={need.reason} /></td>
               </tr>
             ))}
           </tbody>
-        </table>
+        </Table>
       )}
     </>
   );
