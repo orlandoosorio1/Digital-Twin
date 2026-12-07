@@ -35,7 +35,7 @@ Browser effects progressively enhance visible HTML. Reveal each marked section o
 ## Phase checklist
 
 - [x] 0. Read the application and document the design.
-- [ ] 1. Establish typography, tokens and controls.
+- [x] 1. Establish typography, tokens and controls.
 - [ ] 2. Build the masthead, section navigation, footer and motion.
 - [ ] 3. Compose the overview and employee illustration.
 - [ ] 4. Restyle directories, filters and search.
