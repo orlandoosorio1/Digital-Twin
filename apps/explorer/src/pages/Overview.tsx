@@ -29,6 +29,7 @@ export function Overview() {
 
       <h2>At a glance</h2>
       <Facts
+        variant="tiles"
         rows={[
           [
             "Employees",

@@ -26,10 +26,13 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
   );
 }
 
-/** A labelled list of key facts. Rows with an undefined value are left out. */
-export function Facts({ rows }: { rows: [label: string, value: ReactNode][] }) {
+/**
+ * A labelled list of key facts. Rows with an undefined value are left out.
+ * The "tiles" variant lays the facts out side by side as cards, for a page's headline figures.
+ */
+export function Facts({ rows, variant }: { rows: [label: string, value: ReactNode][]; variant?: "tiles" }) {
   return (
-    <dl>
+    <dl className={variant}>
       {rows
         .filter(([, value]) => value !== undefined)
         .map(([label, value]) => (

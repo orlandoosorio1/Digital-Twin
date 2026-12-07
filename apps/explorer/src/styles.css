@@ -1,32 +1,41 @@
 /*
- * Low-fidelity design: one typeface, one accent colour for links, thin rules instead of boxes.
- * The pages stay plain HTML; this file only styles elements, plus one class for the org tree.
+ * The explorer's design: a warm off-white page, near-white cards, one blue accent for links and the current place.
+ * Wide screens get a sticky sidebar with the menu, search and a contents list for the page; narrow screens get a
+ * top bar. The pages stay semantic HTML: this file styles elements, plus a few classes for the shell and org tree.
+ *
+ * Text contrast on the page background: ink 15:1, muted 5.6:1, accent 6.2:1.
  */
 
 :root {
-  color-scheme: light dark;
-  --bg: #ffffff;
-  --ink: #1c1f23;
-  --muted: #5c636b;
-  --rule: #e3e5e8;
-  --rule-strong: #c4c8cd;
-  --link: #1d5aa8;
-  --hover: #f4f5f6;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --width: 72rem;
-  --gutter: 16px;
-}
+  color-scheme: light;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #16181b;
-    --ink: #e6e8ea;
-    --muted: #9aa1a9;
-    --rule: #2b2f34;
-    --rule-strong: #41464d;
-    --link: #8db8f0;
-    --hover: #1f2226;
-  }
+  --bg: #f6f5f1; /* page: warm off-white */
+  --sidebar-bg: #efede7; /* the menu, a step darker than the page */
+  --surface: #fdfcfa; /* cards, tables, inputs */
+  --surface-2: #f2f0eb; /* table headings and other quiet fills */
+  --ink: #1d2024;
+  --ink-2: #3a3f45; /* secondary headings */
+  --muted: #5d636b; /* labels and meta text */
+  --rule: #e6e3dc;
+  --rule-strong: #d5d1c7;
+  --accent: #2753c0;
+  --accent-ink: #1c3f96;
+  --accent-soft: #e6ecf8;
+  --ring: rgb(39 83 192 / 22%);
+  --hover: #f3f1ec;
+  --shadow: 0 1px 2px rgb(40 34 22 / 5%), 0 1px 3px rgb(40 34 22 / 3%);
+
+  --radius: 10px;
+  --radius-sm: 7px;
+  --font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Inter Display", "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system,
+    "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+
+  --width: 80rem;
+  --sidebar: 16.5rem;
+  --gutter: 1.25rem;
+  --readable: 56rem; /* the widest a statement of work should run */
 }
 
 *,
@@ -35,7 +44,7 @@
   box-sizing: border-box;
 }
 
-/* Short pages and long pages keep the same width, so the header does not shift. */
+/* Short pages and long pages keep the same width, so the layout does not shift. */
 html {
   scrollbar-gutter: stable;
 }
@@ -46,16 +55,27 @@ body {
   color: var(--ink);
   font-family: var(--font);
   font-size: 1rem;
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-#root > header,
-#root > main,
-#root > footer {
-  max-width: var(--width);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ---------- Text ---------- */
@@ -63,44 +83,72 @@ body {
 h1,
 h2,
 h3 {
-  line-height: 1.25;
-  font-weight: 600;
+  font-family: var(--font-display);
+  color: var(--ink);
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: 1.75rem;
-  margin: 0.25rem 0 1rem;
+  font-size: 1.875rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0.25rem 0 0.75rem;
+}
+
+/* The line under a page title (an ID, a role, a purpose) reads as a quiet subtitle. */
+h1 + p {
+  color: var(--muted);
+  font-size: 1.0625rem;
+  margin-bottom: 1.5rem;
 }
 
 h2 {
-  font-size: 1.25rem;
-  margin: 2.5rem 0 0.75rem;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin: 2.75rem 0 0.875rem;
+  scroll-margin-top: 1.5rem;
+}
+
+h2:focus {
+  outline: none;
 }
 
 h3 {
-  font-size: 1rem;
-  margin: 1.75rem 0 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-2);
+  margin: 1.75rem 0 0.625rem;
 }
 
 p {
   margin: 0 0 1rem;
-  max-width: 70ch;
+  max-width: 72ch;
 }
 
 a {
-  color: var(--link);
+  color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 28%, transparent);
+  text-underline-offset: 0.22em;
+  transition:
+    color 0.12s,
+    text-decoration-color 0.12s;
 }
 
 a:hover {
+  color: var(--accent-ink);
   text-decoration-color: currentColor;
 }
 
 :focus-visible {
-  outline: 2px solid var(--link);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
+  border-radius: 3px;
 }
 
 hr {
@@ -115,163 +163,453 @@ ul {
 }
 
 li + li {
-  margin-top: 0.2rem;
+  margin-top: 0.25rem;
 }
 
-/* ---------- Header and footer ---------- */
+li::marker {
+  color: var(--muted);
+}
 
-header {
+kbd {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+/* ---------- Skip link ---------- */
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 20;
+  transform: translateY(-200%);
+  background: var(--ink);
+  color: var(--surface);
+  border: 0;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.skip-link:hover {
+  background: var(--ink);
+}
+
+main:focus {
+  outline: none;
+}
+
+/* ---------- Site header: a top bar on narrow screens, a sidebar on wide ones ---------- */
+
+#root > header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  padding-top: 1rem;
+  gap: 0.75rem 1.25rem;
+  padding: 0.875rem var(--gutter) 0;
+  background: var(--sidebar-bg);
   border-bottom: 1px solid var(--rule);
 }
 
-header > p {
+#root > main,
+#root > footer {
+  max-width: var(--width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Brand: a monogram, the firm's name and the snapshot date beneath it. */
+
+.brand {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+}
+
+.brand a {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.25;
+}
+
+.brand strong {
+  font-family: var(--font-display);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--surface);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.brand small {
+  margin-left: 2.625rem;
+  margin-top: -0.2rem;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 
-header > p a {
-  color: var(--ink);
-  text-decoration: none;
-}
+/* Main menu: icon and label; the current section is a raised card with an accent icon. */
 
-/* The main menu runs along the header's bottom rule; the current page is underlined. */
-header > nav {
-  order: 2;
+nav[aria-label="Main"] {
+  order: 3;
   flex-basis: 100%;
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.5rem;
+  gap: 0.25rem;
+  padding-bottom: 0.625rem;
 }
 
-header > nav a {
-  display: inline-block;
-  padding: 0.25rem 0 0.6rem;
-  margin-bottom: -1px;
-  border-bottom: 2px solid transparent;
-  color: var(--muted);
-  text-decoration: none;
-}
-
-header > nav a:hover {
-  color: var(--ink);
-}
-
-header > nav a.active {
-  color: var(--ink);
-  border-bottom-color: var(--ink);
-}
-
-header form label {
-  display: flex;
+nav[aria-label="Main"] a {
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-sm);
   color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 0.12s,
+    color 0.12s;
 }
 
-header form {
+nav[aria-label="Main"] a:hover {
+  background: rgb(29 32 36 / 5%);
+  color: var(--ink);
+}
+
+nav[aria-label="Main"] a.active {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow:
+    var(--shadow),
+    inset 0 0 0 1px var(--rule);
+}
+
+nav[aria-label="Main"] .icon {
+  flex: none;
+  color: currentColor;
+  opacity: 0.85;
+}
+
+nav[aria-label="Main"] a.active .icon {
+  color: var(--accent);
+  opacity: 1;
+}
+
+/* Search: an icon inside the field, a "/" shortcut hint, and a Go button. */
+
+form[role="search"] {
+  order: 2;
+  flex: 0 1 22rem;
   display: flex;
   gap: 0.5rem;
 }
 
+form[role="search"] label {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+form[role="search"] label .icon {
+  position: absolute;
+  left: 0.7rem;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+form[role="search"] input {
+  width: 100%;
+  padding-left: 2.125rem;
+  padding-right: 2rem;
+}
+
+form[role="search"] kbd {
+  position: absolute;
+  right: 0.55rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--muted);
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+form[role="search"] input:focus ~ kbd,
+form[role="search"] input:not(:placeholder-shown) ~ kbd {
+  display: none;
+}
+
+form[role="search"] button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+form[role="search"] button:hover {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+
+/* Contents of the current page: shown only in the sidebar, with the section being read marked. */
+
+.on-this-page {
+  display: none;
+}
+
+.on-this-page > p {
+  margin: 0 0 0.5rem;
+  padding-inline: 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.on-this-page ul {
+  list-style: none;
+  margin: 0 0 0 0.75rem;
+  padding: 0;
+  border-left: 1px solid var(--rule-strong);
+}
+
+.on-this-page li + li {
+  margin-top: 0;
+}
+
+.on-this-page button {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin-left: -1px;
+  padding: 0.3rem 0.75rem;
+  border: 0;
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.on-this-page button:hover {
+  background: none;
+  color: var(--ink);
+}
+
+.on-this-page button[aria-current] {
+  border-left-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- Main and footer ---------- */
+
 main {
-  padding-top: 1.5rem;
+  padding-top: 1.75rem;
   padding-bottom: 2rem;
 }
 
 footer {
-  margin-top: 3rem;
-  padding-block: 1rem 2rem;
-  border-top: 1px solid var(--rule);
+  margin-top: 2rem;
+  padding-bottom: 2rem;
   color: var(--muted);
 }
 
+/* The rule sits on the paragraph, so it spans the content width rather than the padding too. */
 footer p {
   margin: 0;
+  max-width: none;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
 }
 
 /* ---------- Breadcrumbs ---------- */
 
 nav[aria-label="Breadcrumb"] {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: var(--muted);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.375rem;
+}
+
+nav[aria-label="Breadcrumb"] > span:last-child {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+/* ---------- Cards: facts, tables, lists and filters sit on near-white panels ---------- */
+
+dl,
+table,
+main > ul:not(.tree),
+main > section > ul,
+.tree,
+main form,
+aside,
+article {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 /* ---------- Key facts ---------- */
 
 dl {
-  margin: 0 0 1rem;
+  margin: 0 0 1.25rem;
 }
 
 dl > div {
   display: grid;
-  grid-template-columns: 13rem 1fr;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  align-items: baseline;
   gap: 1rem;
-  padding: 0.3rem 0;
+  padding: 0.625rem 1rem;
+}
+
+dl > div + div {
+  border-top: 1px solid var(--rule);
 }
 
 dt {
   color: var(--muted);
+  font-size: 0.875rem;
 }
 
 dd {
   margin: 0;
 }
 
+/* Headline figures, side by side. */
+dl.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.875rem;
+  max-width: none;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+dl.tiles > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 1rem 1.125rem 1.125rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+dl.tiles dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+dl.tiles dd {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
 /* ---------- Tables ---------- */
 
 table {
   width: 100%;
-  border-collapse: collapse;
-  margin: 0 0 1rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0 0 1.25rem;
   font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
-}
-
-/* Small summary tables, such as headcount by level, stay compact. */
-table:has(caption) {
-  width: auto;
-  min-width: 20rem;
-  display: inline-table;
-  margin-right: 2.5rem;
-  vertical-align: top;
-}
-
-caption {
-  text-align: left;
-  font-weight: 600;
-  padding-bottom: 0.4rem;
 }
 
 th,
 td {
   text-align: left;
   vertical-align: top;
-  padding: 0.45rem 1rem 0.45rem 0;
+  padding: 0.6rem 0.875rem;
   border-bottom: 1px solid var(--rule);
 }
 
-th:last-child,
-td:last-child {
-  padding-right: 0;
+tbody tr:last-child > * {
+  border-bottom: 0;
 }
 
+/* Column headings stay in view while a long table scrolls. */
 thead th {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--muted);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-2);
   border-bottom-color: var(--rule-strong);
+  padding-block: 0.55rem;
+  font-family: var(--font);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
   white-space: nowrap;
 }
 
 tbody th {
   font-weight: normal;
+}
+
+/* Rounded corners: the cells in each corner follow the card's radius, so fills do not poke out. */
+thead th:first-child,
+table:not(:has(thead)) tbody tr:first-child > :first-child {
+  border-top-left-radius: calc(var(--radius) - 1px);
+}
+
+thead th:last-child,
+table:not(:has(thead)) tbody tr:first-child > :last-child {
+  border-top-right-radius: calc(var(--radius) - 1px);
+}
+
+tbody tr:last-child > :first-child {
+  border-bottom-left-radius: calc(var(--radius) - 1px);
+}
+
+tbody tr:last-child > :last-child {
+  border-bottom-right-radius: calc(var(--radius) - 1px);
+}
+
+tbody tr:hover > * {
+  background: var(--hover);
+}
+
+/* The first column names the record; it carries a little more weight. */
+tbody td:first-child > a {
+  font-weight: 500;
 }
 
 th[align="right"],
@@ -284,50 +622,131 @@ td[align="center"] {
   text-align: center;
 }
 
-tbody tr:hover {
-  background: var(--hover);
+/* Small summary tables, such as headcount by level, sit side by side under their captions. */
+table:has(caption) {
+  width: auto;
+  min-width: 18rem;
+  display: inline-table;
+  margin-right: 1.25rem;
+  vertical-align: top;
+}
+
+caption {
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  padding-bottom: 0.5rem;
+}
+
+/* ---------- Lists of records ---------- */
+
+main > ul:not(.tree),
+main > section > ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+
+main > ul:not(.tree) > li,
+main > section > ul > li {
+  padding: 0.55rem 1rem;
+}
+
+main > ul:not(.tree) > li + li,
+main > section > ul > li + li {
+  margin-top: 0;
+  border-top: 1px solid var(--rule);
 }
 
 /* ---------- Forms ---------- */
-
-main form {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 0.75rem 1.25rem;
-  margin-bottom: 1.25rem;
-}
-
-main form label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  font-size: 0.8125rem;
-  color: var(--muted);
-}
 
 input,
 select,
 button {
   font: inherit;
   font-size: 0.9375rem;
+  letter-spacing: normal;
+  text-transform: none;
   color: var(--ink);
-  background: var(--bg);
+  background-color: var(--surface);
   border: 1px solid var(--rule-strong);
-  border-radius: 4px;
-  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-sm);
+  min-height: 2.375rem;
+  padding: 0.4rem 0.7rem;
+  transition:
+    border-color 0.12s,
+    box-shadow 0.12s,
+    background-color 0.12s;
 }
 
-input[type="search"] {
-  width: 14rem;
+input:hover,
+select:hover {
+  border-color: #bcb7ab;
+}
+
+input:focus-visible,
+select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+select {
+  appearance: none;
+  padding-right: 2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%235d636b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  background-size: 0.75rem;
+  cursor: pointer;
 }
 
 button {
   cursor: pointer;
+  font-weight: 500;
 }
 
 button:hover {
-  background: var(--hover);
+  background-color: var(--hover);
+}
+
+/* Filters: a toolbar of labelled menus above a list. */
+
+main form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  padding: 0.875rem 1rem;
+}
+
+main form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+main form select {
+  min-width: 12rem;
+}
+
+/* The count under the filters, such as "1,000 people". */
+main form + p {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
 }
 
 /* ---------- Organization tree ---------- */
@@ -335,62 +754,223 @@ button:hover {
 .tree,
 .tree ul {
   list-style: none;
-  padding-left: 0;
   margin: 0;
 }
 
+.tree {
+  padding: 0.875rem 1.25rem;
+}
+
 .tree ul {
-  margin: 0.2rem 0 0.4rem 0.35rem;
+  margin: 0.15rem 0 0.35rem 0.3rem;
   padding-left: 1.25rem;
   border-left: 1px solid var(--rule);
 }
 
-/* Leaves line up with the names of people who have a disclosure marker. */
-.tree li:not(:has(> details)) {
-  padding-left: 1.1em;
+.tree li + li {
+  margin-top: 0.1rem;
 }
 
 .tree summary {
+  list-style: none;
   cursor: pointer;
+  margin-left: -0.4rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 6px;
+}
+
+.tree summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A chevron that points right when closed and down when open. */
+.tree summary::before {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin: 0 0.65em 0.12em 0.1em;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+}
+
+.tree details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.tree summary:hover {
+  background: var(--hover);
+}
+
+/* Leaves line up with the names of people who have a chevron. */
+.tree li:not(:has(> details)) {
+  padding: 0.2rem 0 0.2rem 1.15em;
 }
 
 /* ---------- Statement of work ---------- */
 
+aside {
+  max-width: var(--readable);
+  margin-bottom: 1.5rem;
+  padding: 0.25rem 1.25rem 0.5rem;
+}
+
+aside h2 {
+  margin: 0.875rem 0 0.25rem;
+  font-family: var(--font);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+aside dl {
+  margin: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+aside dl > div {
+  padding-inline: 0;
+}
+
+aside hr {
+  display: none;
+}
+
+/* The agreement itself reads like a page of paper. */
 article {
-  max-width: 48rem;
+  max-width: var(--readable);
+  padding: 2rem 2.5rem 1.5rem;
 }
 
 article h1 {
-  margin-top: 1rem;
+  margin-top: 0;
+}
+
+article table {
+  box-shadow: none;
+}
+
+/* ---------- Wide screens: the header becomes a sticky sidebar ---------- */
+
+@media (min-width: 1100px) {
+  #root {
+    display: grid;
+    grid-template-columns: var(--sidebar) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    min-height: 100vh;
+  }
+
+  #root > header {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 1.25rem;
+    padding: 1.25rem 0.875rem 1.5rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--rule);
+  }
+
+  #root > main,
+  #root > footer {
+    grid-column: 2;
+    width: 100%;
+    padding-inline: 2.5rem;
+  }
+
+  #root > main {
+    grid-row: 1;
+    padding-top: 2.25rem;
+  }
+
+  #root > footer {
+    grid-row: 2;
+  }
+
+  .brand {
+    padding: 0.125rem 0.375rem 0;
+  }
+
+  form[role="search"] {
+    flex: none;
+  }
+
+  nav[aria-label="Main"] {
+    flex-basis: auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 2px;
+    padding-bottom: 0;
+  }
+
+  nav[aria-label="Main"] a {
+    display: flex;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .on-this-page {
+    display: block;
+    order: 4;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+}
+
+/* ---------- Top bar: the menu is a row of text tabs; icons are kept for the sidebar ---------- */
+
+@media (max-width: 1099.98px) {
+  nav[aria-label="Main"] .icon {
+    display: none;
+  }
 }
 
 /* ---------- Narrow screens ---------- */
 
 @media (max-width: 720px) {
+  :root {
+    --gutter: 1rem;
+  }
+
   h1 {
     font-size: 1.5rem;
   }
 
-  header form,
-  input[type="search"] {
-    width: 100%;
+  form[role="search"] {
+    flex-basis: 100%;
   }
 
-  header form label {
-    flex: 1;
-  }
-
-  header form input[type="search"] {
-    flex: 1;
-    width: auto;
+  nav[aria-label="Main"] a {
+    padding: 0.4rem 0.65rem;
   }
 
   dl > div {
     grid-template-columns: 1fr;
-    gap: 0;
+    gap: 0.125rem;
   }
 
-  /* Wide tables scroll sideways inside themselves rather than widening the page. */
+  main form label {
+    flex: 1 1 12rem;
+  }
+
+  main form select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Wide tables scroll sideways inside their card rather than widening the page. */
   table,
   table:has(caption) {
     display: block;
@@ -402,5 +982,24 @@ article h1 {
   td,
   th {
     white-space: nowrap;
+  }
+
+  article {
+    padding: 1.25rem 1.125rem 0.75rem;
+  }
+}
+
+/* The "/" shortcut hint is for keyboards; touch screens do not need it. */
+@media (hover: none) {
+  form[role="search"] kbd {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }

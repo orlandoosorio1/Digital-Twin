@@ -2,7 +2,7 @@
 
 A web app for browsing the Osorio Consulting Group snapshot: its people, reporting lines, departments, client engagements, workstreams, systems and statements of work. Every name links to its own page, so you can follow a client agreement down to the people and systems doing the work.
 
-The pages are plain HTML with one small stylesheet (`src/styles.css`): a low-fidelity design of type, spacing and thin rules, with light and dark themes. It is a starting point for the visual design.
+The pages are plain HTML with one stylesheet (`src/styles.css`): a warm off-white theme with near-white cards and one blue accent. On wide screens a sticky sidebar holds the menu, the search box and an "On this page" list that marks the section you are reading; on narrow screens the menu becomes a top bar. Press `/` anywhere to jump to search.
 
 ## Run it
 
@@ -44,8 +44,8 @@ The explorer shows recorded facts only. It never reads `scenarios/` or the answe
 ```
 src/
   data/        CSV parsing, typed model, date rules, labels, search, statement-of-work parsing
-  components/  Layout, links between records, breadcrumbs and fact lists
+  components/  Layout, links between records, breadcrumbs, fact lists and menu icons
   pages/       One component per page
   test/        Unit tests, checks against the published figures, and page rendering
-  styles.css   The whole design: type, spacing, rules, light and dark themes
+  styles.css   The whole design: colours, type, spacing, cards, sidebar and top bar
 ```

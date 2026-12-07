@@ -4,7 +4,7 @@ A synthetic but realistic 1,000-person consulting firm, built as the foundation 
 
 The project has two parts:
 
-1. **[Company explorer](apps/explorer/)** (in progress): a web app to browse the firm, following a client agreement down to the people and systems doing the work. Its pages are plain HTML with a simple low-fidelity design.
+1. **[Company explorer](apps/explorer/)** (in progress): a web app to browse the firm, following a client agreement down to the people and systems doing the work. Its pages are plain HTML with a clean off-white design and a sidebar for finding your way around.
 2. **Scenarios** (later): outage and cost simulations, such as "What happens if identity and access goes down for one office?", with visualizations of the impact.
 
 Every name, company and figure is fictional.
