@@ -1,14 +1,39 @@
 import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
+import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 
 const repositoryRoot = fileURLToPath(new URL("../..", import.meta.url));
 const snapshot = fileURLToPath(new URL("../../data/2026-12-31-r2", import.meta.url));
 
+/**
+ * The site's public address, used for the link-preview image that LinkedIn and other sites show.
+ * SITE_URL wins when set; on Vercel it defaults to the project's production domain (its custom domain once one is
+ * added, otherwise its vercel.app address). Local builds have neither, so the preview image falls back to a
+ * site-relative path, which is all a local build needs.
+ */
+function siteUrl(): string {
+  const explicit = process.env.SITE_URL?.trim();
+  if (explicit) return explicit.replace(/\/+$/, "");
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  return vercel ? `https://${vercel}` : "";
+}
+
+/** Fills %SITE_URL% in index.html, before Vite's own %ENV% replacement would flag it as an unknown variable. */
+function siteUrlInHtml(): Plugin {
+  return {
+    name: "site-url-in-html",
+    transformIndexHtml: {
+      order: "pre",
+      handler: (html) => html.replaceAll("%SITE_URL%", siteUrl()),
+    },
+  };
+}
+
 export default defineConfig({
-  // Relative asset paths let the same build run from any folder, including a GitHub Pages project site.
-  base: "./",
-  plugins: [react()],
+  // Absolute asset paths: with clean URLs, a page such as /people/EMP-000006 must still load /assets/... from the root.
+  base: "/",
+  plugins: [react(), siteUrlInHtml()],
   build: {
     // The release 2 CSVs are bundled into the app (about 600 KB of text, 190 KB gzipped with the code),
     // so the single chunk is larger than Vite's 500 KB default by design.

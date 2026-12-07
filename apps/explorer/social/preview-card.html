@@ -1,0 +1,142 @@
+<!doctype html>
+<!--
+  Source of public/og-image.png, the picture LinkedIn and other sites show when the explorer is shared.
+  1200 x 627 is LinkedIn's recommended size. To regenerate it after editing, from apps/explorer:
+
+    "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --disable-gpu --hide-scrollbars ^
+      --force-device-scale-factor=1 --user-data-dir="%TEMP%\preview-card-chrome" --window-size=1200,627 ^
+      --screenshot="%CD%\public\og-image.png" "%CD%\social\preview-card.html"
+
+  (That is Windows cmd. On macOS, use "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", $PWD, $TMPDIR
+  and a backslash to continue lines.) The separate --user-data-dir lets it run while Chrome is open.
+  The figures match the overview page for release 2; update them if the data changes.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Preview card</title>
+    <style>
+      :root {
+        --bg: #f6f5f1;
+        --surface: #fdfcfa;
+        --ink: #1d2024;
+        --muted: #5d636b;
+        --rule: #e6e3dc;
+        --accent: #2753c0;
+        --font: "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial,
+          sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 627px;
+        overflow: hidden;
+      }
+
+      body {
+        position: relative;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font);
+        -webkit-font-smoothing: antialiased;
+        padding: 64px 72px 56px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* A quiet accent band down the left edge. */
+      body::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 10px;
+        background: var(--accent);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 24px;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+      }
+
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: var(--ink);
+        color: var(--surface);
+        font-size: 26px;
+        font-weight: 700;
+      }
+
+      h1 {
+        margin: 40px 0 0;
+        max-width: 900px;
+        font-size: 60px;
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+      }
+
+      p {
+        margin: 20px 0 0;
+        max-width: 860px;
+        font-size: 24px;
+        line-height: 1.4;
+        color: var(--muted);
+      }
+
+      .stats {
+        margin-top: auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .stat {
+        padding: 18px 22px 20px;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        box-shadow: 0 1px 2px rgb(40 34 22 / 5%);
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 36px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .stat span {
+        display: block;
+        margin-top: 2px;
+        font-size: 18px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brand"><span class="mark">O</span>Osorio Consulting Group</div>
+    <h1>A digital twin of a 1,000-person consulting firm</h1>
+    <p>Explore its people, client engagements, contracts and the systems the work runs on. Every name and figure is fictional.</p>
+    <div class="stats">
+      <div class="stat"><strong>1,000</strong><span>employees</span></div>
+      <div class="stat"><strong>7</strong><span>client engagements</span></div>
+      <div class="stat"><strong>$355M</strong><span>in contract value</span></div>
+      <div class="stat"><strong>30</strong><span>systems</span></div>
+    </div>
+  </body>
+</html>

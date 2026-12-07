@@ -50,6 +50,8 @@ To browse the firm in a web browser (Node.js 22.22 or newer):
 cd apps/explorer && npm install && npm run dev
 ```
 
+The explorer is published as a static site on Vercel; [its README](apps/explorer/README.md#deploy) explains the setup.
+
 ## Documentation
 
 - [Data dictionary](docs/data-dictionary.md): every file, its join keys, the date rules and how to recalculate any figure.

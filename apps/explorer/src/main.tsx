@@ -1,17 +1,23 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { HashRouter } from "react-router";
+import { BrowserRouter } from "react-router";
 import { App } from "./App";
 import "./styles.css";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("The page has no #root element.");
 
-// Hash URLs (#/people/EMP-000006) work on any static host, including GitHub Pages, without server rewrites.
+// Early builds used hash URLs (#/people/EMP-000006). Rewrite any such link to its clean form, so old bookmarks and
+// shared links still open the right page.
+if (window.location.hash.startsWith("#/")) {
+  window.history.replaceState(null, "", window.location.hash.slice(1));
+}
+
+// Clean URLs (/people/EMP-000006). The host must answer every path with index.html: see vercel.json.
 createRoot(root).render(
   <StrictMode>
-    <HashRouter>
+    <BrowserRouter>
       <App />
-    </HashRouter>
+    </BrowserRouter>
   </StrictMode>,
 );

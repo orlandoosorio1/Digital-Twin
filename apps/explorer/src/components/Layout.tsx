@@ -32,7 +32,7 @@ export function Layout() {
 
   return (
     <>
-      {/* A button, not an anchor: with hash routing, href="#main" would be read as a route. */}
+      {/* Moves keyboard focus past the menu without adding #main to the address. */}
       <button type="button" className="skip-link" onClick={() => document.getElementById("main")?.focus()}>
         Skip to content
       </button>
