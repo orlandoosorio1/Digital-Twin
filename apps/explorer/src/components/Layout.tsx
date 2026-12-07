@@ -1,208 +1,152 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from "react-router";
-import { company } from "../data/snapshot";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Link, Outlet, useLocation, useNavigate } from "react-router";
+import readmeUrl from "../../../../README.md?url&no-inline";
 import { formatLongDate } from "../data/dates";
-import { Icon, type IconName } from "./Icons";
+import { company, SNAPSHOT_FOLDER } from "../data/snapshot";
+import { Icon } from "./Icons";
+import { OnThisPage } from "./OnThisPage";
+import { useMasthead, useReducedMotion, useReveal } from "./motion";
 
-interface MenuItem {
-  to: string;
-  label: string;
-  icon: IconName;
-  /** Other sections that live under this menu item, so it stays highlighted there. */
-  also?: string[];
-}
+const pages = ["Overview", "People", "Organization", "Departments", "Engagements", "Systems", "Documents"];
+const pathFor = (name: string) => name === "Overview" ? "/" : "/" + name.toLowerCase();
+export const snapshotLabel = "As of " + formatLongDate(company.snapshotDate);
 
-const MENU: MenuItem[] = [
-  { to: "/", label: "Overview", icon: "overview" },
-  { to: "/people", label: "People", icon: "people" },
-  { to: "/organization", label: "Organization", icon: "organization" },
-  { to: "/departments", label: "Departments", icon: "departments" },
-  { to: "/engagements", label: "Engagements", icon: "engagements", also: ["/workstreams/"] },
-  { to: "/systems", label: "Systems", icon: "systems" },
-  { to: "/documents", label: "Documents", icon: "documents" },
-];
-
-export function Layout() {
+function PageLink({ name, onClick }: { name: string; onClick?: () => void }) {
   const { pathname } = useLocation();
-
-  // A new page starts at the top, as it would on a multi-page site.
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-
-  return (
-    <>
-      {/* Moves keyboard focus past the menu without adding #main to the address. */}
-      <button type="button" className="skip-link" onClick={() => document.getElementById("main")?.focus()}>
-        Skip to content
-      </button>
-      <header>
-        <p className="brand">
-          <Link to="/">
-            <span className="brand-mark" aria-hidden="true">
-              {company.manifest.companyName.charAt(0)}
-            </span>
-            <strong>{company.manifest.companyName}</strong>
-          </Link>
-          <small>As of {formatLongDate(company.snapshotDate)}</small>
-        </p>
-        <SearchBox />
-        <nav aria-label="Main">
-          {MENU.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === "/"}
-              className={({ isActive }) =>
-                isActive || item.also?.some((prefix) => pathname.startsWith(prefix)) ? "active" : undefined
-              }
-            >
-              <Icon name={item.icon} />
-              <span>{item.label}</span>
-            </NavLink>
-          ))}
-        </nav>
-        <OnThisPage />
-      </header>
-      <main id="main" tabIndex={-1}>
-        <Outlet />
-      </main>
-      <footer>
-        <p>
-          <small>Synthetic company. All names and figures are fictional.</small>
-        </p>
-      </footer>
-    </>
-  );
+  const to = pathFor(name);
+  const active = pathname === to || (to !== "/" && pathname.startsWith(to + "/")) ||
+    (name === "Engagements" && pathname.startsWith("/workstreams/"));
+  return <Link to={to} aria-current={active ? "page" : undefined} onClick={onClick}>{name}</Link>;
 }
 
-function SearchBox() {
+function Masthead({ reduced }: { reduced: boolean }) {
+  const location = useLocation();
   const navigate = useNavigate();
-  const [params] = useSearchParams();
-  const current = params.get("q") ?? "";
-  const [query, setQuery] = useState(current);
-  const input = useRef<HTMLInputElement>(null);
+  const { compact, hidden, ruled } = useMasthead(reduced);
+  const [searching, setSearching] = useState(false);
+  const [query, setQuery] = useState("");
+  const field = useRef<HTMLInputElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDialogElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    setQuery(current);
-  }, [current]);
+    setSearching(false);
+    setQuery(new URLSearchParams(location.search).get("q") ?? "");
+    menu.current?.close();
+  }, [location.key, location.search]);
 
-  // "/" jumps to the search box from anywhere on the page, except while typing in a field.
   useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (typeof window === "undefined") return;
+    function shortcut(event: KeyboardEvent) {
       const target = event.target as HTMLElement | null;
-      if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey ||
+          target?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target?.tagName ?? "")) return;
       event.preventDefault();
-      input.current?.focus();
-      input.current?.select();
+      menu.current?.close();
+      setSearching(true);
     }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    const desktop = window.matchMedia?.("(min-width: 1100px)");
+    const closeMenu = () => { if (desktop?.matches) menu.current?.close(); };
+    desktop?.addEventListener("change", closeMenu);
+    window.addEventListener("keydown", shortcut);
+    return () => {
+      desktop?.removeEventListener("change", closeMenu);
+      window.removeEventListener("keydown", shortcut);
+    };
   }, []);
 
-  function submit(event: FormEvent) {
-    event.preventDefault();
-    const q = query.trim();
-    if (q) navigate(`/search?q=${encodeURIComponent(q)}`);
+  useEffect(() => {
+    if (searching) { field.current?.focus(); field.current?.select(); }
+  }, [searching]);
+
+  function closeSearch() {
+    setSearching(false);
+    trigger.current?.focus();
   }
 
-  return (
-    <form role="search" onSubmit={submit}>
-      <label>
-        <span className="visually-hidden">Search</span>
-        <Icon name="search" />
-        <input
-          ref={input}
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Name or ID"
-          aria-keyshortcuts="/"
-        />
-        <kbd aria-hidden="true">/</kbd>
-      </label>
-      <button type="submit">Go</button>
-    </form>
-  );
+  return <header className="masthead" data-compact={compact} data-hidden={hidden && !menuOpen && !searching} data-ruled={ruled}>
+    <div className="mast-inner frame">
+      <nav className="pills" aria-label="Company">{pages.slice(1, 5).map(name => <PageLink key={name} name={name} />)}</nav>
+      <Link to="/" className="wordmark" aria-label={company.manifest.companyName} aria-current={location.pathname === "/" ? "page" : undefined}>
+        <span>{company.manifest.companyName}</span><i aria-hidden="true" className="monogram" />
+      </Link>
+      <div className="mast-tools">
+        <nav className="pills" aria-label="Resources">{pages.slice(5).map(name => <PageLink key={name} name={name} />)}</nav>
+        <button type="button" className="pill search-trigger" ref={trigger} aria-label="Open search" aria-keyshortcuts="/" aria-expanded={searching}
+          onClick={() => setSearching(true)}><Icon name="search" /><span>Search</span><kbd>/</kbd></button>
+        {searching && <form className="mast-search" role="search" aria-label="Site search"
+          onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setSearching(false); }}
+          onKeyDown={e => { if (e.key === "Escape") { e.preventDefault(); closeSearch(); } }}
+          onSubmit={e => {
+            e.preventDefault();
+            if (query.trim()) { setSearching(false); navigate("/search?q=" + encodeURIComponent(query.trim())); }
+          }}>
+          <input type="search" ref={field} value={query} onChange={e => setQuery(e.target.value)} aria-label="Name or ID" placeholder="Name or ID" />
+          <button type="submit">Go</button>
+          <button type="button" aria-label="Close search" onClick={closeSearch}>×</button>
+        </form>}
+        <button type="button" ref={menuButton} className="pill menu-trigger" aria-haspopup="dialog" aria-expanded={menuOpen}
+          onClick={() => { menu.current?.showModal(); setMenuOpen(true); }}>Menu</button>
+      </div>
+    </div>
+    <dialog ref={menu} className="menu-overlay" aria-label="Site menu" onClose={() => {
+      setMenuOpen(false);
+      if (!field.current) menuButton.current?.focus({ preventScroll: true });
+    }}>
+      <div className="menu-top"><span>{company.manifest.companyName}</span><button type="button" className="pill" onClick={() => menu.current?.close()}>Close</button></div>
+      <nav aria-label="Main">{pages.map((name, index) => <div key={name} style={{ "--delay": index * 40 + "ms" } as CSSProperties}>
+        <PageLink name={name} onClick={() => menu.current?.close()} />
+      </div>)}</nav>
+    </dialog>
+  </header>;
 }
 
-/** Pages with fewer sections than this are short enough to scan without a contents list. */
-const MIN_SECTIONS = 3;
+function FooterGroup({ title, children }: { title: string; children: ReactNode }) {
+  const [expanded, setExpanded] = useState(false);
+  const id = "footer-" + title.toLowerCase();
+  return <div className="footer-group">
+    <strong>{title}</strong>
+    <button type="button" aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(!expanded)}>
+      {title}<span aria-hidden="true">{expanded ? "−" : "+"}</span>
+    </button>
+    <div id={id} data-expanded={expanded}>{children}</div>
+  </div>;
+}
 
-/** How far below the top of the window a section heading must pass before that section counts as the one being read. */
-const READING_LINE = 120;
-
-/**
- * A contents list for the page being read, built from its section headings (h2), with the current section marked.
- * It reads the rendered page rather than asking every page to declare its sections, so new pages get it for free.
- */
-function OnThisPage() {
-  const { pathname, search } = useLocation();
-  const [headings, setHeadings] = useState<HTMLHeadingElement[]>([]);
-  const [current, setCurrent] = useState(0);
-
+export function Layout() {
+  const location = useLocation();
+  const main = useRef<HTMLElement>(null);
+  const lastPath = useRef(location.pathname);
+  const reduced = useReducedMotion();
+  useReveal(location.key, reduced);
   useEffect(() => {
-    const found = [...document.querySelectorAll<HTMLHeadingElement>("main h2")];
-    setHeadings(found.length >= MIN_SECTIONS ? found : []);
-    setCurrent(0);
-  }, [pathname, search]);
-
-  useEffect(() => {
-    if (headings.length === 0) return;
-    let frame = 0;
-
-    function update() {
-      frame = 0;
-      let index = 0;
-      headings.forEach((heading, i) => {
-        if (heading.getBoundingClientRect().top <= READING_LINE) index = i;
-      });
-      // Once scrolled to the very end, the last section is the one being read, even if its heading sits low.
-      const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      setCurrent(atEnd ? headings.length - 1 : index);
+    if (typeof window === "undefined") return;
+    if (lastPath.current !== location.pathname || location.pathname === "/search") {
+      window.scrollTo(0, 0);
+      main.current?.focus({ preventScroll: true });
     }
+    lastPath.current = location.pathname;
+  }, [location.pathname, location.search]);
 
-    function schedule() {
-      if (!frame) frame = requestAnimationFrame(update);
-    }
-
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, [headings]);
-
-  if (headings.length === 0) return null;
-
-  function jump(heading: HTMLHeadingElement) {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    heading.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-    // Move keyboard focus with the view, so Tab continues from the chosen section.
-    heading.setAttribute("tabindex", "-1");
-    heading.focus({ preventScroll: true });
-  }
-
-  return (
-    <nav aria-label="On this page" className="on-this-page">
-      <p>On this page</p>
-      <ul>
-        {headings.map((heading, index) => (
-          <li key={index}>
-            <button
-              type="button"
-              aria-current={index === current ? "location" : undefined}
-              onClick={() => jump(heading)}
-            >
-              {heading.textContent}
-            </button>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
+  return <>
+    <button className="skip-link" onClick={() => main.current?.focus()}>Skip to content</button>
+    <Masthead reduced={reduced} />
+    <main id="main" ref={main} tabIndex={-1} className="frame">
+      <div className={"page-grid" + (location.pathname === "/" ? " home-grid" : "")}>
+        <OnThisPage />
+        <div className="page" key={location.pathname}><Outlet /></div>
+      </div>
+    </main>
+    <footer className="site-footer"><div className="frame">
+      <div className="footer-columns">
+        <div><Link className="footer-brand" to="/">{company.manifest.companyName}</Link>
+          <p>Synthetic company. All names and figures are fictional.</p></div>
+        <FooterGroup title="Explore"><nav aria-label="Explore">{pages.map(name => <PageLink key={name} name={name} />)}</nav></FooterGroup>
+        <FooterGroup title="Data"><span>{SNAPSHOT_FOLDER}</span><span>{snapshotLabel}</span><a href={readmeUrl}>README</a></FooterGroup>
+      </div>
+      <small>© 2026 Osorio Consulting Group, a fictional firm</small>
+    </div></footer>
+  </>;
 }
