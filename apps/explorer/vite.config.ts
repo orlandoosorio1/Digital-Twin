@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
+import { avatarsPlugin } from "./plugins/avatars.ts";
 
 const repositoryRoot = fileURLToPath(new URL("../..", import.meta.url));
 const snapshot = fileURLToPath(new URL("../../data/2026-12-31-r2", import.meta.url));
@@ -33,7 +34,7 @@ function siteUrlInHtml(): Plugin {
 export default defineConfig({
   // Absolute asset paths: with clean URLs, a page such as /people/EMP-000006 must still load /assets/... from the root.
   base: "/",
-  plugins: [react(), siteUrlInHtml()],
+  plugins: [react(), siteUrlInHtml(), avatarsPlugin(`${snapshot}/employees.csv`)],
   build: {
     // The release 2 CSVs are bundled into the app (about 600 KB of text, 190 KB gzipped with the code),
     // so the single chunk is larger than Vite's 500 KB default by design.

@@ -1,4 +1,5 @@
 import { useParams } from "react-router";
+import { Avatar } from "../components/Avatar";
 import { DepartmentLink, EngagementLink, OfficeName, PersonLink, SystemLink, WorkstreamLink } from "../components/links";
 import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
 import { duration, formatDate, lastDay } from "../data/dates";
@@ -33,10 +34,15 @@ export function Person() {
   return (
     <>
       <Breadcrumbs trail={[{ label: "People", to: "/people" }, { label: employee.displayName }]} />
-      <h1>{employee.displayName}</h1>
-      <p>
-        {employee.jobTitle} · {employee.employeeId} · {statusLabel(employee)}
-      </p>
+      <div className="profile">
+        <Avatar employee={employee} />
+        <div>
+          <h1>{employee.displayName}</h1>
+          <p>
+            {employee.jobTitle} · {employee.employeeId} · {statusLabel(employee)}
+          </p>
+        </div>
+      </div>
 
       <Facts
         rows={[
