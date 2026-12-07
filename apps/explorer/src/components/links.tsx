@@ -3,18 +3,25 @@ import { departmentColor } from "../data/departmentColors";
 import { company } from "../data/snapshot";
 import { CellText } from "./Table";
 
-function RecordLink({ to, name, color }: { to: string; name: string; color?: string }) {
+/** Every named record links to its page, so the site can be walked without typing an ID. */
+function RecordLink({ to, name, color, arrow }: { to: string; name: string; color?: string; arrow?: boolean }) {
   return (
-    <Link to={to} title={name}>
+    <Link to={to}>
       {color && <i className="department-dot" aria-hidden="true" style={{ backgroundColor: color }} />}
       <CellText value={name} />
+      {arrow && (
+        <span className="arrow link-arrow" aria-hidden="true">
+          →
+        </span>
+      )}
     </Link>
   );
 }
 
-export function PersonLink({ id }: { id: string | null }) {
+/** `arrow` ends the link with a → that nudges on hover, for links set apart at the end of a row. */
+export function PersonLink({ id, arrow }: { id: string | null; arrow?: boolean }) {
   if (id === null) return <>—</>;
-  return <RecordLink to={`/people/${id}`} name={company.employeeById.get(id)?.displayName ?? id} />;
+  return <RecordLink to={`/people/${id}`} name={company.employeeById.get(id)?.displayName ?? id} arrow={arrow} />;
 }
 
 export function DepartmentLink({ id }: { id: string }) {

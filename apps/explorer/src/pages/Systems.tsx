@@ -1,7 +1,7 @@
-import { Table } from "../components/Table";
 import { useSearchParams } from "react-router";
 import { DepartmentLink, PersonLink, SystemLink } from "../components/links";
 import { usePageTitle } from "../components/Page";
+import { Table } from "../components/Table";
 import { formatUsd, TIER } from "../data/labels";
 import { company } from "../data/snapshot";
 
@@ -37,7 +37,11 @@ export function Systems() {
         <div className="filter">
           <label htmlFor="filter-owning-department">Owning department</label>
           <div className="select-wrap" data-default="All">
-            <select id="filter-owning-department" value={department ?? ""} onChange={(e) => setFilter("department", e.target.value)}>
+            <select
+              id="filter-owning-department"
+              value={department ?? ""}
+              onChange={(e) => setFilter("department", e.target.value)}
+            >
               <option value="">All departments</option>
               {owningDepartments.map((d) => (
                 <option key={d.departmentId} value={d.departmentId}>
@@ -50,7 +54,11 @@ export function Systems() {
         <div className="filter">
           <label htmlFor="filter-capability">Capability</label>
           <div className="select-wrap" data-default="All">
-            <select id="filter-capability" value={capability ?? ""} onChange={(e) => setFilter("capability", e.target.value)}>
+            <select
+              id="filter-capability"
+              value={capability ?? ""}
+              onChange={(e) => setFilter("capability", e.target.value)}
+            >
               <option value="">All capabilities</option>
               {capabilities.map((c) => (
                 <option key={c} value={c}>
@@ -94,7 +102,9 @@ export function Systems() {
             <th scope="col">Owning department</th>
             <th scope="col">Tier</th>
             <th scope="col">Vendor</th>
-            <th scope="col" align="right">Annual cost</th>
+            <th scope="col" align="right">
+              Annual cost
+            </th>
           </tr>
         </thead>
         <tbody>

@@ -1,8 +1,8 @@
-import { useState } from "react";
-import { CellText, Table } from "../components/Table";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { DepartmentLink, EngagementLink, OfficeName, PersonLink } from "../components/links";
 import { usePageTitle } from "../components/Page";
+import { CellText, Table } from "../components/Table";
 import { JOB_LEVEL, people, STAFFING_STATUS } from "../data/labels";
 import type { Employee, StaffingStatus } from "../data/model";
 import { hasLeft, sortByName, statusLabel } from "../data/queries";
@@ -12,6 +12,9 @@ import { company } from "../data/snapshot";
 type Filter = "department" | "office" | "status";
 
 const LEFT = "left";
+
+/** Rows shown at first, and added by each "See more". */
+const BATCH = 100;
 
 function matches(employee: Employee, params: URLSearchParams): boolean {
   const department = params.get("department");
@@ -43,7 +46,11 @@ export function People() {
         <div className="filter">
           <label htmlFor="filter-department">Department</label>
           <div className="select-wrap" data-default="All">
-            <select id="filter-department" value={params.get("department") ?? ""} onChange={(e) => setFilter("department", e.target.value)}>
+            <select
+              id="filter-department"
+              value={params.get("department") ?? ""}
+              onChange={(e) => setFilter("department", e.target.value)}
+            >
               <option value="">All departments</option>
               {company.departments.map((d) => (
                 <option key={d.departmentId} value={d.departmentId}>
@@ -56,7 +63,11 @@ export function People() {
         <div className="filter">
           <label htmlFor="filter-office">Office</label>
           <div className="select-wrap" data-default="All">
-            <select id="filter-office" value={params.get("office") ?? ""} onChange={(e) => setFilter("office", e.target.value)}>
+            <select
+              id="filter-office"
+              value={params.get("office") ?? ""}
+              onChange={(e) => setFilter("office", e.target.value)}
+            >
               <option value="">All offices</option>
               {company.offices.map((o) => (
                 <option key={o.officeId} value={o.officeId}>
@@ -69,7 +80,11 @@ export function People() {
         <div className="filter">
           <label htmlFor="filter-status">Status</label>
           <div className="select-wrap" data-default="Employed">
-            <select id="filter-status" value={params.get("status") ?? ""} onChange={(e) => setFilter("status", e.target.value)}>
+            <select
+              id="filter-status"
+              value={params.get("status") ?? ""}
+              onChange={(e) => setFilter("status", e.target.value)}
+            >
               <option value="">Everyone employed</option>
               {(Object.keys(STAFFING_STATUS) as StaffingStatus[]).map((status) => (
                 <option key={status} value={status}>
@@ -87,17 +102,28 @@ export function People() {
         )}
       </form>
 
-      <p>
-        {people(rows.length)}
-      </p>
+      <p>{people(rows.length)}</p>
 
       <PeopleTable key={params.toString()} rows={rows} />
     </>
   );
 }
 
+/** The first batch of rows, with "See more" adding the next batch in place. */
 function PeopleTable({ rows }: { rows: Employee[] }) {
-  const [limit, setLimit] = useState(100);
+  const [limit, setLimit] = useState(BATCH);
+  const body = useRef<HTMLTableSectionElement>(null);
+  // The first row a "See more" added, which takes keyboard focus once it is drawn.
+  const firstAdded = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (firstAdded.current === null) return;
+    // Focus moves to the first new row, so keyboard and screen reader users carry on from there; once the last batch
+    // is in, the button is gone and focus would otherwise fall back to the start of the page.
+    body.current?.rows[firstAdded.current]?.querySelector("a")?.focus();
+    firstAdded.current = null;
+  }, [limit]);
+
   return (
     <>
       <Table>
@@ -112,7 +138,7 @@ function PeopleTable({ rows }: { rows: Employee[] }) {
             <th scope="col">Engagement</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody ref={body}>
           {rows.slice(0, limit).map((employee) => {
             const assignment = company.currentAssignmentByEmployee.get(employee.employeeId);
             return (
@@ -120,7 +146,9 @@ function PeopleTable({ rows }: { rows: Employee[] }) {
                 <td>
                   <PersonLink id={employee.employeeId} />
                 </td>
-                <td><CellText value={employee.jobTitle} /></td>
+                <td>
+                  <CellText value={employee.jobTitle} />
+                </td>
                 <td>
                   <DepartmentLink id={employee.departmentId} />
                 </td>
@@ -135,7 +163,20 @@ function PeopleTable({ rows }: { rows: Employee[] }) {
           })}
         </tbody>
       </Table>
-      {limit < rows.length && <div className="more"><button className="pill" type="button" onClick={() => setLimit(count => count + 100)}>See more ↓</button></div>}
+      {limit < rows.length && (
+        <div className="more">
+          <button
+            className="pill"
+            type="button"
+            onClick={() => {
+              firstAdded.current = limit;
+              setLimit(limit + BATCH);
+            }}
+          >
+            See more ↓
+          </button>
+        </div>
+      )}
     </>
   );
 }

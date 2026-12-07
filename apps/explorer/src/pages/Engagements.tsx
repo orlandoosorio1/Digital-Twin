@@ -1,6 +1,6 @@
-import { Table } from "../components/Table";
 import { DepartmentLink, EngagementLink } from "../components/links";
 import { usePageTitle } from "../components/Page";
+import { Table } from "../components/Table";
 import { BILLING_TYPE, formatUsd } from "../data/labels";
 import { activeTeam, deliveryPeriod, progress } from "../data/queries";
 import { company } from "../data/snapshot";
@@ -20,9 +20,13 @@ export function Engagements() {
             <th scope="col">Industry</th>
             <th scope="col">Lead practice</th>
             <th scope="col">Delivery period</th>
-            <th scope="col" align="right">Team</th>
+            <th scope="col" align="right">
+              Team
+            </th>
             <th scope="col">Billing</th>
-            <th scope="col" align="right">Contract value</th>
+            <th scope="col" align="right">
+              Contract value
+            </th>
             <th scope="col">Progress</th>
           </tr>
         </thead>

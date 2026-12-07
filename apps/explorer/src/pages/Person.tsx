@@ -1,8 +1,8 @@
-import { CellText, Table } from "../components/Table";
 import { useParams } from "react-router";
 import { Avatar } from "../components/Avatar";
 import { DepartmentLink, EngagementLink, OfficeName, PersonLink, SystemLink, WorkstreamLink } from "../components/links";
 import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
+import { CellText, Table } from "../components/Table";
 import { duration, formatDate, lastDay } from "../data/dates";
 import { EFFECT, JOB_LEVEL } from "../data/labels";
 import type { Employee } from "../data/model";
@@ -90,7 +90,9 @@ export function Person() {
                     <EngagementLink id={assignment.engagementId} />
                   </td>
                   <td>{assignment.workstreamId ? <WorkstreamLink id={assignment.workstreamId} /> : "Whole engagement"}</td>
-                  <td><CellText value={assignment.projectRole} /></td>
+                  <td>
+                    <CellText value={assignment.projectRole} />
+                  </td>
                   <td>
                     <PersonLink id={assignment.deliveryManagerId} />
                   </td>
@@ -169,7 +171,9 @@ export function Person() {
                   </td>
                   <td>{need.workstreamId ? <WorkstreamLink id={need.workstreamId} /> : "Whole engagement"}</td>
                   <td>{EFFECT[need.effect]}</td>
-                  <td><CellText value={need.reason} /></td>
+                  <td>
+                    <CellText value={need.reason} />
+                  </td>
                 </tr>
               ))}
             </tbody>

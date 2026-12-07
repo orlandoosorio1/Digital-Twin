@@ -16,13 +16,27 @@ export function Search() {
   return (
     <>
       <h1>Search</h1>
-      <form key={query} className="search-page" role="search" aria-label="Search records" onSubmit={event => {
-        event.preventDefault();
-        const next = String(new FormData(event.currentTarget).get("q") ?? "").trim();
-        setParams(next ? { q: next } : {});
-      }}>
-        <input type="search" name="q" defaultValue={query} aria-label="Search by name or ID" placeholder="Search by name or ID" />
-        <button type="submit" className="button primary" aria-label="Submit search">Search</button>
+      <form
+        key={query}
+        className="search-page"
+        role="search"
+        aria-label="Search records"
+        onSubmit={(event) => {
+          event.preventDefault();
+          const next = String(new FormData(event.currentTarget).get("q") ?? "").trim();
+          setParams(next ? { q: next } : {});
+        }}
+      >
+        <input
+          type="search"
+          name="q"
+          defaultValue={query}
+          aria-label="Search by name or ID"
+          placeholder="Search by name or ID"
+        />
+        <button type="submit" className="button primary">
+          Search
+        </button>
       </form>
       {!query ? (
         <p>Type a name or ID in the search box, such as a person, client, engagement, workstream or system.</p>
@@ -39,7 +53,12 @@ export function Search() {
           <ul>
             {group.hits.slice(0, LIMIT).map((hit) => (
               <li key={hit.to}>
-                <Link to={hit.to}>{hit.label}</Link><span>{hit.detail}</span>
+                <Link to={hit.to}>{hit.label}</Link>
+                <span>
+                  {/* The layout separates name and detail; the colon keeps them apart when read aloud or copied. */}
+                  <span className="visually-hidden">: </span>
+                  {hit.detail}
+                </span>
               </li>
             ))}
           </ul>

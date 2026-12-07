@@ -1,9 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 
 const REDUCE = "(prefers-reduced-motion: reduce)";
 
+/** The server has no preference to read, so it renders as reduced: content visible, nothing hidden. */
+function prefersReducedMotion() {
+  return typeof window === "undefined" || !window.matchMedia || window.matchMedia(REDUCE).matches;
+}
+
 export function useReducedMotion() {
-  const [reduced, setReduced] = useState(true);
+  // Read the preference during the first client render, so motion is set up before the first paint rather than
+  // one render later, after the page has already been shown.
+  const [reduced, setReduced] = useState(prefersReducedMotion);
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
     const media = window.matchMedia(REDUCE);
@@ -14,6 +21,9 @@ export function useReducedMotion() {
   }, []);
   return reduced;
 }
+
+/** Sent on the document as the masthead starts to slide away or back, so sticky table labels can follow it. */
+export const MASTHEAD_MOVE = "masthead-move";
 
 /** Read the scroll position once per frame. CSS keeps focused controls in view. */
 export function useMasthead(reduced: boolean) {
@@ -46,9 +56,28 @@ export function useMasthead(reduced: boolean) {
   return state;
 }
 
+/** True until the first reveal pass after the page loads. */
+let arriving = true;
+
+/**
+ * Fades marked sections up as they scroll into view. It runs as a layout effect, so sections are hidden before the
+ * browser paints them rather than shown, hidden and faded back in. On arrival, what is already on screen was painted
+ * from the HTML (or is about to be), so it stays put; only what lies below waits to be revealed. After a page change,
+ * the new page's sections all reveal, those in view at once.
+ */
 export function useReveal(route: string, reduced: boolean) {
-  useEffect(() => {
-    if (reduced || typeof document === "undefined" || typeof IntersectionObserver === "undefined") return;
+  useLayoutEffect(() => {
+    if (reduced || typeof IntersectionObserver === "undefined") return;
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-revealed])"));
+    if (arriving) {
+      // Read every position before writing any attribute, so layout is computed once.
+      const inView = nodes.filter((node) => {
+        const box = node.getBoundingClientRect();
+        return box.top < window.innerHeight && box.bottom > 0;
+      });
+      inView.forEach((node) => node.setAttribute("data-revealed", ""));
+      arriving = false;
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -62,8 +91,9 @@ export function useReveal(route: string, reduced: boolean) {
       },
       { threshold: [0, 0.15] },
     );
-    const nodes = document.querySelectorAll<HTMLElement>("[data-reveal]");
-    nodes.forEach((node) => observer.observe(node));
+    nodes.forEach((node) => {
+      if (!node.hasAttribute("data-revealed")) observer.observe(node);
+    });
     document.documentElement.classList.add("motion");
     return () => {
       observer.disconnect();

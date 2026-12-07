@@ -1,10 +1,10 @@
 import { type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router";
-import { Table } from "../components/Table";
 import { EmployeeField } from "../components/EmployeeField";
 import { DepartmentLink, EngagementLink, PersonLink } from "../components/links";
 import { OnThisPage } from "../components/OnThisPage";
 import { usePageTitle } from "../components/Page";
+import { Table } from "../components/Table";
 import { formatLongDate } from "../data/dates";
 import { formatCount, formatUsd } from "../data/labels";
 import { activeTeam, deliveryPeriod, practiceMix } from "../data/queries";
@@ -15,7 +15,12 @@ function Figure({ label, value, children, to }: { label: string; value: string; 
     <div>
       <dt>{label}</dt>
       <dd>
-        <Link to={to}>{value}</Link>
+        <Link to={to}>
+          {value}
+          <span className="arrow" aria-hidden="true">
+            →
+          </span>
+        </Link>
         <p>{children}</p>
       </dd>
     </div>
@@ -47,7 +52,7 @@ export function Overview() {
         </h2>
         <dl className="figures" data-reveal>
           <Figure label="Employees" value={formatCount(employed.length)} to="/people">
-            {onClientWork} on client work across the firm. {offices.length - 1} offices and remote staff.{" "}
+            {formatCount(onClientWork)} on client work across the firm. {offices.length - 1} offices and remote staff.{" "}
             <Link to="/people?status=left">{leavers.length} left this quarter</Link>.
           </Figure>
           <Figure label="Departments" value={String(departments.length)} to="/departments">
@@ -88,7 +93,7 @@ export function Overview() {
                   <div>
                     <dt>Lead partner</dt>
                     <dd>
-                      <PersonLink id={e.partnerEmployeeId} /> →
+                      <PersonLink id={e.partnerEmployeeId} arrow />
                     </dd>
                   </div>
                   <div>
@@ -108,7 +113,10 @@ export function Overview() {
                   </ul>
                 </details>
                 <Link className="button" to={"/engagements/" + e.engagementId}>
-                  Open engagement <span className="arrow">→</span>
+                  Open engagement{" "}
+                  <span className="arrow" aria-hidden="true">
+                    →
+                  </span>
                 </Link>
               </article>
             );

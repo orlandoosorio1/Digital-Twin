@@ -1,6 +1,6 @@
-import { Table } from "./Table";
 import { Fragment } from "react";
 import type { Block } from "../data/sow";
+import { Table } from "./Table";
 
 export function Blocks({ blocks }: { blocks: Block[] }) {
   return (
@@ -8,7 +8,13 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
       {blocks.map((block, index) => {
         switch (block.kind) {
           case "heading":
-            return block.level === 1 ? <h1 key={index}>{block.text}</h1> : <h2 key={index} data-reveal>{block.text}</h2>;
+            return block.level === 1 ? (
+              <h1 key={index}>{block.text}</h1>
+            ) : (
+              <h2 key={index} data-reveal>
+                {block.text}
+              </h2>
+            );
           case "paragraph":
             return (
               <p key={index}>

@@ -48,11 +48,16 @@ export function NotFound({ what = "page" }: { what?: string }) {
   return (
     <div className="not-found">
       <h1>Not found</h1>
-      <p>
-        There is no {what} at this address.
-      </p>
-      <Link className="button primary" to="/">Back to the overview <span className="arrow">→</span></Link>{" "}
-      <Link className="button" to="/search">Search the explorer</Link>
+      <p>There is no {what} at this address.</p>
+      <Link className="button primary" to="/">
+        Back to the overview{" "}
+        <span className="arrow" aria-hidden="true">
+          →
+        </span>
+      </Link>{" "}
+      <Link className="button" to="/search">
+        Search the explorer
+      </Link>
     </div>
   );
 }

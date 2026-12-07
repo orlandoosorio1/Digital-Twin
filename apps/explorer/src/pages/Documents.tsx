@@ -1,8 +1,8 @@
-import { CellText, Table } from "../components/Table";
 import { Link, useParams } from "react-router";
 import { Blocks } from "../components/Blocks";
 import { EngagementLink, PersonLink } from "../components/links";
 import { Breadcrumbs, Facts, NotFound, usePageTitle } from "../components/Page";
+import { CellText, Table } from "../components/Table";
 import { formatDate } from "../data/dates";
 import { statementOfWork } from "../data/queries";
 import { company, SNAPSHOT_FOLDER } from "../data/snapshot";
@@ -29,7 +29,9 @@ export function Documents() {
             return (
               <tr key={engagement.engagementId}>
                 <td>
-                  <Link title={engagement.name} to={`/documents/${engagement.engagementId}`}><CellText value={engagement.name} /></Link>
+                  <Link to={`/documents/${engagement.engagementId}`}>
+                    <CellText value={engagement.name} />
+                  </Link>
                 </td>
                 <td>{company.clientById.get(engagement.clientId)?.name}</td>
                 <td>{formatDate(sow.agreementDate)}</td>
@@ -58,7 +60,9 @@ export function Document() {
     <>
       <Breadcrumbs trail={[{ label: "Documents", to: "/documents" }, { label: engagement.name }]} />
       <div className="agreement">
-        <article><Blocks blocks={sow.blocks} /></article>
+        <article>
+          <Blocks blocks={sow.blocks} />
+        </article>
         <aside>
           <h2>Related</h2>
           <Facts

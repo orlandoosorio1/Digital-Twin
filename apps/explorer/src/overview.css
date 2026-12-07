@@ -130,9 +130,13 @@
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
+/* The overview's section index sits between the picture and the first section, with even space on both sides. */
 .home-grid .contents {
-  margin: 16px 0 0;
+  margin: clamp(32px, 4vw, 64px) 0 0;
   border: 0;
+}
+.home-grid .contents + .home-section {
+  margin-top: clamp(32px, 4vw, 64px);
 }
 .home-section {
   margin-top: var(--section-gap);
@@ -163,6 +167,16 @@
   color: var(--ink);
   text-decoration: none;
   font-variant-numeric: tabular-nums;
+}
+/* Each figure leads to its directory: an arrow and, on hover, an underline growing from the left (foundation.css). */
+.figures dd > a .arrow {
+  margin-left: 0.3em;
+  font: 400 0.4em/1 var(--font);
+  color: var(--muted);
+  vertical-align: 0.5em;
+}
+.figures dd > a:hover .arrow {
+  color: var(--ink);
 }
 .figures p {
   margin: 12px 0 0;
@@ -240,9 +254,25 @@
 summary {
   cursor: pointer;
 }
+/* The same chevron as the reporting tree (records.css), in place of the browser's triangle. */
 .engagement-card summary {
   min-height: 44px;
   padding-block: 12px;
+  list-style: none;
+}
+.engagement-card summary::-webkit-details-marker {
+  display: none;
+}
+.engagement-card summary::before {
+  content: "›";
+  display: inline-block;
+  width: 1ch;
+  margin-right: 10px;
+  font: 500 18px/1 var(--font);
+  transition: transform 250ms ease;
+}
+.engagement-card details[open] > summary::before {
+  transform: rotate(90deg);
 }
 .engagement-card .button {
   background: var(--bg);

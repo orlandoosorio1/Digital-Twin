@@ -1,14 +1,15 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router";
-import readmeUrl from "../../../../README.md?url&no-inline";
 import { formatLongDate } from "../data/dates";
 import { company, SNAPSHOT_RELEASE } from "../data/snapshot";
 import { ClosingBand } from "../pages/Overview";
 import { SearchIcon } from "./Icons";
 import { OnThisPage } from "./OnThisPage";
-import { useMasthead, useReducedMotion, useReveal } from "./motion";
+import { MASTHEAD_MOVE, useMasthead, useReducedMotion, useReveal } from "./motion";
 
 const pages = ["Overview", "People", "Organization", "Departments", "Engagements", "Systems", "Documents"];
+/** The repository's README, which describes the firm and how the data is organized. GitHub renders the Markdown. */
+const README_URL = "https://github.com/orlandoosorio1/Digital-Twin#readme";
 const pathFor = (name: string) => (name === "Overview" ? "/" : "/" + name.toLowerCase());
 const snapshotLabel = "As of " + formatLongDate(company.snapshotDate);
 
@@ -37,6 +38,12 @@ function Masthead({ reduced, onMenuNavigate }: { reduced: boolean; onMenuNavigat
   const menu = useRef<HTMLDialogElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const concealed = hidden && !menuOpen && !searching;
+
+  // Tell sticky table labels the masthead is moving, before the browser paints its first step (Table.tsx).
+  useLayoutEffect(() => {
+    document.dispatchEvent(new Event(MASTHEAD_MOVE));
+  }, [concealed]);
 
   useEffect(() => {
     setSearching(false);
@@ -86,12 +93,7 @@ function Masthead({ reduced, onMenuNavigate }: { reduced: boolean; onMenuNavigat
   }
 
   return (
-    <header
-      className="masthead"
-      data-compact={compact}
-      data-hidden={hidden && !menuOpen && !searching}
-      data-ruled={ruled}
-    >
+    <header className="masthead" data-compact={compact} data-hidden={concealed} data-ruled={ruled}>
       <div className="mast-inner frame">
         <nav className="pills" aria-label="Company">
           {pages.slice(1, 5).map((name) => (
@@ -296,7 +298,7 @@ export function Layout() {
             <FooterGroup title="Data">
               <span>{SNAPSHOT_RELEASE}</span>
               <span>{snapshotLabel}</span>
-              <a href={readmeUrl}>README</a>
+              <a href={README_URL}>README</a>
             </FooterGroup>
           </div>
           <small>© 2026 Osorio Consulting Group, a fictional firm</small>

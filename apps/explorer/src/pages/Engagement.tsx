@@ -1,7 +1,7 @@
-import { CellText, Table } from "../components/Table";
 import { Link, useParams } from "react-router";
 import { DepartmentLink, PersonLink, SystemLink, WorkstreamLink } from "../components/links";
 import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
+import { CellText, Table } from "../components/Table";
 import { daysBetween, formatDate, formatMonth } from "../data/dates";
 import {
   BILLING_TYPE,
@@ -98,7 +98,9 @@ export function Engagement() {
               <th scope="col">Workstream</th>
               <th scope="col">Practice</th>
               <th scope="col">Lead</th>
-              <th scope="col" align="right">Team</th>
+              <th scope="col" align="right">
+                Team
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -127,8 +129,12 @@ export function Engagement() {
           <thead>
             <tr>
               <th scope="col">Practice</th>
-              <th scope="col" align="right">Planned</th>
-              <th scope="col" align="right">On the team</th>
+              <th scope="col" align="right">
+                Planned
+              </th>
+              <th scope="col" align="right">
+                On the team
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -171,7 +177,9 @@ export function Engagement() {
                 <tr>
                   <th scope="col">Milestone</th>
                   <th scope="col">Planned</th>
-                  <th scope="col" align="right">Amount</th>
+                  <th scope="col" align="right">
+                    Amount
+                  </th>
                   <th scope="col">Status</th>
                   <th scope="col">Accepted</th>
                 </tr>
@@ -179,7 +187,9 @@ export function Engagement() {
               <tbody>
                 {milestones.map((milestone) => (
                   <tr key={milestone.milestoneId}>
-                    <td><CellText value={milestone.name} /></td>
+                    <td>
+                      <CellText value={milestone.name} />
+                    </td>
                     <td>{formatDate(milestone.plannedDate)}</td>
                     <td align="right">{formatUsd(milestone.amountUsd)}</td>
                     <td>{MILESTONE_STATUS[milestone.status]}</td>
@@ -200,8 +210,12 @@ export function Engagement() {
               <tr>
                 <th scope="col">Invoice</th>
                 <th scope="col">For</th>
-                <th scope="col" align="right">Hours</th>
-                <th scope="col" align="right">Amount</th>
+                <th scope="col" align="right">
+                  Hours
+                </th>
+                <th scope="col" align="right">
+                  Amount
+                </th>
                 <th scope="col">Issued</th>
                 <th scope="col">Due</th>
                 <th scope="col">Paid</th>
@@ -248,7 +262,9 @@ export function Engagement() {
                   </td>
                   <td>{need.workstreamId ? <WorkstreamLink id={need.workstreamId} /> : "Whole team"}</td>
                   <td>{EFFECT[need.effect]}</td>
-                  <td><CellText value={need.reason} /></td>
+                  <td>
+                    <CellText value={need.reason} />
+                  </td>
                 </tr>
               ))}
             </tbody>

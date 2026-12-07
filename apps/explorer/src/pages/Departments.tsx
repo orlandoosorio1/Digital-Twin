@@ -1,7 +1,7 @@
-import { Table } from "../components/Table";
 import { Link, useParams } from "react-router";
 import { DepartmentLink, EngagementLink, PersonLink, SystemLink, WorkstreamLink } from "../components/links";
 import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
+import { Table } from "../components/Table";
 import { formatUsd, JOB_LEVEL, JOB_LEVELS, STAFFING_STATUS, TIER } from "../data/labels";
 import type { StaffingStatus } from "../data/model";
 import { hasLeft, sortByName } from "../data/queries";
@@ -21,7 +21,9 @@ export function Departments() {
             <th scope="col">Department</th>
             <th scope="col">Kind</th>
             <th scope="col">Head</th>
-            <th scope="col" align="right">Headcount</th>
+            <th scope="col" align="right">
+              Headcount
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -86,7 +88,9 @@ export function Department() {
     <>
       <Breadcrumbs trail={[{ label: "Departments", to: "/departments" }, { label: department.name }]} />
       <h1>{department.name}</h1>
-      <p>{kindLabel(department.kind)} · {department.departmentId}</p>
+      <p>
+        {kindLabel(department.kind)} · {department.departmentId}
+      </p>
       <Facts
         rows={[
           ["Kind", kindLabel(department.kind)],
@@ -103,13 +107,17 @@ export function Department() {
         ]}
       />
 
-      <h2 className="detail-heading" data-reveal>Headcount</h2>
+      <h2 className="detail-heading" data-reveal>
+        Headcount
+      </h2>
       <Table>
         <caption>By level</caption>
         <tbody>
           {byLevel.map(([level, count]) => (
             <tr key={level}>
-              <th scope="row" align="left">{JOB_LEVEL[level]}</th>
+              <th scope="row" align="left">
+                {JOB_LEVEL[level]}
+              </th>
               <td align="right">{count}</td>
             </tr>
           ))}
@@ -121,7 +129,9 @@ export function Department() {
           {byStatus.map(([status, count]) => (
             <tr key={status}>
               <th scope="row" align="left">
-                <Link to={`/people?department=${department.departmentId}&status=${status}`}>{STAFFING_STATUS[status]}</Link>
+                <Link to={`/people?department=${department.departmentId}&status=${status}`}>
+                  {STAFFING_STATUS[status]}
+                </Link>
               </th>
               <td align="right">{count}</td>
             </tr>
@@ -129,13 +139,17 @@ export function Department() {
         </tbody>
       </Table>
 
-      <h2 className="detail-heading" data-reveal>Managers</h2>
+      <h2 className="detail-heading" data-reveal>
+        Managers
+      </h2>
       <Table>
         <thead>
           <tr>
             <th scope="col">Manager</th>
             <th scope="col">Job title</th>
-            <th scope="col" align="right">Direct reports</th>
+            <th scope="col" align="right">
+              Direct reports
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -151,7 +165,9 @@ export function Department() {
         </tbody>
       </Table>
 
-      <h2 className="detail-heading" data-reveal>Systems it owns</h2>
+      <h2 className="detail-heading" data-reveal>
+        Systems it owns
+      </h2>
       {systems.length === 0 ? (
         <None>Owns no systems.</None>
       ) : (
@@ -161,7 +177,9 @@ export function Department() {
               <th scope="col">System</th>
               <th scope="col">Owner</th>
               <th scope="col">Tier</th>
-              <th scope="col" align="right">Annual cost</th>
+              <th scope="col" align="right">
+                Annual cost
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -183,7 +201,9 @@ export function Department() {
 
       {department.kind === "practice" && (
         <>
-          <h2 className="detail-heading" data-reveal>Client work</h2>
+          <h2 className="detail-heading" data-reveal>
+            Client work
+          </h2>
           {placementRows.length === 0 ? (
             <None>No one from this practice is on client work.</None>
           ) : (
@@ -192,7 +212,9 @@ export function Department() {
                 <tr>
                   <th scope="col">Engagement</th>
                   <th scope="col">Workstream</th>
-                  <th scope="col" align="right">People from this practice</th>
+                  <th scope="col" align="right">
+                    People from this practice
+                  </th>
                 </tr>
               </thead>
               <tbody>

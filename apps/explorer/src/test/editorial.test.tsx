@@ -57,3 +57,20 @@ describe("editorial content in server HTML", () => {
     );
   });
 });
+
+describe("text alternatives", () => {
+  it("separates a search result's name from its detail for screen readers and copying", () => {
+    expect(render("/search?q=smith")).toMatch(/<\/a><span><span class="visually-hidden">: <\/span>/);
+  });
+
+  it("gives links no tooltip repeating their text, and keeps one only for text that may be cut short", () => {
+    const html = render("/people");
+    expect(html).not.toMatch(/<a [^>]*title=/);
+    const cells = Array.from(html.matchAll(/<span class="cell-text[^"]*"(?: title="([^"]*)")?>([^<]*)<\/span>/g));
+    expect(cells.length).toBeGreaterThan(100);
+    for (const [, title, text] of cells) {
+      if (text!.replaceAll("&amp;", "&").length <= 18) expect(title, text).toBeUndefined();
+      else expect(title, text).toBe(text);
+    }
+  });
+});

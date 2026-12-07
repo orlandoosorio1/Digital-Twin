@@ -142,6 +142,10 @@ button:hover {
 a:hover .arrow {
   transform: translateX(2px);
 }
+/* An arrow ending a text link: spaced by a margin rather than a space, so the underline stops at the text. */
+.link-arrow {
+  margin-left: 0.3em;
+}
 :focus-visible,
 input:focus-visible,
 select:focus-visible {
@@ -194,11 +198,13 @@ select:focus-visible {
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .footer-group a,
-  .engagement-card h3 a {
+  .engagement-card h3 a,
+  .figures dd > a {
     position: relative;
   }
   .footer-group a::after,
-  .engagement-card h3 a::after {
+  .engagement-card h3 a::after,
+  .figures dd > a::after {
     content: "";
     position: absolute;
     bottom: 0.4em;
@@ -213,8 +219,13 @@ select:focus-visible {
   .engagement-card h3 a::after {
     bottom: -0.1em;
   }
+  .figures dd > a::after {
+    bottom: -0.08em;
+    height: 2px;
+  }
   .footer-group a:hover::after,
-  .engagement-card h3 a:hover::after {
+  .engagement-card h3 a:hover::after,
+  .figures dd > a:hover::after {
     transform: scaleX(1);
   }
 }

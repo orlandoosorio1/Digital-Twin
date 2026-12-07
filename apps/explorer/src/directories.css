@@ -237,10 +237,16 @@ caption {
 .table-scroll[data-fits="true"] {
   overflow: visible;
 }
+/*
+ * Column labels stick below the masthead, and Table.tsx eases them along as it slides away and back. The offset is
+ * set on every table, sticky or not, so Table.tsx can always read it; it has no effect until the labels stick.
+ */
+.table-scroll thead th {
+  top: var(--sticky-table-top, 80px);
+}
 .table-scroll[data-fits="true"] thead th {
   position: sticky;
   z-index: 1;
-  top: var(--sticky-table-top, 80px);
   background: var(--bg);
 }
 body:has(.masthead[data-hidden="true"]:not(:focus-within)) {

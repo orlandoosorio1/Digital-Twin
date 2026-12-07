@@ -1,7 +1,7 @@
-import { CellText, Table } from "../components/Table";
 import { useParams } from "react-router";
 import { DepartmentLink, EngagementLink, PersonLink, SystemLink, WorkstreamLink } from "../components/links";
 import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
+import { CellText, Table } from "../components/Table";
 import { formatDate } from "../data/dates";
 import { EFFECT, formatCount, formatUsd, PRICING_MODEL, TIER } from "../data/labels";
 import type { Dependency } from "../data/model";
@@ -80,7 +80,9 @@ export function System() {
                   </td>
                   <td>{need.workstreamId ? <WorkstreamLink id={need.workstreamId} /> : "Whole team"}</td>
                   <td>{EFFECT[need.effect]}</td>
-                  <td><CellText value={need.reason} /></td>
+                  <td>
+                    <CellText value={need.reason} />
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -171,7 +173,9 @@ function DependencyTable({
               <SystemLink id={row[show]} />
             </td>
             <td>{row.effect === "stops" ? "Stops the dependent system" : "Slows the dependent system"}</td>
-            <td><CellText value={row.note} /></td>
+            <td>
+              <CellText value={row.note} />
+            </td>
           </tr>
         ))}
       </tbody>

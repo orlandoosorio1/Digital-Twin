@@ -59,6 +59,18 @@
   background: var(--surface);
   border-color: var(--muted);
 }
+/* Just above the menu breakpoint the pill groups and wordmark barely fit: slimmer pills keep the wordmark centred. */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .pills,
+  .mast-tools {
+    gap: 4px;
+  }
+  .pills a,
+  .masthead .pill {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+}
 .wordmark {
   display: grid;
   place-items: center;
@@ -229,7 +241,15 @@ body:has(.menu-overlay[open]) {
   display: none;
 }
 .contents-links {
-  display: contents;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contents-links button {
+  width: 100%;
 }
 .contents button[aria-current] {
   color: var(--ink);
@@ -252,6 +272,9 @@ body:has(.menu-overlay[open]) {
     flex-direction: column;
     max-height: calc(100dvh - 128px);
     overflow-y: auto;
+  }
+  .page-grid:not(.home-grid) > .contents .contents-links {
+    flex-direction: column;
   }
   .contents + .page {
     grid-column: 3 / -1;

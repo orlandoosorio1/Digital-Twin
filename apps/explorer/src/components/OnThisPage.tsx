@@ -1,6 +1,21 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
 
+/** Pages with fewer sections than this are short enough to scan without a contents list. */
+const MIN_SECTIONS = 3;
+
+/** How far below the top of the window a section heading must pass before that section counts as the one being read. */
+const READING_LINE = 120;
+
+function readHeadings() {
+  return Array.from(document.querySelectorAll<HTMLHeadingElement>("main h2"));
+}
+
+/**
+ * A contents list for the page being read, built from its section headings (h2), with the current section marked.
+ * It reads the rendered page rather than asking every page to declare its sections, so new pages get it for free.
+ * Wide screens show it as a sticky column; narrower ones fold it behind a toggle.
+ */
 export function OnThisPage() {
   const { pathname, search } = useLocation();
   const [headings, setHeadings] = useState<HTMLHeadingElement[]>([]);
@@ -9,21 +24,23 @@ export function OnThisPage() {
 
   useEffect(() => {
     if (typeof document === "undefined") return;
-    const found = Array.from(document.querySelectorAll<HTMLHeadingElement>("main h2"));
-    setHeadings(found.length >= 3 ? found : []);
+    setHeadings(readHeadings());
     setCurrent(0);
     setExpanded(false);
   }, [pathname, search]);
 
   useEffect(() => {
-    if (!headings.length || typeof window === "undefined") return;
+    if (headings.length < MIN_SECTIONS || typeof window === "undefined") return;
+    // Heading positions are measured when the layout changes, not on every scroll, so scrolling reads no layout.
     let positions: { top: number; index: number }[] = [];
     let bottom = 0;
     let frame = 0;
     function update() {
       frame = 0;
       const y = window.scrollY;
-      const reading = y > 0 && y >= bottom - 2 ? positions.at(-1) : positions.findLast((item) => item.top <= y + 120);
+      // Once scrolled to the very end, the last section is the one being read, even if its heading sits low.
+      const reading =
+        y > 0 && y >= bottom - 2 ? positions.at(-1) : positions.findLast((item) => item.top <= y + READING_LINE);
       setCurrent(reading?.index ?? 0);
     }
     function measure() {
@@ -49,11 +66,24 @@ export function OnThisPage() {
     };
   }, [headings]);
 
-  if (!headings.length) return null;
+  const labels = headings.map((heading) => heading.textContent ?? "");
+  if (labels.length < MIN_SECTIONS) return null;
+
+  function jump(heading: HTMLHeadingElement | undefined) {
+    if (!heading) return;
+    // Move keyboard focus with the view, so Tab continues from the chosen section.
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({
+      behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }
+
   return (
     <nav className="contents" aria-label="On this page">
       <strong>On this page</strong>
       <button
+        type="button"
         className="contents-toggle"
         aria-expanded={expanded}
         aria-controls="contents-links"
@@ -61,24 +91,19 @@ export function OnThisPage() {
       >
         On this page <span aria-hidden="true">{expanded ? "−" : "+"}</span>
       </button>
-      <div className="contents-links" id="contents-links" data-expanded={expanded}>
-        {headings.map((heading, index) => (
-          <button
-            key={index}
-            type="button"
-            aria-current={current === index ? "location" : undefined}
-            onClick={() => {
-              heading.tabIndex = -1;
-              heading.focus({ preventScroll: true });
-              heading.scrollIntoView({
-                behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-              });
-            }}
-          >
-            {heading.textContent}
-          </button>
+      <ul className="contents-links" id="contents-links" data-expanded={expanded}>
+        {labels.map((label, index) => (
+          <li key={index}>
+            <button
+              type="button"
+              aria-current={current === index ? "location" : undefined}
+              onClick={() => jump(headings[index])}
+            >
+              {label}
+            </button>
+          </li>
         ))}
-      </div>
+      </ul>
     </nav>
   );
 }

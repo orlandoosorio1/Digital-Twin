@@ -1,7 +1,7 @@
-import { CellText, Table } from "../components/Table";
 import { useParams } from "react-router";
 import { DepartmentLink, EngagementLink, PersonLink, SystemLink } from "../components/links";
 import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
+import { CellText, Table } from "../components/Table";
 import { formatDate, lastDay } from "../data/dates";
 import { EFFECT } from "../data/labels";
 import type { Assignment } from "../data/model";
@@ -69,7 +69,9 @@ export function Workstream() {
                 <td>
                   <PersonLink id={assignment.employeeId} />
                 </td>
-                <td><CellText value={assignment.projectRole} /></td>
+                <td>
+                  <CellText value={assignment.projectRole} />
+                </td>
                 <td>
                   <PersonLink id={assignment.deliveryManagerId} />
                 </td>
@@ -99,7 +101,9 @@ export function Workstream() {
                   <td>
                     <PersonLink id={assignment.employeeId} />
                   </td>
-                  <td><CellText value={assignment.projectRole} /></td>
+                  <td>
+                    <CellText value={assignment.projectRole} />
+                  </td>
                   <td>{assignment.endDate ? formatDate(lastDay(assignment.endDate)) : "—"}</td>
                 </tr>
               ))}
@@ -130,7 +134,9 @@ export function Workstream() {
                   </td>
                   <td>{need.workstreamId ? "This workstream" : "The whole engagement team"}</td>
                   <td>{EFFECT[need.effect]}</td>
-                  <td><CellText value={need.reason} /></td>
+                  <td>
+                    <CellText value={need.reason} />
+                  </td>
                 </tr>
               ))}
             </tbody>
