@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation, useNavigate } from "react-router";
 import readmeUrl from "../../../../README.md?url&no-inline";
 import { formatLongDate } from "../data/dates";
 import { company, SNAPSHOT_FOLDER } from "../data/snapshot";
+import { ClosingBand } from "../pages/Overview";
 import { Icon } from "./Icons";
 import { OnThisPage } from "./OnThisPage";
 import { useMasthead, useReducedMotion, useReveal } from "./motion";
@@ -135,10 +136,11 @@ export function Layout() {
     <Masthead reduced={reduced} />
     <main id="main" ref={main} tabIndex={-1} className="frame">
       <div className={"page-grid" + (location.pathname === "/" ? " home-grid" : "")}>
-        <OnThisPage />
+        {location.pathname !== "/" && <OnThisPage />}
         <div className="page" key={location.pathname}><Outlet /></div>
       </div>
     </main>
+    {location.pathname === "/" && <ClosingBand />}
     <footer className="site-footer"><div className="frame">
       <div className="footer-columns">
         <div><Link className="footer-brand" to="/">{company.manifest.companyName}</Link>
