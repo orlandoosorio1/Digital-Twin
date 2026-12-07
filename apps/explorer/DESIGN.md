@@ -30,15 +30,15 @@ Directory tables keep semantic headers, bold first columns, right-aligned number
 
 ## Motion and access
 
-Browser effects progressively enhance visible HTML. Reveal each marked section once at roughly 15% visibility, fading and rising 16 px in 650 ms. Stagger siblings by 60 ms through six steps. Condense the masthead past 120 px and return it on upward scroll or keyboard focus. Use a view timeline for the picture panel with a frame-throttled fallback. Fade page changes over 200 ms. Reduced motion keeps content immediately visible and the masthead in place. Use a 2 px focus outline with 2 px offset and 44 px control targets.
+Browser effects progressively enhance visible HTML: the build pre-renders every fixed page, and the browser adopts it. Sections already on screen when a page loads stay as painted; set up reveals before the first paint, never after it. Reveal each other marked section once at roughly 15% visibility, fading and rising 16 px in 650 ms. Stagger siblings by 60 ms through six steps. Condense the masthead past 120 px and return it on upward scroll or keyboard focus. Between 1100 and 1279 px its pills slim to 13 px text so the wordmark stays centred. Use a view timeline for the picture panel with a frame-throttled fallback. Fade page changes over 200 ms. Reduced motion keeps content immediately visible and the masthead in place. Use a 2 px focus outline with 2 px offset and 44 px control targets.
 
 ## Interaction details
 
-Use the 44 px touch target as the minimum control height. Directory filters stay on one line and show shorter default values on phones. Opening a select exposes the complete option labels. Tables that fit the viewport keep their column headings in view during vertical scrolling. Wider tables have a local horizontal scrollport that accepts keyboard focus.
+Use the 44 px touch target as the minimum control height. Directory filters stay on one line and show shorter default values on phones. Opening a select exposes the complete option labels. Tables that fit the viewport keep their column headings in view during vertical scrolling, below the masthead. When the masthead slides, the headings jump to their new offset and ease back with a transform over the same 300 ms, so they move with it while the table is laid out only once. Wider tables have a local horizontal scrollport that accepts keyboard focus.
 
-The mobile menu returns focus to its trigger. Other page changes focus the main landmark; changing a directory filter keeps focus on that control. In the reporting tree the record links and disclosure each have their own keyboard target. The tree animates its grid row for 250 ms while retaining native details and summary semantics.
+The mobile menu returns focus to its trigger. See more moves focus to the first row it adds. Links carry no tooltip that repeats their text; cell text that may be cut short keeps its full text in one. Search results keep a colon between name and detail for screen readers. Other page changes focus the main landmark; changing a directory filter keeps focus on that control. In the reporting tree the record links and disclosure each have their own keyboard target. The tree animates its grid row for 250 ms while retaining native details and summary semantics.
 
-The production preview was checked at 360, 390, 768, 1024, 1280, 1440 and 1920 px. Muted text has 5.28:1 contrast on paper, 4.97:1 on raised surfaces and 4.54:1 on the hover colour. Blue links have 6.46:1 contrast on paper. On the dark footer, paper text has 17.20:1 contrast.
+The production preview was checked at 360, 390, 768, 1024, 1280, 1440 and 1920 px. Muted text has 5.28:1 contrast on paper, 4.97:1 on raised surfaces and 4.54:1 on the hover colour. Blue links have 6.46:1 contrast on paper. On the dark footer, paper links have 17.20:1 contrast and the secondary text 11.75:1.
 
 ## Phase checklist
 

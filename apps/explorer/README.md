@@ -6,11 +6,11 @@ A web app for browsing the Osorio Consulting Group snapshot: its people, reporti
 
 The Explorer uses warm ivory paper, open tables and hairline rules. Newsreader sets the headings and large figures. Instrument Sans sets the record values and controls. Both families ship as local Latin WOFF2 files. The overview illustration draws one dot for each employed person, grouped by department, with the counts and names alongside.
 
-The masthead condenses to the Osorio monogram as you scroll. Press `/` to search, Enter to open the results, or Escape to dismiss the field. Below 1100 px, Menu opens a keyboard-accessible overlay. Pages with three or more sections have an “On this page” index. On wide screens it sits beside the record. On smaller screens it opens in place.
+The masthead condenses to the Osorio monogram as you scroll, and slides away while you read down the page; sticky table headings move with it. Press `/` to search, Enter to open the results, or Escape to dismiss the field. Below 1100 px, Menu opens a keyboard-accessible overlay. Pages with three or more sections have an “On this page” index. On wide screens it sits beside the record. On smaller screens it opens in place.
 
-The People directory opens with 100 rows. **See more ↓** adds the next 100 and the count shows the full filtered total. Wide tables scroll horizontally inside the page. The overview’s engagement cards include a disclosure with every participating practice and its headcount.
+The People directory opens with 100 rows. **See more ↓** adds the next 100, moves keyboard focus to the first new row, and the count shows the full filtered total. Wide tables scroll horizontally inside the page. The overview’s engagement cards include a disclosure with every participating practice and its headcount.
 
-Reduced motion keeps the masthead visible, the illustration stationary and the content immediately readable. Browser effects enhance the rendered HTML. The production deployment uses the existing client-side router. The render tests exercise the same route components in Node.
+Reduced motion keeps the masthead visible, the illustration stationary and the content immediately readable. The build renders every page with a fixed address to HTML, so pages read before the script arrives, and without it; the browser then adopts that HTML in place. Sections already on screen when a page loads stay as they were painted, and only those further down fade in as you reach them. The render tests exercise the same route components in Node.
 
 See [the design system](DESIGN.md) for the type scale, spacing, components and motion timings. The [browser screenshots](social/screenshots/) cover every page type at desktop and phone sizes.
 
@@ -23,7 +23,8 @@ cd apps/explorer
 npm install
 npm run dev        # http://localhost:5173
 npm test           # data checks, plus a render of every page for every record
-npm run build      # static site in dist/
+npm run build      # static site in dist/, every page pre-rendered to HTML
+npm run preview    # serve dist/ as Vercel does: http://localhost:4173
 ```
 
 ## Pages
@@ -41,11 +42,11 @@ npm run build      # static site in dist/
 | `/documents`, `/documents/ENG-003` | Statements of work, rendered from the published Markdown |
 | `/search?q=fairmont` | Matches on names and IDs, grouped by type |
 
-URLs are clean paths, so any page can be linked to and shared. The host must answer every page path with `index.html` and let the app pick the page: [`vercel.json`](vercel.json) does this on Vercel, and `npm run dev` and `npm run preview` do it locally. Links in the old `#/people` form, from early builds, are rewritten to the clean form when they open.
+URLs are clean paths, so any page can be linked to and shared. The build writes each page with a fixed address as its own file, such as `dist/people/EMP-000006.html`, with that page’s content and tab title ([`plugins/prerender.ts`](plugins/prerender.ts), [`src/prerender.tsx`](src/prerender.tsx)). The host serves that file at `/people/EMP-000006`, and answers any other path, such as an unknown ID, with the app shell `app.html`, which shows Not found. [`vercel.json`](vercel.json) does this on Vercel and `npm run preview` does it locally; `npm run dev` serves the shell for every path. Filtered lists and search results depend on the query string, so the app draws them in the browser over the unfiltered page. Links in the old `#/people` form, from early builds, are rewritten to the clean form when they open.
 
 ## Deploy
 
-The explorer is a static site, deployed with [Vercel](https://vercel.com) from this repository. [`vercel.json`](vercel.json) holds the build settings, the rule that sends every page path to the app, and long-lived caching for the fingerprinted files in `assets/` and `avatars/`.
+The explorer is a static site, deployed with [Vercel](https://vercel.com) from this repository. [`vercel.json`](vercel.json) holds the build settings, clean URLs for the pre-rendered pages, the rule that sends any other path to the app shell, and long-lived caching for the fingerprinted files in `assets/` and `avatars/`.
 
 To set it up once:
 
@@ -84,13 +85,14 @@ src/
   data/            CSV parsing, typed model, date rules, labels, department colours, search and agreements
   components/      Masthead, footer, section index, motion hooks, employee dot field, tables, facts and record links
   pages/           Route components for the overview, directories, records, reporting tree and search
-  test/            Data, page-rendering, editorial content and avatar tests
+  test/            Data, page-rendering, pre-rendering, editorial content and avatar tests
+  prerender.tsx    Server rendering of every fixed page, used by the build
   foundation.css   Local fonts, colours, typography, spacing, controls and focus styles
   styles.css       Responsive masthead, mobile menu, search, section navigation, footer and shared motion
   overview.css     Employee illustration, figures, engagement cards and closing band
   directories.css  Index rows, filters, incremental lists and search results
   records.css      Record sections, profiles, facts, reporting disclosures and agreement articles
-plugins/           Build-time employee avatars and first-name mapping
+plugins/           Build-time employee avatars, first-name mapping and page pre-rendering
 public/            Monogram favicon and generated share image
 social/            Share-image source and production-preview screenshots
 DESIGN.md          Design-system reference and phase checklist
