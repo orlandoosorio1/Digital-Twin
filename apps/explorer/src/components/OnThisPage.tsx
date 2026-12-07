@@ -1,11 +1,24 @@
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useState } from "react";
 import { useLocation } from "react-router";
 
 /** Pages with fewer sections than this are short enough to scan without a contents list. */
-const MIN_SECTIONS = 3;
+export const MIN_SECTIONS = 3;
 
 /** How far below the top of the window a section heading must pass before that section counts as the one being read. */
 const READING_LINE = 120;
+
+/**
+ * The section titles of the page being rendered on the server, which has no page to read them from. The pre-renderer
+ * (src/prerender.tsx) reads them from a first render and supplies them here for the second, so the list is part of
+ * the HTML and the content does not shift sideways when the browser adds it.
+ */
+export const ServerSections = createContext<string[] | null>(null);
+
+/** True while the browser adopts a pre-rendered page, whose headings and list are already in place (main.tsx). */
+let adopting = false;
+export function adoptPrerenderedSections() {
+  adopting = true;
+}
 
 function readHeadings() {
   return Array.from(document.querySelectorAll<HTMLHeadingElement>("main h2"));
@@ -17,10 +30,16 @@ function readHeadings() {
  * Wide screens show it as a sticky column; narrower ones fold it behind a toggle.
  */
 export function OnThisPage() {
+  const serverSections = useContext(ServerSections);
   const { pathname, search } = useLocation();
-  const [headings, setHeadings] = useState<HTMLHeadingElement[]>([]);
+  // When adopting pre-rendered HTML, the headings are already on the page, so the first render matches the HTML.
+  const [headings, setHeadings] = useState<HTMLHeadingElement[]>(() => (adopting ? readHeadings() : []));
   const [expanded, setExpanded] = useState(false);
   const [current, setCurrent] = useState(0);
+
+  useLayoutEffect(() => {
+    adopting = false;
+  }, []);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -66,7 +85,7 @@ export function OnThisPage() {
     };
   }, [headings]);
 
-  const labels = headings.map((heading) => heading.textContent ?? "");
+  const labels = serverSections ?? headings.map((heading) => heading.textContent ?? "");
   if (labels.length < MIN_SECTIONS) return null;
 
   function jump(heading: HTMLHeadingElement | undefined) {

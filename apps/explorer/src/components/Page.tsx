@@ -1,11 +1,25 @@
 import { useEffect, type ReactNode } from "react";
 import { Link } from "react-router";
 
+/** The browser tab title for a page title. */
+export function documentTitle(title?: string) {
+  return title ? `${title} · Osorio Explorer` : "Osorio Explorer";
+}
+
+/** The title the last server render asked for, taken by the pre-renderer (src/prerender.tsx). */
+let serverTitle: string | undefined;
+export function takeServerTitle() {
+  const title = serverTitle;
+  serverTitle = undefined;
+  return title;
+}
+
 /** Sets the browser tab title for the current page. */
 export function usePageTitle(title: string) {
+  // Effects never run on the server, so a server render notes the title for the pre-rendered page's <title>.
+  if (typeof document === "undefined") serverTitle = title;
   useEffect(() => {
-    if (typeof document === "undefined") return;
-    document.title = `${title} · Osorio Explorer`;
+    document.title = documentTitle(title);
   }, [title]);
 }
 
