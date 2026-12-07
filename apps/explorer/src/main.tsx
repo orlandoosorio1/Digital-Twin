@@ -5,6 +5,7 @@ import { App } from "./App";
 import "./foundation.css";
 import "./styles.css";
 import "./overview.css";
+import "./directories.css";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("The page has no #root element.");

@@ -1,5 +1,6 @@
+import { Table } from "../components/Table";
 import { Link, useParams } from "react-router";
-import { EngagementLink, PersonLink, SystemLink, WorkstreamLink } from "../components/links";
+import { DepartmentLink, EngagementLink, PersonLink, SystemLink, WorkstreamLink } from "../components/links";
 import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
 import { formatUsd, JOB_LEVEL, JOB_LEVELS, STAFFING_STATUS, TIER } from "../data/labels";
 import type { StaffingStatus } from "../data/model";
@@ -13,20 +14,21 @@ export function Departments() {
   return (
     <>
       <h1>Departments</h1>
-      <table>
+      <p>{company.departments.length} departments across client practices and internal operations.</p>
+      <Table>
         <thead>
           <tr>
-            <th>Department</th>
-            <th>Kind</th>
-            <th>Head</th>
-            <th align="right">Headcount</th>
+            <th scope="col">Department</th>
+            <th scope="col">Kind</th>
+            <th scope="col">Head</th>
+            <th scope="col" align="right">Headcount</th>
           </tr>
         </thead>
         <tbody>
           {company.departments.map((department) => (
             <tr key={department.departmentId}>
               <td>
-                <Link to={`/departments/${department.departmentId}`}>{department.name}</Link>
+                <DepartmentLink id={department.departmentId} />
               </td>
               <td>{kindLabel(department.kind)}</td>
               <td>
@@ -38,7 +40,7 @@ export function Departments() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </Table>
     </>
   );
 }

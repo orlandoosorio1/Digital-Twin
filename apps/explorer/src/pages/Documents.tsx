@@ -1,3 +1,4 @@
+import { Table } from "../components/Table";
 import { Link, useParams } from "react-router";
 import { Blocks } from "../components/Blocks";
 import { EngagementLink, PersonLink } from "../components/links";
@@ -12,13 +13,13 @@ export function Documents() {
     <>
       <h1>Documents</h1>
       <p>The statement of work agreed with each client.</p>
-      <table>
+      <Table>
         <thead>
           <tr>
-            <th>Statement of work</th>
-            <th>Client</th>
-            <th>Agreed</th>
-            <th>Delivery period</th>
+            <th scope="col">Statement of work</th>
+            <th scope="col">Client</th>
+            <th scope="col">Agreed</th>
+            <th scope="col">Delivery period</th>
           </tr>
         </thead>
         <tbody>
@@ -28,7 +29,7 @@ export function Documents() {
             return (
               <tr key={engagement.engagementId}>
                 <td>
-                  <Link to={`/documents/${engagement.engagementId}`}>{engagement.name}</Link>
+                  <Link title={engagement.name} to={`/documents/${engagement.engagementId}`}><span className="cell-text">{engagement.name}</span></Link>
                 </td>
                 <td>{company.clientById.get(engagement.clientId)?.name}</td>
                 <td>{formatDate(sow.agreementDate)}</td>
@@ -39,7 +40,7 @@ export function Documents() {
             );
           })}
         </tbody>
-      </table>
+      </Table>
     </>
   );
 }

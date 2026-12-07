@@ -1,3 +1,4 @@
+import { Table } from "../components/Table";
 import { useSearchParams } from "react-router";
 import { DepartmentLink, PersonLink, SystemLink } from "../components/links";
 import { usePageTitle } from "../components/Page";
@@ -32,7 +33,7 @@ export function Systems() {
   return (
     <>
       <h1>Systems</h1>
-      <form onSubmit={(event) => event.preventDefault()}>
+      <form className="filters" onSubmit={(event) => event.preventDefault()}>
         <label>
           Owning department{" "}
           <select value={department ?? ""} onChange={(e) => setFilter("department", e.target.value)}>
@@ -78,16 +79,16 @@ export function Systems() {
         {formatUsd(rows.reduce((sum, s) => sum + s.annualCostUsd, 0))} a year
       </p>
 
-      <table>
+      <Table>
         <thead>
           <tr>
-            <th>System</th>
-            <th>Capability</th>
-            <th>Owner</th>
-            <th>Owning department</th>
-            <th>Tier</th>
-            <th>Vendor</th>
-            <th align="right">Annual cost</th>
+            <th scope="col">System</th>
+            <th scope="col">Capability</th>
+            <th scope="col">Owner</th>
+            <th scope="col">Owning department</th>
+            <th scope="col">Tier</th>
+            <th scope="col">Vendor</th>
+            <th scope="col" align="right">Annual cost</th>
           </tr>
         </thead>
         <tbody>
@@ -109,7 +110,7 @@ export function Systems() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </Table>
     </>
   );
 }

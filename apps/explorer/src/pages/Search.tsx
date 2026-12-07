@@ -7,7 +7,7 @@ import { company } from "../data/snapshot";
 const LIMIT = 100;
 
 export function Search() {
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const query = params.get("q")?.trim() ?? "";
   usePageTitle(query ? `Search: ${query}` : "Search");
   const groups = search(company, query);
@@ -16,6 +16,14 @@ export function Search() {
   return (
     <>
       <h1>Search</h1>
+      <form key={query} className="search-page" role="search" aria-label="Search records" onSubmit={event => {
+        event.preventDefault();
+        const next = String(new FormData(event.currentTarget).get("q") ?? "").trim();
+        setParams(next ? { q: next } : {});
+      }}>
+        <input type="search" name="q" defaultValue={query} aria-label="Search by name or ID" placeholder="Search by name or ID" />
+        <button type="submit" className="button primary" aria-label="Submit search">Search</button>
+      </form>
       {!query ? (
         <p>Type a name or ID in the search box, such as a person, client, engagement, workstream or system.</p>
       ) : (
@@ -24,14 +32,14 @@ export function Search() {
         </p>
       )}
       {groups.map((group) => (
-        <section key={group.title}>
-          <h2>
+        <section className="result-group" key={group.title}>
+          <h2 className="section-label" data-reveal>
             {group.title} ({group.hits.length})
           </h2>
           <ul>
             {group.hits.slice(0, LIMIT).map((hit) => (
               <li key={hit.to}>
-                <Link to={hit.to}>{hit.label}</Link>: {hit.detail}
+                <Link to={hit.to}>{hit.label}</Link><span>{hit.detail}</span>
               </li>
             ))}
           </ul>

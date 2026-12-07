@@ -1,3 +1,4 @@
+import { Table } from "../components/Table";
 import { DepartmentLink, EngagementLink } from "../components/links";
 import { usePageTitle } from "../components/Page";
 import { BILLING_TYPE, formatUsd } from "../data/labels";
@@ -9,19 +10,20 @@ export function Engagements() {
   return (
     <>
       <h1>Engagements</h1>
-      <table>
+      <p>{company.engagements.length} client engagements and their delivery teams, commercial terms and progress.</p>
+      <Table>
         <thead>
           <tr>
-            <th>Engagement</th>
-            <th>Code</th>
-            <th>Client</th>
-            <th>Industry</th>
-            <th>Lead practice</th>
-            <th>Delivery period</th>
-            <th align="right">Team</th>
-            <th>Billing</th>
-            <th align="right">Contract value</th>
-            <th>Progress</th>
+            <th scope="col">Engagement</th>
+            <th scope="col">Code</th>
+            <th scope="col">Client</th>
+            <th scope="col">Industry</th>
+            <th scope="col">Lead practice</th>
+            <th scope="col">Delivery period</th>
+            <th scope="col" align="right">Team</th>
+            <th scope="col">Billing</th>
+            <th scope="col" align="right">Contract value</th>
+            <th scope="col">Progress</th>
           </tr>
         </thead>
         <tbody>
@@ -47,7 +49,7 @@ export function Engagements() {
             );
           })}
         </tbody>
-      </table>
+      </Table>
     </>
   );
 }

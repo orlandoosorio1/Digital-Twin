@@ -38,7 +38,7 @@ Browser effects progressively enhance visible HTML. Reveal each marked section o
 - [x] 1. Establish typography, tokens and controls.
 - [x] 2. Build the masthead, section navigation, footer and motion.
 - [x] 3. Compose the overview and employee illustration.
-- [ ] 4. Restyle directories, filters and search.
+- [x] 4. Restyle directories, filters and search.
 - [ ] 5. Restyle records, reporting tree and statements of work.
 - [ ] 6. Verify responsive layouts, interaction, contrast, motion and bundle size.
 - [ ] 7. Update documentation, preview art and monogram.

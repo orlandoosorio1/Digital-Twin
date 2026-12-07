@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { CellText, Table } from "../components/Table";
 import { useSearchParams } from "react-router";
 import { DepartmentLink, EngagementLink, OfficeName, PersonLink } from "../components/links";
 import { usePageTitle } from "../components/Page";
@@ -37,7 +39,7 @@ export function People() {
   return (
     <>
       <h1>People</h1>
-      <form onSubmit={(event) => event.preventDefault()}>
+      <form className="filters" onSubmit={(event) => event.preventDefault()}>
         <label>
           Department{" "}
           <select value={params.get("department") ?? ""} onChange={(e) => setFilter("department", e.target.value)}>
@@ -83,27 +85,36 @@ export function People() {
         {people(rows.length)}
       </p>
 
-      <table>
+      <PeopleTable key={params.toString()} rows={rows} />
+    </>
+  );
+}
+
+function PeopleTable({ rows }: { rows: Employee[] }) {
+  const [limit, setLimit] = useState(100);
+  return (
+    <>
+      <Table>
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Job title</th>
-            <th>Department</th>
-            <th>Level</th>
-            <th>Office</th>
-            <th>Status</th>
-            <th>Engagement</th>
+            <th scope="col">Name</th>
+            <th scope="col">Job title</th>
+            <th scope="col">Department</th>
+            <th scope="col">Level</th>
+            <th scope="col">Office</th>
+            <th scope="col">Status</th>
+            <th scope="col">Engagement</th>
           </tr>
         </thead>
         <tbody>
-          {rows.map((employee) => {
+          {rows.slice(0, limit).map((employee) => {
             const assignment = company.currentAssignmentByEmployee.get(employee.employeeId);
             return (
               <tr key={employee.employeeId}>
                 <td>
                   <PersonLink id={employee.employeeId} />
                 </td>
-                <td>{employee.jobTitle}</td>
+                <td><CellText value={employee.jobTitle} /></td>
                 <td>
                   <DepartmentLink id={employee.departmentId} />
                 </td>
@@ -117,7 +128,8 @@ export function People() {
             );
           })}
         </tbody>
-      </table>
+      </Table>
+      {limit < rows.length && <div className="more"><button className="pill" type="button" onClick={() => setLimit(count => count + 100)}>See more ↓</button></div>}
     </>
   );
 }
