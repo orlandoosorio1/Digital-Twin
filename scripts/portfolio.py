@@ -238,7 +238,7 @@ def statement_of_work(program, sponsor_name, company_name):
     )
 
 
-def build_portfolio(company_name="Alderwick Consulting Group"):
+def build_portfolio(company_name="Osorio Consulting Group"):
     clients, sponsors, engagements, workstreams, matrix = [], [], [], [], []
     documents = {}
     for program in PROGRAMS:

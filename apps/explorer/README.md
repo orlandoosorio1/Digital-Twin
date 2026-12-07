@@ -1,6 +1,6 @@
-# Alderwick Explorer
+# Osorio Explorer
 
-A web app for browsing the Alderwick Consulting Group snapshot: its people, reporting lines, departments, client engagements, workstreams, systems and statements of work. Every name links to its own page, so you can follow a client agreement down to the people and systems doing the work.
+A web app for browsing the Osorio Consulting Group snapshot: its people, reporting lines, departments, client engagements, workstreams, systems and statements of work. Every name links to its own page, so you can follow a client agreement down to the people and systems doing the work.
 
 The pages are plain HTML with one small stylesheet (`src/styles.css`): a low-fidelity design of type, spacing and thin rules, with light and dark themes. It is a starting point for the visual design.
 

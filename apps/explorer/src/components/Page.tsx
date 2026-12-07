@@ -4,7 +4,7 @@ import { Link } from "react-router";
 /** Sets the browser tab title for the current page. */
 export function usePageTitle(title: string) {
   useEffect(() => {
-    document.title = `${title} · Alderwick Explorer`;
+    document.title = `${title} · Osorio Explorer`;
   }, [title]);
 }
 

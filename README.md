@@ -1,4 +1,4 @@
-# Digital Twin: Alderwick Consulting Group
+# Digital Twin: Osorio Consulting Group
 
 A synthetic but realistic 1,000-person consulting firm, built as the foundation for an enterprise digital twin. The data describes the firm on December 31, 2026: its people and reporting lines, seven client engagements and the teams delivering them, its contracts and billing, and the 30 systems it runs on, with who owns them, who uses them and what depends on them.
 

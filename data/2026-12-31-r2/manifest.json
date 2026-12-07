@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "companyName": "Alderwick Consulting Group",
+  "companyName": "Osorio Consulting Group",
   "snapshotDate": "2026-12-31",
   "quarterStart": "2026-10-01",
   "timeZone": "America/New_York",
@@ -83,38 +83,38 @@
     },
     {
       "path": "sows/ENG-001.md",
-      "sha256": "b971d1ef18ba7538f239f8348f17e9d795f3dc4d5ae809313b46f138f2b4fbc4",
-      "bytes": 1256
+      "sha256": "76f72a5dcda405076dd332d0b21f12ca947f86a8dd723b8181a3a2c4a8d5223d",
+      "bytes": 1247
     },
     {
       "path": "sows/ENG-002.md",
-      "sha256": "7e24c15e7b90b368d1ce6cbebca1eb9badb21a0742439bf7076bebccfb22c702",
-      "bytes": 2182
+      "sha256": "6c007b81e1eaa84ef5c3d00ce1062716e0c1ef665518f8a9568e8236b6e6b8d6",
+      "bytes": 2176
     },
     {
       "path": "sows/ENG-003.md",
-      "sha256": "a956afdfbf16741decbdabbf2e473534754aa032047571635c403358e46db315",
-      "bytes": 1250
+      "sha256": "40ea25f13422006037291ae9b1cd917566e143d269c0f4d6d2e1155cf24e9da1",
+      "bytes": 1244
     },
     {
       "path": "sows/ENG-004.md",
-      "sha256": "453880f82e134f9df2960f2550cd33f025ae288fc031e16afd47caa2f5eb3dcf",
-      "bytes": 1477
+      "sha256": "645ebb016c81a2905409a244b69971580b0e481502392ddd82c9a866ab12a0aa",
+      "bytes": 1471
     },
     {
       "path": "sows/ENG-005.md",
-      "sha256": "7678a5cc9c99d02e1b7d7737147ad1cb18fcbc971ff008dab83c322796954217",
-      "bytes": 1226
+      "sha256": "e6e63d47911278a5efd28132eeccc95db779ffb974ec5afe4aff9aa8d4b7a7de",
+      "bytes": 1217
     },
     {
       "path": "sows/ENG-006.md",
-      "sha256": "b34903c9fa890c2d7217bbe5240619fe10168939ee27d592e5c40e4160c4b568",
-      "bytes": 1430
+      "sha256": "a3dd4760b5b5a75938c8171e8d39f9378e704c32a982d24e64ef28e4374100d6",
+      "bytes": 1424
     },
     {
       "path": "sows/ENG-007.md",
-      "sha256": "cc65329744e911645de49cc9758c706948fc8ee8bb39dd35db00045b003f5c7d",
-      "bytes": 1253
+      "sha256": "f7d46cc0ea3036815d0451ec84ff15a2b2a6d1e8792e589d9118b6561b67c38a",
+      "bytes": 1247
     },
     {
       "path": "sponsors.csv",

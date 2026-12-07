@@ -1,8 +1,8 @@
 {
-  "name": "alderwick-explorer",
+  "name": "osorio-explorer",
   "private": true,
   "version": "0.1.0",
-  "description": "Browse the Alderwick Consulting Group snapshot: people, departments, engagements, systems and documents.",
+  "description": "Browse the Osorio Consulting Group snapshot: people, departments, engagements, systems and documents.",
   "type": "module",
   "engines": {
     "node": ">=22.22"

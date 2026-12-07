@@ -1,6 +1,6 @@
 # Independent review of the December 31, 2026 snapshot
 
-**16 acceptance and negative tests passed** against the export with manifest SHA-256 `7d342e30cc04be232afc341da98977e1b182e43448dcad55c49d5ee07448b4ec`.
+**16 acceptance and negative tests passed** against the export with manifest SHA-256 `3853095b572b252ef3208898a637ae4d9eae0d32f1bbae2f5691498c0ff53d60`.
 
 The matrix and individual traces below come from the dated exports. They use active primary assignments in Eastern local time. Each column uses the employee’s home department. Partners and delivery leads each occupy one roster place.
 

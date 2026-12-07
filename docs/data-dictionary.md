@@ -1,6 +1,6 @@
 # Data dictionary
 
-How the Alderwick records fit together, the date rules they follow and how every figure can be recalculated. This document describes the data only, so it is safe to give to a system under test together with the [release 2 folder](../data/2026-12-31-r2/).
+How the Osorio records fit together, the date rules they follow and how every figure can be recalculated. This document describes the data only, so it is safe to give to a system under test together with the [release 2 folder](../data/2026-12-31-r2/).
 
 ## How the records fit together
 
