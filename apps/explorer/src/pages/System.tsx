@@ -37,98 +37,110 @@ export function System() {
         ]}
       />
 
-      <h2 className="detail-heading" data-reveal>Owner</h2>
-      <Facts
-        rows={[
-          ["Business owner", <PersonLink id={system.ownerEmployeeId} />],
-          ["Owning department", <DepartmentLink id={system.ownerDepartmentId} />],
-        ]}
-      />
+      <section className="record-section" data-reveal>
+        <h2 className="detail-heading">Owner</h2>
+        <Facts
+          rows={[
+            ["Business owner", <PersonLink id={system.ownerEmployeeId} />],
+            ["Owning department", <DepartmentLink id={system.ownerDepartmentId} />],
+          ]}
+        />
+      </section>
 
-      <h2 className="detail-heading" data-reveal>Accounts</h2>
-      <Facts
-        rows={[
-          ["Account holders", formatCount(accounts.length)],
-          [`Used since ${formatDate(recentSince)}`, formatCount(recentlyUsed)],
-          ["Never used", formatCount(neverUsed)],
-        ]}
-      />
+      <section className="record-section" data-reveal>
+        <h2 className="detail-heading">Accounts</h2>
+        <Facts
+          rows={[
+            ["Account holders", formatCount(accounts.length)],
+            [`Used since ${formatDate(recentSince)}`, formatCount(recentlyUsed)],
+            ["Never used", formatCount(neverUsed)],
+          ]}
+        />
+      </section>
 
-      <h2 className="detail-heading" data-reveal>Client work that needs it</h2>
-      {neededBy.length === 0 ? (
-        <None>No engagement records a need for it.</None>
-      ) : (
-        <Table>
-          <thead>
-            <tr>
-              <th scope="col">Engagement</th>
-              <th scope="col">Workstream</th>
-              <th scope="col">If it is down</th>
-              <th scope="col">Why</th>
-            </tr>
-          </thead>
-          <tbody>
-            {neededBy.map((need) => (
-              <tr key={`${need.engagementId}-${need.workstreamId}`}>
-                <td>
-                  <EngagementLink id={need.engagementId} />
-                </td>
-                <td>{need.workstreamId ? <WorkstreamLink id={need.workstreamId} /> : "Whole team"}</td>
-                <td>{EFFECT[need.effect]}</td>
-                <td><CellText value={need.reason} /></td>
+      <section className="record-section" data-reveal>
+        <h2 className="detail-heading">Client work that needs it</h2>
+        {neededBy.length === 0 ? (
+          <None>No engagement records a need for it.</None>
+        ) : (
+          <Table>
+            <thead>
+              <tr>
+                <th scope="col">Engagement</th>
+                <th scope="col">Workstream</th>
+                <th scope="col">If it is down</th>
+                <th scope="col">Why</th>
               </tr>
-            ))}
-          </tbody>
-        </Table>
-      )}
-
-      <h2 className="detail-heading" data-reveal>Contract</h2>
-      <Facts
-        rows={[
-          ["Vendor", system.vendor],
-          ["Pricing", PRICING_MODEL[system.pricingModel]],
-          ["Annual cost", formatUsd(system.annualCostUsd)],
-          ["Seats bought", system.seatsPurchased === null ? "Not sold by seat" : formatCount(system.seatsPurchased)],
-          ["Renews", system.renewalDate ? formatDate(system.renewalDate) : "No contract to renew"],
-          ["Cancellation notice", system.noticeDays === null ? undefined : `${system.noticeDays} days`],
-          ["Last day to give notice", system.cancelByDate ? formatDate(system.cancelByDate) : undefined],
-        ]}
-      />
-
-      <h2 className="detail-heading" data-reveal>Dependencies</h2>
-      <h3>It depends on</h3>
-      <DependencyTable rows={dependsOn} show="dependsOnSystemId" empty="Depends on no other system." />
-      <h3>Systems that depend on it</h3>
-      <DependencyTable rows={dependents} show="systemId" empty="No system depends on it." />
-
-      <h2 className="detail-heading" data-reveal>Account holders</h2>
-      {accounts.length === 0 ? (
-        <None>No accounts.</None>
-      ) : (
-        <Table>
-          <thead>
-            <tr>
-              <th scope="col">Name</th>
-              <th scope="col">Department</th>
-              <th scope="col">Last used</th>
-            </tr>
-          </thead>
-          <tbody>
-            {accounts.map((account) => {
-              const holder = company.employeeById.get(account.employeeId);
-              return (
-                <tr key={account.employeeId}>
+            </thead>
+            <tbody>
+              {neededBy.map((need) => (
+                <tr key={`${need.engagementId}-${need.workstreamId}`}>
                   <td>
-                    <PersonLink id={account.employeeId} />
+                    <EngagementLink id={need.engagementId} />
                   </td>
-                  <td>{holder ? <DepartmentLink id={holder.departmentId} /> : "—"}</td>
-                  <td>{account.lastActiveDate ? formatDate(account.lastActiveDate) : "Never"}</td>
+                  <td>{need.workstreamId ? <WorkstreamLink id={need.workstreamId} /> : "Whole team"}</td>
+                  <td>{EFFECT[need.effect]}</td>
+                  <td><CellText value={need.reason} /></td>
                 </tr>
-              );
-            })}
-          </tbody>
-        </Table>
-      )}
+              ))}
+            </tbody>
+          </Table>
+        )}
+      </section>
+
+      <section className="record-section" data-reveal>
+        <h2 className="detail-heading">Contract</h2>
+        <Facts
+          rows={[
+            ["Vendor", system.vendor],
+            ["Pricing", PRICING_MODEL[system.pricingModel]],
+            ["Annual cost", formatUsd(system.annualCostUsd)],
+            ["Seats bought", system.seatsPurchased === null ? "Not sold by seat" : formatCount(system.seatsPurchased)],
+            ["Renews", system.renewalDate ? formatDate(system.renewalDate) : "No contract to renew"],
+            ["Cancellation notice", system.noticeDays === null ? undefined : `${system.noticeDays} days`],
+            ["Last day to give notice", system.cancelByDate ? formatDate(system.cancelByDate) : undefined],
+          ]}
+        />
+      </section>
+
+      <section className="record-section" data-reveal>
+        <h2 className="detail-heading">Dependencies</h2>
+        <h3>It depends on</h3>
+        <DependencyTable rows={dependsOn} show="dependsOnSystemId" empty="Depends on no other system." />
+        <h3>Systems that depend on it</h3>
+        <DependencyTable rows={dependents} show="systemId" empty="No system depends on it." />
+      </section>
+
+      <section className="record-section" data-reveal>
+        <h2 className="detail-heading">Account holders</h2>
+        {accounts.length === 0 ? (
+          <None>No accounts.</None>
+        ) : (
+          <Table>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Department</th>
+                <th scope="col">Last used</th>
+              </tr>
+            </thead>
+            <tbody>
+              {accounts.map((account) => {
+                const holder = company.employeeById.get(account.employeeId);
+                return (
+                  <tr key={account.employeeId}>
+                    <td>
+                      <PersonLink id={account.employeeId} />
+                    </td>
+                    <td>{holder ? <DepartmentLink id={holder.departmentId} /> : "—"}</td>
+                    <td>{account.lastActiveDate ? formatDate(account.lastActiveDate) : "Never"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </Table>
+        )}
+      </section>
     </>
   );
 }

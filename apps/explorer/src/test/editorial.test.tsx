@@ -1,0 +1,59 @@
+import { renderToString } from "react-dom/server";
+import { MemoryRouter } from "react-router";
+import { describe, expect, it } from "vitest";
+import { App } from "../App";
+import { activeTeam, practiceMix } from "../data/queries";
+import { company } from "../data/snapshot";
+
+function render(path: string) {
+  return renderToString(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  ).replaceAll("<!-- -->", "");
+}
+
+describe("editorial content in server HTML", () => {
+  it("draws one employee dot per current employee and labels every department", () => {
+    const html = render("/");
+    const field = html.slice(html.indexOf('class="field-art"'), html.indexOf("</figure>"));
+    expect(field.match(/<circle /g)).toHaveLength(company.employed.length);
+    for (const department of company.departments) {
+      expect(field).toContain('href="/departments/' + department.departmentId + '"');
+    }
+    expect(html).toContain("As of December 31, 2026");
+  });
+
+  it("retains every partner, team size and practice count within its engagement card", () => {
+    const cards = render("/").match(/<article class="engagement-card"[\s\S]*?<\/article>/g) ?? [];
+    expect(cards).toHaveLength(company.engagements.length);
+    company.engagements.forEach((engagement, index) => {
+      const card = cards[index]!;
+      expect(card).toContain('href="/people/' + engagement.partnerEmployeeId + '"');
+      expect(card).toContain("<dt>Team</dt><dd>" + activeTeam(engagement.engagementId).length + "</dd>");
+      for (const [department, count] of practiceMix(engagement.engagementId)) {
+        const start = card.indexOf('href="/departments/' + department + '"');
+        expect(start).toBeGreaterThan(-1);
+        expect(card.slice(start, card.indexOf("</li>", start))).toContain("<strong>" + count + "</strong>");
+      }
+    });
+  });
+
+  it("serves one batch of People rows, and all rows when a filter returns fewer", () => {
+    for (const [url, size] of [
+      ["/people", 100],
+      ["/people?status=left", 35],
+    ] as const) {
+      const html = render(url);
+      const body = html.slice(html.indexOf("<tbody>"), html.indexOf("</tbody>"));
+      expect(body.match(/<tr>/g)).toHaveLength(size);
+      expect(html.includes("See more ↓")).toBe(size === 100);
+    }
+  });
+
+  it("marks the parent engagement destination when reading a workstream", () => {
+    expect(render("/workstreams/" + company.workstreams[0]!.workstreamId)).toMatch(
+      /<a(?=[^>]*href="\/engagements")(?=[^>]*aria-current="page")[^>]*>Engagements<\/a>/,
+    );
+  });
+});

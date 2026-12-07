@@ -1,4 +1,4 @@
-import { Table } from "../components/Table";
+import { CellText, Table } from "../components/Table";
 import { Link, useParams } from "react-router";
 import { Blocks } from "../components/Blocks";
 import { EngagementLink, PersonLink } from "../components/links";
@@ -29,7 +29,7 @@ export function Documents() {
             return (
               <tr key={engagement.engagementId}>
                 <td>
-                  <Link title={engagement.name} to={`/documents/${engagement.engagementId}`}><span className="cell-text">{engagement.name}</span></Link>
+                  <Link title={engagement.name} to={`/documents/${engagement.engagementId}`}><CellText value={engagement.name} /></Link>
                 </td>
                 <td>{company.clientById.get(engagement.clientId)?.name}</td>
                 <td>{formatDate(sow.agreementDate)}</td>

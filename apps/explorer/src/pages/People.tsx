@@ -40,40 +40,46 @@ export function People() {
     <>
       <h1>People</h1>
       <form className="filters" onSubmit={(event) => event.preventDefault()}>
-        <label>
-          Department{" "}
-          <select value={params.get("department") ?? ""} onChange={(e) => setFilter("department", e.target.value)}>
-            <option value="">All departments</option>
-            {company.departments.map((d) => (
-              <option key={d.departmentId} value={d.departmentId}>
-                {d.name}
-              </option>
-            ))}
-          </select>
-        </label>{" "}
-        <label>
-          Office{" "}
-          <select value={params.get("office") ?? ""} onChange={(e) => setFilter("office", e.target.value)}>
-            <option value="">All offices</option>
-            {company.offices.map((o) => (
-              <option key={o.officeId} value={o.officeId}>
-                {o.name}
-              </option>
-            ))}
-          </select>
-        </label>{" "}
-        <label>
-          Status{" "}
-          <select value={params.get("status") ?? ""} onChange={(e) => setFilter("status", e.target.value)}>
-            <option value="">Everyone employed</option>
-            {(Object.keys(STAFFING_STATUS) as StaffingStatus[]).map((status) => (
-              <option key={status} value={status}>
-                {STAFFING_STATUS[status]}
-              </option>
-            ))}
-            <option value={LEFT}>Left this quarter</option>
-          </select>
-        </label>{" "}
+        <div className="filter">
+          <label htmlFor="filter-department">Department</label>
+          <div className="select-wrap" data-default="All">
+            <select id="filter-department" value={params.get("department") ?? ""} onChange={(e) => setFilter("department", e.target.value)}>
+              <option value="">All departments</option>
+              {company.departments.map((d) => (
+                <option key={d.departmentId} value={d.departmentId}>
+                  {d.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>{" "}
+        <div className="filter">
+          <label htmlFor="filter-office">Office</label>
+          <div className="select-wrap" data-default="All">
+            <select id="filter-office" value={params.get("office") ?? ""} onChange={(e) => setFilter("office", e.target.value)}>
+              <option value="">All offices</option>
+              {company.offices.map((o) => (
+                <option key={o.officeId} value={o.officeId}>
+                  {o.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>{" "}
+        <div className="filter">
+          <label htmlFor="filter-status">Status</label>
+          <div className="select-wrap" data-default="Employed">
+            <select id="filter-status" value={params.get("status") ?? ""} onChange={(e) => setFilter("status", e.target.value)}>
+              <option value="">Everyone employed</option>
+              {(Object.keys(STAFFING_STATUS) as StaffingStatus[]).map((status) => (
+                <option key={status} value={status}>
+                  {STAFFING_STATUS[status]}
+                </option>
+              ))}
+              <option value={LEFT}>Left this quarter</option>
+            </select>
+          </div>
+        </div>{" "}
         {params.size > 0 && (
           <button type="button" onClick={() => setParams({}, { replace: true })}>
             Clear filters

@@ -56,122 +56,126 @@ export function Person() {
         ]}
       />
 
-      <h2 className="detail-heading" data-reveal>Reporting</h2>
-      <h3>Line management</h3>
-      <Facts
-        rows={[
-          ["Manager", employee.managerId ? <PersonLink id={employee.managerId} /> : "None: heads the firm"],
-          ["Manager's manager", manager?.managerId ? <PersonLink id={manager.managerId} /> : undefined],
-        ]}
-      />
-      <p>{reports.length === 0 ? "No direct reports." : `${reports.length} direct reports:`}</p>
-      {reports.length > 0 && <PeopleList people={reports} />}
+      <section className="record-section" data-reveal>
+        <h2 className="detail-heading">Reporting</h2>
+        <h3>Line management</h3>
+        <Facts
+          rows={[
+            ["Manager", employee.managerId ? <PersonLink id={employee.managerId} /> : "None: heads the firm"],
+            ["Manager's manager", manager?.managerId ? <PersonLink id={manager.managerId} /> : undefined],
+          ]}
+        />
+        <p>{reports.length === 0 ? "No direct reports." : `${reports.length} direct reports:`}</p>
+        {reports.length > 0 && <PeopleList people={reports} />}
 
-      <h3>Delivery</h3>
-      {assignments.length === 0 ? (
-        <None>No client assignments.</None>
-      ) : (
-        <Table>
-          <thead>
-            <tr>
-              <th scope="col">Engagement</th>
-              <th scope="col">Workstream</th>
-              <th scope="col">Role</th>
-              <th scope="col">Delivery manager</th>
-              <th scope="col">Started</th>
-              <th scope="col">Ends</th>
-            </tr>
-          </thead>
-          <tbody>
-            {assignments.map((assignment) => (
-              <tr key={assignment.assignmentId}>
-                <td>
-                  <EngagementLink id={assignment.engagementId} />
-                </td>
-                <td>{assignment.workstreamId ? <WorkstreamLink id={assignment.workstreamId} /> : "Whole engagement"}</td>
-                <td><CellText value={assignment.projectRole} /></td>
-                <td>
-                  <PersonLink id={assignment.deliveryManagerId} />
-                </td>
-                <td>{formatDate(assignment.startDate)}</td>
-                <td>{assignment.endDate ? `Last day ${formatDate(lastDay(assignment.endDate))}` : "Open-ended"}</td>
+        <h3>Delivery</h3>
+        {assignments.length === 0 ? (
+          <None>No client assignments.</None>
+        ) : (
+          <Table>
+            <thead>
+              <tr>
+                <th scope="col">Engagement</th>
+                <th scope="col">Workstream</th>
+                <th scope="col">Role</th>
+                <th scope="col">Delivery manager</th>
+                <th scope="col">Started</th>
+                <th scope="col">Ends</th>
               </tr>
+            </thead>
+            <tbody>
+              {assignments.map((assignment) => (
+                <tr key={assignment.assignmentId}>
+                  <td>
+                    <EngagementLink id={assignment.engagementId} />
+                  </td>
+                  <td>{assignment.workstreamId ? <WorkstreamLink id={assignment.workstreamId} /> : "Whole engagement"}</td>
+                  <td><CellText value={assignment.projectRole} /></td>
+                  <td>
+                    <PersonLink id={assignment.deliveryManagerId} />
+                  </td>
+                  <td>{formatDate(assignment.startDate)}</td>
+                  <td>{assignment.endDate ? `Last day ${formatDate(lastDay(assignment.endDate))}` : "Open-ended"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        )}
+        {delivery.length > 0 && (
+          <>
+            <p>{delivery.length} people name them as delivery manager:</p>
+            <PeopleList people={sortByName(delivery.flatMap((a) => company.employeeById.get(a.employeeId) ?? []))} />
+          </>
+        )}
+      </section>
+
+      <section className="record-section" data-reveal>
+        <h2 className="detail-heading">Systems</h2>
+        <h3>Owns</h3>
+        {owned.length === 0 ? (
+          <None>Owns no systems.</None>
+        ) : (
+          <ul>
+            {owned.map((system) => (
+              <li key={system.systemId}>
+                <SystemLink id={system.systemId} />
+              </li>
             ))}
-          </tbody>
-        </Table>
-      )}
-      {delivery.length > 0 && (
-        <>
-          <p>{delivery.length} people name them as delivery manager:</p>
-          <PeopleList people={sortByName(delivery.flatMap((a) => company.employeeById.get(a.employeeId) ?? []))} />
-        </>
-      )}
+          </ul>
+        )}
 
-      <h2 className="detail-heading" data-reveal>Systems</h2>
-      <h3>Owns</h3>
-      {owned.length === 0 ? (
-        <None>Owns no systems.</None>
-      ) : (
-        <ul>
-          {owned.map((system) => (
-            <li key={system.systemId}>
-              <SystemLink id={system.systemId} />
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <h3>Has an account on</h3>
-      {accounts.length === 0 ? (
-        <None>No accounts.</None>
-      ) : (
-        <Table>
-          <thead>
-            <tr>
-              <th scope="col">System</th>
-              <th scope="col">Last used</th>
-            </tr>
-          </thead>
-          <tbody>
-            {accounts.map((account) => (
-              <tr key={account.systemId}>
-                <td>
-                  <SystemLink id={account.systemId} />
-                </td>
-                <td>{account.lastActiveDate ? formatDate(account.lastActiveDate) : "Never"}</td>
+        <h3>Has an account on</h3>
+        {accounts.length === 0 ? (
+          <None>No accounts.</None>
+        ) : (
+          <Table>
+            <thead>
+              <tr>
+                <th scope="col">System</th>
+                <th scope="col">Last used</th>
               </tr>
-            ))}
-          </tbody>
-        </Table>
-      )}
+            </thead>
+            <tbody>
+              {accounts.map((account) => (
+                <tr key={account.systemId}>
+                  <td>
+                    <SystemLink id={account.systemId} />
+                  </td>
+                  <td>{account.lastActiveDate ? formatDate(account.lastActiveDate) : "Never"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        )}
 
-      <h3>Their client work needs</h3>
-      {needs.length === 0 ? (
-        <None>{current ? "No systems recorded for this work." : "Not on client work."}</None>
-      ) : (
-        <Table>
-          <thead>
-            <tr>
-              <th scope="col">System</th>
-              <th scope="col">Needed by</th>
-              <th scope="col">If it is down</th>
-              <th scope="col">Why</th>
-            </tr>
-          </thead>
-          <tbody>
-            {needs.map((need) => (
-              <tr key={`${need.systemId}-${need.workstreamId}`}>
-                <td>
-                  <SystemLink id={need.systemId} />
-                </td>
-                <td>{need.workstreamId ? <WorkstreamLink id={need.workstreamId} /> : "Whole engagement"}</td>
-                <td>{EFFECT[need.effect]}</td>
-                <td><CellText value={need.reason} /></td>
+        <h3>Their client work needs</h3>
+        {needs.length === 0 ? (
+          <None>{current ? "No systems recorded for this work." : "Not on client work."}</None>
+        ) : (
+          <Table>
+            <thead>
+              <tr>
+                <th scope="col">System</th>
+                <th scope="col">Needed by</th>
+                <th scope="col">If it is down</th>
+                <th scope="col">Why</th>
               </tr>
-            ))}
-          </tbody>
-        </Table>
-      )}
+            </thead>
+            <tbody>
+              {needs.map((need) => (
+                <tr key={`${need.systemId}-${need.workstreamId}`}>
+                  <td>
+                    <SystemLink id={need.systemId} />
+                  </td>
+                  <td>{need.workstreamId ? <WorkstreamLink id={need.workstreamId} /> : "Whole engagement"}</td>
+                  <td>{EFFECT[need.effect]}</td>
+                  <td><CellText value={need.reason} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        )}
+      </section>
     </>
   );
 }

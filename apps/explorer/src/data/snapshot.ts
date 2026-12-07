@@ -49,6 +49,7 @@ export const snapshotFiles: SnapshotFiles = {
 };
 
 /** Repository folder the snapshot is read from, shown where a page cites its source file. */
-export const SNAPSHOT_FOLDER = "data/2026-12-31-r2";
+export const SNAPSHOT_RELEASE = "2026-12-31-r2";
+export const SNAPSHOT_FOLDER = "data/" + SNAPSHOT_RELEASE;
 
 export const company = buildCompany(snapshotFiles);

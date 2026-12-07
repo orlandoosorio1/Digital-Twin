@@ -13,8 +13,8 @@ export function Organization() {
     <>
       <h1>Organization</h1>
       <p>
-        Line reporting from the managing partner down. Open a name to see their direct reports. Delivery reporting on
-        client work is shown on each engagement and person page.
+        Line reporting from the managing partner down. Expand a manager’s direct reports to follow their reporting line.
+        Delivery reporting on client work is shown on each engagement and person page.
       </p>
       <ul className="tree">
         {roots.map((root) => (
@@ -30,7 +30,10 @@ function ReportingLine({ employee, initiallyOpen = false }: { employee: Employee
   const [open, setOpen] = useState(initiallyOpen);
   const [mounted, setMounted] = useState(initiallyOpen);
   useEffect(() => {
-    if (open) { setMounted(true); return; }
+    if (open) {
+      setMounted(true);
+      return;
+    }
     if (!mounted) return;
     // Keep descendants during the native close transition, then reset their state.
     const timer = setTimeout(() => setMounted(false), 250);
@@ -47,17 +50,21 @@ function ReportingLine({ employee, initiallyOpen = false }: { employee: Employee
 
   return (
     <li>
+      <div className="tree-person">{label}</div>
       <details open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
         <summary>
-          {label} ({reports.length} direct {reports.length === 1 ? "report" : "reports"})
+          {reports.length} direct {reports.length === 1 ? "report" : "reports"}
+          <span className="visually-hidden"> of {employee.displayName}</span>
         </summary>
-        {(open || mounted) && (
-          <ul>
-            {sortReports(reports).map((report) => (
-              <ReportingLine key={report.employeeId} employee={report} />
-            ))}
-          </ul>
-        )}
+        <div className="tree-children" inert={!open}>
+          {(open || mounted) && (
+            <ul>
+              {sortReports(reports).map((report) => (
+                <ReportingLine key={report.employeeId} employee={report} />
+              ))}
+            </ul>
+          )}
+        </div>
       </details>
     </li>
   );

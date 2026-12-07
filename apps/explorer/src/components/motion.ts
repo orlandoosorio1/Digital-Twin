@@ -28,10 +28,14 @@ export function useMasthead(reduced: boolean) {
       const compact = y > 120;
       const hidden = compact && !reduced && y > previous;
       const ruled = y > 1;
-      setState(old => old.compact === compact && old.hidden === hidden && old.ruled === ruled ? old : { compact, hidden, ruled });
+      setState((old) =>
+        old.compact === compact && old.hidden === hidden && old.ruled === ruled ? old : { compact, hidden, ruled },
+      );
       previous = y;
     }
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     return () => {
@@ -45,16 +49,21 @@ export function useMasthead(reduced: boolean) {
 export function useReveal(route: string, reduced: boolean) {
   useEffect(() => {
     if (reduced || typeof document === "undefined" || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.setAttribute("data-revealed", "");
-          observer.unobserve(entry.target);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          // A very long table can never reach a 15% intersection ratio.
+          const tall = entry.boundingClientRect.height > (entry.rootBounds?.height ?? window.innerHeight);
+          if (entry.isIntersecting && (tall || entry.intersectionRatio >= 0.15)) {
+            entry.target.setAttribute("data-revealed", "");
+            observer.unobserve(entry.target);
+          }
         }
-      }
-    }, { threshold: .15 });
+      },
+      { threshold: [0, 0.15] },
+    );
     const nodes = document.querySelectorAll<HTMLElement>("[data-reveal]");
-    nodes.forEach(node => observer.observe(node));
+    nodes.forEach((node) => observer.observe(node));
     document.documentElement.classList.add("motion");
     return () => {
       observer.disconnect();

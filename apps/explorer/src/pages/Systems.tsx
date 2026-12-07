@@ -34,39 +34,45 @@ export function Systems() {
     <>
       <h1>Systems</h1>
       <form className="filters" onSubmit={(event) => event.preventDefault()}>
-        <label>
-          Owning department{" "}
-          <select value={department ?? ""} onChange={(e) => setFilter("department", e.target.value)}>
-            <option value="">All departments</option>
-            {owningDepartments.map((d) => (
-              <option key={d.departmentId} value={d.departmentId}>
-                {d.name}
-              </option>
-            ))}
-          </select>
-        </label>{" "}
-        <label>
-          Capability{" "}
-          <select value={capability ?? ""} onChange={(e) => setFilter("capability", e.target.value)}>
-            <option value="">All capabilities</option>
-            {capabilities.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
-        </label>{" "}
-        <label>
-          Tier{" "}
-          <select value={tier ?? ""} onChange={(e) => setFilter("tier", e.target.value)}>
-            <option value="">All tiers</option>
-            {([1, 2, 3] as const).map((t) => (
-              <option key={t} value={t}>
-                {TIER[t]}
-              </option>
-            ))}
-          </select>
-        </label>{" "}
+        <div className="filter">
+          <label htmlFor="filter-owning-department">Owning department</label>
+          <div className="select-wrap" data-default="All">
+            <select id="filter-owning-department" value={department ?? ""} onChange={(e) => setFilter("department", e.target.value)}>
+              <option value="">All departments</option>
+              {owningDepartments.map((d) => (
+                <option key={d.departmentId} value={d.departmentId}>
+                  {d.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>{" "}
+        <div className="filter">
+          <label htmlFor="filter-capability">Capability</label>
+          <div className="select-wrap" data-default="All">
+            <select id="filter-capability" value={capability ?? ""} onChange={(e) => setFilter("capability", e.target.value)}>
+              <option value="">All capabilities</option>
+              {capabilities.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>{" "}
+        <div className="filter">
+          <label htmlFor="filter-tier">Tier</label>
+          <div className="select-wrap" data-default="All">
+            <select id="filter-tier" value={tier ?? ""} onChange={(e) => setFilter("tier", e.target.value)}>
+              <option value="">All tiers</option>
+              {([1, 2, 3] as const).map((t) => (
+                <option key={t} value={t}>
+                  {TIER[t]}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>{" "}
         {params.size > 0 && (
           <button type="button" onClick={() => setParams({}, { replace: true })}>
             Clear filters
