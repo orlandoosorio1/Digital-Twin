@@ -4,7 +4,6 @@ import { EmployeeField } from "../components/EmployeeField";
 import { DepartmentLink, EngagementLink, PersonLink } from "../components/links";
 import { OnThisPage } from "../components/OnThisPage";
 import { usePageTitle } from "../components/Page";
-import { Table } from "../components/Table";
 import { formatLongDate } from "../data/dates";
 import { formatCount, formatUsd } from "../data/labels";
 import { activeTeam, deliveryPeriod, practiceMix } from "../data/queries";
@@ -122,39 +121,6 @@ export function Overview() {
             );
           })}
         </div>
-      </section>
-      <section className="home-section">
-        <h2 className="section-label" data-reveal>
-          Departments
-        </h2>
-        <Table>
-          <thead>
-            <tr>
-              <th scope="col">Department</th>
-              <th scope="col">Kind</th>
-              <th scope="col">Head</th>
-              <th scope="col" align="right">
-                Headcount
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {departments.map((d) => (
-              <tr key={d.departmentId}>
-                <td>
-                  <DepartmentLink id={d.departmentId} />
-                </td>
-                <td>{d.kind === "practice" ? "Client practice" : "Internal"}</td>
-                <td>
-                  <PersonLink id={d.headEmployeeId} />
-                </td>
-                <td align="right">
-                  {(company.employeesByDepartment.get(d.departmentId) ?? []).filter(company.isEmployed).length}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </Table>
       </section>
     </>
   );
