@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  DETAIL,
+  detailShown,
   dotOpacity,
   dotRadius,
   GLOBE,
@@ -9,6 +11,7 @@ import {
   toGlobe,
   turnToward,
   viewDirection,
+  ZOOM,
   type Camera,
   type DrawnPoint,
   type Vector,
@@ -123,6 +126,15 @@ describe("employee globe", () => {
         expect(drawn.y).toBeCloseTo(y!, 6);
       }
     }
+  });
+
+  it("settles each zoom stop on one level of detail: dots, faces, names, then the card", () => {
+    const levels = [DETAIL.face, DETAIL.name, DETAIL.card];
+    ZOOM.stops.forEach((stop, index) => {
+      // The first stop is the whole globe; each later one has every level up to its own fully shown, and none beyond.
+      levels.forEach((level, k) => expect(detailShown(level, stop)).toBe(k < index ? 1 : 0));
+    });
+    expect(ZOOM.stops.at(-1)).toBe(ZOOM.max);
   });
 
   it("puts a dot within the pointer's reach from every spot on the front of the resting globe", () => {

@@ -12,6 +12,26 @@ export const SPIN_SECONDS = 90;
 /** How close the view can come, and the stops that the buttons, keys and clicks move between. */
 export const ZOOM = { max: 12, stops: [1, 2.7, 4.7, 8.3, 12] } as const;
 
+/**
+ * The closer the view, the more it shows of each person: their face, then their name, then a card about them. Each
+ * level fades in over `fade` either side of the zoom it is `at`, and each zoom stop past 1× settles on one level.
+ */
+export const DETAIL = {
+  face: { at: 2.2, fade: 0.35 },
+  name: { at: 4.2, fade: 0.5 },
+  card: { at: 7.5, fade: 0.6 },
+} as const;
+
+/** Rises smoothly from 0 at `from` to 1 at `to`. */
+export function smoothstep(from: number, to: number, value: number) {
+  const t = Math.min(1, Math.max(0, (value - from) / (to - from)));
+  return t * t * (3 - 2 * t);
+}
+
+/** How fully a detail level shows at this zoom, from 0 to 1. */
+export const detailShown = (level: { at: number; fade: number }, zoom: number) =>
+  smoothstep(level.at - level.fade, level.at + level.fade, zoom);
+
 /** The furthest the globe tips toward or away from the viewer, short of looking straight down a pole. */
 export const PITCH_LIMIT = 1.35;
 

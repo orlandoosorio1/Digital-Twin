@@ -121,6 +121,66 @@
   background-color: var(--bg);
   cursor: default;
 }
+/* The card about one person, beside their face inside the globe's frame. The canvas places and fades it each frame;
+   its dot is the shared .figure-inner i. */
+.globe-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  gap: 12px;
+  width: 264px;
+  padding: 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 10px 28px rgb(22 22 20 / 14%);
+  opacity: 0;
+  pointer-events: none;
+}
+.globe-card-face {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--avatar-bg);
+}
+.globe-card-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.globe-card p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+.globe-card .globe-card-name {
+  margin: 0;
+  font: 400 21px/1.15 var(--serif);
+  color: var(--ink);
+}
+.globe-card .globe-card-place {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 12px;
+}
+.globe-card-name + p + .globe-card-place {
+  margin-top: 8px;
+}
+/* A 44 px target that keeps the card compact: the link's extra height hangs into the card's padding. */
+.globe-card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: -12px;
+  font-size: 13px;
+  font-weight: 500;
+}
 .globe-hint {
   position: absolute;
   left: 50%;
