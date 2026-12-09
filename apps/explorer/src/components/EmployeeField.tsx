@@ -10,6 +10,7 @@ import {
   dotOpacity,
   dotRadius,
   dotSpacing,
+  fitGlobe,
   GLOBE,
   OPACITY_STEPS,
   placeOnGlobe,
@@ -77,13 +78,18 @@ interface Stage {
   zoomed: boolean;
   closest: boolean;
   people: boolean;
+  /** Opened full screen by a tap, to explore by finger: a finger turns and pinches it rather than scrolling. */
+  exploring: boolean;
 }
 
 interface Controls {
   zoomIn(): void;
   zoomOut(): void;
   reset(): void;
+  close(): void;
 }
+
+const NO_CONTROLS: Controls = { zoomIn() {}, zoomOut() {}, reset() {}, close() {} };
 
 interface Spot {
   x: number;
@@ -158,7 +164,7 @@ function useGlobe(
   const highlight = useRef(highlighted);
   const open = useRef(onOpen);
   const wake = useRef(() => {});
-  const controls = useRef<Controls>({ zoomIn() {}, zoomOut() {}, reset() {} });
+  const controls = useRef<Controls>(NO_CONTROLS);
   const [stage, setStage] = useState<Stage | null>(null);
   useEffect(() => {
     highlight.current = highlighted;
@@ -208,7 +214,13 @@ function useGlobe(
     /** The person whose face is under the pointer, and the person the card is about. */
     let hovered: string | null = null;
     let featured: string | null = null;
-    let shown: Stage = { zoomed: false, closest: false, people: false };
+    /** The card's person was just chosen by a click or tap: one more frame lays out the new card. */
+    let relayout = false;
+    /** A tap on the resting globe opens it full screen, to explore by finger until its Close button. */
+    let exploring = false;
+    /** A finger down on the resting globe that may yet be a tap rather than the start of a scroll. */
+    let tap: (Spot & { id: number; time: number }) | null = null;
+    let shown: Stage = { zoomed: false, closest: false, people: false, exploring: false };
     let cursor = "";
     let fontsAsked = false;
     let view = { scale: 1, left: 0, top: 0 };
@@ -292,7 +304,11 @@ function useGlobe(
       }
 
       const over = inside(pointer);
-      const alone = !over && !keyboard && !guided && isWhole(camera.zoom);
+      // Whether it is left alone counts from after this frame's glide: the frame a glide lands on may start the spin, or
+      // with nothing else moving no frame would follow to start it.
+      const held = flight !== null || anchor !== null || drag !== null || pinch !== null;
+      // Explored full screen, it holds still even when whole, so it never drifts from what a finger was looking at.
+      const alone = !over && !keyboard && !held && !exploring && isWhole(camera.zoom);
       const speed = reduced || !alone ? 0 : TURN / SPIN_SECONDS;
       // Ease to the new speed over about 0.7 s; the last crawl, under half a pixel a second, stops outright.
       spin = reduced ? speed : spin + (speed - spin) * Math.min(1, dt * 5);
@@ -321,9 +337,10 @@ function useGlobe(
         surface.width = Math.round(width * ratio);
         surface.height = Math.round(height * ratio);
       }
-      // Fit the drawing box as the SVG does: whole, and centred. The controls sit in its corner.
-      const scale = Math.min(width / GLOBE.width, height / GLOBE.height);
-      const fitted = { scale, left: (width - GLOBE.width * scale) / 2, top: (height - GLOBE.height * scale) / 2 };
+      // In the page the drawing fits as the SVG does, with the controls in its corner; explored, the globe fills the
+      // screen.
+      const fitted = fitGlobe(width, height, shown.exploring);
+      const scale = fitted.scale;
       if (fitted.left !== view.left || fitted.top !== view.top) {
         art.style.setProperty("--globe-inset-x", fitted.left + "px");
         art.style.setProperty("--globe-inset-y", fitted.top + "px");
@@ -485,17 +502,7 @@ function useGlobe(
         onPoint(nearest);
       }
       // Closer in, the person whose face is under the pointer.
-      hovered = null;
-      if (steady && facesShown > 0.5) {
-        let best = Infinity;
-        for (const dot of front) {
-          const distance = Math.hypot(dot.x - pointer!.x, dot.y - pointer!.y);
-          if (distance < faceRadius(zoom, dot.depth, facesShown) + 3 / scale && distance < best) {
-            best = distance;
-            hovered = dot.point.employeeId;
-          }
-        }
-      }
+      hovered = steady ? faceAt(pointer!) : null;
       // The card's person: the one under the pointer, else the last one while still well in view, else the one
       // nearest the middle.
       let chosen: DrawnPoint | null = null;
@@ -528,22 +535,7 @@ function useGlobe(
       const panel = card.current;
       if (panel) {
         if (chosen) {
-          const r = faceRadius(zoom, chosen.depth, facesShown);
-          const w = panel.offsetWidth;
-          const h = panel.offsetHeight;
-          // Beside the face, on its right if there is room before the zoom controls, else on its left: the card never
-          // covers the controls, nor they it.
-          const tools = art.querySelector<HTMLElement>(".globe-controls");
-          const room = tools?.offsetParent ? tools.offsetLeft - 8 : art.clientWidth - 4;
-          let x = view.left + (chosen.x + r) * scale + 14;
-          if (x + w > room) x = view.left + (chosen.x - r) * scale - 14 - w;
-          x = clamp(x, 4, room - w);
-          const y = clamp(
-            view.top + chosen.y * scale - h / 2,
-            view.top + (GLOBE.cy - GLOBE.radius + 8) * scale,
-            view.top + (GLOBE.cy + GLOBE.radius - 8) * scale - h,
-          );
-          panel.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+          placeCard(panel, chosen, faceRadius(zoom, chosen.depth, facesShown));
           panel.style.opacity = String(cardShown);
           panel.style.pointerEvents = cardShown > 0.5 ? "auto" : "none";
         } else {
@@ -567,15 +559,84 @@ function useGlobe(
       }
       const closest = zoom >= ZOOM.max - 0.001;
       const people = cardShown > 0.5;
-      if (zoomed !== shown.zoomed || closest !== shown.closest || people !== shown.people) {
-        shown = { zoomed, closest, people };
+      if (
+        zoomed !== shown.zoomed ||
+        closest !== shown.closest ||
+        people !== shown.people ||
+        exploring !== shown.exploring
+      ) {
+        shown = { zoomed, closest, people, exploring };
         setStage(shown);
       }
 
       // A new card is laid out after this frame, so one more frame places it.
       const moving = speed > 0 || spin > 0 || settling || tipping || flight !== null || anchor !== null;
-      if (onScreen && (moving || changed)) frame = requestAnimationFrame(paint);
+      const again = changed || relayout;
+      relayout = false;
+      if (onScreen && (moving || again)) frame = requestAnimationFrame(paint);
       else last = 0;
+    }
+    /** The person whose face is drawn at `spot`, once faces show; from the last frame drawn. */
+    function faceAt(spot: Spot) {
+      const shownFaces = detailShown(DETAIL.face, camera.zoom);
+      if (shownFaces <= 0.5) return null;
+      let found: string | null = null;
+      let best = Infinity;
+      for (const dot of front) {
+        const distance = Math.hypot(dot.x - spot.x, dot.y - spot.y);
+        if (distance < faceRadius(camera.zoom, dot.depth, shownFaces) + 3 / view.scale && distance < best) {
+          best = distance;
+          found = dot.point.employeeId;
+        }
+      }
+      return found;
+    }
+    /**
+     * Lays the card beside its person's face: to the right, else the left, else below, else above, taking the first
+     * place inside the picture that covers neither the face nor a control. Where none is clear, the least covered.
+     */
+    function placeCard(panel: HTMLElement, dot: DrawnPoint, radius: number) {
+      const w = panel.offsetWidth;
+      const h = panel.offsetHeight;
+      const x0 = view.left + dot.x * view.scale;
+      const y0 = view.top + dot.y * view.scale;
+      const r = radius * view.scale;
+      // The canvas is the card's frame: the art in the page, the screen when explored.
+      const frame = surface.getBoundingClientRect();
+      const blocked = [...art.querySelectorAll<HTMLElement>(".globe-controls button, .globe-close")]
+        .map((control) => control.getBoundingClientRect())
+        .filter((b) => b.width > 0)
+        .map((b) => ({
+          left: b.left - frame.left - 6,
+          top: b.top - frame.top - 6,
+          right: b.right - frame.left + 6,
+          bottom: b.bottom - frame.top + 6,
+        }));
+      blocked.push({ left: x0 - r, top: y0 - r, right: x0 + r, bottom: y0 + r });
+      const places: [number, number][] = [
+        [x0 + r + 14, y0 - h / 2],
+        [x0 - r - 14 - w, y0 - h / 2],
+        [x0 - w / 2, y0 + r + 10],
+        [x0 - w / 2, y0 - r - 10 - h],
+      ];
+      let best = places[0]!;
+      let least = Infinity;
+      for (const [px, py] of places) {
+        const x = clamp(px, 4, surface.clientWidth - w - 4);
+        const y = clamp(py, 4, surface.clientHeight - h - 4);
+        let covered = 0;
+        for (const b of blocked) {
+          covered +=
+            Math.max(0, Math.min(x + w, b.right) - Math.max(x, b.left)) *
+            Math.max(0, Math.min(y + h, b.bottom) - Math.max(y, b.top));
+        }
+        if (covered < least) {
+          least = covered;
+          best = [x, y];
+          if (!covered) break;
+        }
+      }
+      panel.style.transform = `translate(${best[0].toFixed(1)}px, ${best[1].toFixed(1)}px)`;
     }
     function start() {
       if (!frame && onScreen) frame = requestAnimationFrame(paint);
@@ -601,7 +662,37 @@ function useGlobe(
     function reset() {
       if (!isWhole(camera.zoom) || flight) flyTo(1);
     }
-    controls.current = { zoomIn: () => step(1), zoomOut: () => step(-1), reset };
+    /** Ends exploring at once, so its controls go, and glides back to the whole globe. */
+    function close() {
+      exploring = false;
+      if (document.activeElement !== surface && art.contains(document.activeElement)) {
+        surface.focus({ preventScroll: true });
+      }
+      reset();
+      start();
+    }
+    controls.current = { zoomIn: () => step(1), zoomOut: () => step(-1), reset, close };
+
+    /**
+     * A click or tap without a drag. Once the card shows, on a face it shows that person, or opens them when the card
+     * already shows them, as it does under a mouse; anywhere else it comes one stop closer, bringing the spot to the
+     * centre.
+     */
+    function clickAt(spot: Spot) {
+      const person = faceAt(spot);
+      if (person && detailShown(DETAIL.card, camera.zoom) > 0.5) {
+        if (person === featured) open.current(person);
+        else {
+          featured = person;
+          onFeature(person);
+          relayout = true;
+          start();
+        }
+        return;
+      }
+      const next = ZOOM.stops.find((stop) => stop > camera.zoom + 0.05);
+      if (next !== undefined) flyTo(next, spot);
+    }
 
     function local(event: { clientX: number; clientY: number }): Spot | null {
       const rect = surface.getBoundingClientRect();
@@ -615,6 +706,8 @@ function useGlobe(
     // Over the globe, or its card, the wheel zooms toward the cursor. With the whole globe in view, scrolling down is
     // the page's.
     function wheel(event: WheelEvent) {
+      // Explored full screen, the page beneath never scrolls.
+      if (exploring) event.preventDefault();
       const spot = local(event);
       const onCard = !!card.current?.contains(event.target as Node);
       if (!spot || !((event.target === surface && inside(spot)) || onCard)) return;
@@ -632,9 +725,18 @@ function useGlobe(
     }
     function down(event: PointerEvent) {
       if (event.target !== surface || (event.pointerType !== "touch" && event.button !== 0)) return;
-      if (event.pointerType === "touch" && !shown.zoomed) return;
       const spot = local(event);
-      if (!inside(spot)) return;
+      if (!spot) return;
+      // A drag starts on the globe; a pinch's second finger may land beside it.
+      const second = event.pointerType === "touch" && pressed.size === 1;
+      if (!inside(spot) && !second) return;
+      // On the resting globe a finger scrolls the page, and only a tap opens it to explore. Explored, or already
+      // zoomed in the page, a finger turns and pinches it.
+      if (event.pointerType === "touch" && !exploring && !shown.zoomed) {
+        // A second finger makes it a pinch of the page, not a tap.
+        tap = tap ? null : { ...spot, id: event.pointerId, time: event.timeStamp };
+        return;
+      }
       surface.setPointerCapture(event.pointerId);
       pressed.set(event.pointerId, spot);
       keyed = false;
@@ -651,6 +753,11 @@ function useGlobe(
       start();
     }
     function move(event: PointerEvent) {
+      if (tap && tap.id === event.pointerId) {
+        const spot = local(event);
+        if (!spot || Math.hypot(spot.x - tap.x, spot.y - tap.y) > 8 / view.scale) tap = null;
+        return;
+      }
       const held = pressed.has(event.pointerId);
       if (event.pointerType === "touch" && !held) return;
       const spot = local(event);
@@ -674,20 +781,24 @@ function useGlobe(
       start();
     }
     function release(event: PointerEvent) {
+      if (tap && tap.id === event.pointerId) {
+        // A quick tap that did not become a scroll opens the globe to explore, one stop closer to where it landed.
+        const spot = tap;
+        tap = null;
+        if (event.type === "pointerup" && event.timeStamp - spot.time < 600) {
+          exploring = true;
+          keyed = false;
+          clickAt(spot);
+          start();
+        }
+        return;
+      }
       if (!pressed.delete(event.pointerId)) return;
       const ended = drag;
       if (pressed.size < 2) pinch = null;
       if (pressed.size === 0) drag = null;
-      // A click without a drag opens the person under it once the card shows; before that it comes one stop closer,
-      // bringing the spot clicked to the centre.
       const spot = local(event);
-      if (event.type === "pointerup" && ended && !ended.moved && inside(spot)) {
-        if (hovered && detailShown(DETAIL.card, camera.zoom) > 0.5) open.current(hovered);
-        else {
-          const next = ZOOM.stops.find((stop) => stop > camera.zoom + 0.05);
-          if (next !== undefined) flyTo(next, spot);
-        }
-      }
+      if (event.type === "pointerup" && ended && !ended.moved && inside(spot)) clickAt(spot);
       start();
     }
     function leave(event: PointerEvent) {
@@ -705,6 +816,7 @@ function useGlobe(
       };
       if (event.key === "+" || event.key === "=") step(1);
       else if (event.key === "-" || event.key === "_") step(-1);
+      else if (event.key === "Escape" && exploring) close();
       else if (event.key === "Escape" && (!isWhole(camera.zoom) || flight)) flyTo(1);
       else if (event.key === "Enter" && featured && detailShown(DETAIL.card, camera.zoom) > 0.5) {
         open.current(featured);
@@ -736,8 +848,9 @@ function useGlobe(
             start();
           });
     const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => start());
-    visibility?.observe(art);
-    resize?.observe(art);
+    // The canvas, not the art: explored, the canvas fills the screen while the art keeps its place in the page.
+    visibility?.observe(surface);
+    resize?.observe(surface);
     media?.addEventListener("change", motion);
     art.addEventListener("wheel", wheel, { passive: false });
     art.addEventListener("pointerdown", down);
@@ -771,7 +884,7 @@ function useGlobe(
       art.style.removeProperty("--globe-inset-y");
       surface.style.cursor = "";
       wake.current = () => {};
-      controls.current = { zoomIn() {}, zoomOut() {}, reset() {} };
+      controls.current = NO_CONTROLS;
       onFeature(null);
     };
   }, [box, canvas, card, onPoint, onFeature]);
@@ -901,9 +1014,14 @@ export function EmployeeField() {
     : stage.people
       ? "Click a person to open their profile"
       : "Drag to turn · scroll down to zoom out";
+  const touchHint = !stage?.exploring
+    ? "Tap the globe to explore"
+    : stage.people
+      ? "Tap a face for their card, and again to open it"
+      : "Pinch or tap to zoom in · drag to turn";
 
   return (
-    <div className="employee-field" ref={panel}>
+    <div className="employee-field" ref={panel} data-exploring={stage?.exploring ? "" : undefined}>
       <figure className="figure-inner">
         <div className="field-art" ref={art} data-zoomed={stage?.zoomed ? "" : undefined}>
           <GlobeStill />
@@ -914,8 +1032,14 @@ export function EmployeeField() {
               <p className="visually-hidden" aria-live="polite">
                 {person ? describe(person) : ""}
               </p>
+              {stage.exploring && (
+                <button type="button" className="pill globe-close" onClick={() => controls.current.close()}>
+                  Close<span className="visually-hidden"> the globe</span>
+                </button>
+              )}
               <p className="globe-hint" aria-hidden="true">
                 <span data-pointer="">{hint}</span>
+                <span data-touch="">{touchHint}</span>
                 <span data-keys="">+ and − zoom · arrows turn · Enter opens · Esc shows all</span>
               </p>
               <div className="globe-controls" role="group" aria-label="Globe zoom">

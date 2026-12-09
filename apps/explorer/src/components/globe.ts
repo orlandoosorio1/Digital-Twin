@@ -35,6 +35,22 @@ export const detailShown = (level: { at: number; fade: number }, zoom: number) =
 /** The furthest the globe tips toward or away from the viewer, short of looking straight down a pole. */
 export const PITCH_LIMIT = 1.35;
 
+/** Explored full screen, the CSS pixels between the globe and the screen's shorter sides. */
+export const EXPLORE_MARGIN = 12;
+
+/**
+ * Where the drawing sits in a canvas `width` by `height` CSS pixels: whole and centred, as the SVG fits it. Explored,
+ * the screen is the globe's alone, and it fills the shorter side but for a small margin.
+ */
+export function fitGlobe(width: number, height: number, explored: boolean) {
+  if (explored) {
+    const scale = Math.max(1, Math.min(width, height) - 2 * EXPLORE_MARGIN) / (2 * GLOBE.radius);
+    return { scale, left: width / 2 - GLOBE.cx * scale, top: height / 2 - GLOBE.cy * scale };
+  }
+  const scale = Math.min(width / GLOBE.width, height / GLOBE.height);
+  return { scale, left: (width - GLOBE.width * scale) / 2, top: (height - GLOBE.height * scale) / 2 };
+}
+
 /** Which way the globe is turned and tipped, and how far the view has zoomed in toward its centre. */
 export interface Camera {
   yaw: number;

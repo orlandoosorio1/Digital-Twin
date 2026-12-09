@@ -4,7 +4,7 @@ A web app for browsing the Osorio Consulting Group snapshot: its people, reporti
 
 ## Design
 
-The Explorer uses warm ivory paper, open tables and hairline rules. Newsreader sets the headings and large figures. Instrument Sans sets the record values and controls. Both families ship as local Latin WOFF2 files. The overview illustration is a slowly turning globe with one dot for each employed person, each department a band as tall as its share of the firm, with the counts and names alongside. Pointing at a dot or a name highlights that department in both. Scroll over the globe to zoom in toward the cursor, drag to turn it, or click to come one step closer; its + and − buttons do the same. Closer in, the dots become faces, then gain names, then a card with the person’s title, department and office; click a face there to open their profile. With the globe focused, plus, minus, the arrow keys, Enter and Escape work too.
+The Explorer uses warm ivory paper, open tables and hairline rules. Newsreader sets the headings and large figures. Instrument Sans sets the record values and controls. Both families ship as local Latin WOFF2 files. The overview illustration is a slowly turning globe with one dot for each employed person, each department a band as tall as its share of the firm, with the counts and names alongside. Pointing at a dot or a name highlights that department in both. Scroll over the globe to zoom in toward the cursor, drag to turn it, or click to come one step closer; its + and − buttons do the same. Closer in, the dots become faces, then gain names, then a card with the person’s title, department and office; click a face there to open their profile. With the globe focused, plus, minus, the arrow keys, Enter and Escape work too. On a phone, tap the globe to explore it full screen: drag to turn it, pinch or tap to come closer, tap a face for their card and again to open their profile, and Close to return.
 
 The masthead condenses to the Osorio monogram as you scroll, and slides away while you read down the page; sticky table headings move with it. Press `/` to search, Enter to open the results, or Escape to dismiss the field. Below 1100 px, Menu opens a keyboard-accessible overlay. Pages with three or more sections have an “On this page” index. On wide screens it sits beside the record. On smaller screens it opens in place.
 
@@ -12,7 +12,7 @@ The People directory opens with 100 rows. **See more ↓** adds the next 100, mo
 
 Reduced motion keeps the masthead visible, the globe still, its zoom immediate and the content immediately readable. The build renders every page with a fixed address to HTML, so pages read before the script arrives, and without it; the browser then adopts that HTML in place. Sections already on screen when a page loads stay as they were painted, and only those further down fade in as you reach them. The render tests exercise the same route components in Node.
 
-See [the design system](DESIGN.md) for the type scale, spacing, components and motion timings. The [browser screenshots](social/screenshots/) cover every page type at desktop and phone sizes.
+See [the design system](DESIGN.md) for the type scale, spacing, components and motion timings. The [browser screenshots](social/screenshots/) cover every page type at desktop and phone sizes, and the globe’s faces, its card and its full-screen phone mode.
 
 ## Run it
 

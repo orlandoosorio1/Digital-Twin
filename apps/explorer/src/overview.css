@@ -32,6 +32,7 @@
 }
 .employee-field {
   --growth: 0;
+  --field-bg: #eeeae0;
   position: relative;
   isolation: isolate;
   margin-inline: calc(8px - var(--margin));
@@ -42,7 +43,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #eeeae0;
+  background: var(--field-bg);
   clip-path: inset(0 calc((var(--margin) - 8px) * (1 - var(--growth))) round calc(16px - 8px * var(--growth)));
 }
 @supports (animation-timeline: view()) {
@@ -90,7 +91,7 @@
   visibility: hidden;
 }
 /* Over the globe the wheel zooms and a drag turns it, so it never starts a text selection. Once zoomed, a finger
-   turns and pinches it too; at rest a finger scrolls the page. */
+   turns and pinches it too; at rest a finger scrolls the page, and a tap opens it to explore. */
 .field-art {
   user-select: none;
 }
@@ -216,6 +217,7 @@
   opacity: 1;
 }
 .globe-hint [data-keys],
+.globe-hint [data-touch],
 .field-art:has(canvas:focus-visible) .globe-hint [data-pointer] {
   display: none;
 }
@@ -223,11 +225,77 @@
   display: inline;
 }
 /* Touch screens have no hover to reveal the controls and too little margin beside the globe to hold them, so there
-   the globe keeps to its spin until it has a touch mode of its own. */
+   the hint stays to say a tap opens the globe to explore, and the controls wait for that. */
 @media (hover: none) {
-  .globe-hint,
   .globe-controls {
     display: none;
+  }
+  .globe-hint {
+    opacity: 1;
+  }
+  .globe-hint [data-pointer],
+  .field-art:has(canvas:focus-visible) .globe-hint [data-touch] {
+    display: none;
+  }
+  .globe-hint [data-touch] {
+    display: inline;
+  }
+}
+/* Explored, the globe fills the screen above the page, which keeps its place beneath: the canvas and its controls are
+   fixed to the screen, and a finger anywhere on them turns or pinches the globe rather than scrolling. The hint and
+   Close sit along the top; the controls along the foot, or the right side when the screen is wide. */
+.employee-field[data-exploring] {
+  z-index: 15;
+}
+.employee-field[data-exploring] .field-art {
+  touch-action: none;
+}
+.employee-field[data-exploring] .field-art canvas {
+  position: fixed;
+  background: var(--field-bg);
+}
+.employee-field[data-exploring] .globe-card,
+.employee-field[data-exploring] .globe-hint,
+.employee-field[data-exploring] .globe-controls,
+.globe-close {
+  position: fixed;
+}
+.globe-close {
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  background-color: var(--bg);
+}
+/* The hint's single line centres on Close's. */
+.employee-field[data-exploring] .globe-hint {
+  top: calc(19px + env(safe-area-inset-top, 0px));
+  bottom: auto;
+  left: calc(12px + env(safe-area-inset-left, 0px));
+  max-width: calc(100% - 120px);
+  padding: 6px 12px;
+  border-radius: 12px;
+  transform: none;
+  white-space: normal;
+  opacity: 1;
+}
+.employee-field[data-exploring] .globe-controls {
+  display: flex;
+  right: auto;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  flex-direction: row;
+  gap: 12px;
+  transform: translateX(-50%);
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (orientation: landscape) {
+  .employee-field[data-exploring] .globe-controls {
+    top: 50%;
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: auto;
+    left: auto;
+    flex-direction: column;
+    transform: translateY(-50%);
   }
 }
 .figure-inner figcaption {

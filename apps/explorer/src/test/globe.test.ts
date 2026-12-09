@@ -4,6 +4,8 @@ import {
   detailShown,
   dotOpacity,
   dotRadius,
+  EXPLORE_MARGIN,
+  fitGlobe,
   GLOBE,
   placeOnGlobe,
   pointerReach,
@@ -125,6 +127,28 @@ describe("employee globe", () => {
         expect(drawn.x).toBeCloseTo(x!, 6);
         expect(drawn.y).toBeCloseTo(y!, 6);
       }
+    }
+  });
+
+  it("fits the drawing whole in the page, and the globe to the screen when explored", () => {
+    // In the page, the whole drawing fits and is centred.
+    const page = fitGlobe(853, 792, false);
+    expect(GLOBE.width * page.scale).toBeLessThanOrEqual(853 + 1e-9);
+    expect(GLOBE.height * page.scale).toBeLessThanOrEqual(792 + 1e-9);
+    expect(page.left * 2 + GLOBE.width * page.scale).toBeCloseTo(853);
+    expect(page.top * 2 + GLOBE.height * page.scale).toBeCloseTo(792);
+    // Explored, the globe meets the shorter sides at the margin, centred on the screen, upright or on its side.
+    for (const [width, height] of [
+      [390, 844],
+      [844, 390],
+    ] as const) {
+      const fit = fitGlobe(width, height, true);
+      const cx = fit.left + GLOBE.cx * fit.scale;
+      const cy = fit.top + GLOBE.cy * fit.scale;
+      const radius = GLOBE.radius * fit.scale;
+      expect(cx).toBeCloseTo(width / 2);
+      expect(cy).toBeCloseTo(height / 2);
+      expect(Math.min(cx, cy) - radius).toBeCloseTo(EXPLORE_MARGIN);
     }
   });
 
