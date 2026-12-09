@@ -89,6 +89,87 @@
 .field-art[data-live] .globe-dots {
   visibility: hidden;
 }
+/* Over the globe the wheel zooms and a drag turns it, so it never starts a text selection. Once zoomed, a finger
+   turns and pinches it too; at rest a finger scrolls the page. */
+.field-art {
+  user-select: none;
+}
+.field-art[data-zoomed] canvas {
+  touch-action: none;
+}
+/* Zoom controls in the drawing's lower right corner, and a hint along its foot. Both appear while the pointer is on
+   the picture or focus is inside it; the controls also stay while zoomed in. Insets come from the canvas, which fits
+   the drawing as the SVG does. */
+.globe-controls {
+  position: absolute;
+  right: calc(var(--globe-inset-x, 0px) + 4px);
+  bottom: calc(var(--globe-inset-y, 0px) + 4px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.globe-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: var(--bg);
+}
+.globe-controls button[aria-disabled="true"] {
+  color: var(--muted);
+  background-color: var(--bg);
+  cursor: default;
+}
+.globe-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--globe-inset-y, 0px) + 4px);
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 4px 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.globe-controls,
+.globe-hint {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.globe-controls {
+  pointer-events: none;
+}
+.field-art:hover .globe-controls,
+.field-art:focus-within .globe-controls,
+.field-art[data-zoomed] .globe-controls {
+  opacity: 1;
+  pointer-events: auto;
+}
+.field-art:hover .globe-hint,
+.field-art:has(canvas:focus-visible) .globe-hint {
+  opacity: 1;
+}
+.globe-hint [data-keys],
+.field-art:has(canvas:focus-visible) .globe-hint [data-pointer] {
+  display: none;
+}
+.field-art:has(canvas:focus-visible) .globe-hint [data-keys] {
+  display: inline;
+}
+/* Touch screens have no hover to reveal the controls and too little margin beside the globe to hold them, so there
+   the globe keeps to its spin until it has a touch mode of its own. */
+@media (hover: none) {
+  .globe-hint,
+  .globe-controls {
+    display: none;
+  }
+}
 .figure-inner figcaption {
   min-width: 0;
 }

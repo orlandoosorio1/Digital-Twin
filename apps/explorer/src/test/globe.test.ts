@@ -1,11 +1,30 @@
 import { describe, expect, it } from "vitest";
-import { dotOpacity, dotRadius, GLOBE, placeOnGlobe, projectGlobe, type DrawnPoint } from "../components/globe";
+import {
+  dotOpacity,
+  dotRadius,
+  GLOBE,
+  placeOnGlobe,
+  pointerReach,
+  projectGlobe,
+  toGlobe,
+  turnToward,
+  viewDirection,
+  type Camera,
+  type DrawnPoint,
+  type Vector,
+} from "../components/globe";
 import { company } from "../data/snapshot";
 
 const groups = company.departments.map((department) =>
   (company.employeesByDepartment.get(department.departmentId) ?? []).filter(company.isEmployed),
 );
 const points = placeOnGlobe(groups);
+
+/** Where the globe's point `w` is drawn with this camera. */
+function drawAt(w: Vector, yaw: number, pitch: number, zoom: number) {
+  const [dot] = projectGlobe([{ employeeId: "", group: 0, x: w[0], y: w[1], z: w[2] }], { yaw, pitch, zoom });
+  return dot!;
+}
 
 describe("employee globe", () => {
   it("places every current employee exactly once, on the sphere", () => {
@@ -33,7 +52,7 @@ describe("employee globe", () => {
   it("draws the globe inside its box at any turn, back to front, with nearer dots larger and stronger", () => {
     const reused: DrawnPoint[] = [];
     for (const yaw of [0, 1, 2.5, 4]) {
-      const drawn = projectGlobe(points, yaw, GLOBE.tilt, reused);
+      const drawn = projectGlobe(points, { yaw, pitch: GLOBE.tilt, zoom: 1 }, reused);
       expect(drawn).toBe(reused);
       expect(drawn).toHaveLength(points.length);
       for (let k = 1; k < drawn.length; k++) expect(drawn[k]!.depth).toBeGreaterThanOrEqual(drawn[k - 1]!.depth);
@@ -49,5 +68,87 @@ describe("employee globe", () => {
       expect(dotRadius(front)).toBeGreaterThan(dotRadius(back));
       expect(dotOpacity(front)).toBeGreaterThan(dotOpacity(back));
     }
+  });
+
+  it("finds the person drawn at any spot on the front of the globe, at any turn and zoom", () => {
+    for (const camera of [
+      { yaw: 0, pitch: GLOBE.tilt, zoom: 1 },
+      { yaw: 2.1, pitch: -0.7, zoom: 3 },
+      { yaw: -4, pitch: 1.2, zoom: 11 },
+    ]) {
+      for (const dot of projectGlobe(points, camera)) {
+        if (dot.depth < 0.05) continue;
+        const found = toGlobe(viewDirection(dot.x, dot.y, camera.zoom), camera.yaw, camera.pitch);
+        expect(found[0]).toBeCloseTo(dot.point.x, 9);
+        expect(found[1]).toBeCloseTo(dot.point.y, 9);
+        expect(found[2]).toBeCloseTo(dot.point.z, 9);
+      }
+    }
+  });
+
+  it("keeps the spot under the cursor in place while zooming toward it", () => {
+    const cursors = [
+      [280, 260],
+      [180, 200],
+      [390, 330],
+      [300, 120],
+      [150, 380],
+    ];
+    for (const [x, y] of cursors) {
+      let camera: Camera = { yaw: 0.8, pitch: GLOBE.tilt, zoom: 1 };
+      const held = toGlobe(viewDirection(x!, y!, camera.zoom), camera.yaw, camera.pitch);
+      for (const zoom of [1.4, 2.7, 4.7, 8.3, 12]) {
+        camera = { ...turnToward(held, viewDirection(x!, y!, zoom), camera.pitch), zoom };
+        const drawn = drawAt(held, camera.yaw, camera.pitch, zoom);
+        expect(drawn.x).toBeCloseTo(x!, 6);
+        expect(drawn.y).toBeCloseTo(y!, 6);
+        expect(drawn.depth).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("carries the grabbed spot with the pointer while dragging, at any zoom", () => {
+    for (const zoom of [1, 2.7, 8.3]) {
+      let camera: Camera = { yaw: -1.3, pitch: GLOBE.tilt, zoom };
+      const grabbed = toGlobe(viewDirection(250, 240, zoom), camera.yaw, camera.pitch);
+      for (const [x, y] of [
+        [270, 240],
+        [320, 255],
+        [330, 300],
+        [260, 210],
+      ]) {
+        camera = { ...turnToward(grabbed, viewDirection(x!, y!, zoom), camera.pitch), zoom };
+        const drawn = drawAt(grabbed, camera.yaw, camera.pitch, zoom);
+        expect(drawn.x).toBeCloseTo(x!, 6);
+        expect(drawn.y).toBeCloseTo(y!, 6);
+      }
+    }
+  });
+
+  it("puts a dot within the pointer's reach from every spot on the front of the resting globe", () => {
+    const reach = pointerReach(points.length);
+    // Front dots in square cells as wide as the reach, so each spot needs only its own cell and the eight around it.
+    const cells = new Map<string, DrawnPoint[]>();
+    const cell = (x: number, y: number) => Math.floor(x / reach) + "," + Math.floor(y / reach);
+    for (const dot of projectGlobe(points, { yaw: 0, pitch: GLOBE.tilt, zoom: 1 })) {
+      if (dot.depth > 0) cells.set(cell(dot.x, dot.y), [...(cells.get(cell(dot.x, dot.y)) ?? []), dot]);
+    }
+    let farthest = 0;
+    for (let x = GLOBE.cx - GLOBE.radius; x <= GLOBE.cx + GLOBE.radius; x++) {
+      for (let y = GLOBE.cy - GLOBE.radius; y <= GLOBE.cy + GLOBE.radius; y++) {
+        if (Math.hypot(x - GLOBE.cx, y - GLOBE.cy) > 0.95 * GLOBE.radius) continue;
+        let nearest = Infinity;
+        for (const dx of [-reach, 0, reach]) {
+          for (const dy of [-reach, 0, reach]) {
+            for (const dot of cells.get(cell(x + dx, y + dy)) ?? []) {
+              nearest = Math.min(nearest, Math.hypot(dot.x - x, dot.y - y));
+            }
+          }
+        }
+        farthest = Math.max(farthest, nearest);
+      }
+    }
+    // A spot between the samples lies at most half a unit square's diagonal from one, so it is no farther from a dot.
+    expect(farthest + Math.SQRT1_2).toBeLessThan(reach);
   });
 });

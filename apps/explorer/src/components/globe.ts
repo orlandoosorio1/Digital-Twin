@@ -9,6 +9,21 @@ export const GLOBE = { width: 560, height: 520, cx: 280, cy: 260, radius: 228, t
 /** Seconds for one full turn of the idle spin. */
 export const SPIN_SECONDS = 90;
 
+/** How close the view can come, and the stops that the buttons, keys and clicks move between. */
+export const ZOOM = { max: 12, stops: [1, 2.7, 4.7, 8.3, 12] } as const;
+
+/** The furthest the globe tips toward or away from the viewer, short of looking straight down a pole. */
+export const PITCH_LIMIT = 1.35;
+
+/** Which way the globe is turned and tipped, and how far the view has zoomed in toward its centre. */
+export interface Camera {
+  yaw: number;
+  pitch: number;
+  zoom: number;
+}
+
+export type Vector = [number, number, number];
+
 /** A person's place on the unit sphere, with y pointing to the north pole. */
 export interface GlobePoint {
   employeeId: string;
@@ -49,26 +64,83 @@ export function placeOnGlobe(groups: readonly (readonly { employeeId: string }[]
 }
 
 /**
- * Draws the globe turned by `yaw` about its poles and tipped toward the viewer by `pitch`, back to front so that
- * nearer dots paint over farther ones. Pass `into` to reuse its objects from frame to frame.
+ * Draws the globe turned by the camera's yaw about its poles, tipped toward the viewer by its pitch and magnified
+ * about its centre by its zoom, back to front so that nearer dots paint over farther ones. Pass `into` to reuse its
+ * objects from frame to frame.
  */
-export function projectGlobe(points: readonly GlobePoint[], yaw: number, pitch: number, into: DrawnPoint[] = []) {
-  const ca = Math.cos(yaw);
-  const sa = Math.sin(yaw);
-  const cp = Math.cos(pitch);
-  const sp = Math.sin(pitch);
+export function projectGlobe(points: readonly GlobePoint[], camera: Camera, into: DrawnPoint[] = []) {
+  const ca = Math.cos(camera.yaw);
+  const sa = Math.sin(camera.yaw);
+  const cp = Math.cos(camera.pitch);
+  const sp = Math.sin(camera.pitch);
+  const scale = GLOBE.radius * camera.zoom;
   points.forEach((point, index) => {
     const x = point.x * ca + point.z * sa;
     const z = -point.x * sa + point.z * ca;
     const drawn = (into[index] ??= { point, x: 0, y: 0, depth: 0 });
     drawn.point = point;
-    drawn.x = GLOBE.cx + GLOBE.radius * x;
-    drawn.y = GLOBE.cy - GLOBE.radius * (point.y * cp - z * sp);
+    drawn.x = GLOBE.cx + scale * x;
+    drawn.y = GLOBE.cy - scale * (point.y * cp - z * sp);
     drawn.depth = point.y * sp + z * cp;
   });
   into.length = points.length;
   return into.sort((a, b) => a.depth - b.depth);
 }
+
+const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
+/** An angle brought within half a turn of zero. */
+const wrap = (angle: number) => Math.atan2(Math.sin(angle), Math.cos(angle));
+
+/**
+ * The direction from the globe's centre toward the surface point drawn at (x, y) at this zoom, in the viewer's frame:
+ * x to the right, y up, z toward the viewer. A spot beyond the rim is taken as the rim.
+ */
+export function viewDirection(x: number, y: number, zoom: number): Vector {
+  let right = (x - GLOBE.cx) / (GLOBE.radius * zoom);
+  let up = -(y - GLOBE.cy) / (GLOBE.radius * zoom);
+  const reach = right * right + up * up;
+  if (reach > 0.998) {
+    const k = Math.sqrt(0.998 / reach);
+    right *= k;
+    up *= k;
+  }
+  return [right, up, Math.sqrt(Math.max(0, 1 - right * right - up * up))];
+}
+
+/** Undoes the camera's turn and tilt: the point of the globe that lies in view direction `v`. */
+export function toGlobe(v: Vector, yaw: number, pitch: number): Vector {
+  const cp = Math.cos(pitch);
+  const sp = Math.sin(pitch);
+  const ca = Math.cos(yaw);
+  const sa = Math.sin(yaw);
+  const y = v[1] * cp + v[2] * sp;
+  const z = -v[1] * sp + v[2] * cp;
+  return [v[0] * ca - z * sa, y, v[0] * sa + z * ca];
+}
+
+/**
+ * The turn and tilt that bring the globe's point `w` into view direction `b` while its poles stay upright. Of the two
+ * tilts that do, it takes the one nearer `pitch`, within PITCH_LIMIT; past that limit the point falls a little short.
+ */
+export function turnToward(w: Vector, b: Vector, pitch: number): { yaw: number; pitch: number } {
+  const across = Math.hypot(b[1], b[2]) || 1e-9;
+  const heading = Math.atan2(b[2], b[1]);
+  const spread = Math.acos(clamp(w[1] / across, -1, 1));
+  const gap = (angle: number) => Math.abs(wrap(angle - pitch));
+  const nearer = gap(heading + spread) < gap(heading - spread) ? heading + spread : heading - spread;
+  const next = clamp(pitch + wrap(nearer - pitch), -PITCH_LIMIT, PITCH_LIMIT);
+  const z = -b[1] * Math.sin(next) + b[2] * Math.cos(next);
+  return { yaw: Math.atan2(w[2], w[0]) - Math.atan2(z, b[0]), pitch: next };
+}
+
+/** The distance between neighbouring dots at the front of the globe at 1×, for `count` evenly spread dots. */
+export const dotSpacing = (count: number) => GLOBE.radius * Math.sqrt((8 * Math.PI) / (Math.sqrt(3) * count));
+/**
+ * How far from a dot the pointer still finds it at 1×: a little over the farthest any spot on the front lies from its
+ * nearest dot (about 0.61 of the spacing for the overview's thousand), so the pointer always rests on someone and a
+ * highlight holds steady as it moves across a band.
+ */
+export const pointerReach = (count: number) => 0.65 * dotSpacing(count);
 
 /** Dots on the far side are smaller and fainter, so the globe reads as glass. */
 export const dotRadius = (depth: number) => 1.8 + 0.6 * (depth + 1);
