@@ -71,10 +71,23 @@
   gap: clamp(16px, 4vw, 76px);
   padding-inline: clamp(8px, 2vw, 36px);
 }
+.field-art {
+  position: relative;
+}
 .field-art svg {
   display: block;
   width: 100%;
   max-height: 560px;
+}
+/* Once scripts run, the dots are drawn on a canvas over the SVG, and the SVG's still copy of them steps aside. */
+.field-art canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.field-art[data-live] .globe-dots {
+  visibility: hidden;
 }
 .figure-inner figcaption {
   min-width: 0;
@@ -117,7 +130,8 @@
   color: var(--ink);
   text-decoration: none;
 }
-.figure-inner li a:hover {
+.figure-inner li a:hover,
+.figure-inner li[data-active] a {
   text-decoration: underline;
 }
 .figure-inner i {

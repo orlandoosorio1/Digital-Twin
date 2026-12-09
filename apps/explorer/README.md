@@ -4,13 +4,13 @@ A web app for browsing the Osorio Consulting Group snapshot: its people, reporti
 
 ## Design
 
-The Explorer uses warm ivory paper, open tables and hairline rules. Newsreader sets the headings and large figures. Instrument Sans sets the record values and controls. Both families ship as local Latin WOFF2 files. The overview illustration draws one dot for each employed person, grouped by department, with the counts and names alongside.
+The Explorer uses warm ivory paper, open tables and hairline rules. Newsreader sets the headings and large figures. Instrument Sans sets the record values and controls. Both families ship as local Latin WOFF2 files. The overview illustration is a slowly turning globe with one dot for each employed person, each department a band as tall as its share of the firm, with the counts and names alongside. Pointing at a dot or a name highlights that department in both.
 
 The masthead condenses to the Osorio monogram as you scroll, and slides away while you read down the page; sticky table headings move with it. Press `/` to search, Enter to open the results, or Escape to dismiss the field. Below 1100 px, Menu opens a keyboard-accessible overlay. Pages with three or more sections have an “On this page” index. On wide screens it sits beside the record. On smaller screens it opens in place.
 
 The People directory opens with 100 rows. **See more ↓** adds the next 100, moves keyboard focus to the first new row, and the count shows the full filtered total. Wide tables scroll horizontally inside the page. The overview’s engagement cards include a disclosure with every participating practice and its headcount.
 
-Reduced motion keeps the masthead visible, the illustration stationary and the content immediately readable. The build renders every page with a fixed address to HTML, so pages read before the script arrives, and without it; the browser then adopts that HTML in place. Sections already on screen when a page loads stay as they were painted, and only those further down fade in as you reach them. The render tests exercise the same route components in Node.
+Reduced motion keeps the masthead visible, the globe still and the content immediately readable. The build renders every page with a fixed address to HTML, so pages read before the script arrives, and without it; the browser then adopts that HTML in place. Sections already on screen when a page loads stay as they were painted, and only those further down fade in as you reach them. The render tests exercise the same route components in Node.
 
 See [the design system](DESIGN.md) for the type scale, spacing, components and motion timings. The [browser screenshots](social/screenshots/) cover every page type at desktop and phone sizes.
 
@@ -83,13 +83,13 @@ Each person's profile shows an illustrated avatar on a circle in their departmen
 ```
 src/
   data/            CSV parsing, typed model, date rules, labels, department colours, search and agreements
-  components/      Masthead, footer, section index, motion hooks, employee dot field, tables, facts and record links
+  components/      Masthead, footer, section index, motion hooks, employee globe, tables, facts and record links
   pages/           Route components for the overview, directories, records, reporting tree and search
   test/            Data, page-rendering, pre-rendering, editorial content and avatar tests
   prerender.tsx    Server rendering of every fixed page, used by the build
   foundation.css   Local fonts, colours, typography, spacing, controls and focus styles
   styles.css       Responsive masthead, mobile menu, search, section navigation, footer and shared motion
-  overview.css     Employee illustration, figures, engagement cards and closing band
+  overview.css     Employee globe, figures, engagement cards and closing band
   directories.css  Index rows, filters, incremental lists and search results
   records.css      Record sections, profiles, facts, reporting disclosures and agreement articles
 plugins/           Build-time employee avatars, first-name mapping and page pre-rendering
