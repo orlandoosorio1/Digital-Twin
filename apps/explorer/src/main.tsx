@@ -8,6 +8,7 @@ import "./styles.css";
 import "./overview.css";
 import "./directories.css";
 import "./records.css";
+import "./orbit.css";
 
 export function mountExplorer() {
   const root = document.getElementById("root");

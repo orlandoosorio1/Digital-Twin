@@ -24,6 +24,14 @@ describe("editorial content in server HTML", () => {
     expect(html).toContain("As of December 31, 2026");
   });
 
+  it("pre-renders a selectable orbit dot for each current employee and names it before hydration", () => {
+    const html = render("/organization");
+    const ids = Array.from(html.matchAll(/<circle data-person="([^"]+)"/g), (match) => match[1]);
+    expect(ids.sort()).toEqual(company.employed.map((person) => person.employeeId).sort());
+    const root = company.employed.find((person) => person.managerId === null)!;
+    expect(html).toContain(`<title>${root.displayName}, ${root.jobTitle}</title>`);
+  });
+
   it("retains every partner, team size and practice count within its engagement card", () => {
     const cards = render("/").match(/<article class="engagement-card"[\s\S]*?<\/article>/g) ?? [];
     expect(cards).toHaveLength(company.engagements.length);

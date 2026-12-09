@@ -65,75 +65,13 @@ nav[aria-label="Breadcrumb"] span + span {
 .page > h3 {
   margin: 32px 0 12px;
 }
-.page > ul:not(.tree) {
+.page > ul {
   padding: 0;
   list-style: none;
 }
-.page > ul:not(.tree) > li {
+.page > ul > li {
   padding: 12px 0;
   border-bottom: 1px solid var(--rule);
-}
-.tree,
-.tree ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.tree {
-  margin-top: 40px;
-  border-block: 1px solid var(--rule-strong);
-}
-.tree ul {
-  border-left: 1px solid var(--rule-strong);
-  margin-left: 8px;
-  padding-left: clamp(12px, 2vw, 32px);
-}
-.tree li + li {
-  border-top: 1px solid var(--rule);
-}
-.tree summary,
-.tree li:not(:has(> details)) {
-  min-height: 44px;
-  padding: 12px 6px;
-}
-.tree summary {
-  list-style: none;
-}
-.tree summary::-webkit-details-marker {
-  display: none;
-}
-.tree summary::before {
-  content: "›";
-  display: inline-block;
-  margin-right: 12px;
-  font: 500 20px/1 var(--font);
-  transition: transform 250ms ease;
-}
-.tree details[open] > summary::before {
-  transform: rotate(90deg);
-}
-.tree summary:hover {
-  background: var(--surface);
-}
-.tree a:first-of-type {
-  font-weight: 600;
-  color: var(--ink);
-}
-/* Let the disclosure finish closing before its lazy subtree is unmounted. */
-@supports selector(details::details-content) {
-  .tree details::details-content {
-    content-visibility: visible;
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 250ms ease;
-  }
-  .tree details[open]::details-content {
-    grid-template-rows: 1fr;
-  }
-  .tree-children {
-    min-height: 0;
-    overflow: clip;
-  }
 }
 .agreement {
   display: grid;
@@ -192,18 +130,6 @@ nav[aria-label="Breadcrumb"] span + span {
   .agreement aside {
     margin-top: 36px;
   }
-}
-
-.tree-person {
-  padding: 12px 6px 0;
-}
-.tree summary {
-  width: fit-content;
-  font-size: 14px;
-  color: var(--ink-2);
-}
-.tree summary:focus-visible {
-  outline-offset: -2px;
 }
 
 .record-section {

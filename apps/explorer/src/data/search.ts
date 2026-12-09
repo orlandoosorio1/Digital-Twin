@@ -11,7 +11,8 @@ export interface SearchGroup {
   hits: SearchHit[];
 }
 
-const normalize = (value: string) => value.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
+/** Lower case without accents, so "Garcia" finds "García". */
+export const normalize = (value: string) => value.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 /** Case- and accent-insensitive matching of every word in the query against names and IDs. */
 export function search(company: Company, query: string): SearchGroup[] {

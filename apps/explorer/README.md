@@ -34,7 +34,7 @@ npm run preview    # serve dist/ as Vercel does: http://localhost:4173
 | `/` | The firm at a glance, its engagements and departments |
 | `/people` | Directory of everyone, filterable by department, office and status (filters are in the URL) |
 | `/people/EMP-000006` | One person: role, line and delivery reporting, accounts, owned systems and the systems their work needs |
-| `/organization` | Line-reporting tree from the managing partner down |
+| `/organization` | Reporting orbit: everyone on rings around the managing partner, to zoom, search and trace a line of managers |
 | `/departments`, `/departments/TECH` | Departments; one department's headcount, managers, systems and client work |
 | `/engagements`, `/engagements/ENG-003` | Engagements; one engagement's client, leadership, status, workstreams, staffing, milestones, invoices and system needs |
 | `/workstreams/WS-003-INT` | One delivery team: roster, leavers and system needs |
@@ -84,7 +84,7 @@ Each person's profile shows an illustrated avatar on a circle in their departmen
 src/
   data/            CSV parsing, typed model, date rules, labels, department colours, search and agreements
   components/      Masthead, footer, section index, motion hooks, employee globe, tables, facts and record links
-  pages/           Route components for the overview, directories, records, reporting tree and search
+  pages/           Route components for the overview, directories, records, reporting orbit and search
   test/            Data, page-rendering, pre-rendering, editorial content and avatar tests
   prerender.tsx    Server rendering of every fixed page, used by the build
   foundation.css   Local fonts, colours, typography, spacing, controls and focus styles

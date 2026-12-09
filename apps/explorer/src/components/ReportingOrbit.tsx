@@ -1,0 +1,890 @@
+import {
+  memo,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type RefObject,
+} from "react";
+import { Link, useNavigate } from "react-router";
+import { departmentColor } from "../data/departmentColors";
+import { formatCount } from "../data/labels";
+import type { Employee } from "../data/model";
+import { normalize } from "../data/search";
+import { company } from "../data/snapshot";
+import { MinusIcon, OrbitIcon, PlusIcon } from "./Icons";
+import { DepartmentLink, PersonLink } from "./links";
+import {
+  closestZoom,
+  fitOrbit,
+  holding,
+  keepInView,
+  layOutOrbit,
+  linkCurve,
+  ORBIT_EXTENT,
+  toDrawing,
+  toScreen,
+  zoomStops,
+  type OrbitCamera,
+  type OrbitFit,
+  type OrbitNode,
+} from "./orbit";
+
+const departments = company.departments.map((department, index) => ({
+  ...department,
+  index,
+  color: departmentColor(department.departmentId),
+  count: company.employed.filter((person) => person.departmentId === department.departmentId).length,
+}));
+const layout = layOutOrbit(
+  company.employed,
+  departments.map((department) => department.departmentId),
+);
+/** Each department's people, with the curve from their manager, worked out once for the canvas to draw. */
+const drawn = departments.map((department) =>
+  layout.nodes
+    .filter((node) => node.group === department.index)
+    .map((node) => ({ node, curve: node.parent ? linkCurve(node.parent, node) : null })),
+);
+/** Everyone in someone's reporting line: them, their reports, their reports' reports and so on. */
+function reportingLine(node: OrbitNode, into = new Set<OrbitNode>()) {
+  into.add(node);
+  for (const child of node.children) reportingLine(child, into);
+  return into;
+}
+const colorOf = (node: OrbitNode) => departments[node.group]?.color.strong ?? departmentColor("").strong;
+/** Reporting lines are drawn this strong, in their report's department colour. */
+const LINE_ALPHA = 0.42;
+/** What is not highlighted fades to this strength at the whole view, and less as the view comes closer. */
+const DIMMED = 0.16;
+const DIMMED_CLOSEST = 0.4;
+const RING_COLOR = "#cfcbc0";
+const tenth = (n: number) => Math.round(n * 10) / 10;
+const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+const isWhole = (zoom: number) => zoom < 1.0001;
+
+/**
+ * A dot's radius in CSS pixels: as the server draws it at the whole view, growing more slowly than the view as it
+ * zooms in, and never past a few pixels more than it started.
+ */
+const dotRadius = (node: OrbitNode, fit: OrbitFit, zoom: number) => {
+  const whole = node.size * fit.scale;
+  return Math.min(whole * zoom ** 0.8, Math.max(whole, 4 + 2.5 * Math.sqrt(whole)));
+};
+
+/** Who someone is, in one line, as the orbit announces the person chosen. */
+function describe(id: string) {
+  const person = company.employeeById.get(id);
+  if (!person) return "";
+  return [person.displayName, person.jobTitle, company.departmentById.get(person.departmentId)?.name]
+    .filter(Boolean)
+    .join(", ");
+}
+
+/** Each department's reporting lines as one path, in drawing units: the server's copy of what the canvas draws. */
+const linePaths = departments.map((department) =>
+  layout.nodes
+    .filter((node) => node.parent && node.group === department.index)
+    .map((node) => {
+      const [x0, y0, x1, y1, x2, y2, x3, y3] = linkCurve(node.parent!, node).map(tenth);
+      return `M${x0} ${y0}C${x1} ${y1} ${x2} ${y2} ${x3} ${y3}`;
+    })
+    .join(""),
+);
+
+/** The orbit as the server draws it, and as it stays until scripts run: the canvas then draws the same over it. */
+const OrbitStill = memo(function OrbitStill() {
+  return (
+    <svg
+      viewBox={`${-ORBIT_EXTENT} ${-ORBIT_EXTENT} ${2 * ORBIT_EXTENT} ${2 * ORBIT_EXTENT}`}
+      role="img"
+      aria-label={`Reporting lines of ${formatCount(layout.nodes.length)} people, from the managing partner at the centre out across ${layout.rings.length - 1} levels`}
+    >
+      <g className="orbit-marks">
+        <g fill="none" stroke={RING_COLOR} strokeWidth={0.7} strokeDasharray="2 5" aria-hidden="true">
+          {layout.rings.slice(1).map((radius) => (
+            <circle key={radius} r={tenth(radius)} vectorEffect="non-scaling-stroke" />
+          ))}
+        </g>
+        <g fill="none" strokeWidth={0.6} strokeOpacity={LINE_ALPHA} aria-hidden="true">
+          {departments.map((department) =>
+            linePaths[department.index] ? (
+              <path
+                key={department.departmentId}
+                d={linePaths[department.index]}
+                stroke={department.color.strong}
+                vectorEffect="non-scaling-stroke"
+              />
+            ) : null,
+          )}
+        </g>
+        <g>
+          {layout.nodes.map((node) => (
+            <circle
+              key={node.person.employeeId}
+              data-person={node.person.employeeId}
+              cx={tenth(node.x)}
+              cy={tenth(node.y)}
+              r={Math.round(node.size * 100) / 100}
+              fill={colorOf(node)}
+            >
+              <title>{node.person.displayName + ", " + node.person.jobTitle}</title>
+            </circle>
+          ))}
+        </g>
+      </g>
+    </svg>
+  );
+});
+
+/** What the controls show: whether the view is zoomed in, and whether it can come any closer. */
+interface Stage {
+  zoomed: boolean;
+  closest: boolean;
+}
+
+interface Controls {
+  zoomIn(): void;
+  zoomOut(): void;
+  reset(): void;
+  /** Glides to a person, close enough to tell them from their neighbours. */
+  show(id: string): void;
+}
+
+const NO_CONTROLS: Controls = { zoomIn() {}, zoomOut() {}, reset() {}, show() {} };
+
+interface Spot {
+  x: number;
+  y: number;
+}
+
+/**
+ * Takes over the orbit once scripts run: draws it on a canvas laid over the server's SVG, the same at the whole view,
+ * and lets the view zoom and move. The wheel zooms toward the cursor, a drag moves the view, and a click on a person
+ * chooses them, or elsewhere comes one stop closer to the spot clicked. Once zoomed, a finger moves and pinches it too;
+ * at the whole view a finger scrolls the page.
+ *
+ * The person chosen is drawn with their line of managers back to the centre, and everything else dims; pointing at a
+ * department in the key dims the others.
+ */
+function useOrbit(
+  box: RefObject<HTMLDivElement | null>,
+  canvas: RefObject<HTMLCanvasElement | null>,
+  chosen: string | null,
+  department: number | null,
+  onChoose: (id: string | null) => void,
+  onOpen: (id: string) => void,
+) {
+  const choice = useRef(chosen);
+  const highlight = useRef(department);
+  const open = useRef(onOpen);
+  const pick = useRef(onChoose);
+  const wake = useRef(() => {});
+  const controls = useRef<Controls>(NO_CONTROLS);
+  const [stage, setStage] = useState<Stage | null>(null);
+  useEffect(() => {
+    choice.current = chosen;
+    highlight.current = department;
+    wake.current();
+  }, [chosen, department]);
+  useEffect(() => {
+    open.current = onOpen;
+    pick.current = onChoose;
+  }, [onOpen, onChoose]);
+
+  useEffect(() => {
+    const context = canvas.current?.getContext("2d");
+    if (!box.current || !canvas.current || !context || typeof window === "undefined") return;
+    const art = box.current;
+    const surface = canvas.current;
+    const ctx = context;
+    const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const tokens = getComputedStyle(art);
+    const token = (name: string, fallback: string) => tokens.getPropertyValue(name).trim() || fallback;
+    const inkColor = token("--ink", "#161614");
+    const haloColor = token("--bg", "#faf9f5");
+    const accentColor = token("--accent", "#2753c0");
+    const fontFamily = token("--font", "Arial, sans-serif");
+    let reduced = media?.matches ?? false;
+    let camera: OrbitCamera = { x: 0, y: 0, zoom: 1 };
+    /** The zoom the wheel is heading for. */
+    let goal = 1;
+    /** While the wheel zooms: the spot it zooms toward, and the drawing point kept under it. */
+    let anchor: (Spot & { held: Spot }) | null = null;
+    /** A glide after a click, button, key or search, from one view to another. */
+    let flight: { from: OrbitCamera; to: OrbitCamera; seconds: number; t: number } | null = null;
+    const pressed = new Map<number, Spot>();
+    let drag: (Spot & { start: OrbitCamera; moved: boolean }) | null = null;
+    let pinch: { held: Spot; distance: number; zoom: number } | null = null;
+    /** A mouse or pen over the orbit, in CSS pixels on the canvas. Touch never points. */
+    let pointer: Spot | null = null;
+    let hovered: OrbitNode | null = null;
+    /** The reporting line of the person chosen, kept between frames. */
+    let line: { of: OrbitNode | null; people: Set<OrbitNode> | null } = { of: null, people: null };
+    let last = 0;
+    let frame = 0;
+    let onScreen = true;
+    let fontsAsked = false;
+    let cursor = "";
+    let fit: OrbitFit = fitOrbit(1, 1);
+    let closest = 8;
+    let stops = zoomStops(closest);
+    let shown: Stage = { zoomed: false, closest: false };
+
+    /** The person whose dot is at canvas spot `spot`, within reach of a pointer or a finger. */
+    function nodeAt(spot: Spot, reach: number) {
+      let found: OrbitNode | null = null;
+      let best = Infinity;
+      for (const node of layout.nodes) {
+        const at = toScreen(node.x, node.y, camera, fit);
+        const distance = Math.hypot(at.x - spot.x, at.y - spot.y);
+        if (distance < Math.max(reach, dotRadius(node, fit, camera.zoom) + 3) && distance < best) {
+          best = distance;
+          found = node;
+        }
+      }
+      return found;
+    }
+
+    function paint(now: number) {
+      frame = 0;
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+      last = now;
+
+      const width = surface.clientWidth;
+      const height = surface.clientHeight;
+      if (!width || !height) return;
+      const ratio = window.devicePixelRatio || 1;
+      if (surface.width !== Math.round(width * ratio) || surface.height !== Math.round(height * ratio)) {
+        surface.width = Math.round(width * ratio);
+        surface.height = Math.round(height * ratio);
+      }
+      fit = fitOrbit(width, height);
+      closest = closestZoom(layout.spacing, fit);
+      stops = zoomStops(closest);
+
+      if (flight) {
+        flight.t = reduced ? 1 : Math.min(1, flight.t + dt / flight.seconds);
+        const e = easeInOut(flight.t);
+        const { from, to } = flight;
+        const zoom = from.zoom * (to.zoom / from.zoom) ** e;
+        // Moving while zooming, the view travels evenly across the screen rather than across the drawing.
+        const w = Math.abs(to.zoom - from.zoom) < 1e-6 ? e : (1 / zoom - 1 / from.zoom) / (1 / to.zoom - 1 / from.zoom);
+        camera = { x: from.x + (to.x - from.x) * w, y: from.y + (to.y - from.y) * w, zoom };
+        if (flight.t === 1) {
+          camera = { ...to };
+          flight = null;
+        }
+        goal = camera.zoom;
+      } else if (anchor) {
+        let zoom = reduced ? goal : camera.zoom + (goal - camera.zoom) * Math.min(1, dt * 14);
+        if (Math.abs(goal - zoom) < 0.002) zoom = goal;
+        camera = keepInView(holding(anchor.held, anchor.x, anchor.y, zoom, fit));
+        if (zoom === goal) anchor = null;
+      }
+      if (camera.zoom > closest) camera = keepInView({ ...camera, zoom: closest });
+
+      const zoom = camera.zoom;
+      const scale = fit.scale * zoom;
+      const px = 1 / scale;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, surface.width, surface.height);
+      ctx.setTransform(
+        ratio * scale,
+        0,
+        0,
+        ratio * scale,
+        ratio * (fit.cx - camera.x * scale),
+        ratio * (fit.cy - camera.y * scale),
+      );
+      // What is in view, in drawing units, with room for a dot or a curve's bow reaching in from outside.
+      const reachIn = 40 * px + layout.spacing * 4;
+      const left = camera.x - fit.cx / scale - reachIn;
+      const right = camera.x + (width - fit.cx) / scale + reachIn;
+      const top = camera.y - fit.cy / scale - reachIn;
+      const bottom = camera.y + (height - fit.cy) / scale + reachIn;
+      const inView = (x: number, y: number) => x > left && x < right && y > top && y < bottom;
+
+      const picked = choice.current ? (layout.byId.get(choice.current) ?? null) : null;
+      if (picked !== line.of) line = { of: picked, people: picked ? reportingLine(picked) : null };
+      const lit = highlight.current;
+      // The person chosen and everyone reporting up to them stay; otherwise a department pointed at in the key stays.
+      const dim = DIMMED + (DIMMED_CLOSEST - DIMMED) * (Math.log(zoom) / Math.log(closest));
+      const strength = (node: OrbitNode) =>
+        line.people ? (line.people.has(node) ? 1 : dim) : lit !== null && lit !== node.group ? dim : 1;
+      const levels = picked || lit !== null ? [dim, 1] : [1];
+
+      ctx.lineWidth = 0.7 * px;
+      ctx.strokeStyle = RING_COLOR;
+      ctx.setLineDash([2 * px, 5 * px]);
+      ctx.beginPath();
+      for (const radius of layout.rings.slice(1)) {
+        ctx.moveTo(radius, 0);
+        ctx.arc(0, 0, radius, 0, 2 * Math.PI);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Reporting lines, a department at a time, then the dots over them.
+      ctx.lineWidth = 0.6 * px;
+      for (const level of levels) {
+        for (const group of departments) {
+          ctx.globalAlpha = LINE_ALPHA * level;
+          ctx.strokeStyle = group.color.strong;
+          ctx.beginPath();
+          for (const { node, curve } of drawn[group.index]!) {
+            if (!curve || strength(node) !== level) continue;
+            const [x0, y0, x1, y1, x2, y2, x3, y3] = curve;
+            if (!inView(x0, y0) && !inView(x3, y3) && !inView(x1, y1) && !inView(x2, y2)) continue;
+            ctx.moveTo(x0, y0);
+            ctx.bezierCurveTo(x1, y1, x2, y2, x3, y3);
+          }
+          ctx.stroke();
+        }
+      }
+      for (const level of levels) {
+        for (const group of departments) {
+          ctx.globalAlpha = level;
+          ctx.fillStyle = group.color.strong;
+          ctx.beginPath();
+          for (const { node } of drawn[group.index]!) {
+            if (strength(node) !== level || !inView(node.x, node.y)) continue;
+            const r = dotRadius(node, fit, zoom) * px;
+            ctx.moveTo(node.x + r, node.y);
+            ctx.arc(node.x, node.y, r, 0, 2 * Math.PI);
+          }
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      // The person chosen and their line of managers back to the centre.
+      if (picked) {
+        ctx.lineWidth = 2.4 * px;
+        ctx.strokeStyle = inkColor;
+        ctx.beginPath();
+        for (let node: OrbitNode | null = picked; node?.parent; node = node.parent) {
+          const [x0, y0, x1, y1, x2, y2, x3, y3] = linkCurve(node.parent, node);
+          ctx.moveTo(x0, y0);
+          ctx.bezierCurveTo(x1, y1, x2, y2, x3, y3);
+        }
+        ctx.stroke();
+        for (let node: OrbitNode | null = picked; node; node = node.parent) {
+          const r = Math.max(3.5, dotRadius(node, fit, zoom) + 1) * px;
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, r, 0, 2 * Math.PI);
+          ctx.fillStyle = colorOf(node);
+          ctx.fill();
+          ctx.lineWidth = 1.6 * px;
+          ctx.strokeStyle = inkColor;
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(picked.x, picked.y, (Math.max(3.5, dotRadius(picked, fit, zoom) + 1) + 4) * px, 0, 2 * Math.PI);
+        ctx.lineWidth = 2 * px;
+        ctx.strokeStyle = accentColor;
+        ctx.stroke();
+      }
+
+      // The person under the pointer: a ring, and their name beside it.
+      const steady = pointer && !drag?.moved && !pinch;
+      hovered = steady ? nodeAt(pointer!, 8) : null;
+      if (hovered) {
+        const r = dotRadius(hovered, fit, zoom);
+        ctx.beginPath();
+        ctx.arc(hovered.x, hovered.y, (Math.max(3, r) + 3) * px, 0, 2 * Math.PI);
+        ctx.lineWidth = 1.5 * px;
+        ctx.strokeStyle = inkColor;
+        ctx.stroke();
+        const at = toScreen(hovered.x, hovered.y, camera, fit);
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.font = `500 13px ${fontFamily}`;
+        const name = hovered.person.displayName;
+        const room = ctx.measureText(name).width;
+        const rightward = at.x + room + Math.max(3, r) + 12 < width;
+        const x = rightward ? at.x + Math.max(3, r) + 7 : at.x - Math.max(3, r) - 7;
+        ctx.textAlign = rightward ? "left" : "right";
+        ctx.textBaseline = "middle";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = haloColor;
+        ctx.strokeText(name, x, at.y);
+        ctx.fillStyle = inkColor;
+        ctx.fillText(name, x, at.y);
+        if (!fontsAsked) {
+          fontsAsked = true;
+          document.fonts?.load(`500 13px ${fontFamily}`).then(
+            () => start(),
+            () => {},
+          );
+        }
+      }
+      art.dataset.live = "";
+
+      const look = !pointer
+        ? ""
+        : drag?.moved || pinch
+          ? "grabbing"
+          : hovered
+            ? "pointer"
+            : isWhole(zoom)
+              ? "zoom-in"
+              : "grab";
+      if (look !== cursor) {
+        cursor = look;
+        surface.style.cursor = look;
+      }
+      const zoomed = !isWhole(zoom);
+      const nearest = zoom >= closest - 0.001;
+      if (zoomed !== shown.zoomed || nearest !== shown.closest) {
+        shown = { zoomed, closest: nearest };
+        setStage(shown);
+      }
+
+      if (onScreen && (flight || anchor)) frame = requestAnimationFrame(paint);
+      else last = 0;
+    }
+    function start() {
+      if (!frame && onScreen) frame = requestAnimationFrame(paint);
+    }
+    wake.current = start;
+
+    function flyTo(to: OrbitCamera, seconds = 0.8) {
+      anchor = null;
+      flight = { from: { ...camera }, to: keepInView({ ...to, zoom: clamp(to.zoom, 1, closest) }), seconds, t: 0 };
+      start();
+    }
+    function step(direction: 1 | -1, about: Spot = { x: fit.cx, y: fit.cy }) {
+      const from = flight ? flight.to.zoom : camera.zoom;
+      const next =
+        direction > 0
+          ? stops.find((stop) => stop > from * 1.02)
+          : [...stops].reverse().find((stop) => stop < from / 1.02);
+      if (next === undefined) return;
+      const held = toDrawing(about.x, about.y, camera, fit);
+      // Closer in, the spot comes to the middle; farther out, the middle stays.
+      flyTo(direction > 0 ? { ...held, zoom: next } : { x: camera.x, y: camera.y, zoom: next });
+    }
+    function reset() {
+      if (!isWhole(camera.zoom) || flight) flyTo({ x: 0, y: 0, zoom: 1 });
+    }
+    function show(id: string) {
+      const node = layout.byId.get(id);
+      if (!node) return;
+      flyTo({ x: node.x, y: node.y, zoom: Math.max(camera.zoom, stops[2]!) });
+    }
+    controls.current = { zoomIn: () => step(1), zoomOut: () => step(-1), reset, show };
+
+    function local(event: { clientX: number; clientY: number }): Spot | null {
+      const rect = surface.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
+      return {
+        x: ((event.clientX - rect.left) / rect.width) * surface.clientWidth,
+        y: ((event.clientY - rect.top) / rect.height) * surface.clientHeight,
+      };
+    }
+
+    // Over the orbit the wheel zooms toward the cursor. At the whole view, scrolling down is the page's.
+    function wheel(event: WheelEvent) {
+      if (event.target !== surface) return;
+      const spot = local(event);
+      if (!spot) return;
+      const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 400 : 1);
+      if (!delta || (isWhole(goal) && delta > 0 && !flight)) return;
+      event.preventDefault();
+      if (flight) {
+        goal = camera.zoom;
+        flight = null;
+      }
+      goal = clamp(goal * Math.exp(-delta * 0.0018), 1, closest);
+      anchor = { ...spot, held: toDrawing(spot.x, spot.y, camera, fit) };
+      start();
+    }
+    function down(event: PointerEvent) {
+      if (event.target !== surface || (event.pointerType !== "touch" && event.button !== 0)) return;
+      // At the whole view a finger scrolls the page; zoomed in, it moves and pinches the view.
+      if (event.pointerType === "touch" && !shown.zoomed) return;
+      const spot = local(event);
+      if (!spot) return;
+      surface.setPointerCapture(event.pointerId);
+      pressed.set(event.pointerId, spot);
+      flight = null;
+      anchor = null;
+      goal = camera.zoom;
+      if (pressed.size === 1) drag = { ...spot, start: { ...camera }, moved: false };
+      else if (pressed.size === 2) {
+        const [a, b] = [...pressed.values()] as [Spot, Spot];
+        const middle = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        pinch = {
+          held: toDrawing(middle.x, middle.y, camera, fit),
+          distance: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+          zoom: camera.zoom,
+        };
+        drag = null;
+      }
+      start();
+    }
+    function move(event: PointerEvent) {
+      const held = pressed.has(event.pointerId);
+      if (event.pointerType === "touch" && !held) return;
+      const spot = local(event);
+      if (event.pointerType !== "touch") pointer = event.target === surface || held ? spot : null;
+      if (held && spot) {
+        pressed.set(event.pointerId, spot);
+        if (pinch && pressed.size >= 2) {
+          const [a, b] = [...pressed.values()] as [Spot, Spot];
+          const zoom = clamp((pinch.zoom * Math.hypot(a.x - b.x, a.y - b.y)) / pinch.distance, 1, closest);
+          camera = keepInView(holding(pinch.held, (a.x + b.x) / 2, (a.y + b.y) / 2, zoom, fit));
+          goal = zoom;
+        } else if (drag) {
+          if (!drag.moved && Math.hypot(spot.x - drag.x, spot.y - drag.y) > 4) drag.moved = true;
+          if (drag.moved) {
+            const scale = fit.scale * drag.start.zoom;
+            camera = keepInView({
+              x: drag.start.x - (spot.x - drag.x) / scale,
+              y: drag.start.y - (spot.y - drag.y) / scale,
+              zoom: drag.start.zoom,
+            });
+          }
+        }
+      }
+      start();
+    }
+    function release(event: PointerEvent) {
+      if (!pressed.delete(event.pointerId)) return;
+      const ended = drag;
+      if (pressed.size < 2) pinch = null;
+      if (pressed.size === 0) drag = null;
+      const spot = local(event);
+      // A click without a drag chooses the person under it, or elsewhere comes one stop closer to the spot.
+      if (event.type === "pointerup" && ended && !ended.moved && spot) {
+        const node = nodeAt(spot, event.pointerType === "touch" ? 16 : 8);
+        if (node) pick.current(node.person.employeeId);
+        else step(1, spot);
+      }
+      start();
+    }
+    function leave(event: PointerEvent) {
+      if (event.pointerType === "touch") return;
+      pointer = null;
+      start();
+    }
+    function key(event: globalThis.KeyboardEvent) {
+      const nudge = 0.3 * Math.min(fit.cx, fit.cy);
+      const moves: Record<string, Spot> = {
+        ArrowLeft: { x: -nudge, y: 0 },
+        ArrowRight: { x: nudge, y: 0 },
+        ArrowUp: { x: 0, y: -nudge },
+        ArrowDown: { x: 0, y: nudge },
+      };
+      const target = flight ? flight.to : camera;
+      if (event.key === "+" || event.key === "=") step(1);
+      else if (event.key === "-" || event.key === "_") step(-1);
+      else if (event.key === "Escape" && choice.current) pick.current(null);
+      else if (event.key === "Escape" && (!isWhole(camera.zoom) || flight)) reset();
+      else if (event.key === "Enter" && choice.current) open.current(choice.current);
+      else if (moves[event.key] && !isWhole(target.zoom)) {
+        const by = moves[event.key]!;
+        const scale = fit.scale * target.zoom;
+        flyTo({ x: target.x + by.x / scale, y: target.y + by.y / scale, zoom: target.zoom }, 0.3);
+      } else return;
+      event.preventDefault();
+    }
+    function motion() {
+      reduced = media?.matches ?? false;
+      start();
+    }
+
+    const visibility =
+      typeof IntersectionObserver === "undefined"
+        ? null
+        : new IntersectionObserver(([entry]) => {
+            onScreen = entry?.isIntersecting ?? true;
+            start();
+          });
+    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => start());
+    visibility?.observe(surface);
+    resize?.observe(surface);
+    media?.addEventListener("change", motion);
+    art.addEventListener("wheel", wheel, { passive: false });
+    art.addEventListener("pointerdown", down);
+    art.addEventListener("pointermove", move);
+    art.addEventListener("pointerup", release);
+    art.addEventListener("pointercancel", release);
+    art.addEventListener("pointerleave", leave);
+    surface.addEventListener("keydown", key);
+    setStage(shown);
+    start();
+    return () => {
+      cancelAnimationFrame(frame);
+      visibility?.disconnect();
+      resize?.disconnect();
+      media?.removeEventListener("change", motion);
+      art.removeEventListener("wheel", wheel);
+      art.removeEventListener("pointerdown", down);
+      art.removeEventListener("pointermove", move);
+      art.removeEventListener("pointerup", release);
+      art.removeEventListener("pointercancel", release);
+      art.removeEventListener("pointerleave", leave);
+      surface.removeEventListener("keydown", key);
+      delete art.dataset.live;
+      surface.style.cursor = "";
+      wake.current = () => {};
+      controls.current = NO_CONTROLS;
+    };
+  }, [box, canvas]);
+
+  return { stage, controls };
+}
+
+/** People in name order with what a search matches: their name and title, without accents. */
+const searchable = [...company.employed]
+  .sort((a, b) => a.displayName.localeCompare(b.displayName))
+  .map((person) => ({
+    person,
+    name: normalize(person.displayName),
+    text: normalize(`${person.displayName} ${person.jobTitle}`),
+  }));
+
+/** Up to eight people matching every word of `query`, those whose name starts with it first. */
+function findPeople(query: string): Employee[] {
+  const words = normalize(query).split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const whole = words.join(" ");
+  const found = searchable.filter((entry) => words.every((word) => entry.text.includes(word)));
+  const first = found.filter((entry) => entry.name.startsWith(whole));
+  const rest = found.filter((entry) => !entry.name.startsWith(whole));
+  return [...first, ...rest].slice(0, 8).map((entry) => entry.person);
+}
+
+/** A search field with a list of matching people: arrow keys move through it, Enter or a click chooses. */
+function PersonSearch({ onChoose }: { onChoose: (id: string) => void }) {
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const field = id + "-field";
+  const list = id + "-list";
+  const matches = useMemo(() => findPeople(query), [query]);
+  const showing = open && matches.length > 0;
+
+  function choose(person: Employee) {
+    onChoose(person.employeeId);
+    setQuery("");
+    setOpen(false);
+  }
+  function keys(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (!matches.length) return;
+      event.preventDefault();
+      setOpen(true);
+      const by = event.key === "ArrowDown" ? 1 : -1;
+      setActive((index) => (showing ? (index + by + matches.length) % matches.length : 0));
+    } else if (event.key === "Enter" && showing) {
+      event.preventDefault();
+      choose(matches[active] ?? matches[0]!);
+    } else if (event.key === "Escape" && (open || query)) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (showing) setOpen(false);
+      else setQuery("");
+    }
+  }
+
+  return (
+    <div className="orbit-search">
+      <label htmlFor={field}>Find a person</label>
+      <input
+        id={field}
+        type="search"
+        role="combobox"
+        autoComplete="off"
+        spellCheck={false}
+        placeholder="Name or title"
+        aria-autocomplete="list"
+        aria-expanded={showing}
+        aria-controls={list}
+        aria-activedescendant={showing ? `${list}-${active}` : undefined}
+        value={query}
+        onChange={(event) => {
+          setQuery(event.target.value);
+          setActive(0);
+          setOpen(true);
+        }}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setOpen(false)}
+        onKeyDown={keys}
+      />
+      <ul id={list} role="listbox" aria-label="Matching people" hidden={!showing}>
+        {showing &&
+          matches.map((person, index) => (
+            <li
+              key={person.employeeId}
+              id={`${list}-${index}`}
+              role="option"
+              aria-selected={index === active}
+              onMouseDown={(event) => {
+                event.preventDefault();
+                choose(person);
+              }}
+              onMouseEnter={() => setActive(index)}
+            >
+              <span>{person.displayName}</span>
+              <span>{person.jobTitle}</span>
+            </li>
+          ))}
+      </ul>
+      {open && query.trim() && !matches.length && <p className="orbit-search-none">No one matches that.</p>}
+    </div>
+  );
+}
+
+/** The person chosen, or the managing partner at the centre: who they are, their team, and who they report to. */
+function PersonDetails({ id, onClear }: { id: string | null; onClear: () => void }) {
+  const node = (id ? layout.byId.get(id) : null) ?? layout.root;
+  const person = node.person;
+  const managers: OrbitNode[] = [];
+  for (let manager = node.parent; manager; manager = manager.parent) managers.push(manager);
+  const reports = node.children.length;
+  return (
+    <div className="orbit-person">
+      <p className="orbit-eyebrow">{id ? "Chosen" : "At the centre"}</p>
+      <h2>
+        <PersonLink id={person.employeeId} />
+      </h2>
+      <p className="orbit-role">{person.jobTitle}</p>
+      <p className="orbit-department">
+        <DepartmentLink id={person.departmentId} />
+      </p>
+      <p className="orbit-team">
+        {reports ? `${formatCount(reports)} direct ${reports === 1 ? "report" : "reports"}` : "No direct reports"}
+        {node.descendants > reports && ` · ${formatCount(node.descendants)} in their reporting line`}
+      </p>
+      {managers.length > 0 && (
+        <>
+          <h3>Reports to</h3>
+          <ol className="orbit-chain">
+            {managers.map((manager) => (
+              <li key={manager.person.employeeId} style={{ "--department": colorOf(manager) } as CSSProperties}>
+                <PersonLink id={manager.person.employeeId} />
+                <span>{manager.person.jobTitle}</span>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+      {id ? (
+        <button type="button" className="orbit-clear" onClick={onClear}>
+          Clear choice
+        </button>
+      ) : (
+        <p className="orbit-note">Each ring is one level of reporting. Choose anyone to trace their line back here.</p>
+      )}
+    </div>
+  );
+}
+
+/**
+ * The reporting orbit: everyone on rings around the managing partner, one ring per level, with a slim panel beside it
+ * for finding and following one person, and a key of department colours beneath.
+ */
+export function ReportingOrbit() {
+  const art = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const navigate = useNavigate();
+  const [chosen, setChosen] = useState<string | null>(null);
+  const [department, setDepartment] = useState<number | null>(null);
+  const { stage, controls } = useOrbit(art, canvas, chosen, department, setChosen, (id) => navigate("/people/" + id));
+
+  // Until scripts run the canvas is a blank layer; after, it is the orbit itself, which takes keyboard focus.
+  const surface = stage
+    ? {
+        tabIndex: 0,
+        role: "application",
+        "aria-roledescription": "orbit",
+        "aria-label":
+          "Reporting orbit. Plus and minus zoom in and out, the arrow keys move the view, Enter opens the person chosen, and Escape clears the choice or shows all of it.",
+      }
+    : { "aria-hidden": true };
+
+  return (
+    <section className="reporting-orbit" aria-label="Reporting orbit">
+      <div className="orbit-figure">
+        <div className="orbit-art" ref={art} data-zoomed={stage?.zoomed ? "" : undefined}>
+          <OrbitStill />
+          <canvas ref={canvas} {...surface} />
+          {stage && (
+            <>
+              <p className="orbit-hint" aria-hidden="true">
+                <span data-pointer="">Scroll to zoom · drag to move · click a person to trace their line</span>
+                <span data-touch="">Zoom with + and −, then drag to move</span>
+                <span data-keys="">+ and − zoom · arrows move · Enter opens · Esc clears</span>
+              </p>
+              <div className="orbit-controls" role="group" aria-label="Orbit zoom">
+                <button
+                  type="button"
+                  aria-label="Zoom in"
+                  aria-disabled={stage.closest}
+                  onClick={() => controls.current.zoomIn()}
+                >
+                  <PlusIcon />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Zoom out"
+                  aria-disabled={!stage.zoomed}
+                  onClick={() => controls.current.zoomOut()}
+                >
+                  <MinusIcon />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Show the whole orbit"
+                  aria-disabled={!stage.zoomed}
+                  onClick={() => controls.current.reset()}
+                >
+                  <OrbitIcon />
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+        <ul className="orbit-key" aria-label="Department colours">
+          {departments
+            .filter((group) => group.count > 0)
+            .map((group) => (
+              <li key={group.departmentId} data-active={department === group.index ? "" : undefined}>
+                <Link
+                  to={"/departments/" + group.departmentId}
+                  onMouseEnter={() => setDepartment(group.index)}
+                  onMouseLeave={() => setDepartment(null)}
+                  onFocus={() => setDepartment(group.index)}
+                  onBlur={() => setDepartment(null)}
+                >
+                  <i style={{ background: group.color.strong }} />
+                  {group.name}
+                </Link>
+                <span>{formatCount(group.count)}</span>
+              </li>
+            ))}
+        </ul>
+      </div>
+      <aside className="orbit-panel" aria-label="Person in the orbit">
+        <PersonSearch
+          onChoose={(id) => {
+            setChosen(id);
+            controls.current.show(id);
+          }}
+        />
+        <PersonDetails id={chosen} onClear={() => setChosen(null)} />
+        <p className="visually-hidden" aria-live="polite">
+          {chosen ? describe(chosen) : ""}
+        </p>
+      </aside>
+    </section>
+  );
+}

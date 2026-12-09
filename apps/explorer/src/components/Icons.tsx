@@ -62,3 +62,12 @@ export const GlobeIcon = () => (
     <path d="M4 12h16M12 4c2.5 2.4 2.5 13.6 0 16M12 4c-2.5 2.4-2.5 13.6 0 16" />
   </ControlIcon>
 );
+
+/** Decorative rings for a labelled control that shows the whole reporting orbit again. */
+export const OrbitIcon = () => (
+  <ControlIcon>
+    <circle cx="12" cy="12" r="8" />
+    <circle cx="12" cy="12" r="3.5" />
+    <circle cx="12" cy="12" r="0.6" fill="currentColor" />
+  </ControlIcon>
+);
