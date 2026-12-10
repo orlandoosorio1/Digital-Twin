@@ -1,4 +1,5 @@
 import type { Employee } from "../data/model";
+import { normalize } from "../data/search";
 
 /**
  * The reporting orbit's geometry: the managing partner at the centre and one ring for each level of line reporting
@@ -206,4 +207,27 @@ export function closestZoom(spacing: number, fit: OrbitFit) {
 /** The zoom stops the buttons, keys and clicks move between: the whole view, the closest, and three evenly between. */
 export function zoomStops(closest: number) {
   return [0, 1, 2, 3, 4].map((step) => closest ** (step / 4));
+}
+
+/**
+ * A search over `people`: up to `limit` people matching every word of a query in their name or title, without regard
+ * to case or accents, those whose name starts with the query first, each group in name order.
+ */
+export function peopleFinder(people: Employee[], limit = 8) {
+  const entries = [...people]
+    .sort((a, b) => a.displayName.localeCompare(b.displayName))
+    .map((person) => ({
+      person,
+      name: normalize(person.displayName),
+      text: normalize(`${person.displayName} ${person.jobTitle}`),
+    }));
+  return (query: string): Employee[] => {
+    const words = normalize(query).split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    const whole = words.join(" ");
+    const found = entries.filter((entry) => words.every((word) => entry.text.includes(word)));
+    const first = found.filter((entry) => entry.name.startsWith(whole));
+    const rest = found.filter((entry) => !entry.name.startsWith(whole));
+    return [...first, ...rest].slice(0, limit).map((entry) => entry.person);
+  };
 }

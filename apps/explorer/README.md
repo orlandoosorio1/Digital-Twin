@@ -12,7 +12,7 @@ The People directory opens with 100 rows. **See more ↓** adds the next 100, mo
 
 Reduced motion keeps the masthead visible, the globe still, its zoom immediate and the content immediately readable. The build renders every page with a fixed address to HTML, so pages read before the script arrives, and without it; the browser then adopts that HTML in place. Sections already on screen when a page loads stay as they were painted, and only those further down fade in as you reach them. The render tests exercise the same route components in Node.
 
-See [the design system](DESIGN.md) for the type scale, spacing, components and motion timings. The [browser screenshots](social/screenshots/) cover every page type at desktop and phone sizes, and the globe’s faces, its card and its full-screen phone mode.
+See [the design system](DESIGN.md) for the type scale, spacing, components and motion timings. The [browser screenshots](social/screenshots/) cover every page type at desktop and phone sizes, the globe’s faces, its card and its full-screen phone mode, and the reporting orbit with a person chosen.
 
 ## Run it
 

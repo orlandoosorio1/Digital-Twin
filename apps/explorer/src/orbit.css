@@ -3,13 +3,16 @@
 .reporting-orbit {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(240px, 22vw, 320px);
-  gap: clamp(24px, 3vw, 48px);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "art panel"
+    "key panel";
+  column-gap: clamp(24px, 3vw, 48px);
   margin-top: 24px;
 }
-.orbit-figure {
-  min-width: 0;
-}
 .orbit-art {
+  grid-area: art;
+  min-width: 0;
   position: relative;
   height: clamp(440px, calc(100svh - 330px), 820px);
   border-radius: 12px;
@@ -29,6 +32,43 @@
 }
 .orbit-art canvas:focus-visible {
   outline-offset: -2px;
+}
+/* Arriving, the orbit grows out from the centre: a soft-edged circle opens from the managing partner to the rim while
+   the drawing settles from a little smaller and turned. It runs from the first paint, before scripts, so the server's
+   drawing and the canvas that takes it over grow as one, and the mask is gone once it ends. */
+.orbit-art > svg,
+.orbit-art > canvas {
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation:
+    orbit-reveal 1.5s cubic-bezier(0.45, 0.05, 0.25, 1),
+    orbit-settle 1.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes orbit-reveal {
+  from {
+    -webkit-mask-image: radial-gradient(circle closest-side, #000 72%, transparent);
+    mask-image: radial-gradient(circle closest-side, #000 72%, transparent);
+    -webkit-mask-size: 0% 0%;
+    mask-size: 0% 0%;
+  }
+  to {
+    -webkit-mask-image: radial-gradient(circle closest-side, #000 72%, transparent);
+    mask-image: radial-gradient(circle closest-side, #000 72%, transparent);
+    -webkit-mask-size: 145% 145%;
+    mask-size: 145% 145%;
+  }
+}
+@keyframes orbit-settle {
+  from {
+    transform: scale(0.86) rotate(-8deg);
+  }
+}
+/* The controls and the hint arrive as the orbit reaches its rim. */
+.orbit-controls,
+.orbit-hint {
+  animation: fade 400ms ease 1.1s backwards;
 }
 /* Once scripts run, the canvas draws the orbit over the SVG, and the SVG's still copy steps aside. */
 .orbit-art[data-live] .orbit-marks {
@@ -96,6 +136,7 @@
 
 /* The department colours, each a link to its department that highlights it in the drawing. */
 .orbit-key {
+  grid-area: key;
   display: flex;
   flex-wrap: wrap;
   column-gap: 20px;
@@ -135,6 +176,7 @@
 
 /* The slim panel: a search for anyone, then the person chosen, or the managing partner at the centre. */
 .orbit-panel {
+  grid-area: panel;
   min-width: 0;
 }
 .orbit-search {
@@ -283,9 +325,22 @@
 @media (max-width: 900px) {
   .reporting-orbit {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "art"
+      "panel"
+      "key";
+  }
+  .orbit-panel {
+    margin-top: 24px;
   }
   .orbit-person {
     margin-top: 24px;
+  }
+  .orbit-key {
+    margin-top: 32px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule-strong);
   }
 }
 @media (max-width: 700px) {
@@ -303,5 +358,19 @@
     bottom: auto;
     left: 8px;
     max-width: calc(100% - 16px);
+  }
+  /* Two columns of departments, each name free to wrap, rather than one long column. */
+  .orbit-key {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+  .orbit-key li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .orbit-key a {
+    line-height: 1.25;
   }
 }

@@ -7,12 +7,14 @@ import {
   linkCurve,
   ORBIT,
   ORBIT_EXTENT,
+  peopleFinder,
   toDrawing,
   toScreen,
   zoomAbout,
   zoomStops,
   type OrbitNode,
 } from "../components/orbit";
+import type { Employee } from "../data/model";
 import { company } from "../data/snapshot";
 
 const layout = layOutOrbit(
@@ -112,5 +114,43 @@ describe("reporting orbit", () => {
       expect(stops.at(-1)).toBeCloseTo(closest, 9);
       for (let i = 1; i < stops.length; i++) expect(stops[i]! / stops[i - 1]!).toBeCloseTo(closest ** 0.25, 9);
     }
+  });
+});
+
+describe("finding people in the orbit", () => {
+  const someone = (displayName: string, jobTitle: string) => ({ displayName, jobTitle }) as Employee;
+  const people = [
+    someone("Joanne Smith", "Data Engineer"),
+    someone("José García", "Senior Analyst"),
+    someone("Anna Bell", "Data Analyst"),
+    someone("Annette Ruiz", "Engagement Manager"),
+    someone("Marco Ann", "Data Engineer"),
+  ];
+  const find = peopleFinder(people);
+  const names = (query: string) => find(query).map((person) => person.displayName);
+
+  it("finds nobody for an empty search", () => {
+    expect(names("")).toEqual([]);
+    expect(names("   ")).toEqual([]);
+  });
+
+  it("puts names that start with the search first, each group in name order", () => {
+    expect(names("ann")).toEqual(["Anna Bell", "Annette Ruiz", "Joanne Smith", "Marco Ann"]);
+  });
+
+  it("ignores case and accents, both ways", () => {
+    expect(names("JOSE GARCIA")).toEqual(["José García"]);
+    expect(names("garcía")).toEqual(["José García"]);
+  });
+
+  it("matches every word, in names or titles", () => {
+    expect(names("data engineer")).toEqual(["Joanne Smith", "Marco Ann"]);
+    expect(names("ann analyst")).toEqual(["Anna Bell"]);
+  });
+
+  it("lists at most eight", () => {
+    const many = peopleFinder(company.employed);
+    expect(many("a")).toHaveLength(8);
+    expect(peopleFinder(people, 2)("ann")).toEqual(find("ann").slice(0, 2));
   });
 });

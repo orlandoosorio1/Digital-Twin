@@ -13,7 +13,6 @@ import { Link, useNavigate } from "react-router";
 import { departmentColor } from "../data/departmentColors";
 import { formatCount } from "../data/labels";
 import type { Employee } from "../data/model";
-import { normalize } from "../data/search";
 import { company } from "../data/snapshot";
 import { MinusIcon, OrbitIcon, PlusIcon } from "./Icons";
 import { DepartmentLink, PersonLink } from "./links";
@@ -25,6 +24,7 @@ import {
   layOutOrbit,
   linkCurve,
   ORBIT_EXTENT,
+  peopleFinder,
   toDrawing,
   toScreen,
   zoomStops,
@@ -218,6 +218,8 @@ function useOrbit(
     /** A glide after a click, button, key or search, from one view to another. */
     let flight: { from: OrbitCamera; to: OrbitCamera; seconds: number; t: number } | null = null;
     const pressed = new Map<number, Spot>();
+    /** A finger on the resting orbit, which the page may yet take for a scroll. Let go quickly and still, it is a tap. */
+    let tap: (Spot & { id: number; time: number }) | null = null;
     let drag: (Spot & { start: OrbitCamera; moved: boolean }) | null = null;
     let pinch: { held: Spot; distance: number; zoom: number } | null = null;
     /** A mouse or pen over the orbit, in CSS pixels on the canvas. Touch never points. */
@@ -506,10 +508,15 @@ function useOrbit(
     }
     function down(event: PointerEvent) {
       if (event.target !== surface || (event.pointerType !== "touch" && event.button !== 0)) return;
-      // At the whole view a finger scrolls the page; zoomed in, it moves and pinches the view.
-      if (event.pointerType === "touch" && !shown.zoomed) return;
       const spot = local(event);
       if (!spot) return;
+      // At the whole view a finger scrolls the page, and a tap comes one stop closer; zoomed in, it moves and pinches.
+      if (event.pointerType === "touch" && !shown.zoomed) {
+        // A second finger while the first is still down is a pinch of the page, not a tap.
+        const second = tap && tap.id !== event.pointerId && event.timeStamp - tap.time < 600;
+        tap = second ? null : { ...spot, id: event.pointerId, time: event.timeStamp };
+        return;
+      }
       surface.setPointerCapture(event.pointerId);
       pressed.set(event.pointerId, spot);
       flight = null;
@@ -529,6 +536,11 @@ function useOrbit(
       start();
     }
     function move(event: PointerEvent) {
+      if (tap?.id === event.pointerId) {
+        const spot = local(event);
+        if (!spot || Math.hypot(spot.x - tap.x, spot.y - tap.y) > 8) tap = null;
+        return;
+      }
       const held = pressed.has(event.pointerId);
       if (event.pointerType === "touch" && !held) return;
       const spot = local(event);
@@ -555,6 +567,12 @@ function useOrbit(
       start();
     }
     function release(event: PointerEvent) {
+      if (tap?.id === event.pointerId) {
+        const spot = local(event);
+        if (event.type === "pointerup" && spot && event.timeStamp - tap.time < 600) step(1, spot);
+        tap = null;
+        return;
+      }
       if (!pressed.delete(event.pointerId)) return;
       const ended = drag;
       if (pressed.size < 2) pinch = null;
@@ -641,25 +659,8 @@ function useOrbit(
   return { stage, controls };
 }
 
-/** People in name order with what a search matches: their name and title, without accents. */
-const searchable = [...company.employed]
-  .sort((a, b) => a.displayName.localeCompare(b.displayName))
-  .map((person) => ({
-    person,
-    name: normalize(person.displayName),
-    text: normalize(`${person.displayName} ${person.jobTitle}`),
-  }));
-
-/** Up to eight people matching every word of `query`, those whose name starts with it first. */
-function findPeople(query: string): Employee[] {
-  const words = normalize(query).split(/\s+/).filter(Boolean);
-  if (!words.length) return [];
-  const whole = words.join(" ");
-  const found = searchable.filter((entry) => words.every((word) => entry.text.includes(word)));
-  const first = found.filter((entry) => entry.name.startsWith(whole));
-  const rest = found.filter((entry) => !entry.name.startsWith(whole));
-  return [...first, ...rest].slice(0, 8).map((entry) => entry.person);
-}
+/** Up to eight people matching a search, those whose name starts with it first. */
+const findPeople = peopleFinder(company.employed);
 
 /** A search field with a list of matching people: arrow keys move through it, Enter or a click chooses. */
 function PersonSearch({ onChoose }: { onChoose: (id: string) => void }) {
@@ -813,65 +814,44 @@ export function ReportingOrbit() {
 
   return (
     <section className="reporting-orbit" aria-label="Reporting orbit">
-      <div className="orbit-figure">
-        <div className="orbit-art" ref={art} data-zoomed={stage?.zoomed ? "" : undefined}>
-          <OrbitStill />
-          <canvas ref={canvas} {...surface} />
-          {stage && (
-            <>
-              <p className="orbit-hint" aria-hidden="true">
-                <span data-pointer="">Scroll to zoom · drag to move · click a person to trace their line</span>
-                <span data-touch="">Zoom with + and −, then drag to move</span>
-                <span data-keys="">+ and − zoom · arrows move · Enter opens · Esc clears</span>
-              </p>
-              <div className="orbit-controls" role="group" aria-label="Orbit zoom">
-                <button
-                  type="button"
-                  aria-label="Zoom in"
-                  aria-disabled={stage.closest}
-                  onClick={() => controls.current.zoomIn()}
-                >
-                  <PlusIcon />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Zoom out"
-                  aria-disabled={!stage.zoomed}
-                  onClick={() => controls.current.zoomOut()}
-                >
-                  <MinusIcon />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Show the whole orbit"
-                  aria-disabled={!stage.zoomed}
-                  onClick={() => controls.current.reset()}
-                >
-                  <OrbitIcon />
-                </button>
-              </div>
-            </>
-          )}
-        </div>
-        <ul className="orbit-key" aria-label="Department colours">
-          {departments
-            .filter((group) => group.count > 0)
-            .map((group) => (
-              <li key={group.departmentId} data-active={department === group.index ? "" : undefined}>
-                <Link
-                  to={"/departments/" + group.departmentId}
-                  onMouseEnter={() => setDepartment(group.index)}
-                  onMouseLeave={() => setDepartment(null)}
-                  onFocus={() => setDepartment(group.index)}
-                  onBlur={() => setDepartment(null)}
-                >
-                  <i style={{ background: group.color.strong }} />
-                  {group.name}
-                </Link>
-                <span>{formatCount(group.count)}</span>
-              </li>
-            ))}
-        </ul>
+      <div className="orbit-art" ref={art} data-zoomed={stage?.zoomed ? "" : undefined}>
+        <OrbitStill />
+        <canvas ref={canvas} {...surface} />
+        {stage && (
+          <>
+            <p className="orbit-hint" aria-hidden="true">
+              <span data-pointer="">Scroll to zoom · drag to move · click a person to trace their line</span>
+              <span data-touch="">Tap to zoom · drag to move · tap a person</span>
+              <span data-keys="">+ and − zoom · arrows move · Enter opens · Esc clears</span>
+            </p>
+            <div className="orbit-controls" role="group" aria-label="Orbit zoom">
+              <button
+                type="button"
+                aria-label="Zoom in"
+                aria-disabled={stage.closest}
+                onClick={() => controls.current.zoomIn()}
+              >
+                <PlusIcon />
+              </button>
+              <button
+                type="button"
+                aria-label="Zoom out"
+                aria-disabled={!stage.zoomed}
+                onClick={() => controls.current.zoomOut()}
+              >
+                <MinusIcon />
+              </button>
+              <button
+                type="button"
+                aria-label="Show the whole orbit"
+                aria-disabled={!stage.zoomed}
+                onClick={() => controls.current.reset()}
+              >
+                <OrbitIcon />
+              </button>
+            </div>
+          </>
+        )}
       </div>
       <aside className="orbit-panel" aria-label="Person in the orbit">
         <PersonSearch
@@ -885,6 +865,25 @@ export function ReportingOrbit() {
           {chosen ? describe(chosen) : ""}
         </p>
       </aside>
+      <ul className="orbit-key" aria-label="Department colours">
+        {departments
+          .filter((group) => group.count > 0)
+          .map((group) => (
+            <li key={group.departmentId} data-active={department === group.index ? "" : undefined}>
+              <Link
+                to={"/departments/" + group.departmentId}
+                onMouseEnter={() => setDepartment(group.index)}
+                onMouseLeave={() => setDepartment(null)}
+                onFocus={() => setDepartment(group.index)}
+                onBlur={() => setDepartment(null)}
+              >
+                <i style={{ background: group.color.strong }} />
+                {group.name}
+              </Link>
+              <span>{formatCount(group.count)}</span>
+            </li>
+          ))}
+      </ul>
     </section>
   );
 }
