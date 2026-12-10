@@ -60,6 +60,36 @@ describe("editorial content in server HTML", () => {
     }
   });
 
+  it("draws a person's two lines as linked cards, and the reporting line alone off client work", () => {
+    const html = render("/people/EMP-000006");
+    const start = html.indexOf('<figure class="lines"');
+    const figure = html.slice(start, html.indexOf("</figure>", start));
+    expect(Array.from(figure.matchAll(/<span class="line-card-name">([^<]*)<\/span>/g), (m) => m[1])).toEqual([
+      "Brett McDaniel",
+      "Amir Mansour",
+      "Sarah Jane Blackwell",
+      "Kelly Scott",
+      "Naomi Ferguson",
+      "Anna Duffy",
+      "Emily Wu",
+      "María Elena García",
+    ]);
+    expect(figure).toContain("Both run through Sarah Jane Blackwell and Kelly Scott.");
+    expect(figure).toContain('<span class="line-card-role">Line manager</span>');
+    expect(figure).toContain('<span class="line-card-role">Delivery manager</span>');
+    expect(figure).toContain('href="/people/EMP-000940"');
+    expect(figure).not.toContain('href="/people/EMP-000006"');
+    expect(figure).toContain('class="line-segment is-delivery"');
+
+    const off = company.employed.find((e) => e.managerId && !company.currentAssignmentByEmployee.has(e.employeeId))!;
+    const alone = render("/people/" + off.employeeId);
+    expect(alone).toContain('<figure class="lines"');
+    expect(alone).not.toContain("is-delivery");
+
+    const head = company.employees.find((e) => e.managerId === null)!;
+    expect(render("/people/" + head.employeeId)).not.toContain('class="lines"');
+  });
+
   it("marks the parent engagement destination when reading a workstream", () => {
     expect(render("/workstreams/" + company.workstreams[0]!.workstreamId)).toMatch(
       /<a(?=[^>]*href="\/engagements")(?=[^>]*aria-current="page")[^>]*>Engagements<\/a>/,

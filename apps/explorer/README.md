@@ -8,11 +8,11 @@ The Explorer uses warm ivory paper, open tables and hairline rules. Newsreader s
 
 The masthead condenses to the Osorio monogram as you scroll, and slides away while you read down the page; sticky table headings move with it. Press `/` to search, Enter to open the results, or Escape to dismiss the field. Below 1100 px, Menu opens a keyboard-accessible overlay. Pages with three or more sections have an “On this page” index. On wide screens it sits beside the record. On smaller screens it opens in place.
 
-The People directory opens with 100 rows. **See more ↓** adds the next 100, moves keyboard focus to the first new row, and the count shows the full filtered total. Wide tables scroll horizontally inside the page. The overview draws each client engagement as its team, one dot per person in the colour of their home practice; pointing at a team turns the practice key to its headcounts.
+The People directory opens with 100 rows. **See more ↓** adds the next 100, moves keyboard focus to the first new row, and the count shows the full filtered total. Wide tables scroll horizontally inside the page. The overview draws each client engagement as its team, one dot per person in the colour of their home practice; pointing at a team turns the practice key to its headcounts. Each person’s page draws their two lines: line management from the managing partner down to them and, for people on client work, the line directing that work, from the engagement’s accountable partner through its delivery lead, their workstream lead and their delivery manager. The lines run side by side through the people they share and part where they differ; every card links to that person.
 
 Reduced motion keeps the masthead visible, the globe still, its zoom immediate and the content immediately readable. The build renders every page with a fixed address to HTML, so pages read before the script arrives, and without it; the browser then adopts that HTML in place. Sections already on screen when a page loads stay as they were painted, and only those further down fade in as you reach them. The render tests exercise the same route components in Node.
 
-See [the design system](DESIGN.md) for the type scale, spacing, components and motion timings. The [browser screenshots](social/screenshots/) cover every page type at desktop and phone sizes, the globe’s faces, its card and its full-screen phone mode, the reporting orbit with a person chosen, and the engagement constellations.
+See [the design system](DESIGN.md) for the type scale, spacing, components and motion timings. The [browser screenshots](social/screenshots/) cover every page type at desktop and phone sizes, the globe’s faces, its card and its full-screen phone mode, the reporting orbit with a person chosen, the engagement constellations, and a person’s two lines.
 
 ## Run it
 
@@ -33,7 +33,7 @@ npm run preview    # serve dist/ as Vercel does: http://localhost:4173
 |---|---|
 | `/` | The firm at a glance, its engagements and departments |
 | `/people` | Directory of everyone, filterable by department, office and status (filters are in the URL) |
-| `/people/EMP-000006` | One person: role, line and delivery reporting, accounts, owned systems and the systems their work needs |
+| `/people/EMP-000006` | One person: role, their reporting and client-work lines drawn together, accounts, owned systems and the systems their work needs |
 | `/organization` | Reporting orbit: everyone on rings around the managing partner, to zoom, search and trace a line of managers |
 | `/departments`, `/departments/TECH` | Departments; one department's headcount, managers, systems and client work |
 | `/engagements`, `/engagements/ENG-003` | Engagements; one engagement's client, leadership, status, workstreams, staffing, milestones, invoices and system needs |
@@ -83,7 +83,7 @@ Each person's profile shows an illustrated avatar on a circle in their departmen
 ```
 src/
   data/            CSV parsing, typed model, date rules, labels, department colours, search and agreements
-  components/      Masthead, footer, section index, motion hooks, employee globe, tables, facts and record links
+  components/      Masthead, footer, section index, motion hooks, employee globe, orbit, constellations, a person’s lines, tables, facts and record links
   pages/           Route components for the overview, directories, records, reporting orbit and search
   test/            Data, page-rendering, pre-rendering, editorial content and avatar tests
   prerender.tsx    Server rendering of every fixed page, used by the build
@@ -91,7 +91,7 @@ src/
   styles.css       Responsive masthead, mobile menu, search, section navigation, footer and shared motion
   overview.css     Employee globe, figures, engagement constellations and closing band
   directories.css  Index rows, filters, incremental lists and search results
-  records.css      Record sections, profiles, facts, reporting disclosures and agreement articles
+  records.css      Record sections, profiles, facts, a person’s two lines and agreement articles
 plugins/           Build-time employee avatars, first-name mapping and page pre-rendering
 public/            Monogram favicon and generated share image
 social/            Share-image source and production-preview screenshots

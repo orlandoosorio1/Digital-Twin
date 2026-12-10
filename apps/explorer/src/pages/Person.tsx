@@ -2,6 +2,7 @@ import { useParams } from "react-router";
 import { Avatar } from "../components/Avatar";
 import { DepartmentLink, EngagementLink, OfficeName, PersonLink, SystemLink, WorkstreamLink } from "../components/links";
 import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
+import { ReportingLines } from "../components/ReportingLines";
 import { CellText, Table } from "../components/Table";
 import { duration, formatDate, lastDay } from "../data/dates";
 import { EFFECT, JOB_LEVEL } from "../data/labels";
@@ -58,6 +59,7 @@ export function Person() {
 
       <section className="record-section" data-reveal>
         <h2 className="detail-heading">Reporting</h2>
+        <ReportingLines employee={employee} />
         <h3>Line management</h3>
         <Facts
           rows={[
