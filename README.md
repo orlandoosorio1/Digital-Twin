@@ -54,6 +54,7 @@ The explorer is published as a static site on Vercel; [its README](apps/explorer
 
 ## Documentation
 
+- [Release 2 data review](docs/release-2-data-review.md) traces all seven client agreements to their delivery teams, acceptance criteria and open items.
 - [Data dictionary](docs/data-dictionary.md): every file, its join keys, the date rules and how to recalculate any figure.
 - [Scenarios](docs/scenarios.md): the eight test scenarios and how to test a system without showing it the answers.
 - [Development](docs/development.md): how the generator works and how to rebuild, verify and explore the data.

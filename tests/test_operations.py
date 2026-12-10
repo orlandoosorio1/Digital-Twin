@@ -158,6 +158,8 @@ class ReleaseTwo(unittest.TestCase):
         self.assertEqual(self.employed, baseline_people)
         self.assertEqual(len(self.systems), 30)
         old_assignments = {a["assignmentId"]: a for a in self.base["assignments.csv"]}
+        current_assignments = key_index(self.t["assignments.csv"], "assignmentId")
+        self.assertTrue(old_assignments.keys() <= current_assignments.keys(), "Missing baseline assignment")
         for a in self.t["assignments.csv"]:
             if a["assignmentId"] in old_assignments:
                 self.assertEqual(a, old_assignments[a["assignmentId"]])
@@ -234,10 +236,13 @@ class ReleaseTwo(unittest.TestCase):
             self.assertIn(e["paymentTermsDays"], {"30", "45", "60"})
             self.assertIn(f"net {e['paymentTermsDays']} days", basis)
             self.assertIn(e["workEnvironment"], {"firm", "client"})
+            provider = "the client" if e["workEnvironment"] == "client" else "Osorio Consulting Group"
+            self.assertIn(f"Working environment: {provider} provides the accounts and devices", basis, eid)
             if e["billingType"] == "time_and_materials":
                 self.assertTrue(basis.startswith("Time and materials"), eid)
                 discount = int(e["rateDiscountPct"])
                 self.assertTrue(0 < discount <= 15)
+                self.assertIn(f"discounted by {discount}%", basis, eid)
                 estimate = self.fees(self.hours_by_level(eid, start, end), discount) * Decimal("1.05")
                 self.assertEqual(value, three_figures(estimate, up=True), eid)
                 self.assertIn(f"Not-to-exceed value: ${value:,}", basis)
@@ -258,6 +263,13 @@ class ReleaseTwo(unittest.TestCase):
             billed[i["engagementId"]] += Decimal(i["amountUsd"])
         for eid, e in self.engagements.items():
             mine = [m for m in milestones.values() if m["engagementId"] == eid]
+            sow = (RELEASE / e["sowPath"]).read_text(encoding="utf-8")
+            self.assertIn(f"## Scope\n\n{e['scope']}\n", sow, eid)
+            printed_milestones = [line for line in sow.splitlines() if line.startswith("| ")
+                                  and line != "| Milestone | Planned date | Amount |"]
+            self.assertCountEqual(printed_milestones, [
+                f"| {m['name']} | {m['plannedDate']} | ${int(m['amountUsd']):,} |" for m in mine
+            ], eid)
             self.assertLessEqual(billed[eid], int(e["contractValueUsd"]), eid)
             if e["billingType"] == "time_and_materials":
                 self.assertEqual(mine, [])
@@ -284,6 +296,7 @@ class ReleaseTwo(unittest.TestCase):
                 self.assertTrue(self.days.working(paid) and paid >= due - timedelta(days=5), i["invoiceId"])
             if i["basis"] == "milestone":
                 m = milestones[i["milestoneId"]]
+                self.assertEqual(m["engagementId"], i["engagementId"], i["invoiceId"])
                 self.assertEqual(Decimal(i["amountUsd"]), int(m["amountUsd"]))
                 self.assertEqual(issued, self.days.after(date.fromisoformat(m["achievedDate"]), 2), i["invoiceId"])
                 continue
