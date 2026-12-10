@@ -198,12 +198,10 @@ select:focus-visible {
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .footer-group a,
-  .engagement-card h3 a,
   .figures dd > a {
     position: relative;
   }
   .footer-group a::after,
-  .engagement-card h3 a::after,
   .figures dd > a::after {
     content: "";
     position: absolute;
@@ -216,15 +214,11 @@ select:focus-visible {
     transform: scaleX(0);
     transition: transform 180ms ease;
   }
-  .engagement-card h3 a::after {
-    bottom: -0.1em;
-  }
   .figures dd > a::after {
     bottom: -0.08em;
     height: 2px;
   }
   .footer-group a:hover::after,
-  .engagement-card h3 a:hover::after,
   .figures dd > a:hover::after {
     transform: scaleX(1);
   }

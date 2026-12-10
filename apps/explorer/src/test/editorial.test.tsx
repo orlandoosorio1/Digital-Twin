@@ -32,17 +32,18 @@ describe("editorial content in server HTML", () => {
     expect(html).toContain(`<title>${root.displayName}, ${root.jobTitle}</title>`);
   });
 
-  it("retains every partner, team size and practice count within its engagement card", () => {
-    const cards = render("/").match(/<article class="engagement-card"[\s\S]*?<\/article>/g) ?? [];
-    expect(cards).toHaveLength(company.engagements.length);
+  it("draws every engagement as its team, one dot per person in a wedge for each practice", () => {
+    const teams = render("/").match(/<li class="constellation"[\s\S]*?<\/li>/g) ?? [];
+    expect(teams).toHaveLength(company.engagements.length);
     company.engagements.forEach((engagement, index) => {
-      const card = cards[index]!;
-      expect(card).toContain('href="/people/' + engagement.partnerEmployeeId + '"');
-      expect(card).toContain("<dt>Team</dt><dd>" + activeTeam(engagement.engagementId).length + "</dd>");
+      const team = teams[index]!;
+      expect(team).toContain('href="/engagements/' + engagement.engagementId + '"');
+      expect(team).toContain("<strong>" + activeTeam(engagement.engagementId).length + " people</strong>");
       for (const [department, count] of practiceMix(engagement.engagementId)) {
-        const start = card.indexOf('href="/departments/' + department + '"');
-        expect(start).toBeGreaterThan(-1);
-        expect(card.slice(start, card.indexOf("</li>", start))).toContain("<strong>" + count + "</strong>");
+        const wedge = new RegExp('<path d="([^"]+)"[^>]*data-practice="' + department + '"').exec(team);
+        expect(wedge?.[1]?.match(/M/g), department).toHaveLength(count);
+        const name = company.departmentById.get(department)!.name.replaceAll("&", "&amp;");
+        expect(team).toContain(count + " " + name);
       }
     });
   });

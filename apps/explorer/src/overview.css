@@ -322,7 +322,9 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 20px;
 }
-.figure-inner li {
+/* The globe’s department list and the engagements’ practice key share one look. */
+.figure-inner li,
+.constellation-key li {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -331,7 +333,8 @@
   font-size: 13px;
   line-height: 1.25;
 }
-.figure-inner li a {
+.figure-inner li a,
+.constellation-key li a {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -340,16 +343,20 @@
   text-decoration: none;
 }
 .figure-inner li a:hover,
-.figure-inner li[data-active] a {
+.figure-inner li[data-active] a,
+.constellation-key li a:hover,
+.constellation-key li[data-active] a {
   text-decoration: underline;
 }
-.figure-inner i {
+.figure-inner i,
+.constellation-key i {
   flex: none;
   width: 7px;
   height: 7px;
   border-radius: 50%;
 }
-.figure-inner li span {
+.figure-inner li span,
+.constellation-key li span {
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
@@ -406,104 +413,224 @@
   font-size: 15px;
   color: var(--ink-2);
 }
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gutter);
+/* Client engagements: each engagement drawn as its team, one dot per person, on a panel of the globe's colour. */
+.constellations {
+  padding: clamp(24px, 3vw, 52px);
+  border-radius: 16px;
+  background: #eeeae0;
 }
-.engagement-card {
+.constellation-intro {
   display: flex;
-  flex-direction: column;
-  min-width: 0;
-  background: var(--surface);
-  padding: clamp(20px, 2vw, 36px);
-  border-radius: 10px;
-}
-.card-meta {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
   flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+.constellation-intro > div:first-child {
+  max-width: 440px;
+}
+.constellation-intro strong {
+  display: block;
   font-size: 14px;
 }
-.card-meta span {
-  border: 1px solid var(--rule-strong);
-  border-radius: 999px;
-  padding: 3px 10px;
+.constellation-intro .field-number {
+  margin-top: 16px;
 }
-.engagement-card small {
-  margin-top: 10px;
+.constellation-intro .field-number + p {
+  margin: 12px 0 0;
+}
+/* The key gives each practice's people on all the teams, or on the one pointed at. */
+.constellation-key {
+  flex: 0 1 640px;
+  min-width: 0;
+}
+.constellation-key > p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.constellation-key ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* A practice with nobody on the team pointed at steps back in muted ink, which keeps 4.6:1 on the panel. */
+.constellation-key li[data-empty] a,
+.constellation-key li[data-empty] span {
   color: var(--muted);
 }
-.engagement-card h3 {
-  margin: 32px 0 14px;
-  font-size: 24px;
+.constellation-key li[data-empty] i {
+  opacity: 0.35;
 }
-.engagement-card h3 a {
+/* Discs and their names. The row lays the discs out at one scale, --k pixels to a drawing unit, so a dot is the same
+   size in every team: in one row while the widest discs keep at least 0.8 px a unit, then three discs over four, and
+   two to a row on a phone. --units, --count and --max-box come from the drawing; --box and --col from each disc. Each
+   disc is centred in a box as tall as the largest in its row, so the names beneath it line up. */
+.constellation-frame {
+  container-type: inline-size;
+  margin-top: clamp(32px, 3.5vw, 56px);
+}
+.constellation-row {
+  --gap: 20px;
+  --k: min(1.3px, (100cqi - (var(--count) - 1) * var(--gap)) / var(--units));
+  display: flex;
+  justify-content: space-between;
+  gap: 32px var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.constellation {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: calc(var(--col) * var(--k));
+  min-width: 0;
+}
+.constellation svg {
+  display: block;
+  width: calc(var(--box) * var(--k));
+  height: calc(var(--max-box) * var(--k));
+  margin-inline: auto;
+  overflow: visible;
+}
+.constellation svg,
+.constellation path {
+  transition: opacity 250ms ease;
+}
+.constellation[data-dim] svg {
+  opacity: 0.2;
+}
+.constellation path[data-dim] {
+  opacity: 0.14;
+}
+.constellation-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-strong);
+}
+.constellation-code {
+  padding: 1px 9px;
+  border: 1px solid #c9c4b6;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+.constellation h3 {
+  margin: 2px 0 0;
+  font: 400 19px/1.2 var(--serif);
+}
+.constellation h3 a {
   color: var(--ink);
   text-decoration: none;
 }
-.engagement-card p {
-  color: var(--ink-2);
-  font-size: 16px;
+/* The whole team, disc and words, opens the engagement; the link itself stays the one tab stop. */
+.constellation h3 a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
-.engagement-card dl {
-  margin: auto 0 0;
+.constellation:hover h3 a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
-.engagement-card dl > div,
-.engagement-card details li {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 0;
-  border-top: 1px solid var(--rule-strong);
-}
-.engagement-card dt,
-.engagement-card dd,
-.engagement-card details {
-  font-size: 14px;
-}
-.engagement-card dd {
+.constellation-text p {
   margin: 0;
-  text-align: right;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-2);
 }
-.engagement-card details {
-  border-top: 1px solid var(--rule-strong);
+.constellation-text p:last-child {
+  color: var(--ink);
 }
-.engagement-card details ul {
-  list-style: none;
-  padding: 0;
+.constellation-text strong {
+  font-weight: 600;
+}
+/* Below one row, each team spans two rows of the grid, its disc and its words, sharing them with the teams beside it
+   (subgrid), so a row of small teams is only as tall as its largest disc. Space between rows of teams comes after
+   the words. */
+@container (width < 990px) {
+  .constellation-row {
+    --k: min(1.1px, (100cqi - 2 * var(--gap)) / 3 / var(--max-box));
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    row-gap: 0;
+    margin-bottom: -32px;
+  }
+  .constellation {
+    display: grid;
+    grid-column: span 3;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    width: auto;
+  }
+  .constellation svg {
+    align-self: center;
+    height: calc(var(--box) * var(--k));
+  }
+  .constellation-text {
+    align-self: start;
+    padding-bottom: 32px;
+  }
+  .constellation[data-wide] {
+    grid-column: span 4;
+  }
+}
+@container (width < 560px) {
+  .constellation-row {
+    --gap: 16px;
+    --k: min(1px, (100cqi - var(--gap)) / 2 / var(--max-box));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .constellation,
+  .constellation[data-wide] {
+    grid-column: auto;
+  }
+  .constellation h3 {
+    font-size: 17px;
+  }
+}
+/* Scrolled into view, each disc grows out from its centre and settles from a quarter turn back, one after another.
+   Sections already on screen when the page arrives are marked "arrived" (motion.ts) and stay as painted. */
+.motion .constellations[data-revealed=""] svg {
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation:
+    constellation-grow 1.2s cubic-bezier(0.45, 0.05, 0.25, 1) calc(150ms + var(--i) * 90ms) backwards,
+    constellation-settle 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) calc(150ms + var(--i) * 90ms) backwards;
+}
+@keyframes constellation-grow {
+  from {
+    -webkit-mask-image: radial-gradient(circle closest-side, #000 72%, transparent);
+    mask-image: radial-gradient(circle closest-side, #000 72%, transparent);
+    -webkit-mask-size: 0% 0%;
+    mask-size: 0% 0%;
+  }
+  to {
+    -webkit-mask-image: radial-gradient(circle closest-side, #000 72%, transparent);
+    mask-image: radial-gradient(circle closest-side, #000 72%, transparent);
+    -webkit-mask-size: 145% 145%;
+    mask-size: 145% 145%;
+  }
+}
+@keyframes constellation-settle {
+  from {
+    transform: scale(0.82) rotate(-24deg);
+  }
 }
 summary {
   cursor: pointer;
-}
-/* The same chevron as the reporting tree (records.css), in place of the browser's triangle. */
-.engagement-card summary {
-  min-height: 44px;
-  padding-block: 12px;
-  list-style: none;
-}
-.engagement-card summary::-webkit-details-marker {
-  display: none;
-}
-.engagement-card summary::before {
-  content: "›";
-  display: inline-block;
-  width: 1ch;
-  margin-right: 10px;
-  font: 500 18px/1 var(--font);
-  transition: transform 250ms ease;
-}
-.engagement-card details[open] > summary::before {
-  transform: rotate(90deg);
-}
-.engagement-card .button {
-  background: var(--bg);
-  margin-top: 14px;
-  justify-content: space-between;
-}
-.engagement-card .button:hover {
-  background: var(--hover);
 }
 .closing-band {
   background: var(--ink);
@@ -538,9 +665,6 @@ summary {
   border-top: 1px solid var(--muted);
 }
 @media (max-width: 1099px) {
-  .card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .figure-inner {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   }
@@ -553,8 +677,8 @@ summary {
   .field-number {
     margin-top: 16px;
   }
-  .card-grid {
-    grid-template-columns: 1fr;
+  .constellation-key ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .figures {
     grid-template-columns: 1fr 1fr;

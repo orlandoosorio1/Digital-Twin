@@ -75,7 +75,8 @@ export function useReveal(route: string, reduced: boolean) {
         const box = node.getBoundingClientRect();
         return box.top < window.innerHeight && box.bottom > 0;
       });
-      inView.forEach((node) => node.setAttribute("data-revealed", ""));
+      // Marked as arrived rather than revealed, so effects that play as a section scrolls into view skip these.
+      inView.forEach((node) => node.setAttribute("data-revealed", "arrived"));
       arriving = false;
     }
     const observer = new IntersectionObserver(

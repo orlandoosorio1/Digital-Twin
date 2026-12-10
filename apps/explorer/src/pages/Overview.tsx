@@ -1,12 +1,11 @@
-import { type CSSProperties, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { Link } from "react-router";
 import { EmployeeField } from "../components/EmployeeField";
-import { DepartmentLink, EngagementLink, PersonLink } from "../components/links";
+import { EngagementConstellations } from "../components/EngagementConstellations";
 import { OnThisPage } from "../components/OnThisPage";
 import { usePageTitle } from "../components/Page";
 import { formatLongDate } from "../data/dates";
 import { formatCount, formatUsd } from "../data/labels";
-import { activeTeam, deliveryPeriod, practiceMix } from "../data/queries";
 import { company } from "../data/snapshot";
 
 function Figure({ label, value, children, to }: { label: string; value: string; children: ReactNode; to: string }) {
@@ -65,63 +64,7 @@ export function Overview() {
           </Figure>
         </dl>
       </section>
-      <section className="home-section">
-        <h2 className="section-label" data-reveal>
-          Client engagements
-        </h2>
-        <div className="card-grid">
-          {engagements.map((e, index) => {
-            const mix = [...practiceMix(e.engagementId)].sort((a, b) => b[1] - a[1]);
-            return (
-              <article
-                key={e.engagementId}
-                className="engagement-card"
-                data-reveal
-                style={{ "--delay": Math.min(index, 5) * 60 + "ms" } as CSSProperties}
-              >
-                <div className="card-meta">
-                  <span>{e.engagementCode}</span>
-                  {company.clientById.get(e.clientId)?.name}
-                </div>
-                <small>{deliveryPeriod(e)}</small>
-                <h3>
-                  <EngagementLink id={e.engagementId} />
-                </h3>
-                <p>{e.scope}</p>
-                <dl>
-                  <div>
-                    <dt>Lead partner</dt>
-                    <dd>
-                      <PersonLink id={e.partnerEmployeeId} arrow />
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Team</dt>
-                    <dd>{activeTeam(e.engagementId).length}</dd>
-                  </div>
-                </dl>
-                <details>
-                  <summary>People by practice</summary>
-                  <ul>
-                    {mix.map(([id, count]) => (
-                      <li key={id}>
-                        <DepartmentLink id={id} />
-                        <strong>{count}</strong>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-                <Link className="button" to={"/engagements/" + e.engagementId}>
-                  Open engagement{" "}
-                  <span className="arrow" aria-hidden="true">
-                    →
-                  </span>
-                </Link>
-              </article>
-            );
-          })}
-        </div>
-      </section>
+      <EngagementConstellations />
     </>
   );
 }
