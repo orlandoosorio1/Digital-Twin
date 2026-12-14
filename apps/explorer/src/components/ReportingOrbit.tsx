@@ -67,7 +67,7 @@ const MARK_SCALE = 1.13;
 /** What is not highlighted fades to this strength at the whole view, and less as the view comes closer. */
 const DIMMED = 0.16;
 const DIMMED_CLOSEST = 0.4;
-const RING_COLOR = "rgba(255,255,255,.54)";
+const RING_COLOR = "rgba(27,28,30,.3)";
 const busyRadius = layout.rings[largestRing.depth]!;
 const diagonal = -busyRadius / Math.SQRT2;
 const tenth = (n: number) => Math.round(n * 10) / 10;
@@ -211,23 +211,17 @@ function useOrbit(
     const surface = canvas.current;
     const ctx = context;
     const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    // Repaint even when the camera is still, without resetting focus or zoom.
     function readPaint() {
       const style = getComputedStyle(art);
       const token = (key: string, fallback: string) => style.getPropertyValue(key).trim() || fallback;
       return {
-        inkColor: token("--ink", "#fff"),
-        accentColor: token("--accent", "#68ffff"),
-        haloColor: token("--field", "#171768"),
+        inkColor: token("--ink", "#1b1c1e"),
+        accentColor: token("--accent", "#1b1c1e"),
+        haloColor: token("--field", "#f1efea"),
         fontFamily: token("--font", "Arial, sans-serif"),
       };
     }
-    let paintStyle = readPaint();
-    const observer = new MutationObserver(() => {
-      paintStyle = readPaint();
-      start();
-    });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-colourway"] });
+    const paintStyle = readPaint();
     let reduced = media?.matches ?? false;
     let camera: OrbitCamera = { x: 0, y: 0, zoom: 1 };
     /** The zoom the wheel is heading for. */
@@ -658,7 +652,6 @@ function useOrbit(
     setStage(shown);
     start();
     return () => {
-      observer.disconnect();
       cancelAnimationFrame(frame);
       visibility?.disconnect();
       resize?.disconnect();

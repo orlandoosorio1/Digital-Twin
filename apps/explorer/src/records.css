@@ -20,11 +20,9 @@ nav[aria-label="Breadcrumb"] span + span {
   content: var(--folio);
   position: absolute;
   left: 0;
-  color: var(--accent);
-  font-size: var(--type-body);
-  font-stretch: 84%;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  color: var(--muted);
+  font: 400 var(--type-small) / 1 var(--font);
+  letter-spacing: 0.08em;
   top: 0.5em;
 }
 .page > h1 + p {
@@ -47,7 +45,6 @@ nav[aria-label="Breadcrumb"] span + span {
 }
 .directory-title p {
   font-size: var(--type-section);
-  letter-spacing: -0.04em;
   margin: 0;
 }
 .profile,
@@ -98,17 +95,24 @@ nav[aria-label="Breadcrumb"] span + span {
 .team-plate {
   margin: 0;
 }
-.avatar,
-.avatar img {
-  display: block;
+.avatar {
+  display: grid;
+  place-items: center;
   width: 100%;
   height: auto;
   aspect-ratio: 1;
+  container-type: inline-size;
+}
+.avatar > span {
+  font: 400 40cqi/1 var(--serif);
+  letter-spacing: 0.02em;
+  color: var(--department);
+  translate: 0 -0.02em;
 }
 .profile .avatar {
-  max-width: clamp(120px, min(12vw, 18svh), 160px);
+  max-width: clamp(112px, min(11vw, 17svh), 148px);
   justify-self: center;
-  border: 6px solid var(--mark);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--department) 30%, transparent);
 }
 .facts {
   display: grid;
@@ -424,8 +428,11 @@ a.line-card:hover {
   box-shadow: inset 0 0 0 2px var(--accent);
 }
 .line-card.is-subject {
-  background: var(--field);
-  color: white;
+  background: var(--ink);
+  color: var(--bg);
+}
+.line-card.is-subject .line-card-role {
+  color: color-mix(in srgb, var(--bg) 72%, var(--ink));
 }
 .line-card .avatar {
   width: 44px;
@@ -468,7 +475,7 @@ a.line-card:hover {
   }
 }
 .engagement-lead p {
-  border-top: 5px solid var(--mark);
+  border-top: 2px solid var(--mark);
   padding-top: var(--space-1);
   width: fit-content;
 }
@@ -486,7 +493,6 @@ a.line-card:hover {
 .avatar {
   background: var(--tint);
   border-radius: 50%;
-  overflow: hidden;
 }
 #main:has(.directory-title) {
   padding-top: 0;
@@ -496,9 +502,9 @@ a.line-card:hover {
   gap: var(--gutter);
 }
 .directory-title p {
-  color: var(--accent);
-  font-weight: 730;
-  font-stretch: 108%;
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 .directory-title h1::before {
   top: 50%;
@@ -531,9 +537,6 @@ a.line-card:hover {
 }
 .lines-key {
   font-weight: 620;
-}
-.line-card.is-subject .line-card-role {
-  color: var(--signal);
 }
 @media (max-width: 960px) {
   .directory-title h1::before {
@@ -570,23 +573,18 @@ a.line-card:hover {
 }
 .record-count {
   min-height: 44px;
-  border-top: 7px solid var(--mark);
+  border-top: 2px solid var(--mark);
   padding-top: 12px;
-  font-stretch: 90%;
 }
 .record-count strong {
   display: block;
-  font-size: var(--type-section);
-  font-stretch: 114%;
-  letter-spacing: -0.05em;
-  font-weight: 770;
-  line-height: 1.1;
-  color: var(--accent);
+  font: 400 var(--type-section)/1.1 var(--serif);
+  letter-spacing: -0.015em;
 }
 .document-title p {
   margin: 0 0 var(--space-1) var(--column);
   padding-top: var(--space-1);
-  border-top: 5px solid var(--mark);
+  border-top: 2px solid var(--mark);
   width: fit-content;
 }
 .document-title h1 {
@@ -609,12 +607,9 @@ a.line-card:hover {
 }
 .not-found > span {
   display: block;
-  color: var(--accent);
-  font-size: var(--type-title);
-  line-height: 1;
-  letter-spacing: -0.06em;
-  font-stretch: 125%;
-  font-weight: 840;
+  color: var(--muted);
+  font: 300 var(--type-title)/1 var(--serif);
+  letter-spacing: -0.02em;
 }
 .not-found h1 {
   font-size: var(--type-section);
@@ -659,9 +654,7 @@ td:has(> .roster-person) {
   padding-block: 4px;
 }
 .account-use .facts dd {
-  font-size: var(--type-section);
-  font-weight: 730;
-  font-stretch: 112%;
+  font: 400 var(--type-section)/1.15 var(--serif);
 }
 .usage {
   font-size: var(--type-small);

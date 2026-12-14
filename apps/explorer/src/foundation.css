@@ -1,23 +1,24 @@
 @import "@fontsource-variable/archivo/standard.css";
-@import "@fontsource/literata/latin-400-italic.css";
-@import "@fontsource/literata/latin-400.css";
+@import "@fontsource-variable/source-serif-4/opsz.css";
+@import "@fontsource-variable/source-serif-4/opsz-italic.css";
 
 :root {
   color-scheme: light;
-  --bg: #fff;
-  --surface: #e7ecf8;
-  --ink: #101437;
-  --field: #171768;
-  --accent: #233bce;
-  --signal: #68ffff;
-  --serif: Literata, Georgia, serif;
+  /* Paper, stone and ink. Colour belongs to the data: departments carry it, the page does not. */
+  --bg: #fbfaf7;
+  --surface: #f1efea;
+  --ink: #1b1c1e;
+  --field: #f1efea;
+  --accent: #1b1c1e;
+  --signal: #1b1c1e;
+  --serif: "Source Serif 4 Variable", Georgia, serif;
   --font: "Archivo Variable", Arial, sans-serif;
   --type-small: 13px;
   --type-table: 15px;
   --type-body: 16px;
   --type-sub: 20px;
-  --type-section: clamp(22px, min(2.2vw, 3.8svh), 32px);
-  --type-title: clamp(32px, min(4.4vw, 7.5svh), 68px);
+  --type-section: clamp(24px, min(2.3vw, 4svh), 34px);
+  --type-title: clamp(36px, min(4.6vw, 7.8svh), 72px);
   --type-display: min(10vw, 17svh, 140px);
 
   --mast-height: 64px;
@@ -36,35 +37,20 @@
   --tracks: repeat(12, minmax(0, 1fr));
   --column: calc((100% + var(--gutter)) / 6);
 }
-:root[data-colourway="green"] {
-  --surface: #e0f1ea;
-  --ink: #092f28;
-  --field: #043a32;
-  --accent: #395b06;
-  --signal: #d2ff56;
-}
-:root[data-colourway="aubergine"] {
-  --surface: #f0e9f4;
-  --ink: #321534;
-  --field: #39133f;
-  --accent: #66257c;
-  --signal: #fff787;
-}
 :root,
 .on-field {
   --hover: var(--surface);
-  --ink-2: color-mix(in srgb, var(--ink) 88%, var(--bg));
-  --muted: color-mix(in srgb, var(--ink) 78%, var(--bg));
-  --rule: color-mix(in srgb, var(--ink) 30%, var(--bg));
+  --ink-2: color-mix(in srgb, var(--ink) 86%, var(--bg));
+  --muted: color-mix(in srgb, var(--ink) 66%, var(--bg));
+  --rule: color-mix(in srgb, var(--ink) 18%, var(--bg));
   --rule-strong: var(--ink);
-  --heavy: 3px solid var(--ink);
+  --heavy: 1px solid var(--ink);
   --hairline: 1px solid var(--rule);
 }
+/* A plate: the stone ground under drawings and record headers. */
 .on-field {
   --bg: var(--field);
-  --ink: #fff;
-  --accent: var(--signal);
-  --surface: color-mix(in srgb, var(--field) 90%, white);
+  --surface: color-mix(in srgb, var(--field) 94%, var(--ink));
   color: var(--ink);
   background: var(--bg);
 }
@@ -90,16 +76,19 @@ h1,
 h2,
 h3 {
   text-wrap: balance;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+  font-weight: 400;
   overflow-wrap: normal;
 }
+h1,
+h2 {
+  font-family: var(--serif);
+}
 h1 {
-  font-stretch: 113%;
-  font-weight: 750;
   font-size: var(--type-title);
-  letter-spacing: -0.04em;
+  line-height: 1.02;
+  letter-spacing: -0.022em;
   margin: 0 0 var(--space-4);
 }
 h2 {
@@ -108,7 +97,8 @@ h2 {
 }
 h3 {
   font-size: var(--type-sub);
-  letter-spacing: -0.025em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 strong,
 b {
@@ -125,9 +115,9 @@ a {
   text-decoration-thickness: 1px;
 }
 a:hover {
-  color: var(--accent);
   text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
 }
 a:active {
   background: var(--hover);
@@ -162,10 +152,10 @@ button {
 }
 .button:hover,
 button:hover {
-  background: var(--accent);
+  background: var(--ink-2);
   color: var(--bg);
   text-decoration: none;
-  border-color: var(--accent);
+  border-color: var(--ink-2);
 }
 .link-arrow {
   margin-left: 0.3em;
@@ -175,14 +165,18 @@ button:active,
   background: var(--hover);
   color: var(--ink);
 }
+input,
+select {
+  border-color: var(--rule);
+}
 select:hover,
 input:hover {
-  border-color: var(--accent);
+  border-color: var(--ink);
 }
 :focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 .frame {
@@ -213,10 +207,10 @@ select:focus-visible {
 .detail-heading::before,
 .agreement article h2::before {
   content: counter(part, decimal-leading-zero);
-  color: var(--accent);
-  font-size: var(--type-body);
-  font-stretch: 82%;
-  letter-spacing: 0.06em;
+  color: var(--muted);
+  font: 400 var(--type-small) / 1 var(--font);
+  letter-spacing: 0.08em;
+  vertical-align: 0.35em;
   display: inline-block;
   width: var(--column);
 }
@@ -224,7 +218,7 @@ select:focus-visible {
   display: flex;
   gap: 18px;
   align-items: baseline;
-  border-top: 1px solid var(--accent);
+  border-top: var(--hairline);
   padding-top: var(--space-1);
   font-size: var(--type-small);
   position: relative;
@@ -234,17 +228,7 @@ select:focus-visible {
 }
 .plate-caption b {
   white-space: nowrap;
-  color: var(--accent);
-}
-.plate-caption::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: -5px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--accent);
+  color: var(--muted);
 }
 .visually-hidden {
   position: absolute;
@@ -288,14 +272,6 @@ select:focus-visible {
   }
 }
 
-.colourway {
-  position: fixed;
-  z-index: 12;
-  right: 12px;
-  bottom: 12px;
-  border: 2px solid var(--accent);
-  font-weight: 650;
-}
 thead,
 .filter label,
 .facts dt,
@@ -305,9 +281,10 @@ thead,
 .plate-caption b,
 .contents,
 .practice-counts {
-  font-stretch: 85%;
-  font-weight: 650;
-  letter-spacing: 0.025em;
+  font-stretch: 100%;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--muted);
 }
 .plate-caption > span,
 .figures p {
@@ -317,8 +294,10 @@ thead,
 .client-total strong,
 .ring-intro strong,
 .figures dd > a {
-  font-stretch: 119%;
-  font-weight: 800;
+  font-family: var(--serif);
+  font-stretch: 100%;
+  font-weight: 350;
+  letter-spacing: -0.02em;
 }
 /* Extend just the paint beyond the frame. Keep sticky and fixed descendants free. */
 .bleed {
@@ -341,14 +320,7 @@ input::placeholder {
 .on-field button:hover:not([aria-disabled="true"]) {
   color: var(--bg);
 }
-.on-field ::selection {
-  color: var(--field);
-  background: var(--signal);
-}
-.line-card.is-subject ::selection {
-  color: var(--field);
-  background: var(--signal);
-}
+
 :where(a, button, input, select, canvas):focus-visible {
   scroll-margin-block: 90px;
 }

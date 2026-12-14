@@ -1,9 +1,9 @@
-import { memo, useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { memo, useEffect, useRef, useState, type RefObject } from "react";
 import { Link, useNavigate } from "react-router";
-import { avatarBase } from "virtual:avatars";
 import { departmentColor } from "../data/departmentColors";
 import { formatLongDate } from "../data/dates";
 import { formatCount } from "../data/labels";
+import { Avatar, initials } from "./Avatar";
 import { company } from "../data/snapshot";
 import {
   DETAIL,
@@ -52,12 +52,10 @@ const REACH = pointerReach(points.length);
 const SPACING = dotSpacing(points.length);
 /** The largest a face grows, in drawing units. */
 const FACE_MAX = 40;
-/** Faces start loading a little before they appear. */
+/** Monograms are drawn a little before they appear. */
 const FACES_FROM = DETAIL.face.at - DETAIL.face.fade - 0.15;
 /** How many faces stay loaded and drawn; the least recently seen are let go beyond this. */
 const FACES_KEPT = 300;
-/** The avatars' own drawing size, from their viewBox. */
-const AVATAR_SIZE = 280;
 const TURN = 2 * Math.PI;
 const tenth = (n: number) => Math.round(n * 10) / 10;
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
@@ -102,44 +100,19 @@ interface Spot {
   y: number;
 }
 
-/** A person's face for the canvas: the avatar once it arrives, and a round tile of it drawn on their colour. */
+/** A person's monogram for the canvas: their initials on their department's tint, drawn once per size. */
 interface Face {
-  image: HTMLImageElement | null;
   tile: HTMLCanvasElement | null;
   size: number;
+  /** Drawn after the page's fonts arrived; an earlier tile is redrawn once they do. */
+  fonted: boolean;
 }
 
 /**
- * Faces stay loaded for the whole visit, shared by every return to the overview, most recently seen last. Beyond
+ * Monograms stay drawn for the whole visit, shared by every return to the overview, most recently seen last. Beyond
  * FACES_KEPT the least recently seen are let go.
  */
 const faceCache = new Map<string, Face>();
-/** Tells the globe on screen, if any, that a face has arrived. */
-let faceArrived = () => {};
-
-function loadFace(id: string): Face {
-  const face: Face = { image: null, tile: null, size: 0 };
-  fetch(`${avatarBase}${id}.svg`)
-    .then((response) => (response.ok ? response.text() : Promise.reject(new Error(response.statusText))))
-    .then((svg) => {
-      // The file has a viewBox but no size, and some browsers will not draw an image without one on a canvas.
-      const sized = svg.replace(/<svg\b([^>]*)>/, (tag, rest: string) =>
-        /\swidth=/.test(rest) ? tag : `<svg width="${AVATAR_SIZE}" height="${AVATAR_SIZE}"${rest}>`,
-      );
-      const url = URL.createObjectURL(new Blob([sized], { type: "image/svg+xml" }));
-      const image = new Image();
-      image.onload = () => {
-        URL.revokeObjectURL(url);
-        face.image = image;
-        faceArrived();
-      };
-      image.onerror = () => URL.revokeObjectURL(url);
-      image.src = url;
-    })
-    // A face that does not arrive stays a circle in the person's colour.
-    .catch(() => {});
-  return face;
-}
 
 interface GlobeParts {
   box: RefObject<HTMLDivElement | null>;
@@ -187,24 +160,19 @@ function useGlobe(
     const surface = canvas.current;
     const ctx = context;
     const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    // Repaint even when the camera is still, without resetting focus or zoom.
     function readPaint() {
       const style = getComputedStyle(art);
       const token = (key: string, fallback: string) => style.getPropertyValue(key).trim() || fallback;
       return {
-        inkColor: token("--ink", "#fff"),
-        accentColor: token("--accent", "#68ffff"),
-        lensColor: token("--field", "#171768"),
-        ringColor: token("--signal", "#68ffff"),
+        inkColor: token("--ink", "#1b1c1e"),
+        accentColor: token("--accent", "#1b1c1e"),
+        lensColor: token("--field", "#f1efea"),
+        ringColor: token("--signal", "#1b1c1e"),
         fontFamily: token("--font", "Arial, sans-serif"),
+        serifFamily: token("--serif", "Georgia, serif"),
       };
     }
-    let paintStyle = readPaint();
-    const observer = new MutationObserver(() => {
-      paintStyle = readPaint();
-      start();
-    });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-colourway"] });
+    const paintStyle = readPaint();
     let reduced = media?.matches ?? false;
     const camera: Camera = { ...REST };
     /** The zoom the wheel is heading for. */
@@ -250,28 +218,36 @@ function useGlobe(
       !!spot && Math.hypot(spot.x - GLOBE.cx, spot.y - GLOBE.cy) <= GLOBE.radius + 4;
     const heldAt = (spot: Spot) => toGlobe(viewDirection(spot.x, spot.y, camera.zoom), camera.yaw, camera.pitch);
 
-    /** The face's tile, at least `need` device pixels across, once its avatar has arrived. */
+    /** The person's monogram, at least `need` device pixels across: initials on their department's tint. */
     function faceTile(dot: DrawnPoint, need: number) {
       const id = dot.point.employeeId;
-      const face = faceCache.get(id) ?? loadFace(id);
+      const face = faceCache.get(id) ?? { tile: null, size: 0, fonted: false };
       faceCache.delete(id);
       faceCache.set(id, face);
       if (faceCache.size > FACES_KEPT) faceCache.delete(faceCache.keys().next().value!);
-      if (!face.image) return null;
-      if (!face.tile || face.size < need) {
+      const serif = paintStyle.serifFamily;
+      const fonted = document.fonts?.check(`400 20px ${serif}`) ?? true;
+      if (!face.tile || face.size < need || (fonted && !face.fonted)) {
         const size = clamp(2 ** Math.ceil(Math.log2(need)), 32, 256);
         const tile = document.createElement("canvas");
         tile.width = tile.height = size;
         const draw = tile.getContext("2d");
         if (!draw) return null;
+        const color = groups[dot.point.group]!.color;
         draw.beginPath();
         draw.arc(size / 2, size / 2, size / 2, 0, TURN);
-        draw.clip();
-        draw.fillStyle = groups[dot.point.group]!.color.tint;
-        draw.fillRect(0, 0, size, size);
-        draw.drawImage(face.image, 0, 0, size, size);
+        draw.fillStyle = color.tint;
+        draw.fill();
+        const letters = initials(company.employeeById.get(id)?.displayName ?? "");
+        draw.font = `400 ${Math.round(size * 0.4)}px ${serif}`;
+        draw.textAlign = "center";
+        draw.textBaseline = "alphabetic";
+        const box = draw.measureText(letters);
+        draw.fillStyle = color.strong;
+        draw.fillText(letters, size / 2, size / 2 + (box.actualBoundingBoxAscent - box.actualBoundingBoxDescent) / 2);
         face.tile = tile;
         face.size = size;
+        face.fonted = fonted;
       }
       return face.tile;
     }
@@ -655,7 +631,6 @@ function useGlobe(
       if (!frame && onScreen) frame = requestAnimationFrame(paint);
     }
     wake.current = start;
-    faceArrived = start;
 
     /** Glides to `end`, bringing the globe's point drawn at `at` to the centre. */
     function flyTo(end: number, at: Spot = { x: GLOBE.cx, y: GLOBE.cy }, seconds = 0.8) {
@@ -878,8 +853,6 @@ function useGlobe(
     start();
     return () => {
       alive = false;
-      faceArrived = () => {};
-      observer.disconnect();
       cancelAnimationFrame(frame);
       visibility?.disconnect();
       resize?.disconnect();
@@ -941,8 +914,8 @@ function PersonCard({ id, ref }: { id: string; ref: RefObject<HTMLDivElement | n
   const office = company.officeById.get(person.officeId);
   return (
     <div className="globe-card" ref={ref}>
-      <span className="globe-card-face" style={{ "--avatar-bg": color.tint } as CSSProperties}>
-        <img src={`${avatarBase}${id}.svg`} alt="" width={64} height={64} decoding="async" />
+      <span className="globe-card-face">
+        <Avatar employee={person} />
       </span>
       <div>
         <p className="globe-card-name">{person.displayName}</p>
@@ -993,7 +966,7 @@ export function EmployeeField() {
   const touchHint = !stage?.exploring
     ? "Tap the globe to explore"
     : stage.people
-      ? "Tap a face for their card, and again to open it"
+      ? "Tap a person for their card, and again to open it"
       : "Pinch or tap to zoom in · drag to turn";
 
   return (

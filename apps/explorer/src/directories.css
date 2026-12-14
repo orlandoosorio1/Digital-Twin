@@ -13,7 +13,6 @@ table {
   width: 100%;
   border-collapse: collapse;
   font: 400 var(--type-table)/1.25 var(--font);
-  font-stretch: 92%;
   font-variant-numeric: tabular-nums;
 }
 th,
@@ -25,8 +24,9 @@ td {
 thead th {
   padding-block: var(--space-1);
   font-size: var(--type-small);
-  font-weight: 600;
-  border-bottom: 2px solid;
+  font-weight: 500;
+  color: var(--muted);
+  border-bottom: 1px solid var(--ink);
 }
 td,
 tbody th {
@@ -40,7 +40,7 @@ tr > :last-child {
   padding-right: 5px;
 }
 tbody tr > :first-child {
-  font-weight: 600;
+  font-weight: 500;
 }
 [align="right"] {
   text-align: right;
@@ -272,10 +272,9 @@ td > a .department-dot {
   position: absolute;
   left: 0;
   top: 0.5em;
-  color: var(--accent);
-  font-size: var(--type-body);
-  letter-spacing: 0.06em;
-  font-stretch: 84%;
+  color: var(--muted);
+  font: 400 var(--type-small) / 1 var(--font);
+  letter-spacing: 0.08em;
 }
 .index-lead > p {
   margin: var(--space-1) 0 0 var(--column);
@@ -291,9 +290,7 @@ td > a .department-dot {
   background: var(--mark);
 }
 .team-size {
-  font-weight: 740;
-  font-size: var(--type-sub);
-  font-stretch: 110%;
+  font: 400 var(--type-sub)/1 var(--serif);
 }
 tbody tr:is(:hover, :focus-within) {
   background: var(--tint, var(--surface));
@@ -319,19 +316,16 @@ tbody tr:is(:hover, :focus-within) {
   grid-template-columns: minmax(50px, 1fr) 4ch;
   align-items: center;
   gap: 14px;
-  font-size: var(--type-sub);
-  font-stretch: 110%;
+  font: 400 var(--type-sub)/1.2 var(--serif);
   text-align: right;
 }
 .headcount i {
   background: var(--department);
-  height: 10px;
+  height: 6px;
 }
 .index-lead .price strong {
-  font: 760 var(--type-section)/1.2 var(--font);
-  letter-spacing: -0.04em;
-  font-stretch: 110%;
-  color: var(--accent);
+  font: 400 var(--type-section)/1.2 var(--serif);
+  letter-spacing: -0.015em;
   margin-right: 0.25em;
 }
 .index-lead + .filters {
@@ -340,7 +334,7 @@ tbody tr:is(:hover, :focus-within) {
 }
 .statement-row td:first-child a {
   font: 400 var(--type-body)/1.35 var(--serif);
-  border-left: 5px solid var(--department);
+  border-left: 2px solid var(--department);
   padding: 4px 0 4px var(--space-2);
 }
 .index-lead .search-page {

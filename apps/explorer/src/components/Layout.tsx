@@ -3,7 +3,6 @@ import { Link, Outlet, useLocation, useNavigate } from "react-router";
 import { formatLongDate } from "../data/dates";
 import { company, SNAPSHOT_RELEASE } from "../data/snapshot";
 import { departmentColor } from "../data/departmentColors";
-import { Colourway } from "./Colourway";
 import { ClosingBand } from "../pages/Overview";
 import { SearchIcon } from "./Icons";
 import { MASTHEAD_MOVE, useMasthead, useReducedMotion } from "./motion";
@@ -102,7 +101,8 @@ function Masthead({ reduced, onMenuNavigate }: { reduced: boolean; onMenuNavigat
           aria-label={company.manifest.companyName}
           aria-current={location.pathname === "/" ? "page" : undefined}
         >
-          <img src="/osorio.svg" width="167" height="36" alt="Osorio" />
+          <img src="/favicon.svg" width="26" height="26" alt="" />
+          <span className="wordmark-name">Osorio</span>
         </Link>
         <nav className="primary-nav" aria-label="Company">
           {pages.map((name) => (
@@ -197,7 +197,10 @@ function Masthead({ reduced, onMenuNavigate }: { reduced: boolean; onMenuNavigat
         }}
       >
         <div className="menu-top">
-          <img src="/osorio.svg" width="135" height="29" alt="Osorio" />
+          <span className="wordmark" role="img" aria-label="Osorio">
+            <img src="/favicon.svg" width="26" height="26" alt="" />
+            <span className="wordmark-name">Osorio</span>
+          </span>
           <button type="button" onClick={() => menu.current?.close()}>
             Close
           </button>
@@ -263,7 +266,6 @@ export function Layout() {
       <button className="skip-link" onClick={() => main.current?.focus()}>
         Skip to content
       </button>
-      <Colourway />
       <Masthead
         reduced={reduced}
         onMenuNavigate={() => {
