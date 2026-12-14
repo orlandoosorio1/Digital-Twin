@@ -51,7 +51,7 @@
   margin-bottom: 12px;
 }
 .cover-total strong {
-  font-size: min(18.9vw, 256px);
+  font-size: min(15.7vw, 254px);
   margin-left: -0.04em;
   line-height: 0.95;
 }
@@ -411,8 +411,7 @@
   align-items: center;
 }
 .figures dd > a {
-  font-size: clamp(60px, 6.65vw, 96px);
-  font-weight: 600;
+  font-size: clamp(42px, 5.8vw, 90px);
   letter-spacing: -0.07em;
   line-height: 1.05;
   text-decoration: none;
@@ -615,7 +614,7 @@
     max-width: none;
   }
   .cover-total strong {
-    font-size: min(38.5vw, 210px);
+    font-size: min(31.4vw, 210px);
     margin-bottom: 14px;
   }
   .figure-inner .plate-caption {

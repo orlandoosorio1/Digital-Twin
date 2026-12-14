@@ -1,5 +1,6 @@
-@import "@fontsource/archivo/latin-400.css";
-@import "@fontsource/archivo/latin-600.css";
+@import "@fontsource-variable/archivo/standard.css";
+@import "@fontsource/literata/latin-400-italic.css";
+@import "@fontsource/literata/latin-400.css";
 
 :root {
   color-scheme: light;
@@ -9,7 +10,8 @@
   --field: #171768;
   --accent: #233bce;
   --signal: #68ffff;
-  --font: Archivo, Arial, sans-serif;
+  --serif: Literata, Georgia, serif;
+  --font: "Archivo Variable", Arial, sans-serif;
   --margin: 4vw;
   --gutter: 24px;
   --section-gap: 80px;
@@ -77,6 +79,8 @@ h3 {
   overflow-wrap: anywhere;
 }
 h1 {
+  font-stretch: 113%;
+  font-weight: 750;
   font-size: clamp(60px, 6.65vw, 96px);
   letter-spacing: -0.055em;
   margin: 0 0 32px;
@@ -193,8 +197,9 @@ select:focus-visible {
 .agreement article h2::before {
   content: counter(part, decimal-leading-zero);
   color: var(--accent);
-  font-size: 60px;
-  letter-spacing: -0.065em;
+  font-size: 16px;
+  font-stretch: 82%;
+  letter-spacing: 0.06em;
   display: inline-block;
   width: var(--column);
 }
@@ -252,11 +257,6 @@ select:focus-visible {
   h2 {
     font-size: 22px;
   }
-  .section-label::before,
-  .detail-heading::before,
-  .agreement article h2::before {
-    font-size: 36px;
-  }
   .plate-caption {
     display: grid;
     gap: 4px;
@@ -287,4 +287,17 @@ select:focus-visible {
   bottom: 12px;
   border: 2px solid var(--accent);
   font-weight: 650;
+}
+thead, .filter label, .facts dt, .preamble dt, .profile-meta, .constellation-code,
+.plate-caption b, .contents, .practice-counts {
+  font-stretch: 85%;
+  font-weight: 650;
+  letter-spacing: .025em;
+}
+.plate-caption > span, .figures p {
+  font: italic 400 15px/1.55 var(--serif);
+}
+.cover-total strong, .client-total strong, .ring-intro strong, .figures dd > a {
+  font-stretch: 119%;
+  font-weight: 800;
 }
