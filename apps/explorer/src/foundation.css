@@ -271,15 +271,7 @@ select:focus-visible {
     scroll-behavior: auto !important;
   }
 }
-.field-art, .orbit-art {
-  --ink: #fff;
-  --bg: var(--field);
-  --accent: var(--signal);
-  --muted: #e2e7ee;
-  --rule-strong: var(--ink);
-  color: var(--ink);
-  background: var(--field);
-}
+
 .colourway {
   position: fixed;
   z-index: 12;
@@ -300,4 +292,18 @@ thead, .filter label, .facts dt, .preamble dt, .profile-meta, .constellation-cod
 .cover-total strong, .client-total strong, .ring-intro strong, .figures dd > a {
   font-stretch: 119%;
   font-weight: 800;
+}
+/* Extend just the paint beyond the frame. Keep sticky and fixed descendants free. */
+.bleed {
+  position: relative;
+  isolation: isolate;
+}
+.bleed::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--band, var(--bg));
+  box-shadow: 0 0 0 100vmax var(--band, var(--bg));
+  clip-path: inset(0 -100vmax);
 }

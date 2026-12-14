@@ -1,15 +1,18 @@
 .employee-field {
   position: relative;
-  --field-bg: var(--bg);
+  --field-bg: var(--field);
+}
+.workforce {
+  margin: 0;
 }
 .figure-inner {
   margin: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  grid-template-rows: auto 1fr auto auto;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto 1fr auto;
   gap: var(--gutter);
   align-items: center;
-  padding-top: 32px;
+  padding-block: clamp(28px, 3vw, 56px);
 }
 .dateline {
   align-self: start;
@@ -34,7 +37,7 @@
 }
 .cover-total span {
   display: block;
-  max-width: 12em;
+  max-width: 13em;
 }
 .cover-total {
   max-width: none;
@@ -51,7 +54,7 @@
   margin-bottom: 12px;
 }
 .cover-total strong {
-  font-size: min(15.7vw, 254px);
+  font-size: min(12.1vw, 204px);
   margin-left: -0.04em;
   line-height: 0.95;
 }
@@ -68,28 +71,14 @@
   display: block;
   width: 100%;
 }
-.figure-inner figcaption {
-  display: contents;
-}
 .figure-inner .plate-caption {
-  margin: 0 0 16px 35%;
+  margin: 0;
   display: grid;
   gap: 7px;
-  padding-right: 12%;
-}
-.figure-inner .plate-caption::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 100%;
-  width: 13%;
-  border-top: 1px solid var(--accent);
-}
-.figure-inner .plate-caption::after {
-  right: -13%;
+  max-width: 50ch;
 }
 .department-register {
-  grid-column: 1/-1;
+  margin-top: var(--section-gap);
 }
 .department-register ul,
 .constellation-key ul,
@@ -369,8 +358,8 @@
 
 .globe-controls button:hover:not([aria-disabled="true"]),
 .globe-close:hover {
-  background: var(--ink);
-  color: white;
+  background: var(--accent);
+  color: var(--bg);
 }
 .globe-hint {
   max-width: calc(100% - 110px);
@@ -515,9 +504,7 @@
   height: 8px;
 }
 .closing-band {
-  background: var(--accent);
-  color: white;
-  padding-block: var(--section-gap);
+  padding-block: 32px var(--section-gap);
 }
 .closing-band nav {
   display: flex;
@@ -529,19 +516,17 @@
   min-height: 44px;
   color: white;
   text-decoration: none;
-  font-size: min(4.2vw, 60px);
+  font-size: min(3.7vw, 56px);
+  font-stretch: 112%;
+  flex-direction: column;
+  align-items: start;
+  gap: 12px;
   letter-spacing: -0.05em;
   font-weight: 600;
 }
 .closing-band a:hover {
+  color: var(--accent);
   text-decoration: underline;
-}
-.closing-band a:active,
-.closing-band ::selection {
-  background: var(--ink);
-}
-.closing-band a:focus-visible {
-  outline-color: white;
 }
 @media (min-width: 761px) {
   .constellation {
@@ -551,8 +536,8 @@
     row-gap: 0;
     align-content: start;
   }
-  .constellation svg {
-    align-self: center;
+  .team-drawing {
+    align-self: end;
   }
   .practice-counts {
     align-self: start;
@@ -562,31 +547,18 @@
   .constellation-row {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .figure-inner .plate-caption {
-    margin-left: 15%;
-    padding-right: 6%;
-  }
+
 }
 @media (max-width: 960px) {
   .department-register ul,
   .figures {
     margin-left: 0;
   }
-  .figure-inner .plate-caption {
-    margin: 0;
-    padding: 0;
-  }
-  .figure-inner .plate-caption::before {
-    width: 8%;
-  }
-  .figure-inner .plate-caption::after {
-    right: -8%;
-  }
   .department-register a {
     font-size: 14px;
   }
   .client-total strong {
-    font-size: 60px;
+    font-size: min(14vw, 60px);
   }
   .ring-intro {
     grid-template-columns: 1fr 1fr;
@@ -614,18 +586,8 @@
     max-width: none;
   }
   .cover-total strong {
-    font-size: min(31.4vw, 210px);
+    font-size: min(29.6vw, 210px);
     margin-bottom: 14px;
-  }
-  .figure-inner .plate-caption {
-    margin-left: 16%;
-    gap: 4px;
-  }
-  .figure-inner .plate-caption::before {
-    display: none;
-  }
-  .figure-inner .plate-caption::after {
-    right: 0;
   }
   .department-register ul,
   .figures > div,
@@ -653,4 +615,72 @@
     font-size: 36px;
     border-top: 1px solid;
   }
+}
+.cover-total strong, .client-total strong, .closing-band a span {
+  color: var(--accent);
+}
+.band-note {
+  position: absolute;
+  top: 2%;
+  left: 0;
+  color: var(--accent);
+  font-size: clamp(14px, 1.25vw, 20px);
+  font-stretch: 86%;
+  font-weight: 650;
+  pointer-events: none;
+  width: 19%;
+  white-space: nowrap;
+  border-bottom: 1px solid;
+}
+.band-note::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 100%;
+  width: 55%;
+  border-top: 1px solid;
+  transform-origin: left;
+  transform: rotate(48deg);
+}
+.field-art:is([data-tilted], [data-zoomed], :hover, :focus-within) .band-note,
+.employee-field[data-exploring] .band-note { display: none; }
+.teams {
+  padding-block: var(--section-gap) 48px;
+}
+.teams .section-label { border: none; padding-top: 0; }
+.teams .plate-caption { margin-top: 36px; }
+.team-drawing { padding-top: 48px; position: relative; }
+.team-drawing b {
+  position: absolute;
+  color: var(--accent);
+  font-stretch: 115%;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+}
+.team-drawing b::after {
+  display: block;
+  content: "";
+  height: 20px;
+  border-left: 1px solid;
+  margin-left: 50%;
+}
+.constellation h3 { font-stretch: 88%; }
+.closing-band nav { border-top: var(--hairline); padding-top: 32px; }
+.closing-band a span { font-size: 18px; letter-spacing: 0; }
+#main:has(.home-grid) { padding-bottom: 0; }
+@media (max-width: 760px) {
+  .figure-inner { grid-template-rows: auto; }
+  .band-note { font-size: 12px; }
+  .closing-band a { flex-direction: row-reverse; align-items: center; justify-content: space-between; padding-block: 10px; }
+  .closing-band nav { padding-top: 0; border: none; }
+}
+@media (max-width: 960px) {
+  .figures dd { grid-template-columns: 48% 1fr; }
+  .figures dd > a { font-size: clamp(32px, 11vw, 54px); }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .cover-total, .client-total { font-size: 28px; }
+  .client-total strong { font-size: 6.4vw; }
 }

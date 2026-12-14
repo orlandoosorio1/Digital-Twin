@@ -60,7 +60,7 @@ function Disc({ team, practice }: { team: (typeof drawn)[number]; practice?: str
         <path
           key={wedge.departmentId}
           d={wedge.d}
-          fill={wedge.color.strong}
+          fill={wedge.color.light}
           data-practice={wedge.departmentId}
           data-dim={practice && practice !== wedge.departmentId ? "" : undefined}
         />
@@ -98,7 +98,7 @@ export function EngagementConstellations() {
   const focused = teams.find((team) => team.engagement.engagementId === engagement);
 
   return (
-    <section className="home-section">
+    <section className="home-section teams on-field bleed">
       <h2 className="section-label">Client engagements</h2>
       <div className="constellations">
         <div className="constellation-intro">
@@ -126,7 +126,7 @@ export function EngagementConstellations() {
                       onFocus={() => setPractice(departmentId)}
                       onBlur={() => setPractice(null)}
                     >
-                      <i style={{ background: departmentColor(departmentId).strong }} />
+                      <i style={{ background: departmentColor(departmentId).light }} />
                       <span>
                         {departmentId} · {name}
                       </span>
@@ -151,7 +151,10 @@ export function EngagementConstellations() {
                   onMouseEnter={() => setEngagement(id)}
                   onMouseLeave={() => setEngagement(null)}
                 >
-                  <Disc team={team} practice={practice} />
+                  <div className="team-drawing">
+                    {topIds.has(id) && <b aria-hidden="true">{team.size}</b>}
+                    <Disc team={team} practice={practice} />
+                  </div>
                   <div className="constellation-text">
                     <span className="constellation-code">{team.engagement.engagementCode}</span>
                     <h3>
@@ -173,7 +176,7 @@ export function EngagementConstellations() {
                   <div className="practice-counts">
                     {team.wedges.map((w) => (
                       <span key={w.departmentId}>
-                        <i style={{ background: w.color.strong }} />
+                        <i style={{ background: w.color.light }} />
                         {w.departmentId} {team.mix.get(w.departmentId)}
                       </span>
                     ))}

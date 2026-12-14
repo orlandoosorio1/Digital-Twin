@@ -339,6 +339,7 @@ function useGlobe(
         camera.pitch = Math.abs(GLOBE.tilt - next) < 1e-4 ? GLOBE.tilt : next;
         tipping = camera.pitch !== GLOBE.tilt;
       }
+      art.toggleAttribute("data-tilted", Math.abs(camera.pitch - GLOBE.tilt) > 0.04);
       let settling = false;
       strength.forEach((value, group) => {
         const full = highlight.current === null || highlight.current === group ? 1 : DIMMED;
@@ -997,7 +998,8 @@ export function EmployeeField() {
 
   return (
     <div className="employee-field" data-exploring={stage?.exploring ? "" : undefined}>
-      <figure className="figure-inner">
+      <figure className="workforce">
+        <div className="figure-inner on-field bleed">
         <div className="dateline">
           <h1>{company.manifest.companyName}</h1>
           <p>As of {formatLongDate(company.snapshotDate)}</p>
@@ -1007,6 +1009,7 @@ export function EmployeeField() {
         </p>
         <div className="field-art" ref={art} data-zoomed={stage?.zoomed ? "" : undefined}>
           <GlobeStill />
+          <span className="band-note" aria-hidden="true">{largest.departmentId} · {largest.members.length}</span>
           <canvas ref={canvas} {...surface} />
           {stage && (
             <>
@@ -1053,7 +1056,6 @@ export function EmployeeField() {
             </>
           )}
         </div>
-        <figcaption>
           <p className="plate-caption">
             <b>Plate 01</b>
             <span>
@@ -1061,7 +1063,8 @@ export function EmployeeField() {
               employee. Read the departments from the top down.
             </span>
           </p>
-          <div className="department-register">
+        </div>
+        <figcaption className="department-register">
             <h2 className="section-label">Departments</h2>
             <ul>
               {groups.map((group, index) => (
@@ -1080,7 +1083,6 @@ export function EmployeeField() {
                 </li>
               ))}
             </ul>
-          </div>
         </figcaption>
       </figure>
     </div>

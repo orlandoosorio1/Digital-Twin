@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { Link, Outlet, useLocation, useNavigate } from "react-router";
 import { formatLongDate } from "../data/dates";
 import { company, SNAPSHOT_RELEASE } from "../data/snapshot";
+import { departmentColor } from "../data/departmentColors";
 import { Colourway } from "./Colourway";
 import { ClosingBand } from "../pages/Overview";
 import { SearchIcon } from "./Icons";
@@ -303,6 +304,13 @@ export function Layout() {
               <span>{snapshotLabel}</span>
               <a href={README_URL}>README</a>
             </FooterGroup>
+          </div>
+          <div className="workforce-strip" aria-label="Employees by department" role="img">
+            {company.departments.map(({ departmentId, name }) => {
+              const size = company.employeesByDepartment.get(departmentId)?.filter(company.isEmployed).length ?? 0;
+              return <span key={departmentId} title={name + " · " + size}
+                style={{ flexGrow: size, background: departmentColor(departmentId).strong }} />;
+            })}
           </div>
           <small>© 2026 Osorio Consulting Group, a fictional firm</small>
         </div>

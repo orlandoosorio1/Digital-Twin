@@ -5,6 +5,7 @@ import { EngagementConstellations } from "../components/EngagementConstellations
 import { OnThisPage } from "../components/OnThisPage";
 import { usePageTitle } from "../components/Page";
 import { formatCount, formatUsd } from "../data/labels";
+import { statementOfWork } from "../data/queries";
 import { company } from "../data/snapshot";
 
 function Figure({ label, value, children, to }: { label: string; value: string; children: ReactNode; to: string }) {
@@ -57,15 +58,20 @@ export function Overview() {
 
 export function ClosingBand() {
   return (
-    <section className="closing-band" aria-labelledby="closing-title">
+    <section className="closing-band on-field" aria-labelledby="closing-title">
       <div className="frame">
         <h2 className="visually-hidden" id="closing-title">
           Company records
         </h2>
         <nav aria-label="Explore the data">
-          {["People", "Engagements", "Systems", "Documents"].map((name) => (
+          {Object.entries({
+            People: company.employed.length,
+            Engagements: company.engagements.length,
+            Systems: company.systems.length,
+            Documents: company.engagements.filter((e) => statementOfWork(e.engagementId)).length,
+          }).map(([name, count]) => (
             <Link key={name} to={"/" + name.toLowerCase()}>
-              {name}
+              <span>{formatCount(count)}</span> {name}
             </Link>
           ))}
         </nav>
