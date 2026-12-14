@@ -4,7 +4,12 @@ import * as d from './content'
 import {SNAPSHOT_RELEASE} from '@explorer/data/snapshot'
 import {portrait} from './contract'
 export function Mark(){
+ const k=useDesign()
+ if(k==='counsel')return <svg width="50" height="52" viewBox="0 0 50 52" aria-hidden="true" stroke="currentColor" fill="none"><ellipse cx="25" cy="26" rx="20" ry="24"/><ellipse cx="25" cy="26" rx="17" ry="21" strokeWidth="2"/><path d="M34 20C29 8 14 16 15 27S29 43 34 33M34 14V21M26 27H37M32 27V36" strokeWidth="2"/></svg>
  return <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor"><circle cx="20" cy="20" r="16" strokeWidth="7"/><path strokeWidth="4" d="M20 13a7 7 0 1 0 7 7"/></svg>
+}
+export function Running({page}:{page:View}){
+return <div className="running frame"><span>{d.firm}</span><span>{labels[page]} · {folio(page)}</span><time>{d.asOf}</time></div>
 }
 export function Mast({page,phone=false}:{page:View,phone?:boolean}){
  const k=useDesign()
@@ -23,7 +28,8 @@ export function End({page}:{page:View}){
  return <footer><div className="frame"><a className="mark" href={href(k,'home')}><Mark/>{d.firm}</a><div>Fictional firm · {d.asOf}<br/>{SNAPSHOT_RELEASE}</div><a href="index.html">{designs[k].name} / All studies</a><b>{folio(page)}</b></div></footer>
 }
 export function Title({page,children,photo=false}:{page:View,children?:ReactNode,photo?:boolean}){
- return <div className="title">{photo?<img src={portrait(d.p.employeeId)} alt=""/>:<b className="locator">{folio(page)}</b>}<div><h1>{page==='specimen'?'Specimen':d.titles[page]}</h1>{children}</div></div>
+ const k=useDesign()
+ return <div className="title">{photo?<img src={portrait(d.p.employeeId)} alt=""/>:<b className="locator">{k==='counsel'?['I','II','III','IV','V','VI','VII'][views.indexOf(page)]:folio(page)}</b>}<div><h1>{page==='specimen'?'Specimen':d.titles[page]}</h1>{children}</div></div>
 }
 export function Opener({i,title}:{i:number,title:string}){
  return <h2><span className="sectionNo">{num(i)}</span>{title}</h2>

@@ -20,7 +20,9 @@ export function Directory(){
  {limit<list.length&&<button onClick={()=>{show(limit+25);requestAnimationFrame(()=>host.current?.querySelectorAll<HTMLTableRowElement>('tbody tr')[limit]?.focus())}}>See more</button>}</>
 }
 export function Part({i,title,children}:{i:number,title:string,children:ReactNode}){
- return <section className="part" id={'part'+i}><Opener i={i} title={title}/><div>{children}</div></section>
+ const k=useDesign()
+ const notes=[d.id,d.e.engagementCode,d.e.name,d.status[0]![0],d.streams.rows.length+' workstreams',d.staffCount,d.terms[0]![1],d.workNeeds.rows.length+' systems']
+ return <section className="part" id={'part'+i}><div><Opener i={i} title={title}/>{k==='counsel'&&d.sections.includes(title)&&<p className="marginal">{notes[i-1]}</p>}</div><div>{children}</div></section>
 }
 export function Profile(){
  return <><Title page="person" photo><p>{d.profile[0]} · <Code text={d.p.employeeId}/> · {d.profile[2]}</p></Title>
@@ -52,7 +54,8 @@ function Preamble(){
 }
 export function Statement(){
  let n=0
- return <><Title page="statement"/><div className="agreement"><article>
+ const k=useDesign()
+ return <>{k==='counsel'&&<div className="letterhead"><span>Statement of work</span><Code text={d.id}/></div>}<Title page="statement"/><div className="agreement"><article>
  {d.sow.blocks.map((b,i)=>{
  if(i===0)return null
  if(i===2)return <Preamble key={i}/>
@@ -63,7 +66,7 @@ export function Statement(){
  case 'table':return <Grid key={i} data={{heads:b.header,rows:b.rows,numeric:b.align.flatMap((v,j)=>v==='right'?[j]:[])}}/>
  }
  })}
- </article><aside><h2>Related</h2><Facts rows={d.related}/></aside></div></>
+ {k==='counsel'&&<div className="colophon"><span>{d.firm}</span><span>Agreed {d.sow.agreementDate}</span></div>}</article><aside><h2>Related</h2><Facts rows={d.related}/></aside></div></>
 }
 export function Organization(){
  const leader=d.root.person

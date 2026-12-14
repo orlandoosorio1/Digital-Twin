@@ -9,7 +9,16 @@ export function Closing(){
  const k=useDesign()
  return <nav aria-label="Records" className="closing"><a href={href(k,'people')}>People</a><a href={href(k,'engagement')}>Engagements</a><a href={href(k,'person')+'#part2'}>Systems</a><a href={href(k,'statement')}>Documents</a></nav>
 }
+function CounselHome(){
+ return <><div className="dispatch"><h1>{d.firm}</h1><p>Of the {d.headcount} people employed at year’s end, {d.working} serve on client teams across {d.teams.length} engagements.</p></div>
+ <figure className="opening"><div className="plate"><Globe/></div><div className="departmentList"><Opener i={1} title="The people of Osorio"/><Key/></div>
+ <Caption i={1}>{globeNote} Each point represents an employee. The departments run from the north pole down.</Caption></figure>
+ <section className="balance"><Opener i={2} title="The firm at year’s end"/><Figures/></section>
+ <section><Opener i={3} title="Client engagements"/><Teams/></section><Closing/></>
+}
 export function Home(){
+ const k=useDesign()
+ if(k==='counsel')return <CounselHome/>
  return <>
  <h1>{d.firm}</h1>
  <figure className="opening"><div className="lead"><div>{d.asOf}</div><b className="display">{d.headcount}</b><p>people work across {d.groups.length} departments at Osorio.</p><Caption i={1}>{globeNote} Each dot represents one employee, grouped from top to bottom.</Caption></div>

@@ -1,0 +1,168 @@
+@import '@fontsource/alegreya/latin-400.css';
+@import '@fontsource/alegreya/latin-400-italic.css';
+@import '@fontsource/alegreya/latin-600.css';
+@import '@fontsource/alegreya-sc/latin-400.css';
+.counsel{--body:'Alegreya',serif;--caps:'Alegreya SC',serif;--edge:8vw;--gap:32px;--space:88px;--heavy:3px double var(--ink);line-height:1.5}
+.counsel .frame{max-width:1320px}
+.counsel :is(.mast,footer,.plate){color:var(--paper);background:var(--ink)}
+.counsel :is(.mast,footer,.plate) :focus-visible{outline-color:var(--paper)}
+.counsel .mast .frame{border:none;min-height:102px}
+.counsel .mast :is(a,button){font-size:var(--s0)}
+.counsel .mast button{border-color:var(--paper)}
+.counsel .mast a.mark{font-size:var(--s3);font-weight:400;letter-spacing:-.02em}
+.counsel .mast [aria-current]{font-style:italic;color:var(--paper);font-weight:400}
+.counsel .running{display:flex;justify-content:space-between;font-family:var(--caps);letter-spacing:.055em;padding-block:16px;border-bottom:var(--heavy);font-size:var(--s0)}
+.counsel .title{display:flex;align-items:baseline;gap:var(--gap)}
+.counsel .title .locator{font-size:var(--s3);font-weight:400}
+.counsel :is(h1,h2,h3,.display),.counsel .title h1{font-weight:400;letter-spacing:-.025em}
+.counsel h2{line-height:1.13}
+.counsel .title p,.counsel figcaption,.counsel .facts dt,.counsel .sectionNo,.counsel .orgIntro{font-style:italic}
+.counsel .sectionNo{font-size:var(--s1);display:block;letter-spacing:0;margin-bottom:10px}
+.counsel .code{font-family:var(--caps);text-transform:lowercase;letter-spacing:.06em;font-weight:400}
+.counsel .plate{padding:clamp(16px,3vw,52px)}
+.counsel .plate figcaption b{color:inherit}
+.counsel figcaption b{font-weight:400}
+.counsel .specimen .key{background:var(--ink);padding:24px;color:var(--paper)}
+.counsel .specimen .key li{border-color:#52716e}
+.counsel :is(th,dt){font-weight:400;font-style:italic}
+.counsel .facts>div{border:0;padding:0}
+.counsel .facts dt{color:var(--accent)}
+.counsel .facts dd{margin-top:2px}
+.counsel .study .mast nav{gap:18px}
+.counsel .samples{max-width:830px}
+.counsel .specimen section{padding-top:26px}
+.counsel .specimen section:has(.mast){display:grid;grid-template-columns:1fr minmax(330px,390px);align-items:start;gap:var(--gap)}
+.counsel .specimen section:has(.mast) h2{grid-column:1/3}
+.counsel .specimen section:has(.mast) .mast:not(.phone){grid-column:1/3}
+.counsel .specimen .mast .frame{width:92%}
+.counsel .mast.phone .frame{min-height:72px}
+.counsel :is(.mast,footer) nav span{font-style:italic}
+@media(max-width:1180px){.counsel{--edge:4vw;--gap:18px;--space:64px}}
+@media(max-width:1000px){.counsel .mast .frame{min-height:74px}}
+@media(max-width:760px){
+.counsel{--edge:5vw;--gap:16px;--space:48px}
+.counsel .running{letter-spacing:0;padding-block:10px}
+.counsel .running span:first-child{display:none}
+.counsel .specimen section:has(.mast){display:block}
+.counsel .title .locator{font-size:var(--s2)}
+.counsel .facts dt{line-height:1.35}
+.counsel .mast a.mark{font-size:var(--s2)}
+.counsel .title p{font-size:var(--s1)}
+}
+
+.counsel .dispatch{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:5vw;margin-bottom:42px}
+.counsel .dispatch h1{font-size:var(--s5);max-width:10em;text-wrap:pretty}
+.counsel .dispatch p{font-size:var(--s2);font-style:italic;line-height:1.35}
+.counsel .opening{grid-template-columns:1.52fr 1fr;gap:0 4vw}
+.counsel .opening figcaption{grid-column:1}
+.counsel .departmentList h2{margin-bottom:22px}
+.counsel .key li{padding:7px 0}
+.counsel .key i{outline:1px solid var(--secondary)}
+.counsel .balance{display:grid;grid-template-columns:1fr 3fr;gap:var(--gap)}
+.counsel .figures{grid-template-columns:1fr 1fr;margin:0;gap:36px}
+.counsel .figures dt{padding:0;border:0;font-style:italic}
+.counsel .figures .display{font-size:var(--s4);margin-block:6px}
+.counsel .teamHead .display{letter-spacing:-.025em}
+.counsel .teamHead{align-items:center}
+.counsel .teams .plate{padding:32px}
+.counsel .discs{grid-template-columns:1fr 1fr;gap:24px 48px}
+.counsel .team{display:grid;grid-template-columns:36% 1fr;gap:0 16px;border-top:1px solid #658580;padding-top:15px}
+.counsel .teamText{margin:0;border:none;padding:0}
+.counsel .mix{grid-column:2}
+.counsel .teamText h3{margin:3px 0}
+.counsel .teamSize{margin-top:4px}
+.counsel .teamText a:focus-visible{outline-color:var(--paper)}
+.counsel .plate .key li{border-color:#658580}
+.counsel .title{margin-bottom:44px}
+.counsel .directoryHead{align-items:baseline}
+.counsel .directoryHead .title{margin:0}
+.counsel .directoryHead>p{font-style:italic;font-size:var(--s2)}
+.counsel .controls{gap:18px;margin-bottom:42px}
+.counsel select{border-width:0 0 1px;padding-left:0}
+.counsel.personPage .title{align-items:center;border-bottom:var(--line);padding-bottom:24px;margin-bottom:26px}
+.counsel .title img{width:130px;border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;border-radius:50%;background:#c2d6d2}
+.counsel .part{display:grid;grid-template-columns:22% 1fr;gap:4%;padding-top:26px}
+.counsel .marginal{font-style:italic;color:var(--secondary);margin-top:16px;font-size:var(--s0)}
+.counsel .part .facts{grid-template-columns:1fr 1fr;gap:24px 5vw}
+.counsel .part .facts>div{border-bottom:var(--line);padding-bottom:12px}
+.counsel .part .relations{display:flex;flex-direction:column;gap:26px}
+.counsel .relations aside{order:-1}
+.counsel .tree,.counsel .lineKey{max-width:570px;margin-inline:auto}
+.counsel .node{font-size:var(--s1)}
+.counsel .node span{font-style:italic}
+.counsel .invoice,.counsel .invoices{font-size:var(--s0)}
+.counsel .invoices td{padding-right:8px}
+.counsel .letterhead,.counsel .colophon{display:flex;justify-content:space-between;gap:12px;font-family:var(--caps);letter-spacing:.065em}
+.counsel .letterhead{margin-bottom:18px;color:var(--accent)}
+.counsel.statementPage .title{align-items:start;border-bottom:var(--line);padding-bottom:32px}
+.counsel.statementPage .title .locator{display:none}
+.counsel.statementPage .title h1{max-width:15em;text-wrap:pretty;line-height:1.06}
+.counsel .agreement{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:9%}
+.counsel article>p:first-child{font-style:italic}
+.counsel .agreement aside{border-left:var(--line);padding-left:32px;font-size:var(--s0)}
+.counsel .agreement aside h2{font-style:italic;font-size:var(--s2);margin-bottom:26px}
+.counsel .agreement .facts{gap:20px}
+.counsel article h2{display:flex;align-items:baseline;gap:12px;margin-top:30px}
+.counsel .preamble{font-size:var(--s0);border-bottom:var(--line)}
+.counsel .colophon{border-top:var(--heavy);margin-top:56px;padding-top:16px;font-size:var(--s0)}
+.counsel .organization{grid-template-columns:1.6fr 1fr;align-items:start}
+.counsel .organization aside h2{font-style:italic}
+.counsel .orgIntro{margin-bottom:30px}
+@media(max-width:1260px){
+.counsel .part:has(.invoices){grid-template-columns:1fr;gap:22px}
+}
+@media(max-width:960px){
+.counsel .dispatch,.counsel .balance,.counsel .opening,.counsel .part,.counsel .organization,.counsel .discs,.counsel .agreement{grid-template-columns:1fr;gap:24px}
+.counsel .opening figcaption{grid-row:2;margin:0}
+.counsel .agreement aside{border:0;border-top:var(--line);padding:24px 0 0}
+.counsel .marginal{display:none}
+}
+@media(max-width:760px){
+.counsel .dispatch{gap:16px;margin-bottom:26px}
+.counsel .dispatch h1{font-size:var(--s4);text-wrap:balance}
+.counsel .dispatch p{font-size:var(--s1)}
+.counsel .figures{gap:24px 16px}
+.counsel .title{margin-bottom:24px}
+.counsel .title img{width:88px;flex:none}
+.counsel .title h1{font-size:var(--s3)}
+.counsel .part .facts{grid-template-columns:1fr}
+.counsel .node{font-size:var(--s0)}
+.counsel .lines .plate{padding:16px 4px}
+.counsel .teams .plate{padding:16px}
+.counsel .mix{grid-column:1/-1}
+.counsel .sectionNo{display:inline}
+.counsel .title p{font-size:var(--s0)}
+.counsel .preamble dt{font-style:italic}
+.counsel .colophon{display:grid}
+.counsel .agreement article{font-size:var(--s1)}
+.counsel .agreement .facts>div{gap:8px}
+.counsel .orgIntro{font-size:var(--s1)}
+.counsel .studyTitle{font-size:var(--s3)}
+}
+
+.counsel .dispatch h1{text-wrap:balance}
+.counsel .title .locator{flex:none}
+.counsel .controls select{border:0;border-bottom:1px solid var(--ink);padding-left:0}
+.counsel .controls label{font-style:italic}
+.counsel .controls select{font-style:normal}
+.counsel .plate .team .disc{grid-row:1/3;align-self:center}
+.counsel .team .mix{margin-top:10px;align-self:end}
+.counsel .teamHead .display{font-size:var(--s6)}
+.counsel .team:last-child{grid-column:1/-1;grid-template-columns:17% 1fr 1fr}
+.counsel .team:last-child .mix{grid-column:3;align-self:center}
+.counsel .specimen section:has(.mast){display:block}
+.counsel .colophon{font-variant-numeric:lining-nums tabular-nums}
+.counsel .marginal{border-left:2px solid var(--accent);padding-left:12px;max-width:18ch}
+@media(max-width:960px){
+.counsel .team:last-child{grid-template-columns:36% 1fr}
+.counsel .team:last-child .mix{grid-column:2}
+}
+@media(max-width:760px){
+.counsel .plate .team .disc{grid-row:1}
+.counsel .team:last-child .mix{grid-column:1/-1}
+.counsel.statementPage .title h1{font-size:var(--s2);max-width:12em;text-wrap:balance}
+.counsel .agreement .facts>div{display:block}
+.counsel .dispatch h1{font-size:var(--s3)}
+.counsel .teamHead .display{font-size:var(--s5)}
+.counsel .directoryHead .title{margin-bottom:8px}
+}

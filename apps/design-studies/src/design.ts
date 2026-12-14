@@ -2,6 +2,11 @@ import {createContext,useContext,type CSSProperties} from 'react'
 import {groups,type Page} from './content'
 import {DEPARTMENT_COLORS} from '@explorer/data/departmentColors'
 export const designs={
+ counsel:{
+ name:'Counsel',family:'Alegreya & Alegreya SC',scale:[16,19,24,34,48,72,90],
+ tokens:{paper:'#f9fbfc',ink:'#0c3231',secondary:'#425b5b',accent:'#884628',rule:'#abbfbe',wash:'#e6eeee'},
+ palette:['bdc9cd','89c6fd','fa9870','53c7b1','fcd47d','dc9bc9','b7adff','cfd1b9','9faeb4','e9dedd','a2aeb3','a7cfc7','8aabbd']
+},
  register:{
  name:'Register',family:'Archivo',scale:[14,16,22,36,60,96,128],
  tokens:{paper:'#ffffff',ink:'#101010',secondary:'#505050',accent:'#c1270b',rule:'#bcbcbc',wash:'#eeeeee'},

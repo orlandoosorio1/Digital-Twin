@@ -38,7 +38,7 @@
 }
 
 .register .part{grid-template-columns:1fr 5fr}
-.register .part>h2{font-size:var(--s2)}
+.register .part h2{font-size:var(--s2)}
 .register .part .sectionNo{font-size:var(--s3)}
 .register .part+.part{margin-top:48px}
 .register .part .facts>div{border-top:none;padding:0}

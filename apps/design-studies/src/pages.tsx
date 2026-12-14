@@ -5,10 +5,10 @@ import { Inventory } from "./contract";
 import {pages,titles} from './content'
 import {Context,designs,views,tokens,type Direction,type View} from './design'
 import {Specimen} from './specimen'
-import {End,Mast} from './elements'
+import {End,Mast,Running} from './elements'
 function Edition({k,page}:{k:Direction,page:View}){
 const Screen=page==='specimen'?Specimen:screens[page]
-return <Context.Provider value={k}><div className={'study '+k+' '+page+'Page'} style={tokens(k)}><Mast page={page}/>{page==='specimen'?<Specimen/>:<main className="frame"><Screen/></main>}<End page={page}/></div></Context.Provider>
+return <Context.Provider value={k}><div className={'study '+k+' '+page+'Page'} style={tokens(k)}><Mast page={page}/>{k==='counsel'&&<Running page={page}/>}{page==='specimen'?<Specimen/>:<main className="frame"><Screen/></main>}<End page={page}/></div></Context.Provider>
 }
 export const directions=['inventory',...Object.keys(designs)]
 export function routes(){
