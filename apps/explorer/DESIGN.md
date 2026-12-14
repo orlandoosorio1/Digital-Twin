@@ -64,6 +64,8 @@ Press `/` to search, Enter to open the results or Escape to return. The mobile m
 
 The globe pauses under the pointer and off screen. Drag to turn it. Wheel, click or use the zoom controls to move closer. The stops at 2.7×, 4.7× and 8.3× successively show faces, names and a profile card. On a phone, tap the globe to open it full screen, then drag, pinch or use the buttons. Tap a face for its card and again for its profile. Close returns to the same page position.
 
+On arrival the reporting branches unfold from the managing partner to the outer ring over 1.5 seconds. The drawing settles over 1.7 seconds. The ring annotation, controls and hint appear as the branches reach the rim. Reduced motion shows the full chart immediately.
+
 The orbit supports panning and zooming. Choose a person to trace their managers and direct or indirect reports. The search field offers up to eight matches. Arrow keys move through them and Enter selects one.
 
 Both drawings accept plus and minus for zoom, arrows for movement, Enter for the selected profile and Escape to clear or reset. Each has a pre-rendered SVG and a canvas that takes over when the page becomes interactive. Content is readable immediately, including when scripts are disabled.

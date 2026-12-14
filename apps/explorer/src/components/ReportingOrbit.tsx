@@ -837,21 +837,24 @@ export function ReportingOrbit() {
     <section className="reporting-orbit on-field bleed" aria-label="Reporting orbit">
       <div className="orbit-art" ref={art} data-zoomed={stage?.zoomed ? "" : undefined}>
         <OrbitStill />
-        {!chosen && department === null && !stage?.zoomed && (
-          <div className="ring-note" aria-hidden="true">
-            <svg
-              viewBox={`-${ORBIT_EXTENT} -${ORBIT_EXTENT} ${2 * ORBIT_EXTENT} ${2 * ORBIT_EXTENT}`}
-              fill="none"
-              stroke="currentColor"
-            >
-              <circle r={busyRadius} strokeWidth="1.5" />
-              <path d={`M-308 -277 H-277 L${diagonal} ${diagonal}`} />
-            </svg>
-            <b>
-              Ring {largestRing.depth} · {largestRing.count}
-            </b>
-          </div>
-        )}
+        {/* Keep this layer mounted so returning to the whole orbit never repeats its entrance. */}
+        <div
+          className="ring-note"
+          aria-hidden="true"
+          style={{ visibility: chosen || department !== null || stage?.zoomed ? "hidden" : "visible" }}
+        >
+          <svg
+            viewBox={`-${ORBIT_EXTENT} -${ORBIT_EXTENT} ${2 * ORBIT_EXTENT} ${2 * ORBIT_EXTENT}`}
+            fill="none"
+            stroke="currentColor"
+          >
+            <circle r={busyRadius} strokeWidth="1.5" />
+            <path d={`M-308 -277 H-277 L${diagonal} ${diagonal}`} />
+          </svg>
+          <b>
+            Ring {largestRing.depth} · {largestRing.count}
+          </b>
+        </div>
         <canvas ref={canvas} {...surface} />
         {stage && (
           <>
