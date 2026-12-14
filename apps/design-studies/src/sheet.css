@@ -1,0 +1,234 @@
+body:has(.sheet) {
+  background: #e9ebed;
+}
+.sheet {
+  max-width: 1920px;
+  margin: auto;
+  padding: 0 3vw 64px;
+  font:
+    400 15px/1.35 "Archivo",
+    sans-serif;
+  color: #12171c;
+  font-variant-numeric: tabular-nums;
+}
+.sheet header,
+.sheet footer,
+.sheet nav,
+.sheetTitle,
+.switches,
+.switches > div,
+.print > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.sheet header {
+  height: 68px;
+  border-bottom: 1px solid;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.sheet time,
+.sheet small,
+.columns div {
+  font-size: 14px;
+  letter-spacing: 0;
+  font-weight: 400;
+  color: #44505b;
+}
+.sheetTitle {
+  padding-block: 34px;
+  align-items: end;
+}
+.sheetTitle p {
+  max-width: 47ch;
+  text-wrap: pretty;
+}
+.sheet h1 {
+  font-size: clamp(42px, 5vw, 88px);
+  letter-spacing: -0.064em;
+  line-height: 1;
+  font-weight: 600;
+}
+.sheet a,
+.sheet button {
+  color: inherit;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  text-decoration: none;
+}
+.sheet button {
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 1px solid;
+  padding-inline: 14px;
+}
+.sheet button[aria-pressed="true"] {
+  background: #12171c;
+  color: white;
+  border-color: #12171c;
+}
+.sheet button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sheet a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sheet :focus-visible {
+  outline: 3px solid #8a271d;
+  outline-offset: 2px;
+}
+.switches {
+  padding-block: 16px;
+  border-top: 3px solid;
+}
+.switches > div {
+  gap: 0;
+}
+.switches button:last-child {
+  margin-left: 12px;
+}
+.columns,
+.comparisonRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.45vw;
+}
+.columns {
+  position: sticky;
+  top: 0;
+  background: #e9ebed;
+  z-index: 1;
+  padding-block: 12px;
+  border-block: 1px solid;
+}
+.columns strong {
+  font-size: 22px;
+  color: #12171c;
+  letter-spacing: -0.03em;
+  margin-right: 8px;
+}
+.sheet section {
+  scroll-margin-top: 70px;
+  border-bottom: 1px solid #a0a7ae;
+  padding: 20px 0;
+}
+.sheet h2 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-bottom: 15px;
+}
+.sheet h2 span,
+.sheet header span {
+  color: #805144;
+  margin-right: 10px;
+}
+.sheet header span {
+  margin: 0 6px;
+}
+.sheet small {
+  margin-left: 6px;
+}
+.sheet .preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.32;
+  overflow: hidden;
+  outline: 1px solid #bac1c6;
+  background: white;
+}
+.sheet .preview:is(:hover, :focus-visible) {
+  outline: 3px solid #12171c;
+}
+.sheet img {
+  width: 100%;
+  display: block;
+}
+.sheet.narrow .preview {
+  aspect-ratio: 390/844;
+}
+.sheet.full .preview {
+  aspect-ratio: auto;
+}
+.print > div a:first-child {
+  font-weight: 600;
+}
+.print > div a:last-child,
+.absent {
+  color: #44505b;
+  font-size: 14px;
+}
+.sheet footer {
+  margin-top: 28px;
+  font-weight: 600;
+}
+.sheet nav {
+  font-weight: 400;
+  flex-wrap: wrap;
+  justify-content: start;
+  gap: 0 16px;
+}
+@media (max-width: 1100px) {
+  .sheetTitle,
+  .switches,
+  .sheet footer {
+    align-items: start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .columns strong {
+    display: block;
+  }
+}
+@media (max-width: 760px) {
+  .sheet {
+    padding-inline: 4vw;
+    font-size: 14px;
+  }
+  .sheet header {
+    font-size: 16px;
+  }
+  .sheet header span {
+    margin: 0;
+  }
+  .sheetTitle {
+    padding-block: 20px;
+  }
+  .sheet .columns {
+    display: none;
+  }
+  .comparisonRow {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .sheet .print > div {
+    display: block;
+  }
+  .sheet .print > div a {
+    display: flex;
+  }
+  .sheet section {
+    border-top: 1px solid;
+    scroll-margin-top: 0;
+  }
+  .sheet .switches {
+    gap: 0;
+  }
+  .sheet .switches button {
+    padding-inline: 10px;
+  }
+  .sheet .switches nav {
+    gap: 0 12px;
+  }
+  .sheet h2 small {
+    display: block;
+    margin-left: 0;
+  }
+}
