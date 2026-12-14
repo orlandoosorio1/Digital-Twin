@@ -12,9 +12,24 @@
   --signal: #68ffff;
   --serif: Literata, Georgia, serif;
   --font: "Archivo Variable", Arial, sans-serif;
+  --type-small: 13px;
+  --type-table: 15px;
+  --type-body: 16px;
+  --type-sub: 20px;
+  --type-section: clamp(22px, min(2.2vw, 3.8svh), 32px);
+  --type-title: clamp(32px, min(4.4vw, 7.5svh), 68px);
+  --type-display: min(10vw, 17svh, 140px);
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --section-gap: clamp(24px, min(4vw, 5svh), 48px);
+  --band-space: clamp(16px, min(3vw, 4svh), 40px);
   --margin: 4vw;
-  --gutter: 24px;
-  --section-gap: 80px;
+  --gutter: var(--space-3);
   --width: calc(1552px + 2 * var(--margin));
   --readable: 70ch;
   --tracks: repeat(12, minmax(0, 1fr));
@@ -61,7 +76,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 400 16px/1.42 var(--font);
+  font: 400 var(--type-body)/1.42 var(--font);
   font-synthesis: none;
   -webkit-text-size-adjust: 100%;
   font-variant-numeric: lining-nums tabular-nums;
@@ -77,21 +92,21 @@ h3 {
   line-height: 1.04;
   letter-spacing: -0.04em;
   font-weight: 600;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 h1 {
   font-stretch: 113%;
   font-weight: 750;
-  font-size: clamp(60px, 6.65vw, 96px);
+  font-size: var(--type-title);
   letter-spacing: -0.04em;
-  margin: 0 0 32px;
+  margin: 0 0 var(--space-4);
 }
 h2 {
-  font-size: 36px;
+  font-size: var(--type-section);
   scroll-margin-top: 100px;
 }
 h3 {
-  font-size: 22px;
+  font-size: var(--type-sub);
   letter-spacing: -0.025em;
 }
 strong,
@@ -122,13 +137,13 @@ select,
 button,
 .button {
   font: inherit;
-  font-size: 16px;
+  font-size: var(--type-body);
   min-height: 44px;
   border: 1px solid var(--ink);
   border-radius: 0;
   background: var(--bg);
   color: var(--ink);
-  padding: 8px 14px;
+  padding: var(--space-1) 14px;
 }
 button,
 select {
@@ -139,7 +154,7 @@ button {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-1);
   text-decoration: none;
   background: var(--ink);
   color: var(--bg);
@@ -182,8 +197,8 @@ select:focus-visible {
 }
 .section-label {
   border-top: var(--heavy);
-  padding-top: 16px;
-  margin: 0 0 32px;
+  padding-top: var(--space-2);
+  margin: 0 0 var(--space-4);
 }
 .page {
   counter-reset: part;
@@ -198,7 +213,7 @@ select:focus-visible {
 .agreement article h2::before {
   content: counter(part, decimal-leading-zero);
   color: var(--accent);
-  font-size: 16px;
+  font-size: var(--type-body);
   font-stretch: 82%;
   letter-spacing: 0.06em;
   display: inline-block;
@@ -210,7 +225,7 @@ select:focus-visible {
   align-items: baseline;
   border-top: 1px solid var(--accent);
   padding-top: 12px;
-  font-size: 14px;
+  font-size: var(--type-small);
   position: relative;
   margin: 20px 0 0;
   max-width: none;
@@ -241,22 +256,21 @@ select:focus-visible {
 }
 @media (max-width: 1100px) {
   :root {
-    --gutter: 18px;
-    --section-gap: 56px;
+    --gutter: var(--space-2);
   }
 }
 @media (max-width: 760px) {
   :root {
     --margin: 5vw;
-    --gutter: 14px;
-    --section-gap: 48px;
+    --type-display: min(28vw, 14svh, 112px);
+    --gutter: var(--space-2);
   }
   h1 {
-    font-size: clamp(36px, 7vw, 48px);
+    font-size: var(--type-title);
     margin-bottom: 20px;
   }
   h2 {
-    font-size: 22px;
+    font-size: var(--type-section);
   }
   .plate-caption {
     display: grid;
@@ -296,7 +310,7 @@ thead,
 }
 .plate-caption > span,
 .figures p {
-  font: italic 400 15px/1.55 var(--serif);
+  font: italic 400 var(--type-table)/1.55 var(--serif);
 }
 .cover-total strong,
 .client-total strong,
