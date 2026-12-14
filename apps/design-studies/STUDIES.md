@@ -107,3 +107,11 @@ From this folder, with the Explorer dependencies installed, run `npm ci`, `npm r
 ## Recommendation
 
 Choose **Register** for the portfolio. In the first screen a hiring manager sees the firm’s name, the size of its workforce, and the shape of that workforce. The department register follows the globe in reading order. The red references are recognisable even in the comparison thumbnails, and the same discipline carries into a dense invoice table and a short profile. Counsel would be my choice for a client-facing document library. Dispatch rewards a longer analytical visit. Register gives the drawings the clearest introduction and asks the least of the existing interaction code.
+## Creative pass
+
+I revisited Register in Chrome at 1440 and 390 px on the iteration 2 branch.
+
+- On Overview, the leader under the headcount stops in white space below the globe. At quarter scale the three biggest teams barely stand out from the row of seven. The closing strip has more visual weight than any of them.
+- Organization leaves the middle of its first spread empty. The 380 at the left and the fine dotted rings below it take work to connect.
+- On ENG-003 at phone width, the team of 150 fits into less space than its caption. The folio above the title and the Client number below it compete with the picture.
+- On EMP-000006, a thin baseline holds up the portrait. The surrounding paper runs all the way from the breadcrumb through the reporting diagram, so the change from personal details to relationships gets lost.
