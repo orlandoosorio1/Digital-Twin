@@ -52,7 +52,8 @@ export function Search() {
       {groups.map((group) => (
         <section className="result-group" key={group.title}>
           <h2 className="section-label">
-            {group.title} ({group.hits.length})
+            {group.title}
+            {groups.length > 1 && " (" + group.hits.length + ")"}
           </h2>
           <ul>
             {group.hits.slice(0, LIMIT).map((hit) => (

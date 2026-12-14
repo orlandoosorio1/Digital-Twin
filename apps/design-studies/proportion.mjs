@@ -225,6 +225,37 @@ function report(before, after) {
         "Fit lists every target outside the first screen. Length is in viewports. Peak is the largest text size divided by viewport height. Tiny lists text sizes under 13 px. Words identifies splits inside letters or digits using browser text ranges. Gaps are empty horizontal bands taller than one sixth of the screen, in document pixels. Drawings, controls and reporting connectors count as occupied space.",
         "",
     ];
+
+    if (after) {
+        lines.push(
+            "## First-screen positions",
+            "",
+            "Each cell gives the top and bottom in CSS pixels from the top of the viewport. Directory entries count complete rows.",
+            "",
+            "Width | Target | Before | After",
+            "---|---|---:|---:",
+        );
+        for (const [w] of sizes) {
+            for (const [name, label] of [
+                ["Home", "globe"],
+                ["Organization", "orbit"],
+                ["Person", "lines"],
+                ["Engagement", "section"],
+                ["Statement", "Scope"],
+                ["People", "rows"],
+                ["Systems", "rows"],
+                ["Departments", "rows"],
+                ["Documents", "rows"],
+                ["Engagements", "rows"],
+            ]) {
+                const key = name + " " + w;
+                if (!after[key].positions[label]) continue;
+                const value = (r) => (label === "rows" ? r.rowCount : r.positions[label].slice(0, 2).join("–"));
+                lines.push([w, name + " " + label, value(before[key]), value(after[key])].join(" | "));
+            }
+        }
+        lines.push("");
+    }
     function pair(a, b) {
         return [a, b].map((x) => x ?? "pending").join(" | ");
     }
@@ -283,12 +314,17 @@ try {
     const [current, ...others] = await Promise.all(ways.map((way) => measure(browser, way)));
     for (const other of others)
         for (const key of Object.keys(current))
-            if (JSON.stringify(current[key]) !== JSON.stringify(other[key])) console.warn("Palette difference", key);
+            if (JSON.stringify(current[key]) !== JSON.stringify(other[key])) {
+                console.warn("Palette difference", key);
+                process.exitCode = 1;
+            }
     if (phase === "before") report(current);
     if (phase === "after") report(JSON.parse(readFileSync(folder + "/before-ultramarine.json", "utf8")), current);
     for (const [key, r] of Object.entries(current))
-        if (r.missed.length || r.small.length || r.words.length || r.gaps.length || r.overflow)
+        if (r.missed.length || r.small.length || r.words.length || r.gaps.length || r.overflow) {
             console.log(key, r.missed, r.small, r.words, r.gaps, r.overflow);
+            if (phase === "after") process.exitCode = 1;
+        }
 } finally {
     await browser.close();
 }

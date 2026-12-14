@@ -224,10 +224,16 @@ body:has(.menu-overlay[open]) {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
 .site-footer > .frame {
   padding-block: var(--space-3) var(--space-2);
 }
 .site-footer {
+  flex-grow: 1;
   background: var(--surface);
 }
 .closing-band + .site-footer {

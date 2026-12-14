@@ -303,8 +303,9 @@ dd {
   .document-title h1::before,
   .engagement-lead h1::before {
     position: static;
-    display: block;
-    margin-bottom: 12px;
+    display: inline;
+    margin-right: var(--space-1);
+    vertical-align: middle;
   }
   .page > h1 + p,
   .directory-title p,
@@ -326,10 +327,6 @@ dd {
     width: min(32vw, 120px);
     justify-self: start;
   }
-  .document-title h1 {
-    max-width: none;
-    font-size: var(--type-title);
-  }
   .engagement-lead {
     gap: var(--space-1);
   }
@@ -339,8 +336,8 @@ dd {
   }
   .facts > div {
     display: grid;
-    grid-template-columns: 34% 1fr;
-    gap: 12px;
+    grid-template-columns: 30% minmax(0, 1fr);
+    gap: var(--space-1);
   }
   .detail-heading {
     align-items: flex-start;
@@ -485,9 +482,6 @@ a.line-card:hover {
   .team-plate svg {
     max-width: min(100%, 52svh);
   }
-  .engagement-lead h1 {
-    font-size: var(--type-title);
-  }
 }
 .avatar {
   background: var(--tint);
@@ -516,9 +510,6 @@ a.line-card:hover {
 }
 .profile {
   padding-block: var(--space-3);
-}
-.profile h1 {
-  font-size: var(--type-title);
 }
 .profile-meta {
   color: var(--accent);
@@ -551,9 +542,6 @@ a.line-card:hover {
   }
 }
 @media (max-width: 760px) {
-  .profile h1 {
-    font-size: var(--type-title);
-  }
   .lines {
     padding-inline: 8px;
   }
@@ -581,6 +569,7 @@ a.line-card:hover {
   margin: 0;
 }
 .record-count {
+  min-height: 44px;
   border-top: 7px solid var(--mark);
   padding-top: 12px;
   font-stretch: 90%;
@@ -606,7 +595,7 @@ a.line-card:hover {
 .agreement article :is(p, li) {
   font: 400 var(--type-body)/1.72 var(--serif);
 }
-.agreement aside dd:last-child {
+.agreement aside .facts > div:last-child dd {
   overflow-wrap: anywhere;
 }
 .agreement aside {
@@ -648,9 +637,6 @@ a.line-card:hover {
   .document-title p {
     margin-left: 0;
   }
-  .agreement article :is(p, li) {
-    font-size: var(--type-body);
-  }
 }
 .member-share {
   width: 55%;
@@ -681,7 +667,7 @@ td:has(> .roster-person) {
   font-size: var(--type-small);
   font-weight: 620;
   color: var(--accent);
-  margin-top: 18px;
+  margin-top: var(--space-2);
 }
 .usage div {
   background: var(--surface);
@@ -712,19 +698,12 @@ td:has(> .roster-person) {
   .document-title h1 {
     font-stretch: 88%;
   }
-  .page h1::before {
-    display: inline;
-    margin: 0 var(--space-1) 0 0;
-    vertical-align: middle;
-  }
   .facts,
   .profile + .facts {
     gap: 4px;
     margin-block: var(--space-2);
   }
   .facts > div {
-    grid-template-columns: 30% minmax(0, 1fr);
-    gap: var(--space-1);
     padding-top: 4px;
   }
   .facts dt,

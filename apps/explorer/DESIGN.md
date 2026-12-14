@@ -22,7 +22,32 @@ Run `node creative-palette.mjs` in [design-studies](../design-studies/) to check
 
 Fontsource supplies Archivo Variable’s standard file with weight 100–900 and width 62–125%. The page titles use 113% width and weight 750. The largest figures use 119% and 800. Column heads, short labels and 16 px folios use compact widths around 85%. Lining tabular figures keep columns aligned. Literata italic slows down the plate captions. Its roman cut carries the statement of work. Each page title remains plain text in an h1. CSS adds the section number outside the heading text.
 
-The twelve-column reading area grows to 1552 px. On desktop the outer margin is 4% and the gutter is 24 px. Major sections have 80 px between them and related record sections have 48 px. Below 761 px the margin is 5%, the gutter 14 px and the major pause 48 px. Only the surface extends past the grid. A 3 px rule marks a new division. Controls have a 44 px minimum height. Focus outlines are 3 px with a 2 px offset. A leading rule marks hovered and focused table rows.
+The twelve-column reading area grows to 1552 px with a 4% outer margin and a 24 px gutter. The gutter drops to 16 px at 1100 px and the margin becomes 5% at 760 px. The sections share an 8 px spacing scale from 8 to 48 px, with 4 px half steps for close labels and rows. Section breaks use the smaller of 4vw and 5svh, bounded by 24 and 48 px. Field padding uses the smaller of 3vw and 4svh, bounded by 16 and 40 px. Compact headers reserve two or three steps. A 3 px rule marks each division. Buttons, selects and inputs have a minimum height of 44 px. Focus outlines are 3 px with a 2 px offset.
+
+The seven type tokens live in [foundation.css](src/foundation.css). At 1440 × 800 they resolve as follows.
+
+| Token | CSS px | Use |
+| --- | ---: | --- |
+| type-small | 13 | Hints, labels, compact phone details |
+| type-table | 15 | Table cells, plate captions |
+| type-body | 16 | Body, controls, folios |
+| type-sub | 20 | Subheadings and prominent labels |
+| type-section | 30.4 | Section headings and secondary counts |
+| type-title | 60 | Page titles, 404 and linked figures |
+| type-display | 136 | Workforce total only |
+
+Section headings use 2.2vw or 3.8svh, whichever is smaller, bounded by 22 and 32 px. Titles use 4.4vw or 7.5svh, bounded by 32 and 68 px. This lets the title drop to 54 px on the shortest laptop. Only the cover total reaches 10vw, 17svh or 140 px, whichever is smallest. On narrow screens its limits are 28vw, 14svh and 112 px. Long statements use narrower Archivo so the title, dates and opening section stay together. The two canvases set labels at 13 CSS pixels.
+
+### First screens
+
+- The masthead takes 64 px, or 56 below 1100 px. The globe uses the width of its column up to the remaining height after the masthead and field padding. The dateline, workforce and caption share its height on desktop.
+- Organization puts its title and explanation side by side. The orbit reserves room for the masthead, introduction, hint and zoom controls. Desktop search sits beside it. On phones the hint and controls sit above and below the circle.
+- A person starts with a 120–160 px desktop portrait, name, role and facts followed by the first reporting card. The engagement plate uses at most 36svh and 340 px on desktop, leaving room for Client. Mobile plates use the available width up to 52svh. All teams share one coordinate scale within each presentation.
+- Directories show the title, count, filters if present and at least eight complete rows on desktop, or all seven for Engagements and Documents. A three-line phone People row pairs the name with level and office, job with department, and status with engagement. Longer values wrap onto extra lines. Record links within this text run inline. The column headers stay in the table for assistive technology.
+- Department, system and workstream headers leave room for the facts and first section. Statements reach Scope on desktop. Search shows the query and first result group. The complete missing-page recovery and footer fit on desktop.
+- Totals appear once in the main reading sequence. Leader labels identify positions in the drawings, while linked indexes, accessible descriptions and record tables retain their identifying names and values.
+
+### Navigation and records
 
 - Records with three or more headings have an index above the sections. It tracks the current heading and moves focus on selection. Below 1100 px the index collapses behind a button. Directory filters stay in the URL. People starts with 100 records and moves focus to the first added name after each request for more.
 - Fitting tables keep their column headings below the masthead. Below 1100 px, tables with four or more columns reflow into ruled records. The labels come from the table header, which stays available to assistive technology. Before scripts load, wider tables scroll locally.
@@ -32,19 +57,19 @@ The twelve-column reading area grows to 1552 px. On desktop the outer margin is 
 
 | Page | Moment |
 | --- | --- |
-| Overview | The biggest department has a leader into its band. Further down, three count leaders pick out the teams behind the 565 of 650 headline. The closing links carry live totals. |
+| Overview | The biggest department has a leader into its band. Further down, three count leaders pick out the teams behind the 565 of 650 headline. |
 | Organization | A leader lands on the ring with 380 people. It steps aside when a person or department takes focus in the drawing. |
-| People | The first six portraits and the count change with the filters. |
-| Person | A portrait disc and department rule introduce the person. The shared and diverging paths meet on a dark tile bearing their name. |
+| People | The live total faces the title, leaving the first row of names directly below the filters. |
+| Person | A department-coloured portrait and employee code introduce the person. The shared and diverging paths meet on a dark tile bearing their name. |
 | Departments | Bars inside the headcount column compare every department with the largest. |
 | Department | Bars show each level and staffing status as a share of this department’s headcount. |
 | Engagements | Seven spans in table order show team size in each lead practice’s colour. |
-| Engagement | The chosen team fills its own square beside the title. The rule above the lead practice matches the first wedge. |
+| Engagement | The team beside the title keeps the common dot scale. The rule above the codes matches the lead practice. |
 | Workstream | The team count leads into a portrait roster with the workstream lead first. |
 | Systems | Filtering recalculates the annual cost in the headline. |
 | System | The account total leads into a usage bar showing the share active since the stated date. |
 | Documents | Practice-coloured edges identify individual agreements beside their Literata titles. |
-| Statement of work | The dated practice rule opens into a reading column and a tinted margin for related records. |
+| Statement of work | The practice rule opens into a reading column and a tinted margin for related records. |
 | Search | The query is written directly on the field above the accent rule. Results return to paper. |
 | Not found | A wide 404 and two ways back occupy a single field. |
 
@@ -53,7 +78,7 @@ The strip beneath the footer links compresses the workforce into department shar
 ## Plates
 
 1. **Workforce.** The globe and its department list run from the north pole down. Each dot is one employee. Hover or focus a department to find the same band on the globe. The SVG and live canvas use the same crop and dot scale.
-2. **Client teams.** The headline compares the largest three teams with everyone on client work. The overview uses one scale for every constellation. The individual engagement crops to its own team. Wedges start with the lead practice at twelve o’clock. Point to a team or focus its name to see its practice counts. Point to a practice or focus its link to isolate it across teams.
+2. **Client teams.** The headline compares the largest three teams with everyone on client work. The overview uses one scale for every constellation. Engagement records use the same largest-team box, so smaller teams occupy less of the plate. Wedges start with the lead practice at twelve o’clock. Point to a team or focus its name to see its practice counts. Point to a practice or focus its link to isolate it across teams.
 3. **Reporting lines.** Solid ink traces line management. Dashed accent traces client work. Shared people appear once, in the centre. The paths turn between rows. A text alternative gives the full ordered paths. Every other person links to their profile. A person off client work has one line, and the managing partner has none.
 4. **Engagement.** Repeat the selected team’s constellation beside the title. The caption gives the number of people and practices. Staffing below compares planned and active counts.
 5. **Organization.** Count depths from the managing partner at zero. The headline identifies the most populous ring. The panel starts with the managing partner and updates with the chosen person. On narrow screens the panel and key follow the drawing.
@@ -72,6 +97,6 @@ Both drawings accept plus and minus for zoom, arrows for movement, Enter for the
 
 ## Browser checks
 
-Chrome at 1× supplied the reference captures. The layout sweep loaded the pre-rendered main content in batches, applied the table labels used after mount and checked widths and reporting-card heights at 1920, 1440, 1024, 768, 390 and 360 px in each colourway. It covered all 1,134 fixed routes. A separate run visited all 15 page types in the live preview at each size and colour, including a search query and a missing address. The comparison views use full-page captures scaled to 25% for inspection.
+See the [proportion report](../design-studies/proportion-report.md) and its [Playwright script](../design-studies/proportion.mjs). Chrome at 1× checked 15 live page types at 1280 × 720, 1536 × 730, 1440 × 800, 1920 × 960, 2133 × 1012, 390 × 750 and 360 × 640 in all three colourways. The comparison uses reduced motion for stable measurements. A separate layout sweep loaded all 1,134 pre-rendered main regions in batches with the table labels applied after mount. It checked widths and reporting-card heights at the same sizes. The live checks included a Fairmont search and a missing address.
 
 Keyboard checks included the skip link, site search, mobile menu wrap and dismissal, People pagination, section focus, both canvas controls, a reporting choice, team and practice focus, and palette changes while zoomed. The reduced-motion pass checked a stationary globe and immediate zoom stops. Phone touch and full-screen behaviour were checked in emulation. Physical phones, other browser engines and screen readers remain untested.

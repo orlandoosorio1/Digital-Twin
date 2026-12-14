@@ -12,8 +12,8 @@ export function Organization() {
             <strong>{largestRing.count}</strong> people sit on ring {largestRing.depth}, the largest in the firm.
           </p>
           <p>
-            Each ring is one level below the managing partner at the centre. For client reporting, see engagement and
-            person pages.
+            Rings show reporting levels from the managing partner at the centre. For client reporting, see engagement
+            and person pages.
           </p>
         </div>
       </header>

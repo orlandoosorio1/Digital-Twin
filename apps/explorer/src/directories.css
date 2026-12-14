@@ -231,7 +231,7 @@ td > a .department-dot {
       font-size: var(--type-body);
       letter-spacing: -0.02em;
     }
-    & td:last-child:nth-child(odd) {
+    & td:where(:last-child:nth-child(odd)) {
       grid-column: 1/-1;
     }
     & td:not(:first-child)::before {
@@ -419,9 +419,16 @@ tbody tr:is(:hover, :focus-within) {
       font-stretch: 82%;
     }
     & tbody td:first-child {
+      position: relative;
       grid-area: name;
       font-size: var(--type-table);
       font-stretch: 94%;
+    }
+    & tbody td:first-child a::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      min-height: 44px;
     }
     & td:nth-child(2) {
       grid-area: role;
@@ -438,7 +445,7 @@ tbody tr:is(:hover, :focus-within) {
     & td:nth-child(6) {
       grid-area: status;
     }
-    & tbody td:last-child:nth-child(7) {
+    & tbody td:nth-child(7) {
       grid-area: engagement;
     }
     & tbody td:not(:first-child)::before {
