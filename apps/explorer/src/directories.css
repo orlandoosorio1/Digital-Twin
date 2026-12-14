@@ -214,9 +214,9 @@ td > a .department-dot {
     & tbody tr {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px var(--space-2);
-      border-top: 2px solid;
-      padding: 12px 0;
+      gap: var(--space-1) var(--space-2);
+      border-top: var(--hairline);
+      padding: var(--space-1) 0;
     }
     & td {
       height: auto;
@@ -228,7 +228,7 @@ td > a .department-dot {
     }
     & td:first-child {
       grid-column: 1/-1;
-      font-size: var(--type-sub);
+      font-size: var(--type-body);
       letter-spacing: -0.02em;
     }
     & td:last-child:nth-child(odd) {
@@ -236,6 +236,8 @@ td > a .department-dot {
     }
     & td:not(:first-child)::before {
       display: block;
+      font-size: var(--type-small);
+      font-stretch: 85%;
       content: attr(data-label) / "";
       color: var(--muted);
       font-weight: 400;
@@ -304,8 +306,8 @@ tbody tr:is(:hover, :focus-within) {
   }
   .index-lead h1::before {
     position: static;
-    display: block;
-    margin-bottom: var(--space-2);
+    display: inline;
+    margin-right: var(--space-1);
   }
   .index-lead > p,
   .distribution {
@@ -395,5 +397,80 @@ tbody tr:is(:hover, :focus-within) {
   }
   .distribution {
     grid-column: 1/-1;
+  }
+}
+@media (max-width: 1099px) {
+  .table-scroll table[data-columns]:not([data-columns="2"], [data-columns="3"]) td > a:where(:not(.roster-person)) {
+    display: inline;
+    min-height: auto;
+    text-decoration: underline;
+  }
+  /* Keep the original seven column headers in the accessibility tree.
+    Align the person's role with their practice, and status with the client assignment. */
+  .page:has(.directory-title) .table-scroll table[data-columns="7"] {
+    & tbody tr {
+      grid-template-columns: 48% minmax(0, 1fr) auto;
+      grid-template-areas: "name level office" "role department department" "status engagement engagement";
+      gap: 0 var(--space-1);
+      padding: 4px 0;
+      align-items: baseline;
+      font-size: var(--type-small);
+      line-height: 1.2;
+      font-stretch: 82%;
+    }
+    & tbody td:first-child {
+      grid-area: name;
+      font-size: var(--type-table);
+      font-stretch: 94%;
+    }
+    & td:nth-child(2) {
+      grid-area: role;
+    }
+    & td:nth-child(3) {
+      grid-area: department;
+    }
+    & td:nth-child(4) {
+      grid-area: level;
+    }
+    & td:nth-child(5) {
+      grid-area: office;
+    }
+    & td:nth-child(6) {
+      grid-area: status;
+    }
+    & tbody td:last-child:nth-child(7) {
+      grid-area: engagement;
+    }
+    & tbody td:not(:first-child)::before {
+      display: none;
+    }
+    & tbody td > a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    & tbody td a:hover {
+      text-decoration: underline;
+    }
+    & .department-dot {
+      margin-right: 4px;
+    }
+  }
+}
+@media (max-width: 760px) {
+  .filters {
+    gap: var(--space-1);
+  }
+  .filter {
+    gap: 2px;
+  }
+  .index-lead .search-page {
+    margin-top: var(--space-1);
+  }
+  td,
+  th {
+    font-stretch: 85%;
+  }
+  .table-scroll table[data-columns]:not([data-columns="2"], [data-columns="3"]) td {
+    font-stretch: inherit;
   }
 }

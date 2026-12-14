@@ -319,18 +319,19 @@ dd {
   .profile,
   .engagement-lead {
     grid-template-columns: minmax(0, 1fr);
-    margin-bottom: 28px;
-    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+    gap: var(--space-2);
   }
   .profile .avatar {
-    width: 50%;
+    width: min(32vw, 120px);
+    justify-self: start;
   }
   .document-title h1 {
     max-width: none;
     font-size: var(--type-title);
   }
   .engagement-lead {
-    gap: var(--space-4);
+    gap: var(--space-1);
   }
   .facts,
   .profile + .facts {
@@ -349,7 +350,10 @@ dd {
     line-height: 1.65;
   }
   .preamble > div {
-    display: block;
+    grid-template-columns: 32% 1fr;
+    gap: var(--space-1);
+    font-size: var(--type-table);
+    line-height: 1.25;
   }
 }
 .lines {
@@ -461,7 +465,8 @@ a.line-card:hover {
 }
 @media (max-width: 480px) {
   .lines-drawing {
-    --lines-card: 134px;
+    --lines-card: 96px;
+    --lines-gap: var(--space-2);
     --lines-card-width: 49%;
   }
 }
@@ -478,7 +483,7 @@ a.line-card:hover {
 }
 @media (max-width: 760px) {
   .team-plate svg {
-    max-width: min(75vw, 360px);
+    max-width: min(100%, 52svh);
   }
   .engagement-lead h1 {
     font-size: var(--type-title);
@@ -601,7 +606,7 @@ a.line-card:hover {
 .agreement article :is(p, li) {
   font: 400 var(--type-body)/1.72 var(--serif);
 }
-.agreement aside dd {
+.agreement aside dd:last-child {
   overflow-wrap: anywhere;
 }
 .agreement aside {
@@ -633,7 +638,7 @@ a.line-card:hover {
 @media (max-width: 760px) {
   .record-lead {
     grid-template-columns: minmax(0, 1fr);
-    gap: 26px;
+    gap: var(--space-2);
   }
   .record-count {
     display: flex;
@@ -686,4 +691,90 @@ td:has(> .roster-person) {
   background: var(--accent);
   display: block;
   height: 10px;
+}
+@media (max-width: 760px) {
+  #main:has(nav[aria-label="Breadcrumb"]) {
+    padding-top: var(--space-1);
+  }
+  nav[aria-label="Breadcrumb"] {
+    margin-bottom: var(--space-1);
+  }
+  .profile,
+  .engagement-lead {
+    padding-block: var(--space-2);
+  }
+  .profile h1,
+  .engagement-lead h1,
+  .record-lead h1 {
+    margin-bottom: var(--space-1);
+    font-stretch: 100%;
+  }
+  .document-title h1 {
+    font-stretch: 88%;
+  }
+  .page h1::before {
+    display: inline;
+    margin: 0 var(--space-1) 0 0;
+    vertical-align: middle;
+  }
+  .facts,
+  .profile + .facts {
+    gap: 4px;
+    margin-block: var(--space-2);
+  }
+  .facts > div {
+    grid-template-columns: 30% minmax(0, 1fr);
+    gap: var(--space-1);
+    padding-top: 4px;
+  }
+  .facts dt,
+  .preamble dt {
+    margin: 0;
+    line-height: 1.35;
+  }
+  .facts dd {
+    font-size: var(--type-table);
+    line-height: 1.3;
+  }
+  .record-section,
+  .page > .detail-heading {
+    padding-top: var(--space-1);
+  }
+  .detail-heading {
+    margin-bottom: var(--space-1);
+  }
+  .record-section > h3,
+  .page > h3 {
+    margin: var(--space-2) 0 var(--space-1);
+  }
+  .lines {
+    padding-block: var(--space-2);
+  }
+  .lines figcaption {
+    gap: var(--space-1);
+    margin-bottom: var(--space-2);
+  }
+  .lines figcaption p:not(.lines-key) {
+    font-size: var(--type-small);
+  }
+  .line-card {
+    font-stretch: 87%;
+  }
+  .agreement {
+    gap: var(--space-2);
+  }
+  .agreement article :is(p, li) {
+    font-size: var(--type-table);
+    line-height: 1.45;
+  }
+  .agreement article h2 {
+    margin: var(--space-2) 0 var(--space-1);
+    padding-top: var(--space-1);
+  }
+  .agreement aside {
+    padding: var(--space-2);
+  }
+  .record-count {
+    padding-top: var(--space-1);
+  }
 }

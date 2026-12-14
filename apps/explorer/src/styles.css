@@ -336,7 +336,7 @@ body:has(.menu-overlay[open]) {
 @media (max-width: 1099px) {
   .contents {
     display: block;
-    margin-bottom: var(--space-3);
+    margin-block: var(--space-1);
     border-bottom: 1px solid var(--rule);
   }
   .contents strong {

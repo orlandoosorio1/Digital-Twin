@@ -13,7 +13,7 @@
 }
 .orbit-art {
   width: min(100% - 112px, max(400px, 100svh - var(--mast-height) - 184px));
-  margin: 0 auto var(--space-5);
+  margin: 0 auto var(--space-6);
   min-width: 0;
   position: relative;
   height: auto;
@@ -438,5 +438,32 @@
   .organization-head {
     grid-template-columns: 1fr;
     gap: var(--space-1);
+  }
+}
+@media (max-width: 700px) {
+  #main:has(.reporting-orbit) {
+    padding-top: var(--space-1);
+  }
+  .organization-head {
+    padding-bottom: var(--space-1);
+  }
+  .ring-intro p:first-child {
+    font-size: var(--type-body);
+    line-height: 1.2;
+    font-stretch: 88%;
+  }
+  .ring-intro strong {
+    font-size: var(--type-sub);
+  }
+  .ring-intro p + p {
+    font-size: var(--type-small);
+    margin-top: 4px;
+    line-height: 1.35;
+  }
+  .reporting-orbit {
+    padding-top: var(--space-1);
+  }
+  .orbit-panel {
+    padding: var(--space-2);
   }
 }
