@@ -34,3 +34,8 @@ const NEUTRAL: DepartmentColor = { tint: "#e6e9ed", strong: "#5d636b", light: "#
 export function departmentColor(departmentId: string): DepartmentColor {
   return DEPARTMENT_COLORS[departmentId] ?? NEUTRAL;
 }
+/** A record keeps the same identity across all three colourways. */
+export function departmentStyle(id: string) {
+  const { strong, light, tint } = departmentColor(id);
+  return { "--department": strong, "--mark": light, "--tint": tint } as import("react").CSSProperties;
+}

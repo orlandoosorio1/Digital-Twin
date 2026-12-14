@@ -3,14 +3,24 @@ import { usePageTitle } from "../components/Page";
 import { Table } from "../components/Table";
 import { BILLING_TYPE, formatUsd } from "../data/labels";
 import { activeTeam, deliveryPeriod, progress } from "../data/queries";
+import { departmentStyle } from "../data/departmentColors";
 import { company } from "../data/snapshot";
 
 export function Engagements() {
   usePageTitle("Engagements");
   return (
     <>
-      <h1>Engagements</h1>
-      <p>{company.engagements.length} client engagements and their delivery teams, commercial terms and progress.</p>
+      <header className="index-lead on-field bleed">
+        <h1>Engagements</h1>
+        <p>{company.engagements.length} client engagements and their delivery teams, commercial terms and progress.</p>
+        <div className="distribution" role="img" aria-label="Team sizes in table order, coloured by lead practice">
+          {company.engagements.map((e) => {
+            const size = activeTeam(e.engagementId).length;
+            return <span key={e.engagementId} title={e.name + " · " + size}
+              style={{ ...departmentStyle(e.leadDepartmentId), flexGrow: size }} />;
+          })}
+        </div>
+      </header>
       <Table>
         <thead>
           <tr>
@@ -34,7 +44,7 @@ export function Engagements() {
           {company.engagements.map((engagement) => {
             const client = company.clientById.get(engagement.clientId);
             return (
-              <tr key={engagement.engagementId}>
+              <tr key={engagement.engagementId} style={departmentStyle(engagement.leadDepartmentId)}>
                 <td>
                   <EngagementLink id={engagement.engagementId} />
                 </td>
@@ -45,7 +55,7 @@ export function Engagements() {
                   <DepartmentLink id={engagement.leadDepartmentId} />
                 </td>
                 <td>{deliveryPeriod(engagement)}</td>
-                <td align="right">{activeTeam(engagement.engagementId).length}</td>
+                <td className="team-size" align="right">{activeTeam(engagement.engagementId).length}</td>
                 <td>{BILLING_TYPE[engagement.billingType]}</td>
                 <td align="right">{formatUsd(engagement.contractValueUsd)}</td>
                 <td>{progress(engagement) ?? "—"}</td>

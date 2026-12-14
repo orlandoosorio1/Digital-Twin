@@ -82,7 +82,7 @@ h1 {
   font-stretch: 113%;
   font-weight: 750;
   font-size: clamp(60px, 6.65vw, 96px);
-  letter-spacing: -0.055em;
+  letter-spacing: -0.04em;
   margin: 0 0 32px;
 }
 h2 {

@@ -17,6 +17,7 @@ import {
 } from "../data/labels";
 import type { Invoice } from "../data/model";
 import { activeTeam, deliveryPeriod, practiceMix, progress } from "../data/queries";
+import { departmentStyle } from "../data/departmentColors";
 import { company } from "../data/snapshot";
 
 export function Engagement() {
@@ -44,12 +45,13 @@ export function Engagement() {
   return (
     <>
       <Breadcrumbs trail={[{ label: "Engagements", to: "/engagements" }, { label: engagement.name }]} />
-      <div className="engagement-lead">
+      <div className="engagement-lead on-field bleed" style={departmentStyle(engagement.leadDepartmentId)}>
         <div>
           <h1>{engagement.name}</h1>
           <p>
             {engagement.engagementId} · {engagement.engagementCode} <span>{deliveryPeriod(engagement)}</span>
           </p>
+          <p className="lead-practice">Led by {company.departmentById.get(engagement.leadDepartmentId)?.name}</p>
         </div>
         <TeamPlate id={engagement.engagementId} />
       </div>

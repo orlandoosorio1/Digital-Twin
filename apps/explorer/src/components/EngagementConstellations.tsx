@@ -53,9 +53,10 @@ const topCount = new Set(company.activeAssignments.filter((a) => topIds.has(a.en
   .size;
 
 function Disc({ team, practice }: { team: (typeof drawn)[number]; practice?: string | null }) {
-  const edge = (team.box - HEIGHT) / 2;
+  const side = practice === undefined ? team.box : HEIGHT;
+  const edge = (team.box - side) / 2;
   return (
-    <svg viewBox={`${edge} ${edge} ${HEIGHT} ${HEIGHT}`} role="img" aria-label={team.label}>
+    <svg viewBox={`${edge} ${edge} ${side} ${side}`} role="img" aria-label={team.label}>
       {team.wedges.map((wedge) => (
         <path
           key={wedge.departmentId}

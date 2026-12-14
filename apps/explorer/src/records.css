@@ -58,11 +58,12 @@ nav[aria-label="Breadcrumb"] span + span {
   margin-bottom: 48px;
 }
 .engagement-lead {
-  grid-template-columns: 3fr 1fr;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  padding-block: clamp(32px, 4vw, 72px);
 }
 .engagement-lead h1 {
-  padding-left: 22.22%;
-  font-size: min(6.4vw, 96px);
+  padding-left: 14.3%;
+  font-size: min(5.1vw, 86px);
 }
 .profile h1,
 .engagement-lead h1 {
@@ -84,7 +85,7 @@ nav[aria-label="Breadcrumb"] span + span {
   margin-top: 6px;
 }
 .engagement-lead p {
-  margin-left: 22.22%;
+  margin-left: 14.3%;
 }
 .engagement-lead p span {
   font-size: 16px;
@@ -328,15 +329,7 @@ dd {
     max-width: none;
     font-size: min(8.3vw, 44px);
   }
-  .team-plate {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    align-items: center;
-  }
-  .team-plate figcaption {
-    margin: 0;
-  }
+  .engagement-lead { gap: 32px; }
   .facts,
   .profile + .facts {
     grid-template-columns: 1fr;
@@ -468,4 +461,18 @@ a.line-card:hover {
     --lines-card: 120px;
     --lines-card-width: 49%;
   }
+}
+.engagement-lead .lead-practice {
+  border-top: 6px solid var(--mark);
+  padding-block: 12px;
+  margin-top: clamp(24px, 4vw, 64px);
+  width: fit-content;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.team-plate svg { max-width: min(100%, 470px); }
+.team-plate .plate-caption { justify-content: center; }
+@media (max-width: 760px) {
+  .team-plate svg { max-width: min(75vw, 360px); }
+  .engagement-lead h1 { font-size: clamp(32px, 8.6vw, 52px); }
 }
