@@ -125,7 +125,7 @@
 .constellation-key li[data-active] a {
   text-decoration: underline;
 }
-.figure-inner i,
+.workforce i,
 .constellations i {
   display: inline-block;
   flex: none;

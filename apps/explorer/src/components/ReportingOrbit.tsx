@@ -67,7 +67,9 @@ const MARK_SCALE = 1.13;
 /** What is not highlighted fades to this strength at the whole view, and less as the view comes closer. */
 const DIMMED = 0.16;
 const DIMMED_CLOSEST = 0.4;
-const RING_COLOR = "#bcbcbc";
+const RING_COLOR = "rgba(255,255,255,.54)";
+const busyRadius = layout.rings[largestRing.depth]!;
+const diagonal = -busyRadius / Math.SQRT2;
 const tenth = (n: number) => Math.round(n * 10) / 10;
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -772,7 +774,7 @@ function PersonDetails({ id, onClear }: { id: string | null; onClear: () => void
   const reports = node.children.length;
   return (
     <div className="orbit-person">
-      <p className="visually-hidden">{id ? "Chosen" : "At the centre"}</p>
+      <p className="orbit-location">{id ? "Chosen" : "At the centre"}</p>
       <h2>
         <PersonLink id={person.employeeId} />
       </h2>
@@ -832,9 +834,19 @@ export function ReportingOrbit() {
     : { "aria-hidden": true };
 
   return (
-    <section className="reporting-orbit" aria-label="Reporting orbit">
+    <section className="reporting-orbit on-field bleed" aria-label="Reporting orbit">
       <div className="orbit-art" ref={art} data-zoomed={stage?.zoomed ? "" : undefined}>
         <OrbitStill />
+        {!chosen && department === null && !stage?.zoomed && (
+          <div className="ring-note" aria-hidden="true">
+            <svg viewBox={`-${ORBIT_EXTENT} -${ORBIT_EXTENT} ${2 * ORBIT_EXTENT} ${2 * ORBIT_EXTENT}`}
+              fill="none" stroke="currentColor">
+              <circle r={busyRadius} strokeWidth="1.5" />
+              <path d={`M-308 -277 H-277 L${diagonal} ${diagonal}`} />
+            </svg>
+            <b>Ring {largestRing.depth} · {largestRing.count}</b>
+          </div>
+        )}
         <canvas ref={canvas} {...surface} />
         {stage && (
           <>
@@ -903,7 +915,7 @@ export function ReportingOrbit() {
                 onFocus={() => setDepartment(group.index)}
                 onBlur={() => setDepartment(null)}
               >
-                <i style={{ background: group.color.strong }} />
+                <i style={{ background: group.color.light }} />
                 {group.name}
               </Link>
               <span>{formatCount(group.count)}</span>
