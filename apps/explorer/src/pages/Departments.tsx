@@ -1,21 +1,26 @@
 import { OnThisPage } from "../components/OnThisPage";
 import { Link, useParams } from "react-router";
 import { DepartmentLink, EngagementLink, PersonLink, SystemLink, WorkstreamLink } from "../components/links";
-import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
+import { RecordLead, Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
 import { Table } from "../components/Table";
 import { formatUsd, JOB_LEVEL, JOB_LEVELS, STAFFING_STATUS, TIER } from "../data/labels";
 import type { StaffingStatus } from "../data/model";
 import { hasLeft, sortByName } from "../data/queries";
+import { departmentStyle } from "../data/departmentColors";
 import { company } from "../data/snapshot";
 
 const kindLabel = (kind: "practice" | "internal") => (kind === "practice" ? "Client practice" : "Internal department");
 
 export function Departments() {
   usePageTitle("Departments");
+  const sizes = company.departments.map((d) => company.employeesByDepartment.get(d.departmentId)?.filter(company.isEmployed).length ?? 0);
+  const largest = Math.max(...sizes);
   return (
     <>
+      <header className="index-lead on-field bleed">
       <h1>Departments</h1>
       <p>{company.departments.length} departments across client practices and internal operations.</p>
+      </header>
       <Table>
         <thead>
           <tr>
@@ -28,8 +33,8 @@ export function Departments() {
           </tr>
         </thead>
         <tbody>
-          {company.departments.map((department) => (
-            <tr key={department.departmentId}>
+          {company.departments.map((department, index) => (
+            <tr key={department.departmentId} style={departmentStyle(department.departmentId)}>
               <td>
                 <DepartmentLink id={department.departmentId} />
               </td>
@@ -38,7 +43,10 @@ export function Departments() {
                 <PersonLink id={department.headEmployeeId} />
               </td>
               <td align="right">
-                {(company.employeesByDepartment.get(department.departmentId) ?? []).filter(company.isEmployed).length}
+                <div className="headcount">
+                    <i style={{width: (100 * sizes[index]! / largest) + "%"}} />
+                    <b>{sizes[index]}</b>
+                  </div>
               </td>
             </tr>
           ))}
@@ -93,10 +101,9 @@ export function Department() {
   return (
     <>
       <Breadcrumbs trail={[{ label: "Departments", to: "/departments" }, { label: department.name }]} />
-      <h1>{department.name}</h1>
-      <p>
+      <RecordLead title={department.name} department={department.departmentId} count={members.length} label="employees">
         {kindLabel(department.kind)} · {department.departmentId}
-      </p>
+      </RecordLead>
       <Facts
         rows={[
           ["Kind", kindLabel(department.kind)],

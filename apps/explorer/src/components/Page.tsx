@@ -1,4 +1,6 @@
 import { useEffect, type ReactNode } from "react";
+import { departmentStyle } from "../data/departmentColors";
+import { formatCount } from "../data/labels";
 import { Link } from "react-router";
 
 /** The browser tab title for a page title. */
@@ -60,7 +62,8 @@ export function Facts({ rows }: { rows: [label: string, value: ReactNode][] }) {
 export function NotFound({ what = "page" }: { what?: string }) {
   usePageTitle("Not found");
   return (
-    <div className="not-found">
+    <div className="not-found on-field bleed">
+      <span aria-hidden="true">404</span>
       <h1>Not found</h1>
       <p>There is no {what} at this address.</p>
       <Link className="button primary" to="/">
@@ -79,4 +82,25 @@ export function NotFound({ what = "page" }: { what?: string }) {
 /** Shown in place of an empty table. */
 export function None({ children = "None." }: { children?: ReactNode }) {
   return <p>{children}</p>;
+}
+/** The opening figure restates a count from the records below it. */
+export function RecordLead({ title, children, department, count, label }: {
+  title: string;
+  children: ReactNode;
+  department: string;
+  count: number;
+  label: string;
+}) {
+  return (
+    <header className="record-lead on-field bleed" style={departmentStyle(department)}>
+      <div>
+        <h1>{title}</h1>
+        <p>{children}</p>
+      </div>
+      <div className="record-count">
+        <strong>{formatCount(count)}</strong>
+        {label}
+      </div>
+    </header>
+  );
 }

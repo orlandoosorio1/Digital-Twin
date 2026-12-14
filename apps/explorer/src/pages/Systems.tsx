@@ -30,9 +30,13 @@ export function Systems() {
     setParams(next, { replace: true });
   }
 
+  const cost = formatUsd(rows.reduce((sum, s) => sum + s.annualCostUsd, 0));
   return (
     <>
-      <h1>Systems</h1>
+      <header className="index-lead on-field bleed">
+        <h1>Systems</h1>
+        <p className="price"><strong>{cost}</strong> per year across the selection</p>
+      </header>
       <form className="filters" onSubmit={(event) => event.preventDefault()}>
         <div className="filter">
           <label htmlFor="filter-owning-department">Owning department</label>
@@ -81,7 +85,7 @@ export function Systems() {
             </select>
           </div>
         </div>{" "}
-        {params.size > 0 && (
+        {(department || capability || tier) && (
           <button type="button" onClick={() => setParams({}, { replace: true })}>
             Clear filters
           </button>
@@ -90,7 +94,7 @@ export function Systems() {
 
       <p>
         {rows.length} {rows.length === 1 ? "system" : "systems"}, costing{" "}
-        {formatUsd(rows.reduce((sum, s) => sum + s.annualCostUsd, 0))} a year
+        {cost} a year
       </p>
 
       <Table>

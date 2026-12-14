@@ -1,7 +1,7 @@
 import { OnThisPage } from "../components/OnThisPage";
 import { useParams } from "react-router";
 import { DepartmentLink, EngagementLink, PersonLink, SystemLink } from "../components/links";
-import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
+import { RecordLead, Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
 import { CellText, Table } from "../components/Table";
 import { formatDate, lastDay } from "../data/dates";
 import { EFFECT } from "../data/labels";
@@ -40,8 +40,9 @@ export function Workstream() {
           { label: workstream.name },
         ]}
       />
-      <h1>{workstream.name}</h1>
-      <p>{workstream.purpose}</p>
+      <RecordLead title={workstream.name} department={workstream.departmentId} count={roster.length} label="on the team">
+        {workstream.purpose}
+      </RecordLead>
       <Facts
         rows={[
           ["Engagement", <EngagementLink id={workstream.engagementId} />],

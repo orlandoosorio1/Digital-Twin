@@ -1,7 +1,7 @@
 import { OnThisPage } from "../components/OnThisPage";
 import { useParams } from "react-router";
 import { DepartmentLink, EngagementLink, PersonLink, SystemLink, WorkstreamLink } from "../components/links";
-import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
+import { RecordLead, Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
 import { CellText, Table } from "../components/Table";
 import { formatDate } from "../data/dates";
 import { EFFECT, formatCount, formatUsd, PRICING_MODEL, TIER } from "../data/labels";
@@ -28,8 +28,9 @@ export function System() {
   return (
     <>
       <Breadcrumbs trail={[{ label: "Systems", to: "/systems" }, { label: system.name }]} />
-      <h1>{system.name}</h1>
-      <p>{system.purpose}</p>
+      <RecordLead title={system.name} department={system.ownerDepartmentId} count={accounts.length} label="account holders">
+        {system.purpose}
+      </RecordLead>
       <Facts
         rows={[
           ["ID", system.systemId],

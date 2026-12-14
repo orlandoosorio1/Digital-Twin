@@ -302,3 +302,40 @@ tbody tr:is(:hover, :focus-within) {
   .index-lead h1::before { position: static; display: block; margin-bottom: 16px; }
   .index-lead > p, .distribution { margin-left: 0; }
 }
+.headcount {
+  display: grid;
+  grid-template-columns: minmax(50px, 1fr) 4ch;
+  align-items: center;
+  gap: 14px;
+  font-size: 18px;
+  font-stretch: 110%;
+  text-align: right;
+}
+.headcount i { background: var(--department); height: 10px; }
+.index-lead .price strong {
+  font: 760 clamp(26px, 4vw, 60px)/1.2 var(--font);
+  letter-spacing: -.04em;
+  font-stretch: 110%;
+  color: var(--accent);
+  margin-right: .25em;
+}
+.index-lead + .filters { padding-top: 0; border: none; }
+.statement-row td:first-child a {
+  font: 400 18px/1.4 var(--serif);
+  border-left: 5px solid var(--department);
+  padding: 12px 0 12px 16px;
+}
+.index-lead .search-page {
+  margin: 32px 0 0 var(--column);
+  width: auto;
+  border-color: var(--accent);
+  padding: 6px 0;
+}
+.search-page button { background: var(--accent); border-color: var(--accent); }
+.search-page button:hover { background: var(--ink); }
+.page:has(.search-page) > p { overflow-wrap: anywhere; }
+@media(max-width: 760px) {
+  .index-lead .price strong { display: block; }
+  .index-lead .search-page { margin-left: 0; gap: 6px; }
+  .search-page button { padding-inline: 9px; }
+}

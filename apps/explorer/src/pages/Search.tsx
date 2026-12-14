@@ -16,6 +16,7 @@ export function Search() {
 
   return (
     <>
+      <header className="index-lead on-field bleed">
       <h1>Search</h1>
       <form
         key={query}
@@ -39,6 +40,7 @@ export function Search() {
           Search
         </button>
       </form>
+      </header>
       {!query ? (
         <p>Type a name or ID in the search box, such as a person, client, engagement, workstream or system.</p>
       ) : (
