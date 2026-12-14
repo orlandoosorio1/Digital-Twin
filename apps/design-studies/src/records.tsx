@@ -5,7 +5,7 @@ import { hasLeft, sortByName, statusLabel } from "@explorer/data/queries";
 import { people } from "@explorer/data/labels";
 import { href, useDesign } from "./design";
 import { Title, Grid, Code, Opener, Facts, Caption, Key } from "./elements";
-import { Lines, Orbit } from "./drawings";
+import { Disc, Lines, Orbit } from "./drawings";
 
 export function Directory() {
   const [limit, show] = useState(25),
@@ -105,7 +105,9 @@ export function Profile() {
     <>
       <Title page="person" photo>
         <p>
-          {d.profile[0]} · <Code text={d.p.employeeId} /> · {d.profile[2]}
+          {d.profile[0]} · <Code text={d.p.employeeId} />
+          <span className="divider"> · </span>
+          <span>{d.profile[2]}</span>
         </p>
       </Title>
       <div className="bio">
@@ -139,6 +141,7 @@ export function Profile() {
 }
 export function Engagement() {
   const k = useDesign();
+  const team = d.teams.find((t) => t.engagementId === d.id)!;
   const parts = [
     <Facts rows={d.client} />,
     <Facts rows={d.leadership} />,
@@ -170,11 +173,23 @@ export function Engagement() {
   ];
   return (
     <>
-      <Title page="engagement">
-        <p>
-          <Code text={d.id} /> · <Code text={d.e.engagementCode} /> · {d.meta[2]}
-        </p>
-      </Title>
+      <div className="engagementLead">
+        <Title page="engagement">
+          <p>
+            <Code text={d.id} /> · <Code text={d.e.engagementCode} />
+            <span className="divider"> · </span>
+            <span>{d.meta[2]}</span>
+          </p>
+        </Title>
+        {k === "register" && (
+          <figure>
+            <Disc team={team} />
+            <Caption i={4}>
+              {d.staffCount} from {team.order.length} practices work on this engagement.
+            </Caption>
+          </figure>
+        )}
+      </div>
       <nav className="contents" aria-label="On this page">
         {d.sections.map((v, i) => (
           <a key={v} href={"#part" + (i + 1)}>
@@ -272,16 +287,27 @@ export function Statement() {
 export function Organization() {
   const k = useDesign(),
     leader = d.root.person;
+  const peak = Math.max(...d.ringCounts);
   return (
     <>
       <Title page="organization" />
-      <p className="orgIntro">{d.orgIntro}</p>
+      {k === "register" ? (
+        <div className="ringLead">
+          <p>
+            <b className="display">{peak}</b> people sit on ring {d.ringCounts.indexOf(peak)}, the largest in the
+            firm.
+          </p>
+          <p className="orgIntro">{d.orgIntro}</p>
+        </div>
+      ) : (
+        <p className="orgIntro">{d.orgIntro}</p>
+      )}
       <div className="organization">
         <figure>
           <div className="plate">
             <Orbit />
           </div>
-          <Caption i={4}>
+          <Caption i={k === "register" ? 5 : 4}>
             {leader.displayName} heads {d.orbit.rings.length - 1} levels of reporting across {d.groups.length}{" "}
             departments.
           </Caption>

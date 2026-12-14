@@ -16,6 +16,9 @@ for (const k of directions)
     });
 
 import {
+  c,
+  id,
+  orbit,
   directory,
   roster,
   assignment,
@@ -58,3 +61,38 @@ for (const k of directions.filter((k) => k !== "inventory")) {
     expect(discs.map((m) => (m[0].match(/M-?\d/g) ?? []).length)).toEqual(teams.map((t) => t.size));
   });
 }
+
+it("Register headlines agree with the people behind each drawing", () => {
+  const text = (page: string) =>
+    decode(renderToStaticMarkup(all["register-" + page]!.body))
+      .replace(/<[^>]*>/g, " ")
+      .replace(/\s+/g, " ");
+  const assignments = c.activeAssignments;
+  const onTeams = (ids: string[]) =>
+    new Set(assignments.filter((a) => ids.includes(a.engagementId)).map((a) => a.employeeId)).size;
+  const home = text("home");
+  expect(home).toContain(
+    onTeams(teams.slice(0, 3).map((t) => t.engagementId)) +
+      " of " +
+      new Set(assignments.map((a) => a.employeeId)).size +
+      " people on client work",
+  );
+  expect(home).toContain(
+    "remaining " +
+      (teams.length - 3) +
+      " teams account for " +
+      onTeams(teams.slice(3).map((t) => t.engagementId)) +
+      " people",
+  );
+  const counts = new Map<number, number>();
+  for (const { depth } of orbit.nodes) counts.set(depth, (counts.get(depth) ?? 0) + 1);
+  const [depth, members] = [...counts].sort((a, b) => b[1] - a[1])[0]!;
+  expect(text("organization")).toContain(members + " people sit on ring " + depth);
+  const crew = assignments.filter((a) => a.engagementId === id);
+  expect(text("engagement")).toContain(
+    onTeams([id]) +
+      " people from " +
+      new Set(crew.map((a) => c.employeeById.get(a.employeeId)!.departmentId)).size +
+      " practices",
+  );
+});

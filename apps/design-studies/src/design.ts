@@ -61,7 +61,7 @@ export const designs = {
   register: {
     name: "Register",
     family: "Archivo",
-    scale: [14, 16, 22, 36, 60, 96, 128],
+    scale: [14, 16, 22, 36, 60, 96, 256],
     tokens: {
       paper: "#ffffff",
       ink: "#101010",

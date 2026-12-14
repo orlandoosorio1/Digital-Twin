@@ -115,6 +115,7 @@ export const orbit = layOutOrbit(
   root = orbit.root;
 export const direct = root.children.length + " direct reports",
   below = formatCount(root.descendants) + " in the reporting line";
+export const ringCounts = orbit.rings.map((_, i) => orbit.nodes.filter((n) => n.depth === i).length);
 export const orgIntro =
   "Line reporting from the managing partner at the centre, one ring for each level below. Delivery reporting on client work is shown on each engagement and person page.";
 export const filters = [

@@ -63,6 +63,15 @@ export function Specimen() {
       </section>
       <section>
         <Opener i={4} title="Navigation" />
+        {k === "register" && (
+          <div className="identity">
+            <img src="./osorio.svg" alt="Osorio" width="446" height="96" />
+            <p>
+              The O takes its rings from the reporting orbit. A vermilion point locates the current page and marks
+              the end of each caption rule.
+            </p>
+          </div>
+        )}
         <Mast page="home" />
         <Mast page="home" phone />
       </section>

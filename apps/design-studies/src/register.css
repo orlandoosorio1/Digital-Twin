@@ -31,3 +31,18 @@
     display: block;
   }
 }
+.register .identity {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 32px;
+  align-items: center;
+  margin: 48px 0;
+}
+.register .identity img {
+  width: min(100%, 446px);
+  height: auto;
+}
+.register .identity p {
+  max-width: 46ch;
+}

@@ -111,7 +111,7 @@ export function Billing() {
   );
 }
 export function Levels() {
-  const counts = d.orbit.rings.map((_, i) => d.orbit.nodes.filter((n) => n.depth === i).length);
+  const counts = d.ringCounts;
   const peak = Math.max(...counts);
   return (
     <figure className="levels">

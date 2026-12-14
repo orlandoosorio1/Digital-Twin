@@ -25,9 +25,13 @@ export function Mark() {
       </svg>
     );
   return (
-    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor">
-      <circle cx="20" cy="20" r="16" strokeWidth="7" />
-      <path strokeWidth="4" d="M20 13a7 7 0 1 0 7 7" />
+    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 48 48" fill="currentColor">
+      <g fill="none" stroke="currentColor" strokeWidth="5.5">
+        <circle cx="24" cy="24" r="20" />
+        <path d="M37 24a13 13 0 1 1-13-13" />
+      </g>
+      <circle cx="24" cy="24" r="6" />
+      <circle cx="33.2" cy="14.8" r="4" fill="var(--accent)" />
     </svg>
   );
 }
@@ -58,8 +62,14 @@ export function Mast({ page, phone = false }: { page: View; phone?: boolean }) {
     >
       <div className="frame">
         <a className="mark" href={href(k, "home")}>
-          <Mark />
-          Osorio
+          {k === "register" ? (
+            <img src="./osorio.svg" width="167" height="36" alt="Osorio" />
+          ) : (
+            <>
+              <Mark />
+              Osorio
+            </>
+          )}
         </a>
         <button ref={button} aria-expanded={open} onClick={() => set(!open)}>
           {open ? "Close" : "Menu"}

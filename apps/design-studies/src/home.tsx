@@ -43,26 +43,30 @@ export function Home() {
   if (k === "counsel") return <CounselHome />;
   return (
     <>
-      <h1>{d.firm}</h1>
       <figure className="opening">
+        <div className="dateline">
+          <h1>{d.firm}</h1>
+          <time>{d.asOf}</time>
+        </div>
         <div className="lead">
-          <div>As of {d.asOf}</div>
           <b className="display">{d.headcount}</b>
-          <p>people work across {d.groups.length} departments at Osorio.</p>
-          <Caption i={1}>{globeNote} Each dot represents one employee, grouped from top to bottom.</Caption>
+          <p>people across {d.groups.length} departments.</p>
         </div>
         <Globe />
-        <div className="departmentList">
-          <h3>Department headcount</h3>
-          <Key />
-        </div>
+        <Caption i={1}>
+          {globeNote} Each dot represents one employee. Read the departments from the top down.
+        </Caption>
       </figure>
+      <section className="departmentList">
+        <Opener i={1} title="Departments" />
+        <Key />
+      </section>
       <section>
-        <Opener i={1} title="Firm figures" />
+        <Opener i={2} title="Firm figures" />
         <Figures />
       </section>
       <section>
-        <Opener i={2} title="Client engagements" />
+        <Opener i={3} title="Client engagements" />
         <Teams />
       </section>
       <Closing />

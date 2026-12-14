@@ -27,12 +27,9 @@ import { people } from "@explorer/data/labels";
 const dots = projectGlobe(placeOnGlobe(d.groups.map((g) => g.members)), { yaw: 0, pitch: GLOBE.tilt, zoom: 1 });
 const largest = [...d.groups].sort((a, b) => b.members.length - a.members.length)[0]!;
 export const globeNote = largest.name + " is the largest department, with " + people(largest.members.length) + ".";
+const largestTeams = d.teams.slice(0, 3).reduce((sum, team) => sum + team.size, 0);
 export const teamNote =
-  "The three largest teams account for " +
-  d.teams.slice(0, 3).reduce((s, t) => s + t.size, 0) +
-  " of the " +
-  d.working +
-  " people on client work.";
+  "The three largest teams account for " + largestTeams + " of the " + d.working + " people on client work.";
 export function Globe() {
   const k = useDesign();
   return (
@@ -79,13 +76,23 @@ export function Team({ t }: { t: (typeof d.teams)[number] }) {
   );
 }
 export function Teams() {
+  const register = useDesign() === "register";
   return (
     <figure className="teams">
       <div className="plate">
         <div className="teamHead">
-          <p>
-            <b className="display">{d.working}</b> People on client work
-          </p>
+          {register ? (
+            <p>
+              <b className="display">
+                {largestTeams} <span>of</span> {d.working}
+              </b>
+              people on client work belong to just three teams.
+            </p>
+          ) : (
+            <p>
+              <b className="display">{d.working}</b> People on client work
+            </p>
+          )}
           <Key practice />
         </div>
         <div className="discs">
@@ -94,7 +101,12 @@ export function Teams() {
           ))}
         </div>
       </div>
-      <Caption i={2}>{teamNote} Each point represents one person. Read practices clockwise from the top.</Caption>
+      <Caption i={2}>
+        {register
+          ? `The remaining ${d.teams.length - 3} teams account for ${people(d.working - largestTeams)}.`
+          : teamNote}{" "}
+        Each point represents one person. Read practices clockwise from the top.
+      </Caption>
     </figure>
   );
 }
