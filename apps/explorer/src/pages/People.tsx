@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { DepartmentLink, EngagementLink, OfficeName, PersonLink } from "../components/links";
+import { Avatar } from "../components/Avatar";
 import { usePageTitle } from "../components/Page";
 import { CellText, Table } from "../components/Table";
 import { JOB_LEVEL, people, STAFFING_STATUS } from "../data/labels";
@@ -41,8 +42,11 @@ export function People() {
 
   return (
     <>
-      <div className="directory-title">
+      <div className="directory-title on-field bleed">
         <h1>People</h1>
+        <div className="directory-faces" aria-hidden="true">
+          {rows.slice(0, 6).map((person) => <Avatar key={person.employeeId} employee={person} />)}
+        </div>
         <div aria-live="polite">
           <p>{people(rows.length)}</p>
         </div>
@@ -100,14 +104,14 @@ export function People() {
             </select>
           </div>
         </div>{" "}
-        {params.size > 0 && (
+        {["department", "office", "status"].some((key) => params.has(key)) && (
           <button type="button" onClick={() => setParams({}, { replace: true })}>
             Clear filters
           </button>
         )}
       </form>
 
-      <PeopleTable key={params.toString()} rows={rows} />
+      <PeopleTable key={JSON.stringify(["department", "office", "status"].map((key) => params.get(key)))} rows={rows} />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import { useParams } from "react-router";
+import { departmentStyle } from "../data/departmentColors";
 import { Avatar } from "../components/Avatar";
 import {
   DepartmentLink,
@@ -43,9 +44,10 @@ export function Person() {
   return (
     <>
       <Breadcrumbs trail={[{ label: "People", to: "/people" }, { label: employee.displayName }]} />
-      <div className="profile">
+      <div className="profile bleed on-field" style={departmentStyle(employee.departmentId)}>
         <Avatar employee={employee} />
         <div>
+          <span className="profile-department">{company.departmentById.get(employee.departmentId)?.name}</span>
           <h1>{employee.displayName}</h1>
           <p>
             {employee.jobTitle}{" "}
