@@ -18,7 +18,7 @@ function RecordLink({ to, name, color, arrow }: { to: string; name: string; colo
   );
 }
 
-/** `arrow` ends the link with a → that nudges on hover, for links set apart at the end of a row. */
+/** `arrow` ends the link with a →, for links set apart at the end of a row. */
 export function PersonLink({ id, arrow }: { id: string | null; arrow?: boolean }) {
   if (id === null) return <>—</>;
   return <RecordLink to={`/people/${id}`} name={company.employeeById.get(id)?.displayName ?? id} arrow={arrow} />;

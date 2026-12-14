@@ -8,14 +8,25 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
       {blocks.map((block, index) => {
         switch (block.kind) {
           case "heading":
-            return block.level === 1 ? (
-              <h1 key={index}>{block.text}</h1>
-            ) : (
-              <h2 key={index} data-reveal>
-                {block.text}
-              </h2>
-            );
+            return block.level === 1 ? <h1 key={index}>{block.text}</h1> : <h2 key={index}>{block.text}</h2>;
           case "paragraph":
+            // Release 2 groups the five agreement fields in a single hard-break paragraph.
+            const fields = ["Consulting firm", "Engagement", "Agreement date", "Delivery period", "Client sponsor"];
+            if (
+              block.lines.length === fields.length &&
+              fields.every((label, i) => block.lines[i]?.startsWith(label + " "))
+            ) {
+              return (
+                <dl className="preamble" key={index}>
+                  {fields.map((label, i) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{block.lines[i]!.slice(label.length + 1)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              );
+            }
             return (
               <p key={index}>
                 {block.lines.map((line, n) => (

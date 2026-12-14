@@ -1,6 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <title>Osorio Consulting Group</title>
-  <rect width="48" height="48" rx="9" fill="#faf9f5"/>
-  <path transform="rotate(18 24 24)" fill="#161614" fill-rule="evenodd"
-    d="M24 3.5c10 0 17 8.5 17 20.5s-7 20.5-17 20.5S7 36 7 24 14 3.5 24 3.5Zm0 2.5c-5.1 0-8.4 7.1-8.4 18S18.9 42 24 42s8.4-7.1 8.4-18S29.1 6 24 6Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#101010">
+  <title>Osorio</title>
+  <g fill="none" stroke="#101010" stroke-width="5.5">
+    <circle cx="24" cy="24" r="20"/>
+    <path d="M37 24a13 13 0 1 1-13-13"/>
+  </g>
+  <circle cx="24" cy="24" r="6"/>
+  <circle cx="33.2" cy="14.8" r="4" fill="#c1270b"/>
 </svg>

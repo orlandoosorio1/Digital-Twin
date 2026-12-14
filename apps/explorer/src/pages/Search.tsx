@@ -1,3 +1,4 @@
+import { OnThisPage } from "../components/OnThisPage";
 import { Link, useSearchParams } from "react-router";
 import { usePageTitle } from "../components/Page";
 import { search } from "../data/search";
@@ -45,9 +46,10 @@ export function Search() {
           {total === 0 ? "No results" : `${total} ${total === 1 ? "result" : "results"}`} for “{query}”.
         </p>
       )}
+      <OnThisPage />
       {groups.map((group) => (
         <section className="result-group" key={group.title}>
-          <h2 className="section-label" data-reveal>
+          <h2 className="section-label">
             {group.title} ({group.hits.length})
           </h2>
           <ul>

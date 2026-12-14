@@ -1,3 +1,4 @@
+import { OnThisPage } from "../components/OnThisPage";
 import { Link, useParams } from "react-router";
 import { DepartmentLink, EngagementLink, PersonLink, SystemLink, WorkstreamLink } from "../components/links";
 import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
@@ -63,9 +64,9 @@ export function Department() {
   );
   const systems = company.systemsByDepartment.get(department.departmentId) ?? [];
 
-  const byLevel = JOB_LEVELS.map((level) => [level, members.filter((e) => e.jobLevel === level).length] as const).filter(
-    ([, count]) => count > 0,
-  );
+  const byLevel = JOB_LEVELS.map(
+    (level) => [level, members.filter((e) => e.jobLevel === level).length] as const,
+  ).filter(([, count]) => count > 0);
   const byStatus = (Object.keys(STAFFING_STATUS) as StaffingStatus[])
     .map((status) => [status, members.filter((e) => e.staffingStatus === status).length] as const)
     .filter(([, count]) => count > 0);
@@ -76,12 +77,17 @@ export function Department() {
   for (const assignment of company.activeAssignments) {
     if (!memberIds.has(assignment.employeeId)) continue;
     const key = `${assignment.engagementId}/${assignment.workstreamId ?? ""}`;
-    const entry = placements.get(key) ?? { engagementId: assignment.engagementId, workstreamId: assignment.workstreamId, count: 0 };
+    const entry = placements.get(key) ?? {
+      engagementId: assignment.engagementId,
+      workstreamId: assignment.workstreamId,
+      count: 0,
+    };
     entry.count++;
     placements.set(key, entry);
   }
   const placementRows = [...placements.values()].sort(
-    (a, b) => a.engagementId.localeCompare(b.engagementId) || (a.workstreamId ?? "").localeCompare(b.workstreamId ?? ""),
+    (a, b) =>
+      a.engagementId.localeCompare(b.engagementId) || (a.workstreamId ?? "").localeCompare(b.workstreamId ?? ""),
   );
 
   return (
@@ -106,10 +112,9 @@ export function Department() {
           ],
         ]}
       />
+      <OnThisPage />
 
-      <h2 className="detail-heading" data-reveal>
-        Headcount
-      </h2>
+      <h2 className="detail-heading">Headcount</h2>
       <Table>
         <caption>By level</caption>
         <tbody>
@@ -139,9 +144,7 @@ export function Department() {
         </tbody>
       </Table>
 
-      <h2 className="detail-heading" data-reveal>
-        Managers
-      </h2>
+      <h2 className="detail-heading">Managers</h2>
       <Table>
         <thead>
           <tr>
@@ -165,9 +168,7 @@ export function Department() {
         </tbody>
       </Table>
 
-      <h2 className="detail-heading" data-reveal>
-        Systems it owns
-      </h2>
+      <h2 className="detail-heading">Systems it owns</h2>
       {systems.length === 0 ? (
         <None>Owns no systems.</None>
       ) : (
@@ -201,9 +202,7 @@ export function Department() {
 
       {department.kind === "practice" && (
         <>
-          <h2 className="detail-heading" data-reveal>
-            Client work
-          </h2>
+          <h2 className="detail-heading">Client work</h2>
           {placementRows.length === 0 ? (
             <None>No one from this practice is on client work.</None>
           ) : (

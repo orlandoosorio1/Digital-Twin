@@ -70,7 +70,8 @@ export function ReportingLines({ employee }: { employee: Employee }) {
 
   return (
     <figure className="lines">
-      <figcaption>
+      <figcaption className="plate-caption">
+        <b>Plate 03</b>
         {delivery && engagement ? (
           <>
             <p>
@@ -99,6 +100,9 @@ export function ReportingLines({ employee }: { employee: Employee }) {
             key={index}
             className={`line-segment${segment.kind === "delivery" ? " is-delivery" : ""}`}
             style={segmentStyle(segment)}
+            data-across={
+              segment.from.column !== segment.to.column || segment.from.offset !== segment.to.offset ? "" : undefined
+            }
             aria-hidden="true"
           />
         ))}

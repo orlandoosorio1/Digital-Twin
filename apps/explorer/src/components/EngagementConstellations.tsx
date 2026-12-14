@@ -1,13 +1,10 @@
-import { type CSSProperties, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router";
 import { departmentColor } from "../data/departmentColors";
 import { formatCount, people } from "../data/labels";
 import { activeTeam, practiceMix, progress } from "../data/queries";
 import { company } from "../data/snapshot";
 import { discBox, dotsPath, wedges } from "./constellation";
-
-/** The narrowest column a small team's name and figures sit in, in drawing units, beside the larger discs. */
-const LABEL_UNITS = 132;
 
 const departmentOrder = new Map(company.departments.map((department, index) => [department.departmentId, index]));
 
@@ -47,14 +44,47 @@ const totals = new Map<string, number>();
 for (const team of teams) {
   for (const [department, count] of team.mix) totals.set(department, (totals.get(department) ?? 0) + count);
 }
-const staffed = teams.reduce((sum, team) => sum + team.size, 0);
+const staffed = new Set(company.activeAssignments.map((a) => a.employeeId)).size;
 const keyed = company.departments.filter((department) => totals.has(department.departmentId));
 
-const rowStyle = {
-  "--units": teams.reduce((sum, team) => sum + Math.max(team.box, LABEL_UNITS), 0),
-  "--count": teams.length,
-  "--max-box": HEIGHT,
-} as CSSProperties;
+const largest = [...teams].sort((a, b) => b.size - a.size).slice(0, 3);
+const topIds = new Set(largest.map((t) => t.engagement.engagementId));
+const topCount = new Set(company.activeAssignments.filter((a) => topIds.has(a.engagementId)).map((a) => a.employeeId))
+  .size;
+
+function Disc({ team, practice }: { team: (typeof drawn)[number]; practice?: string | null }) {
+  const edge = (team.box - HEIGHT) / 2;
+  return (
+    <svg viewBox={`${edge} ${edge} ${HEIGHT} ${HEIGHT}`} role="img" aria-label={team.label}>
+      {team.wedges.map((wedge) => (
+        <path
+          key={wedge.departmentId}
+          d={wedge.d}
+          fill={wedge.color.strong}
+          data-practice={wedge.departmentId}
+          data-dim={practice && practice !== wedge.departmentId ? "" : undefined}
+        />
+      ))}
+    </svg>
+  );
+}
+
+export function TeamPlate({ id }: { id: string }) {
+  const team = drawn.find((t) => t.engagement.engagementId === id);
+  if (!team) return null;
+  return (
+    <figure className="team-plate">
+      <Disc team={team} />
+      <figcaption className="plate-caption">
+        <b>Plate 04</b>
+        <span>
+          {people(team.size)} from {team.mix.size} {team.mix.size === 1 ? "practice" : "practices"} work on this
+          engagement.
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
 
 /**
  * The home page's client engagements: each engagement drawn as its team, one dot per person in the colour of their
@@ -69,16 +99,15 @@ export function EngagementConstellations() {
 
   return (
     <section className="home-section">
-      <h2 className="section-label" data-reveal>
-        Client engagements
-      </h2>
-      <div className="constellations" data-reveal>
+      <h2 className="section-label">Client engagements</h2>
+      <div className="constellations">
         <div className="constellation-intro">
-          <div>
-            <strong>People on client work</strong>
-            <p className="field-number">{formatCount(staffed)}</p>
-            <p>Each dot is one person on a client team, in the colour of their home practice.</p>
-          </div>
+          <p className="client-total">
+            <strong>
+              {formatCount(topCount)} <span>of</span> {formatCount(staffed)}
+            </strong>{" "}
+            people on client work belong to just three teams.
+          </p>
           <div className="constellation-key">
             <p>{focused ? focused.engagement.name : `All ${teams.length} teams`}</p>
             <ul aria-label="Practice colours">
@@ -98,7 +127,9 @@ export function EngagementConstellations() {
                       onBlur={() => setPractice(null)}
                     >
                       <i style={{ background: departmentColor(departmentId).strong }} />
-                      {name}
+                      <span>
+                        {departmentId} · {name}
+                      </span>
                     </Link>
                     <span>{formatCount(count)}</span>
                   </li>
@@ -108,8 +139,8 @@ export function EngagementConstellations() {
           </div>
         </div>
         <div className="constellation-frame">
-          <ol className="constellation-row" style={rowStyle}>
-            {drawn.map((team, index) => {
+          <ol className="constellation-row">
+            {drawn.map((team) => {
               const id = team.engagement.engagementId;
               const dim = (engagement !== null && engagement !== id) || (practice !== null && !team.mix.has(practice));
               return (
@@ -117,24 +148,10 @@ export function EngagementConstellations() {
                   key={id}
                   className="constellation"
                   data-dim={dim ? "" : undefined}
-                  data-wide={team.box >= HEIGHT * 0.6 ? "" : undefined}
-                  style={{ "--box": team.box, "--col": Math.max(team.box, LABEL_UNITS), "--i": index } as CSSProperties}
                   onMouseEnter={() => setEngagement(id)}
                   onMouseLeave={() => setEngagement(null)}
                 >
-                  <svg viewBox={`0 0 ${team.box} ${team.box}`} role="img" aria-label={team.label}>
-                    {team.wedges.map((wedge) => (
-                      <path
-                        key={wedge.departmentId}
-                        d={wedge.d}
-                        fill={wedge.color.tint}
-                        stroke={wedge.color.strong}
-                        strokeWidth="1.2"
-                        data-practice={wedge.departmentId}
-                        data-dim={practice !== null && practice !== wedge.departmentId ? "" : undefined}
-                      />
-                    ))}
-                  </svg>
+                  <Disc team={team} practice={practice} />
                   <div className="constellation-text">
                     <span className="constellation-code">{team.engagement.engagementCode}</span>
                     <h3>
@@ -148,13 +165,30 @@ export function EngagementConstellations() {
                     </h3>
                     <p>{company.clientById.get(team.engagement.clientId)?.name}</p>
                     <p>
-                      <strong>{people(team.size)}</strong> · {standing(id)}
+                      <strong>{people(team.size)}</strong>
+                      <br />
+                      {standing(id)}
                     </p>
+                  </div>
+                  <div className="practice-counts">
+                    {team.wedges.map((w) => (
+                      <span key={w.departmentId}>
+                        <i style={{ background: w.color.strong }} />
+                        {w.departmentId} {team.mix.get(w.departmentId)}
+                      </span>
+                    ))}
                   </div>
                 </li>
               );
             })}
           </ol>
+          <p className="plate-caption">
+            <b>Plate 02</b>
+            <span>
+              The remaining {teams.length - largest.length} teams account for {people(staffed - topCount)}. Each point
+              represents one person. Read practices clockwise from the top.
+            </span>
+          </p>
         </div>
       </div>
     </section>

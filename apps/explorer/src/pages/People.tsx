@@ -41,7 +41,12 @@ export function People() {
 
   return (
     <>
-      <h1>People</h1>
+      <div className="directory-title">
+        <h1>People</h1>
+        <div aria-live="polite">
+          <p>{people(rows.length)}</p>
+        </div>
+      </div>
       <form className="filters" onSubmit={(event) => event.preventDefault()}>
         <div className="filter">
           <label htmlFor="filter-department">Department</label>
@@ -101,8 +106,6 @@ export function People() {
           </button>
         )}
       </form>
-
-      <p>{people(rows.length)}</p>
 
       <PeopleTable key={params.toString()} rows={rows} />
     </>
@@ -166,7 +169,6 @@ function PeopleTable({ rows }: { rows: Employee[] }) {
       {limit < rows.length && (
         <div className="more">
           <button
-            className="pill"
             type="button"
             onClick={() => {
               firstAdded.current = limit;

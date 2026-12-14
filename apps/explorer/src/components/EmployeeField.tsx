@@ -2,6 +2,7 @@ import { memo, useEffect, useRef, useState, type CSSProperties, type RefObject }
 import { Link, useNavigate } from "react-router";
 import { avatarBase } from "virtual:avatars";
 import { departmentColor } from "../data/departmentColors";
+import { formatLongDate } from "../data/dates";
 import { formatCount } from "../data/labels";
 import { company } from "../data/snapshot";
 import {
@@ -33,11 +34,16 @@ const groups = company.departments.map((department) => ({
   color: departmentColor(department.departmentId),
   members: (company.employeesByDepartment.get(department.departmentId) ?? []).filter(company.isEmployed),
 }));
+const largest = groups.reduce((a, b) => (a.members.length >= b.members.length ? a : b));
 const points = placeOnGlobe(groups.map((group) => group.members));
 /** The camera at rest: the whole globe, tipped toward the viewer. */
 const REST: Camera = { yaw: 0, pitch: GLOBE.tilt, zoom: 1 };
 /** The globe at rest: what the server draws, and where the spin starts. */
 const atRest = projectGlobe(points, REST);
+// Leave eight drawing units beyond the rim for the dots on the silhouette.
+const extent = 2 * (GLOBE.radius + 8);
+const cover = { width: extent, height: extent };
+const MARK_SCALE = 1.58;
 /** Departments other than the highlighted one fade to this strength. */
 const DIMMED = 0.14;
 /** Beyond this zoom, the pointer stops highlighting departments: the view is about people now. */
@@ -183,10 +189,10 @@ function useGlobe(
     const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     const tokens = getComputedStyle(art);
     const token = (name: string, fallback: string) => tokens.getPropertyValue(name).trim() || fallback;
-    const lensColor = token("--surface", "#f4f2ec");
-    const ringColor = token("--rule-strong", "#d4d0c4");
-    const inkColor = token("--ink", "#161614");
-    const accentColor = token("--accent", "#2753c0");
+    const lensColor = token("--surface", "#eee");
+    const ringColor = token("--rule-strong", "#101010");
+    const inkColor = token("--ink", "#101010");
+    const accentColor = token("--accent", "#c1270b");
     const fontFamily = token("--font", "Arial, sans-serif");
     let reduced = media?.matches ?? false;
     const camera: Camera = { ...REST };
@@ -339,11 +345,11 @@ function useGlobe(
       }
       // In the page the drawing fits as the SVG does, with the controls in its corner; explored, the globe fills the
       // screen.
-      const fitted = fitGlobe(width, height, shown.exploring);
+      const fitted = fitGlobe(width, height, shown.exploring, cover);
       const scale = fitted.scale;
       if (fitted.left !== view.left || fitted.top !== view.top) {
-        art.style.setProperty("--globe-inset-x", fitted.left + "px");
-        art.style.setProperty("--globe-inset-y", fitted.top + "px");
+        art.style.setProperty("--globe-inset-x", Math.max(0, fitted.left) + "px");
+        art.style.setProperty("--globe-inset-y", Math.max(0, fitted.top) + "px");
       }
       if (fitted.scale !== view.scale) labels.clear();
       view = fitted;
@@ -388,14 +394,12 @@ function useGlobe(
         ctx.globalAlpha = (Math.floor(key / groups.length) / OPACITY_STEPS) * strength[group]!;
         ctx.beginPath();
         for (const dot of batch) {
-          const r = dotRadius(dot.depth) * grow;
+          const r = dotRadius(dot.depth) * MARK_SCALE * grow;
           ctx.moveTo(dot.x + r, dot.y);
           ctx.arc(dot.x, dot.y, r, 0, TURN);
         }
-        ctx.fillStyle = color.tint;
+        ctx.fillStyle = color.strong;
         ctx.fill();
-        ctx.strokeStyle = color.strong;
-        ctx.stroke();
       });
 
       // The people in view, back to front: those whose faces reach into the lens. Faces load a little before they
@@ -432,7 +436,7 @@ function useGlobe(
       if (namesShown > 0) {
         if (!fontsAsked) {
           fontsAsked = true;
-          document.fonts?.load(`500 13px ${fontFamily}`).then(
+          document.fonts?.load(`600 13px ${fontFamily}`).then(
             () => {
               labels.clear();
               if (alive) start();
@@ -440,7 +444,7 @@ function useGlobe(
             () => {},
           );
         }
-        ctx.font = `500 ${13 / scale}px ${fontFamily}`;
+        ctx.font = `600 ${13 / scale}px ${fontFamily}`;
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
         ctx.lineJoin = "round";
@@ -455,6 +459,10 @@ function useGlobe(
           if (alpha < 0.02) continue;
           const text = label(id, room);
           const y = dot.y + faceRadius(zoom, dot.depth, facesShown) + 5 / scale;
+          // A face can meet the rim. Show its name only if the full label fits inside the lens.
+          const edgeX = Math.abs(dot.x - GLOBE.cx) + ctx.measureText(text).width / 2;
+          const edgeY = Math.max(Math.abs(y - GLOBE.cy), Math.abs(y + 14 / scale - GLOBE.cy));
+          if (Math.hypot(edgeX, edgeY) > rim - 2 / scale) continue;
           ctx.globalAlpha = alpha;
           ctx.lineWidth = 4 / scale;
           ctx.strokeStyle = lensColor;
@@ -463,15 +471,7 @@ function useGlobe(
           ctx.fillText(text, dot.x, y);
         }
       }
-      if (lens > 0) {
-        // A soft shadow inside the rim, in the ink colour, keeps the lens reading as a globe.
-        const shadow = ctx.createRadialGradient(GLOBE.cx, GLOBE.cy, GLOBE.radius * 0.78, GLOBE.cx, GLOBE.cy, rim);
-        shadow.addColorStop(0, "rgba(22, 22, 20, 0)");
-        shadow.addColorStop(1, "rgba(22, 22, 20, 0.08)");
-        ctx.globalAlpha = lens;
-        ctx.fillStyle = shadow;
-        ctx.fillRect(GLOBE.cx - rim, GLOBE.cy - rim, 2 * rim, 2 * rim);
-      }
+
       if (zoomed) ctx.restore();
       if (lens > 0) {
         ctx.globalAlpha = lens;
@@ -892,18 +892,14 @@ function useGlobe(
   return { stage, controls };
 }
 
-/** The globe at rest as the server draws it: shown until scripts run, then kept for its dashed axes and corner marks. */
-const GlobeStill = memo(function GlobeStill() {
+/** The globe at rest as the server draws it: shown until scripts run, then replaced by the interactive canvas. */
+export const GlobeStill = memo(function GlobeStill() {
   return (
     <svg
-      viewBox={`0 0 ${GLOBE.width} ${GLOBE.height}`}
+      viewBox={`${GLOBE.cx - cover.width / 2} ${GLOBE.cy - cover.height / 2} ${cover.width} ${cover.height}`}
       role="img"
       aria-label={formatCount(points.length) + " employee dots on a globe, in one band per department"}
     >
-      <g fill="none" stroke="#cfcbc0" strokeWidth=".7" aria-hidden="true">
-        <path d="M18 260H542 M280 14V506" strokeDasharray="2 6" />
-        <path d="M20 22h14m-7 -7v14 M526 22h14m-7 -7v14 M20 498h14m-7 -7v14 M526 498h14m-7 -7v14" />
-      </g>
       <g className="globe-dots">
         {atRest.map((dot) => {
           const color = groups[dot.point.group]!.color;
@@ -912,11 +908,9 @@ const GlobeStill = memo(function GlobeStill() {
               key={dot.point.employeeId}
               cx={tenth(dot.x)}
               cy={tenth(dot.y)}
-              r={tenth(dotRadius(dot.depth))}
+              r={tenth(dotRadius(dot.depth) * MARK_SCALE)}
               opacity={dotOpacity(dot.depth)}
-              fill={color.tint}
-              stroke={color.strong}
-              strokeWidth={1.3}
+              fill={color.strong}
             />
           );
         })}
@@ -948,9 +942,6 @@ function PersonCard({ id, ref }: { id: string; ref: RefObject<HTMLDivElement | n
         )}
         <Link to={"/people/" + id}>
           View profile<span className="visually-hidden">: {person.displayName}</span>
-          <span className="arrow link-arrow" aria-hidden="true">
-            →
-          </span>
         </Link>
       </div>
     </div>
@@ -958,7 +949,6 @@ function PersonCard({ id, ref }: { id: string; ref: RefObject<HTMLDivElement | n
 }
 
 export function EmployeeField() {
-  const panel = useRef<HTMLDivElement>(null);
   const art = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const card = useRef<HTMLDivElement>(null);
@@ -970,34 +960,6 @@ export function EmployeeField() {
   const { stage, controls } = useGlobe({ box: art, canvas, card }, highlighted, setPointed, setPerson, (id) =>
     navigate("/people/" + id),
   );
-
-  useEffect(() => {
-    if (typeof window === "undefined" || window.CSS?.supports("animation-timeline: view()")) return;
-    const figure = panel.current;
-    const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    if (!figure || !media) return;
-    let frame = 0;
-    function update() {
-      frame = 0;
-      if (!figure || media?.matches) return;
-      const top = figure.getBoundingClientRect().top;
-      const progress = Math.max(0, Math.min(1, (window.innerHeight * 0.75 - top) / (window.innerHeight * 0.65)));
-      figure.style.setProperty("--growth", String(progress));
-    }
-    const schedule = () => {
-      if (!frame && !media.matches) frame = requestAnimationFrame(update);
-    };
-    schedule();
-    media.addEventListener("change", schedule);
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    return () => {
-      cancelAnimationFrame(frame);
-      media.removeEventListener("change", schedule);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-    };
-  }, []);
 
   // Until scripts run the canvas is a blank layer; after, it is the globe itself, which takes keyboard focus.
   const surface = stage
@@ -1021,8 +983,15 @@ export function EmployeeField() {
       : "Pinch or tap to zoom in · drag to turn";
 
   return (
-    <div className="employee-field" ref={panel} data-exploring={stage?.exploring ? "" : undefined}>
+    <div className="employee-field" data-exploring={stage?.exploring ? "" : undefined}>
       <figure className="figure-inner">
+        <div className="dateline">
+          <h1>{company.manifest.companyName}</h1>
+          <p>As of {formatLongDate(company.snapshotDate)}</p>
+        </div>
+        <p className="cover-total">
+          <strong>{formatCount(points.length)}</strong> <span>people across {groups.length} departments.</span>
+        </p>
         <div className="field-art" ref={art} data-zoomed={stage?.zoomed ? "" : undefined}>
           <GlobeStill />
           <canvas ref={canvas} {...surface} />
@@ -1033,7 +1002,7 @@ export function EmployeeField() {
                 {person ? describe(person) : ""}
               </p>
               {stage.exploring && (
-                <button type="button" className="pill globe-close" onClick={() => controls.current.close()}>
+                <button type="button" className="globe-close" onClick={() => controls.current.close()}>
                   Close<span className="visually-hidden"> the globe</span>
                 </button>
               )}
@@ -1072,26 +1041,33 @@ export function EmployeeField() {
           )}
         </div>
         <figcaption>
-          <strong>Department headcount</strong>
-          <p className="field-number">{formatCount(points.length)}</p>
-          <p>Each dot is one employee, and each band’s height is its department’s share.</p>
-          <ul>
-            {groups.map((group, index) => (
-              <li key={group.departmentId} data-active={highlighted === index ? "" : undefined}>
-                <Link
-                  to={"/departments/" + group.departmentId}
-                  onMouseEnter={() => setListed(index)}
-                  onMouseLeave={() => setListed(null)}
-                  onFocus={() => setListed(index)}
-                  onBlur={() => setListed(null)}
-                >
-                  <i style={{ background: group.color.strong }} />
-                  {group.name}
-                </Link>
-                <span>{group.members.length}</span>
-              </li>
-            ))}
-          </ul>
+          <p className="plate-caption">
+            <b>Plate 01</b>
+            <span>
+              {largest.name} is the largest department, with {largest.members.length} people. Each dot represents one
+              employee. Read the departments from the top down.
+            </span>
+          </p>
+          <div className="department-register">
+            <h2 className="section-label">Departments</h2>
+            <ul>
+              {groups.map((group, index) => (
+                <li key={group.departmentId} data-active={highlighted === index ? "" : undefined}>
+                  <Link
+                    to={"/departments/" + group.departmentId}
+                    onMouseEnter={() => setListed(index)}
+                    onMouseLeave={() => setListed(null)}
+                    onFocus={() => setListed(index)}
+                    onBlur={() => setListed(null)}
+                  >
+                    <i style={{ background: group.color.strong }} />
+                    {group.name}
+                  </Link>
+                  <span>{group.members.length}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </figcaption>
       </figure>
     </div>

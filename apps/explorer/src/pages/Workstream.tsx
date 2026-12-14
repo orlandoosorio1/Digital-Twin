@@ -1,3 +1,4 @@
+import { OnThisPage } from "../components/OnThisPage";
 import { useParams } from "react-router";
 import { DepartmentLink, EngagementLink, PersonLink, SystemLink } from "../components/links";
 import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
@@ -50,8 +51,9 @@ export function Workstream() {
           ["Specialties it accepts", workstream.eligibleSpecialties.join(", ")],
         ]}
       />
+      <OnThisPage />
 
-      <section className="record-section" data-reveal>
+      <section className="record-section">
         <h2 className="detail-heading">Team</h2>
         <p>{roster.length} people on December 31.</p>
         <Table>
@@ -82,7 +84,7 @@ export function Workstream() {
         </Table>
       </section>
 
-      <section className="record-section" data-reveal>
+      <section className="record-section">
         <h2 className="detail-heading">Left the firm while on this workstream</h2>
         {departed.length === 0 ? (
           <None />
@@ -112,7 +114,7 @@ export function Workstream() {
         )}
       </section>
 
-      <section className="record-section" data-reveal>
+      <section className="record-section">
         <h2 className="detail-heading">Systems the work needs</h2>
         {needs.length === 0 ? (
           <None>No systems recorded.</None>

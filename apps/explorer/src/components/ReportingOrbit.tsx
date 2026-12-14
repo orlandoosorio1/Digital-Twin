@@ -43,6 +43,11 @@ const layout = layOutOrbit(
   company.employed,
   departments.map((department) => department.departmentId),
 );
+const ringCounts = layout.rings.map((_, depth) => ({
+  depth,
+  count: layout.nodes.filter((node) => node.depth === depth).length,
+}));
+export const largestRing = ringCounts.reduce((a, b) => (a.count >= b.count ? a : b));
 /** Each department's people, with the curve from their manager, worked out once for the canvas to draw. */
 const drawn = departments.map((department) =>
   layout.nodes
@@ -57,11 +62,12 @@ function reportingLine(node: OrbitNode, into = new Set<OrbitNode>()) {
 }
 const colorOf = (node: OrbitNode) => departments[node.group]?.color.strong ?? departmentColor("").strong;
 /** Reporting lines are drawn this strong, in their report's department colour. */
-const LINE_ALPHA = 0.42;
+const LINE_ALPHA = 0.74;
+const MARK_SCALE = 1.13;
 /** What is not highlighted fades to this strength at the whole view, and less as the view comes closer. */
 const DIMMED = 0.16;
 const DIMMED_CLOSEST = 0.4;
-const RING_COLOR = "#cfcbc0";
+const RING_COLOR = "#bcbcbc";
 const tenth = (n: number) => Math.round(n * 10) / 10;
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -72,7 +78,7 @@ const isWhole = (zoom: number) => zoom < 1.0001;
  * zooms in, and never past a few pixels more than it started.
  */
 const dotRadius = (node: OrbitNode, fit: OrbitFit, zoom: number) => {
-  const whole = node.size * fit.scale;
+  const whole = node.size * MARK_SCALE * fit.scale;
   return Math.min(whole * zoom ** 0.8, Math.max(whole, 4 + 2.5 * Math.sqrt(whole)));
 };
 
@@ -110,7 +116,7 @@ const OrbitStill = memo(function OrbitStill() {
             <circle key={radius} r={tenth(radius)} vectorEffect="non-scaling-stroke" />
           ))}
         </g>
-        <g fill="none" strokeWidth={0.6} strokeOpacity={LINE_ALPHA} aria-hidden="true">
+        <g fill="none" strokeWidth={0.9} strokeOpacity={LINE_ALPHA} aria-hidden="true">
           {departments.map((department) =>
             linePaths[department.index] ? (
               <path
@@ -129,7 +135,7 @@ const OrbitStill = memo(function OrbitStill() {
               data-person={node.person.employeeId}
               cx={tenth(node.x)}
               cy={tenth(node.y)}
-              r={Math.round(node.size * 100) / 100}
+              r={Math.round(node.size * MARK_SCALE * 100) / 100}
               fill={colorOf(node)}
             >
               <title>{node.person.displayName + ", " + node.person.jobTitle}</title>
@@ -205,9 +211,9 @@ function useOrbit(
     const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     const tokens = getComputedStyle(art);
     const token = (name: string, fallback: string) => tokens.getPropertyValue(name).trim() || fallback;
-    const inkColor = token("--ink", "#161614");
-    const haloColor = token("--bg", "#faf9f5");
-    const accentColor = token("--accent", "#2753c0");
+    const inkColor = token("--ink", "#101010");
+    const haloColor = token("--bg", "#fff");
+    const accentColor = token("--accent", "#c1270b");
     const fontFamily = token("--font", "Arial, sans-serif");
     let reduced = media?.matches ?? false;
     let camera: OrbitCamera = { x: 0, y: 0, zoom: 1 };
@@ -332,7 +338,7 @@ function useOrbit(
       ctx.setLineDash([]);
 
       // Reporting lines, a department at a time, then the dots over them.
-      ctx.lineWidth = 0.6 * px;
+      ctx.lineWidth = 0.95 * px;
       for (const level of levels) {
         for (const group of departments) {
           ctx.globalAlpha = LINE_ALPHA * level;
@@ -404,7 +410,7 @@ function useOrbit(
         ctx.stroke();
         const at = toScreen(hovered.x, hovered.y, camera, fit);
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-        ctx.font = `500 13px ${fontFamily}`;
+        ctx.font = `600 13px ${fontFamily}`;
         const name = hovered.person.displayName;
         const room = ctx.measureText(name).width;
         const rightward = at.x + room + Math.max(3, r) + 12 < width;
@@ -419,7 +425,7 @@ function useOrbit(
         ctx.fillText(name, x, at.y);
         if (!fontsAsked) {
           fontsAsked = true;
-          document.fonts?.load(`500 13px ${fontFamily}`).then(
+          document.fonts?.load(`600 13px ${fontFamily}`).then(
             () => start(),
             () => {},
           );
@@ -753,7 +759,7 @@ function PersonDetails({ id, onClear }: { id: string | null; onClear: () => void
   const reports = node.children.length;
   return (
     <div className="orbit-person">
-      <p className="orbit-eyebrow">{id ? "Chosen" : "At the centre"}</p>
+      <p className="visually-hidden">{id ? "Chosen" : "At the centre"}</p>
       <h2>
         <PersonLink id={person.employeeId} />
       </h2>
@@ -853,6 +859,13 @@ export function ReportingOrbit() {
           </>
         )}
       </div>
+      <p className="plate-caption">
+        <b>Plate 05</b>
+        <span>
+          {layout.root.person.displayName} heads {layout.rings.length - 1} levels of reporting across{" "}
+          {departments.length} departments.
+        </span>
+      </p>
       <aside className="orbit-panel" aria-label="Person in the orbit">
         <PersonSearch
           onChoose={(id) => {

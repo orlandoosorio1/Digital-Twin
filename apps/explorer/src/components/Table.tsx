@@ -1,9 +1,26 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { MASTHEAD_MOVE } from "./motion";
 
 /** Let a fitting table use the page scrollport for its sticky headings. Wide tables scroll locally. */
 export function Table({ children }: { children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
+  // Mirror the actual column headings when narrow rows reflow. The thead remains
+  // in the accessibility tree, including for the rows added by “See more”.
+  useLayoutEffect(() => {
+    const table = box.current?.querySelector("table");
+    const headers = table?.tHead?.rows[0]?.cells;
+    if (!table || !headers) return;
+    const labels = Array.from(headers, (cell) => cell.textContent ?? "");
+    for (const body of table.tBodies) {
+      for (const row of body.rows) {
+        for (const cell of row.cells) {
+          const label = labels[cell.cellIndex];
+          if (label && label !== cell.dataset.label) cell.dataset.label = label;
+        }
+      }
+    }
+    table.dataset.columns = String(labels.length);
+  }, [children]);
   const [wide, setWide] = useState<boolean>();
   useEffect(() => {
     const container = box.current;
@@ -65,13 +82,9 @@ export function Table({ children }: { children: ReactNode }) {
   );
 }
 
-/** Text longer than this may be cut short in a table cell between 701 and 1439 px (directories.css). */
 const LONG_TEXT = 18;
 
-/**
- * Text in a table cell. Long text can be cut short with a fade, so it keeps the full text in a tooltip; short text,
- * which is never cut, has no tooltip to repeat it.
- */
+/** Keep a title on long cell values for readers using compact displays. */
 export function CellText({ value }: { value: string }) {
   const long = value.length > LONG_TEXT;
   return (

@@ -4,7 +4,6 @@ import { EmployeeField } from "../components/EmployeeField";
 import { EngagementConstellations } from "../components/EngagementConstellations";
 import { OnThisPage } from "../components/OnThisPage";
 import { usePageTitle } from "../components/Page";
-import { formatLongDate } from "../data/dates";
 import { formatCount, formatUsd } from "../data/labels";
 import { company } from "../data/snapshot";
 
@@ -13,12 +12,7 @@ function Figure({ label, value, children, to }: { label: string; value: string; 
     <div>
       <dt>{label}</dt>
       <dd>
-        <Link to={to}>
-          {value}
-          <span className="arrow" aria-hidden="true">
-            →
-          </span>
-        </Link>
+        <Link to={to}>{value}</Link>
         <p>{children}</p>
       </dd>
     </div>
@@ -26,7 +20,7 @@ function Figure({ label, value, children, to }: { label: string; value: string; 
 }
 
 export function Overview() {
-  const { manifest, employed, leavers, departments, engagements, systems, offices } = company;
+  const { employed, leavers, departments, engagements, systems, offices } = company;
   usePageTitle("Overview");
   const practices = departments.filter((d) => d.kind === "practice");
   const contractValue = engagements.reduce((sum, e) => sum + e.contractValueUsd, 0);
@@ -35,22 +29,14 @@ export function Overview() {
 
   return (
     <>
-      <div className="hero">
-        <div className="hero-lead">
-          <h1>{manifest.companyName}</h1>{" "}
-          <p>Explore the people, client engagements and systems of a consulting firm.</p>
-        </div>
-        <p className="snapshot-date">As of {formatLongDate(company.snapshotDate)}</p>
-      </div>
       <EmployeeField />
       <OnThisPage />
       <section className="home-section">
-        <h2 className="section-label" data-reveal>
-          At a glance
-        </h2>
-        <dl className="figures" data-reveal>
+        <h2 className="section-label">Firm figures</h2>
+        <dl className="figures">
           <Figure label="Employees" value={formatCount(employed.length)} to="/people">
-            {formatCount(onClientWork)} on client work across the firm. {offices.length - 1} offices and remote staff.{" "}
+            {formatCount(onClientWork)} on client work across the firm.{" "}
+            {offices.filter((o) => o.kind !== "remote").length} offices and remote staff.{" "}
             <Link to="/people?status=left">{leavers.length} left this quarter</Link>.
           </Figure>
           <Figure label="Departments" value={String(departments.length)} to="/departments">
@@ -73,14 +59,13 @@ export function ClosingBand() {
   return (
     <section className="closing-band" aria-labelledby="closing-title">
       <div className="frame">
-        <h2 id="closing-title">Explore the data</h2>
+        <h2 className="visually-hidden" id="closing-title">
+          Company records
+        </h2>
         <nav aria-label="Explore the data">
           {["People", "Engagements", "Systems", "Documents"].map((name) => (
             <Link key={name} to={"/" + name.toLowerCase()}>
               {name}
-              <span className="arrow" aria-hidden="true">
-                →
-              </span>
             </Link>
           ))}
         </nav>

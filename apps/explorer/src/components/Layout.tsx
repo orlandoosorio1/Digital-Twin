@@ -1,11 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router";
 import { formatLongDate } from "../data/dates";
 import { company, SNAPSHOT_RELEASE } from "../data/snapshot";
 import { ClosingBand } from "../pages/Overview";
 import { SearchIcon } from "./Icons";
-import { OnThisPage } from "./OnThisPage";
-import { MASTHEAD_MOVE, useMasthead, useReducedMotion, useReveal } from "./motion";
+import { MASTHEAD_MOVE, useMasthead, useReducedMotion } from "./motion";
 
 const pages = ["Overview", "People", "Organization", "Departments", "Engagements", "Systems", "Documents"];
 /** The repository's README, which describes the firm and how the data is organized. GitHub renders the Markdown. */
@@ -30,7 +29,7 @@ function PageLink({ name, onClick }: { name: string; onClick?: () => void }) {
 function Masthead({ reduced, onMenuNavigate }: { reduced: boolean; onMenuNavigate: () => void }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { compact, hidden, ruled } = useMasthead(reduced);
+  const hidden = useMasthead(reduced);
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState("");
   const field = useRef<HTMLInputElement>(null);
@@ -93,31 +92,25 @@ function Masthead({ reduced, onMenuNavigate }: { reduced: boolean; onMenuNavigat
   }
 
   return (
-    <header className="masthead" data-compact={compact} data-hidden={concealed} data-ruled={ruled}>
+    <header className="masthead" data-hidden={concealed}>
       <div className="mast-inner frame">
-        <nav className="pills" aria-label="Company">
-          {pages.slice(1, 5).map((name) => (
-            <PageLink key={name} name={name} />
-          ))}
-        </nav>
         <Link
           to="/"
           className="wordmark"
           aria-label={company.manifest.companyName}
           aria-current={location.pathname === "/" ? "page" : undefined}
         >
-          <span>{company.manifest.companyName}</span>
-          <i aria-hidden="true" className="monogram" />
+          <img src="/osorio.svg" width="167" height="36" alt="Osorio" />
         </Link>
+        <nav className="primary-nav" aria-label="Company">
+          {pages.map((name) => (
+            <PageLink key={name} name={name} />
+          ))}
+        </nav>
         <div className="mast-tools">
-          <nav className="pills" aria-label="Resources">
-            {pages.slice(5).map((name) => (
-              <PageLink key={name} name={name} />
-            ))}
-          </nav>
           <button
             type="button"
-            className="pill search-trigger"
+            className="search-trigger"
             ref={trigger}
             aria-label="Open search"
             aria-keyshortcuts="/"
@@ -167,7 +160,7 @@ function Masthead({ reduced, onMenuNavigate }: { reduced: boolean; onMenuNavigat
           <button
             type="button"
             ref={menuButton}
-            className="pill menu-trigger"
+            className="menu-trigger"
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
             onClick={() => {
@@ -202,14 +195,14 @@ function Masthead({ reduced, onMenuNavigate }: { reduced: boolean; onMenuNavigat
         }}
       >
         <div className="menu-top">
-          <span>{company.manifest.companyName}</span>
-          <button type="button" className="pill" onClick={() => menu.current?.close()}>
+          <img src="/osorio.svg" width="135" height="29" alt="Osorio" />
+          <button type="button" onClick={() => menu.current?.close()}>
             Close
           </button>
         </div>
         <nav aria-label="Main">
-          {pages.map((name, index) => (
-            <div key={name} style={{ "--delay": index * 40 + "ms" } as CSSProperties}>
+          {pages.map((name) => (
+            <div key={name}>
               <PageLink
                 name={name}
                 onClick={() => {
@@ -244,11 +237,15 @@ function FooterGroup({ title, children }: { title: string; children: ReactNode }
 
 export function Layout() {
   const location = useLocation();
+  const section = location.pathname.split("/")[1];
+  const pageIndex = pages.findIndex(
+    (name) => pathFor(name) === "/" + (section === "workstreams" ? "engagements" : section),
+  );
+  const folio = String(pageIndex < 0 ? pages.length + 1 : pageIndex + 1).padStart(2, "0");
   const main = useRef<HTMLElement>(null);
   const returningToMenu = useRef(false);
   const lastPath = useRef(location.pathname);
   const reduced = useReducedMotion();
-  useReveal(location.key, reduced);
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (lastPath.current !== location.pathname || location.pathname === "/search") {
@@ -272,8 +269,11 @@ export function Layout() {
       />
       <main id="main" ref={main} tabIndex={-1} className="frame">
         <div className={"page-grid" + (location.pathname === "/" ? " home-grid" : "")}>
-          {location.pathname !== "/" && <OnThisPage />}
-          <div className="page" key={location.pathname}>
+          <div
+            className="page"
+            style={{ "--folio": JSON.stringify(folio) } as React.CSSProperties}
+            key={location.pathname}
+          >
             <Outlet />
           </div>
         </div>
@@ -284,6 +284,7 @@ export function Layout() {
           <div className="footer-columns">
             <div>
               <Link className="footer-brand" to="/">
+                <img src="/favicon.svg" width="40" height="40" alt="" />
                 {company.manifest.companyName}
               </Link>
               <p>Synthetic company. All names and figures are fictional.</p>

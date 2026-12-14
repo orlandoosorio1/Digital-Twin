@@ -27,7 +27,7 @@ function readHeadings() {
 /**
  * A contents list for the page being read, built from its section headings (h2), with the current section marked.
  * It reads the rendered page rather than asking every page to declare its sections, so new pages get it for free.
- * Wide screens show it as a sticky column; narrower ones fold it behind a toggle.
+ * Wide screens show it as a horizontal index; narrower ones fold it behind a toggle.
  */
 export function OnThisPage() {
   const serverSections = useContext(ServerSections);

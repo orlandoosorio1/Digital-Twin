@@ -1,3 +1,4 @@
+import { OnThisPage } from "../components/OnThisPage";
 import { Link, useParams } from "react-router";
 import { Blocks } from "../components/Blocks";
 import { EngagementLink, PersonLink } from "../components/links";
@@ -59,9 +60,13 @@ export function Document() {
   return (
     <>
       <Breadcrumbs trail={[{ label: "Documents", to: "/documents" }, { label: engagement.name }]} />
+      <div className="document-title">
+        <h1>{sow.title}</h1>
+      </div>
+      <OnThisPage />
       <div className="agreement">
         <article>
-          <Blocks blocks={sow.blocks} />
+          <Blocks blocks={sow.blocks.slice(1)} />
         </article>
         <aside>
           <h2>Related</h2>

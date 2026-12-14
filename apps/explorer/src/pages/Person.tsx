@@ -1,6 +1,13 @@
 import { useParams } from "react-router";
 import { Avatar } from "../components/Avatar";
-import { DepartmentLink, EngagementLink, OfficeName, PersonLink, SystemLink, WorkstreamLink } from "../components/links";
+import {
+  DepartmentLink,
+  EngagementLink,
+  OfficeName,
+  PersonLink,
+  SystemLink,
+  WorkstreamLink,
+} from "../components/links";
 import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
 import { ReportingLines } from "../components/ReportingLines";
 import { CellText, Table } from "../components/Table";
@@ -41,7 +48,10 @@ export function Person() {
         <div>
           <h1>{employee.displayName}</h1>
           <p>
-            {employee.jobTitle} · {employee.employeeId} · {statusLabel(employee)}
+            {employee.jobTitle}{" "}
+            <span className="profile-meta">
+              {employee.employeeId} · {statusLabel(employee)}
+            </span>
           </p>
         </div>
       </div>
@@ -57,7 +67,7 @@ export function Person() {
         ]}
       />
 
-      <section className="record-section" data-reveal>
+      <section className="record-section">
         <h2 className="detail-heading">Reporting</h2>
         <ReportingLines employee={employee} />
         <h3>Line management</h3>
@@ -91,7 +101,9 @@ export function Person() {
                   <td>
                     <EngagementLink id={assignment.engagementId} />
                   </td>
-                  <td>{assignment.workstreamId ? <WorkstreamLink id={assignment.workstreamId} /> : "Whole engagement"}</td>
+                  <td>
+                    {assignment.workstreamId ? <WorkstreamLink id={assignment.workstreamId} /> : "Whole engagement"}
+                  </td>
                   <td>
                     <CellText value={assignment.projectRole} />
                   </td>
@@ -113,7 +125,7 @@ export function Person() {
         )}
       </section>
 
-      <section className="record-section" data-reveal>
+      <section className="record-section">
         <h2 className="detail-heading">Systems</h2>
         <h3>Owns</h3>
         {owned.length === 0 ? (

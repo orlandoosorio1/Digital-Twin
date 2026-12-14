@@ -1,3 +1,4 @@
+import { OnThisPage } from "../components/OnThisPage";
 import { useParams } from "react-router";
 import { DepartmentLink, EngagementLink, PersonLink, SystemLink, WorkstreamLink } from "../components/links";
 import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
@@ -36,8 +37,9 @@ export function System() {
           ["Tier", TIER[system.tier]],
         ]}
       />
+      <OnThisPage />
 
-      <section className="record-section" data-reveal>
+      <section className="record-section">
         <h2 className="detail-heading">Owner</h2>
         <Facts
           rows={[
@@ -47,7 +49,7 @@ export function System() {
         />
       </section>
 
-      <section className="record-section" data-reveal>
+      <section className="record-section">
         <h2 className="detail-heading">Accounts</h2>
         <Facts
           rows={[
@@ -58,7 +60,7 @@ export function System() {
         />
       </section>
 
-      <section className="record-section" data-reveal>
+      <section className="record-section">
         <h2 className="detail-heading">Client work that needs it</h2>
         {neededBy.length === 0 ? (
           <None>No engagement records a need for it.</None>
@@ -90,7 +92,7 @@ export function System() {
         )}
       </section>
 
-      <section className="record-section" data-reveal>
+      <section className="record-section">
         <h2 className="detail-heading">Contract</h2>
         <Facts
           rows={[
@@ -105,7 +107,7 @@ export function System() {
         />
       </section>
 
-      <section className="record-section" data-reveal>
+      <section className="record-section">
         <h2 className="detail-heading">Dependencies</h2>
         <h3>It depends on</h3>
         <DependencyTable rows={dependsOn} show="dependsOnSystemId" empty="Depends on no other system." />
@@ -113,7 +115,7 @@ export function System() {
         <DependencyTable rows={dependents} show="systemId" empty="No system depends on it." />
       </section>
 
-      <section className="record-section" data-reveal>
+      <section className="record-section">
         <h2 className="detail-heading">Account holders</h2>
         {accounts.length === 0 ? (
           <None>No accounts.</None>

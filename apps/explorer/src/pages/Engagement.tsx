@@ -1,3 +1,5 @@
+import { TeamPlate } from "../components/EngagementConstellations";
+import { OnThisPage } from "../components/OnThisPage";
 import { Link, useParams } from "react-router";
 import { DepartmentLink, PersonLink, SystemLink, WorkstreamLink } from "../components/links";
 import { Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
@@ -42,12 +44,18 @@ export function Engagement() {
   return (
     <>
       <Breadcrumbs trail={[{ label: "Engagements", to: "/engagements" }, { label: engagement.name }]} />
-      <h1>{engagement.name}</h1>
-      <p>
-        {engagement.engagementId} · {engagement.engagementCode} · {deliveryPeriod(engagement)}
-      </p>
+      <div className="engagement-lead">
+        <div>
+          <h1>{engagement.name}</h1>
+          <p>
+            {engagement.engagementId} · {engagement.engagementCode} <span>{deliveryPeriod(engagement)}</span>
+          </p>
+        </div>
+        <TeamPlate id={engagement.engagementId} />
+      </div>
+      <OnThisPage />
 
-      <section className="record-section" data-reveal>
+      <section className="record-section">
         <h2 className="detail-heading">Client</h2>
         <Facts
           rows={[
@@ -59,7 +67,7 @@ export function Engagement() {
         />
       </section>
 
-      <section className="record-section" data-reveal>
+      <section className="record-section">
         <h2 className="detail-heading">Leadership</h2>
         <Facts
           rows={[
@@ -70,7 +78,7 @@ export function Engagement() {
         />
       </section>
 
-      <section className="record-section" data-reveal>
+      <section className="record-section">
         <h2 className="detail-heading">Scope</h2>
         <p>{engagement.scope}</p>
         <p>
@@ -78,7 +86,7 @@ export function Engagement() {
         </p>
       </section>
 
-      <section className="record-section" data-reveal>
+      <section className="record-section">
         <h2 className="detail-heading">Status</h2>
         <Facts
           rows={[
@@ -90,7 +98,7 @@ export function Engagement() {
         />
       </section>
 
-      <section className="record-section" data-reveal>
+      <section className="record-section">
         <h2 className="detail-heading">Workstreams</h2>
         <Table>
           <thead>
@@ -122,7 +130,7 @@ export function Engagement() {
         </Table>
       </section>
 
-      <section className="record-section" data-reveal>
+      <section className="record-section">
         <h2 className="detail-heading">Staffing</h2>
         <p>{team.length} people on the engagement, counted by home practice, against the staffing plan.</p>
         <Table>
@@ -151,7 +159,7 @@ export function Engagement() {
         </Table>
       </section>
 
-      <section className="record-section" data-reveal>
+      <section className="record-section">
         <h2 className="detail-heading">Commercial terms</h2>
         <Facts
           rows={[
@@ -159,7 +167,9 @@ export function Engagement() {
             [isFixedFee ? "Fixed fee" : "Not-to-exceed value", formatUsd(engagement.contractValueUsd)],
             [
               "Rate discount",
-              engagement.rateDiscountPct === null ? undefined : `${engagement.rateDiscountPct}% off the standard rate card`,
+              engagement.rateDiscountPct === null
+                ? undefined
+                : `${engagement.rateDiscountPct}% off the standard rate card`,
             ],
             ["Payment terms", `Net ${engagement.paymentTermsDays} days`],
             [
@@ -240,7 +250,7 @@ export function Engagement() {
         )}
       </section>
 
-      <section className="record-section" data-reveal>
+      <section className="record-section">
         <h2 className="detail-heading">Systems the work needs</h2>
         {needs.length === 0 ? (
           <None>No systems recorded.</None>

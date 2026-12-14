@@ -42,12 +42,17 @@ export const EXPLORE_MARGIN = 12;
  * Where the drawing sits in a canvas `width` by `height` CSS pixels: whole and centred, as the SVG fits it. Explored,
  * the screen is the globe's alone, and it fills the shorter side but for a small margin.
  */
-export function fitGlobe(width: number, height: number, explored: boolean) {
+export function fitGlobe(
+  width: number,
+  height: number,
+  explored: boolean,
+  frame: { width: number; height: number } = GLOBE,
+) {
   if (explored) {
     const scale = Math.max(1, Math.min(width, height) - 2 * EXPLORE_MARGIN) / (2 * GLOBE.radius);
     return { scale, left: width / 2 - GLOBE.cx * scale, top: height / 2 - GLOBE.cy * scale };
   }
-  const scale = Math.min(width / GLOBE.width, height / GLOBE.height);
+  const scale = Math.min(width / frame.width, height / frame.height);
   return { scale, left: (width - GLOBE.width * scale) / 2, top: (height - GLOBE.height * scale) / 2 };
 }
 
