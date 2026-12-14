@@ -835,70 +835,72 @@ export function ReportingOrbit() {
 
   return (
     <section className="reporting-orbit on-field bleed" aria-label="Reporting orbit">
-      <div className="orbit-art" ref={art} data-zoomed={stage?.zoomed ? "" : undefined}>
-        <OrbitStill />
-        {/* Keep this layer mounted so returning to the whole orbit never repeats its entrance. */}
-        <div
-          className="ring-note"
-          aria-hidden="true"
-          style={{ visibility: chosen || department !== null || stage?.zoomed ? "hidden" : "visible" }}
-        >
-          <svg
-            viewBox={`-${ORBIT_EXTENT} -${ORBIT_EXTENT} ${2 * ORBIT_EXTENT} ${2 * ORBIT_EXTENT}`}
-            fill="none"
-            stroke="currentColor"
+      <div className="orbit-view">
+        <div className="orbit-art" ref={art} data-zoomed={stage?.zoomed ? "" : undefined}>
+          <OrbitStill />
+          {/* Keep this layer mounted so returning to the whole orbit never repeats its entrance. */}
+          <div
+            className="ring-note"
+            aria-hidden="true"
+            style={{ visibility: chosen || department !== null || stage?.zoomed ? "hidden" : "visible" }}
           >
-            <circle r={busyRadius} strokeWidth="1.5" />
-            <path d={`M-308 -277 H-277 L${diagonal} ${diagonal}`} />
-          </svg>
-          <b>
-            Ring {largestRing.depth} · {largestRing.count}
-          </b>
+            <svg
+              viewBox={`-${ORBIT_EXTENT} -${ORBIT_EXTENT} ${2 * ORBIT_EXTENT} ${2 * ORBIT_EXTENT}`}
+              fill="none"
+              stroke="currentColor"
+            >
+              <circle r={busyRadius} strokeWidth="1.5" />
+              <path d={`M-308 -277 H-277 L${diagonal} ${diagonal}`} />
+            </svg>
+            <b>
+              Ring {largestRing.depth} · {largestRing.count}
+            </b>
+          </div>
+          <canvas ref={canvas} {...surface} />
+          {stage && (
+            <>
+              <p className="orbit-hint" aria-hidden="true">
+                <span data-pointer="">Scroll to zoom · drag to move · click a person to trace their line</span>
+                <span data-touch="">Tap to zoom · drag to move · tap a person</span>
+                <span data-keys="">+ and − zoom · arrows move · Enter opens · Esc clears</span>
+              </p>
+              <div className="orbit-controls" role="group" aria-label="Orbit zoom">
+                <button
+                  type="button"
+                  aria-label="Zoom in"
+                  aria-disabled={stage.closest}
+                  onClick={() => controls.current.zoomIn()}
+                >
+                  <PlusIcon />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Zoom out"
+                  aria-disabled={!stage.zoomed}
+                  onClick={() => controls.current.zoomOut()}
+                >
+                  <MinusIcon />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Show the whole orbit"
+                  aria-disabled={!stage.zoomed}
+                  onClick={() => controls.current.reset()}
+                >
+                  <OrbitIcon />
+                </button>
+              </div>
+            </>
+          )}
         </div>
-        <canvas ref={canvas} {...surface} />
-        {stage && (
-          <>
-            <p className="orbit-hint" aria-hidden="true">
-              <span data-pointer="">Scroll to zoom · drag to move · click a person to trace their line</span>
-              <span data-touch="">Tap to zoom · drag to move · tap a person</span>
-              <span data-keys="">+ and − zoom · arrows move · Enter opens · Esc clears</span>
-            </p>
-            <div className="orbit-controls" role="group" aria-label="Orbit zoom">
-              <button
-                type="button"
-                aria-label="Zoom in"
-                aria-disabled={stage.closest}
-                onClick={() => controls.current.zoomIn()}
-              >
-                <PlusIcon />
-              </button>
-              <button
-                type="button"
-                aria-label="Zoom out"
-                aria-disabled={!stage.zoomed}
-                onClick={() => controls.current.zoomOut()}
-              >
-                <MinusIcon />
-              </button>
-              <button
-                type="button"
-                aria-label="Show the whole orbit"
-                aria-disabled={!stage.zoomed}
-                onClick={() => controls.current.reset()}
-              >
-                <OrbitIcon />
-              </button>
-            </div>
-          </>
-        )}
+        <p className="plate-caption">
+          <b>Plate 05</b>
+          <span>
+            {layout.root.person.displayName} heads {layout.rings.length - 1} levels of reporting across{" "}
+            {departments.length} departments.
+          </span>
+        </p>
       </div>
-      <p className="plate-caption">
-        <b>Plate 05</b>
-        <span>
-          {layout.root.person.displayName} heads {layout.rings.length - 1} levels of reporting across{" "}
-          {departments.length} departments.
-        </span>
-      </p>
       <aside className="orbit-panel" aria-label="Person in the orbit">
         <PersonSearch
           onChoose={(id) => {

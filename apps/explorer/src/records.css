@@ -1,6 +1,6 @@
 nav[aria-label="Breadcrumb"] {
   font-size: var(--type-small);
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
   color: var(--muted);
 }
 nav[aria-label="Breadcrumb"] span + span {
@@ -55,12 +55,12 @@ nav[aria-label="Breadcrumb"] span + span {
   display: grid;
   align-items: center;
   gap: var(--gutter);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-  margin-bottom: var(--space-6);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
+  margin-bottom: var(--space-2);
 }
 .engagement-lead {
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  padding-block: var(--band-space);
+  padding-block: var(--space-3);
 }
 .engagement-lead h1 {
   padding-left: 14.3%;
@@ -106,14 +106,15 @@ nav[aria-label="Breadcrumb"] span + span {
   aspect-ratio: 1;
 }
 .profile .avatar {
-  max-width: 320px;
+  max-width: clamp(120px, min(12vw, 18svh), 160px);
+  justify-self: center;
   border: 6px solid var(--mark);
 }
 .facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
-  gap: 20px var(--gutter);
-  margin: 28px 0;
+  gap: var(--space-2) var(--gutter);
+  margin: var(--space-2) 0;
 }
 .facts > div {
   border-top: var(--hairline);
@@ -130,7 +131,7 @@ dd {
   overflow-wrap: normal;
 }
 .profile + .facts {
-  margin-left: calc((100% + var(--gutter)) / 4);
+  margin-left: var(--column);
   grid-template-columns: 1.55fr 1fr 1fr 0.9fr 1.3fr;
 }
 .record-section,
@@ -140,7 +141,7 @@ dd {
   margin-top: var(--section-gap);
 }
 .detail-heading {
-  margin: 0 0 22px;
+  margin: 0 0 var(--space-2);
   display: flex;
   align-items: baseline;
   gap: var(--space-2);
@@ -204,7 +205,7 @@ dd {
 .document-title h1 {
   font-size: var(--type-title);
   text-wrap: pretty;
-  max-width: calc(var(--column) + 15em);
+  font-stretch: 100%;
 }
 .agreement article {
   max-width: 70ch;
@@ -212,7 +213,7 @@ dd {
 }
 .agreement article h2 {
   position: relative;
-  margin: var(--space-6) 0 20px;
+  margin: var(--space-3) 0 var(--space-2);
   border-top: var(--heavy);
   padding-top: 14px;
 }
@@ -233,12 +234,12 @@ dd {
   margin-top: var(--space-2);
 }
 .preamble {
-  margin: var(--space-3) 0 var(--space-5);
+  margin: var(--space-2) 0;
 }
 .preamble > div {
   display: grid;
   grid-template-columns: 30% 1fr;
-  padding: var(--space-1) 0;
+  padding: 4px 0;
   border-top: var(--hairline);
 }
 .not-found .button {
@@ -473,7 +474,7 @@ a.line-card:hover {
   letter-spacing: 0;
 }
 .team-plate svg {
-  max-width: min(100%, 470px);
+  max-width: min(100%, 36svh, 340px);
 }
 .team-plate .plate-caption {
   justify-content: center;
@@ -495,7 +496,7 @@ a.line-card:hover {
   padding-top: 0;
 }
 .directory-title {
-  padding-block: var(--band-space);
+  padding-block: var(--space-2);
   gap: var(--gutter);
 }
 .directory-title p {
@@ -520,7 +521,7 @@ a.line-card:hover {
   border: none;
 }
 .profile {
-  padding-block: var(--band-space);
+  padding-block: var(--space-3);
 }
 .profile h1 {
   font-size: var(--type-title);
@@ -590,7 +591,7 @@ a.line-card:hover {
 }
 .record-lead,
 .document-title {
-  padding-block: var(--band-space);
+  padding-block: var(--space-2);
 }
 .record-lead {
   display: grid;
@@ -622,8 +623,8 @@ a.line-card:hover {
   color: var(--accent);
 }
 .document-title p {
-  margin: 0 0 var(--space-3) var(--column);
-  padding-top: 12px;
+  margin: 0 0 var(--space-1) var(--column);
+  padding-top: var(--space-1);
   border-top: 5px solid var(--mark);
   width: fit-content;
 }
@@ -632,6 +633,9 @@ a.line-card:hover {
 }
 .agreement article :is(p, li) {
   font: 400 var(--type-body)/1.72 var(--serif);
+}
+.agreement aside dd {
+  overflow-wrap: anywhere;
 }
 .agreement aside {
   background: var(--surface);

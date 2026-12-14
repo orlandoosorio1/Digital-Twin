@@ -26,8 +26,7 @@
   margin: 0;
 }
 .cover-total,
-.client-total,
-.ring-intro p:first-child {
+.client-total {
   font-size: var(--type-section);
   line-height: 1.05;
   letter-spacing: -0.04em;
@@ -44,8 +43,7 @@
   padding-bottom: 5%;
 }
 .cover-total strong,
-.client-total strong,
-.ring-intro strong {
+.client-total strong {
   display: block;
   font-size: var(--type-title);
   line-height: 1;
@@ -66,6 +64,8 @@
 .field-art {
   position: relative;
   grid-area: 1/2/4;
+  width: min(100%, 100svh - var(--mast-height) - 2 * var(--band-space));
+  justify-self: center;
 }
 .field-art > svg {
   display: block;
@@ -412,21 +412,13 @@
   margin: 0;
   max-width: 28ch;
 }
-.constellation-intro,
-.ring-intro {
+.constellation-intro {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--gutter);
   align-items: center;
 }
-.ring-intro {
-  grid-template-columns: 1.9fr 1fr;
-  gap: 4vw;
-  align-items: end;
-}
-.ring-intro p {
-  margin: 0;
-}
+
 .constellation-key,
 .constellation-text p,
 .constellation-code,
@@ -559,9 +551,6 @@
   .client-total strong {
     font-size: var(--type-section);
   }
-  .ring-intro {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 @media (max-width: 760px) {
   .figure-inner {
@@ -576,8 +565,7 @@
     justify-self: center;
   }
   .cover-total,
-  .client-total,
-  .ring-intro p:first-child {
+  .client-total {
     font-size: var(--type-sub);
     padding: 0;
   }
@@ -596,8 +584,7 @@
   .figures dt {
     font-size: var(--type-body);
   }
-  .constellation-intro,
-  .ring-intro {
+  .constellation-intro {
     grid-template-columns: 1fr;
   }
   .constellation-row {

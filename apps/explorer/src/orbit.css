@@ -1,18 +1,19 @@
 .reporting-orbit {
   display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr);
-  grid-template-areas: "art panel" "art key" "caption key";
-  grid-template-rows: auto 1fr auto;
-  column-gap: 4vw;
-  margin-top: var(--space-4);
-  padding-block: var(--band-space);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas: "view panel" "view key";
+  grid-template-rows: auto 1fr;
+  column-gap: var(--gutter);
+  padding-block: var(--space-3);
   align-items: start;
 }
-.reporting-orbit > .plate-caption {
-  grid-area: caption;
+.orbit-view {
+  grid-area: view;
+  min-width: 0;
 }
 .orbit-art {
-  grid-area: art;
+  width: min(100% - 112px, max(400px, 100svh - var(--mast-height) - 184px));
+  margin: 0 auto var(--space-5);
   min-width: 0;
   position: relative;
   height: auto;
@@ -80,11 +81,11 @@
   touch-action: none;
 }
 
-/* Zoom controls in the drawing's lower right corner, always shown, and a hint in its lower left. */
+/* Leave the outermost branches visible at the initial zoom. */
 .orbit-controls {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
+  right: -56px;
+  bottom: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
@@ -110,9 +111,11 @@
 }
 .orbit-hint {
   position: absolute;
-  left: 12px;
-  bottom: 12px;
-  max-width: calc(100% - 96px);
+  left: 0;
+  bottom: calc(-1 * var(--space-5));
+  width: 100%;
+  text-align: center;
+  font-stretch: 88%;
   margin: 0;
   padding: 4px 12px;
   border: 1px solid var(--rule-strong);
@@ -323,11 +326,7 @@
   .reporting-orbit {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
-    grid-template-areas:
-      "art"
-      "caption"
-      "panel"
-      "key";
+    grid-template-areas: "view" "panel" "key";
   }
   .orbit-panel {
     margin-top: var(--space-3);
@@ -343,6 +342,8 @@
 }
 @media (max-width: 700px) {
   .orbit-art {
+    width: 100%;
+    margin-bottom: 0;
     height: auto;
     aspect-ratio: 10 / 13;
   }
@@ -358,23 +359,30 @@
     max-width: calc(100% - 16px);
   }
 }
-.ring-intro p:first-child {
-  display: flex;
+.organization-head {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
   align-items: center;
   gap: var(--gutter);
-  max-width: none;
-  font-size: var(--type-section);
+  padding-bottom: var(--space-2);
+}
+.organization-head h1,
+.ring-intro p {
+  margin: 0;
+}
+.ring-intro p:first-child {
+  font-size: var(--type-sub);
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 .ring-intro strong {
   color: var(--accent);
-  margin-bottom: 0;
   font-size: var(--type-section);
-}
-.ring-intro {
-  align-items: center;
+  line-height: 1;
 }
 .ring-intro p + p {
-  font: italic 400 var(--type-body)/1.5 var(--serif);
+  font: italic 400 var(--type-table)/1.45 var(--serif);
+  margin-top: var(--space-1);
 }
 #main:has(.reporting-orbit) {
   padding-bottom: 0;
@@ -419,8 +427,16 @@
 .orbit-key li[data-active] a {
   color: var(--accent);
 }
-@media (min-width: 761px) and (max-width: 960px) {
-  .ring-intro {
-    grid-template-columns: 1.45fr 1fr;
+@media (min-width: 601px) {
+  .orbit-key {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-2);
+  }
+}
+@media (max-width: 900px) {
+  .organization-head {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
   }
 }

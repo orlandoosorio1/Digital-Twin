@@ -7,27 +7,30 @@
   min-width: 0;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  margin: 20px 0;
+  margin: var(--space-1) 0;
 }
 table {
   width: 100%;
   border-collapse: collapse;
-  font: 400 var(--type-table)/1.35 var(--font);
+  font: 400 var(--type-table)/1.25 var(--font);
+  font-stretch: 92%;
   font-variant-numeric: tabular-nums;
 }
 th,
 td {
   text-align: left;
-  padding: 12px clamp(10px, 1vw, 18px);
+  padding: 2px var(--space-1);
   vertical-align: middle;
 }
 thead th {
+  padding-block: var(--space-1);
+  font-size: var(--type-small);
   font-weight: 600;
   border-bottom: 2px solid;
 }
 td,
 tbody th {
-  height: 52px;
+  height: 44px;
   border-bottom: 1px solid var(--rule);
 }
 tr > :first-child {
@@ -72,8 +75,8 @@ caption {
   flex-wrap: wrap;
   align-items: end;
   gap: 12px var(--gutter);
-  padding-block: var(--space-3);
-  margin-top: var(--space-4);
+  padding-block: var(--space-2) var(--space-1);
+  margin-top: var(--space-2);
   border-top: var(--heavy);
 }
 .filter {
@@ -173,7 +176,7 @@ caption {
  * set on every table, sticky or not, so Table.tsx can always read it; it has no effect until the labels stick.
  */
 .table-scroll thead th {
-  top: var(--sticky-table-top, 80px);
+  top: var(--sticky-table-top, var(--mast-height));
 }
 .table-scroll[data-fits="true"] thead th {
   position: sticky;
@@ -184,7 +187,7 @@ body:has(.masthead[data-hidden="true"]:not(:focus-within)) {
   --sticky-table-top: 0px;
 }
 td:has(> a) {
-  padding-block: 3px;
+  padding-block: 0;
 }
 td > a {
   display: inline-flex;
@@ -194,11 +197,7 @@ td > a {
 td > a .department-dot {
   flex-shrink: 0;
 }
-@media (max-width: 1099px) {
-  :root {
-    --sticky-table-top: 72px;
-  }
-}
+
 @media (max-width: 1099px) {
   .table-scroll table[data-columns]:not([data-columns="2"], [data-columns="3"]) {
     display: block;
@@ -258,8 +257,8 @@ td > a .department-dot {
   padding-top: 0;
 }
 .index-lead {
-  padding-block: var(--band-space);
-  margin-bottom: 36px;
+  padding-block: var(--space-2);
+  margin-bottom: var(--space-2);
 }
 .index-lead h1 {
   position: relative;
@@ -277,14 +276,14 @@ td > a .department-dot {
   font-stretch: 84%;
 }
 .index-lead > p {
-  margin: 18px 0 0 var(--column);
+  margin: var(--space-1) 0 0 var(--column);
   font: italic 400 var(--type-body)/1.45 var(--serif);
 }
 .distribution {
   display: flex;
   gap: 3px;
-  height: 18px;
-  margin: 36px 0 0 var(--column);
+  height: 12px;
+  margin: var(--space-2) 0 0 var(--column);
 }
 .distribution span {
   background: var(--mark);
@@ -338,9 +337,9 @@ tbody tr:is(:hover, :focus-within) {
   border: none;
 }
 .statement-row td:first-child a {
-  font: 400 var(--type-sub)/1.4 var(--serif);
+  font: 400 var(--type-body)/1.35 var(--serif);
   border-left: 5px solid var(--department);
-  padding: 12px 0 12px var(--space-2);
+  padding: 4px 0 4px var(--space-2);
 }
 .index-lead .search-page {
   margin: var(--space-4) 0 0 var(--column);
@@ -368,5 +367,33 @@ tbody tr:is(:hover, :focus-within) {
   }
   .search-page button {
     padding-inline: 9px;
+  }
+}
+@media (min-width: 961px) {
+  .index-lead {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    padding-left: var(--column);
+    gap: var(--space-2) var(--space-4);
+  }
+  .index-lead h1 {
+    padding: 0;
+    position: static;
+  }
+  .index-lead h1::before {
+    top: var(--space-3);
+  }
+  .index-lead > p,
+  .distribution,
+  .index-lead .search-page {
+    margin: 0;
+  }
+  .index-lead > p {
+    justify-self: end;
+    text-align: right;
+  }
+  .distribution {
+    grid-column: 1/-1;
   }
 }

@@ -20,6 +20,7 @@
   --type-title: clamp(32px, min(4.4vw, 7.5svh), 68px);
   --type-display: min(10vw, 17svh, 140px);
 
+  --mast-height: 64px;
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
@@ -224,10 +225,10 @@ select:focus-visible {
   gap: 18px;
   align-items: baseline;
   border-top: 1px solid var(--accent);
-  padding-top: 12px;
+  padding-top: var(--space-1);
   font-size: var(--type-small);
   position: relative;
-  margin: 20px 0 0;
+  margin: var(--space-2) 0 0;
   max-width: none;
   text-wrap: pretty;
 }

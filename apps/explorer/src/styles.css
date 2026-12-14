@@ -19,7 +19,7 @@
   transform: translateY(-100%);
 }
 .mast-inner {
-  min-height: 80px;
+  min-height: var(--mast-height);
   display: flex;
   align-items: center;
   gap: var(--gutter);
@@ -46,7 +46,7 @@
   background: var(--surface);
 }
 .primary-nav {
-  gap: var(--space-1);
+  gap: clamp(var(--space-1), 1.4vw, var(--space-3));
   align-self: stretch;
 }
 .primary-nav a {
@@ -147,7 +147,7 @@ body:has(.menu-overlay[open]) {
   overflow: hidden;
 }
 .menu-top {
-  height: 72px;
+  height: var(--mast-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -175,9 +175,8 @@ body:has(.menu-overlay[open]) {
   border-bottom: 4px solid;
 }
 #main {
-  padding-top: var(--space-3);
+  padding-top: var(--space-2);
   padding-bottom: var(--section-gap);
-  min-height: 54vh;
 }
 #main:has(.home-grid) {
   padding-top: 0;
@@ -194,7 +193,7 @@ body:has(.menu-overlay[open]) {
   flex-wrap: wrap;
   gap: 0 var(--space-3);
   border-block: var(--hairline);
-  margin: var(--space-4) 0;
+  margin: var(--space-2) 0;
   align-items: baseline;
 }
 .contents strong {
@@ -226,7 +225,7 @@ body:has(.menu-overlay[open]) {
   text-underline-offset: 4px;
 }
 .site-footer > .frame {
-  padding-block: var(--space-5) 28px;
+  padding-block: var(--space-3) var(--space-2);
 }
 .site-footer {
   background: var(--surface);
@@ -289,8 +288,8 @@ body:has(.menu-overlay[open]) {
   padding-top: 20px;
 }
 @media (max-width: 1099px) {
-  .mast-inner {
-    min-height: 72px;
+  :root {
+    --mast-height: 56px;
   }
   .primary-nav {
     display: none;
@@ -363,7 +362,7 @@ body:has(.menu-overlay[open]) {
 .workforce-strip {
   display: flex;
   height: 12px;
-  margin-top: var(--space-4);
+  margin-top: var(--space-2);
   gap: 2px;
 }
 
