@@ -2,15 +2,9 @@ import { useEffect, useState } from "react";
 
 const REDUCE = "(prefers-reduced-motion: reduce)";
 
-/** The server has no preference to read, so it renders as reduced: content visible, nothing hidden. */
-function prefersReducedMotion() {
-  return typeof window === "undefined" || !window.matchMedia || window.matchMedia(REDUCE).matches;
-}
-
+/** Assume reduced motion until the browser has supplied a preference. */
 export function useReducedMotion() {
-  // Read the preference during the first client render, so motion is set up before the first paint rather than
-  // one render later, after the page has already been shown.
-  const [reduced, setReduced] = useState(prefersReducedMotion);
+  const [reduced, setReduced] = useState(true);
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
     const media = window.matchMedia(REDUCE);

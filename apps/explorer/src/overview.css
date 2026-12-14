@@ -49,12 +49,12 @@
   display: block;
   font-size: clamp(60px, 6.65vw, 96px);
   line-height: 1;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.055em;
   white-space: nowrap;
   margin-bottom: 12px;
 }
 .cover-total strong {
-  font-size: min(12.1vw, 204px);
+  font-size: min(12vw, 202px);
   margin-left: -0.04em;
   line-height: 0.95;
 }
@@ -178,7 +178,7 @@
   cursor: default;
 }
 /* The card about one person, beside their face inside the globe's frame. The canvas places and fades it each frame;
-   its dot is the shared .figure-inner i. */
+   its dot uses the same key as the register. */
 .globe-card {
   position: absolute;
   left: 0;
@@ -200,6 +200,7 @@
   height: 64px;
 
   overflow: hidden;
+  border-radius: 50%;
   background: var(--avatar-bg);
 }
 .globe-card-face img {
@@ -401,7 +402,7 @@
 }
 .figures dd > a {
   font-size: clamp(42px, 5.8vw, 90px);
-  letter-spacing: -0.07em;
+  letter-spacing: -0.055em;
   line-height: 1.05;
   text-decoration: none;
   justify-self: start;
@@ -512,7 +513,6 @@
 }
 .closing-band a {
   display: flex;
-  align-items: center;
   min-height: 44px;
   color: white;
   text-decoration: none;
@@ -547,7 +547,6 @@
   .constellation-row {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-
 }
 @media (max-width: 960px) {
   .department-register ul,
@@ -586,7 +585,7 @@
     max-width: none;
   }
   .cover-total strong {
-    font-size: min(29.6vw, 210px);
+    font-size: min(29vw, 210px);
     margin-bottom: 14px;
   }
   .department-register ul,
@@ -616,7 +615,9 @@
     border-top: 1px solid;
   }
 }
-.cover-total strong, .client-total strong, .closing-band a span {
+.cover-total strong,
+.client-total strong,
+.closing-band a span {
   color: var(--accent);
 }
 .band-note {
@@ -643,13 +644,23 @@
   transform: rotate(48deg);
 }
 .field-art:is([data-tilted], [data-zoomed], :hover, :focus-within) .band-note,
-.employee-field[data-exploring] .band-note { display: none; }
+.employee-field[data-exploring] .band-note {
+  display: none;
+}
 .teams {
   padding-block: var(--section-gap) 48px;
 }
-.teams .section-label { border: none; padding-top: 0; }
-.teams .plate-caption { margin-top: 36px; }
-.team-drawing { padding-top: 48px; position: relative; }
+.teams .section-label {
+  border: none;
+  padding-top: 0;
+}
+.teams .plate-caption {
+  margin-top: 36px;
+}
+.team-drawing {
+  padding-top: 48px;
+  position: relative;
+}
 .team-drawing b {
   position: absolute;
   color: var(--accent);
@@ -666,21 +677,52 @@
   border-left: 1px solid;
   margin-left: 50%;
 }
-.constellation h3 { font-stretch: 88%; }
-.closing-band nav { border-top: var(--hairline); padding-top: 32px; }
-.closing-band a span { font-size: 18px; letter-spacing: 0; }
-#main:has(.home-grid) { padding-bottom: 0; }
+.constellation h3 {
+  font-stretch: 88%;
+}
+.closing-band nav {
+  border-top: var(--hairline);
+  padding-top: 32px;
+}
+.closing-band a span {
+  font-size: 18px;
+  letter-spacing: 0;
+}
+#main:has(.home-grid) {
+  padding-bottom: 0;
+}
 @media (max-width: 760px) {
-  .figure-inner { grid-template-rows: auto; }
-  .band-note { font-size: 12px; }
-  .closing-band a { flex-direction: row-reverse; align-items: center; justify-content: space-between; padding-block: 10px; }
-  .closing-band nav { padding-top: 0; border: none; }
+  .figure-inner {
+    grid-template-rows: auto;
+  }
+  .band-note {
+    font-size: 12px;
+  }
+  .closing-band a {
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 10px;
+  }
+  .closing-band nav {
+    padding-top: 0;
+    border: none;
+  }
 }
 @media (max-width: 960px) {
-  .figures dd { grid-template-columns: 48% 1fr; }
-  .figures dd > a { font-size: clamp(32px, 11vw, 54px); }
+  .figures dd {
+    grid-template-columns: 48% 1fr;
+  }
+  .figures dd > a {
+    font-size: clamp(32px, 11vw, 54px);
+  }
 }
 @media (min-width: 761px) and (max-width: 1100px) {
-  .cover-total, .client-total { font-size: 28px; }
-  .client-total strong { font-size: 6.4vw; }
+  .cover-total,
+  .client-total {
+    font-size: 28px;
+  }
+  .client-total strong {
+    font-size: 6.4vw;
+  }
 }

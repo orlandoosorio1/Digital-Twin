@@ -16,8 +16,13 @@ export function Engagements() {
         <div className="distribution" role="img" aria-label="Team sizes in table order, coloured by lead practice">
           {company.engagements.map((e) => {
             const size = activeTeam(e.engagementId).length;
-            return <span key={e.engagementId} title={e.name + " · " + size}
-              style={{ ...departmentStyle(e.leadDepartmentId), flexGrow: size }} />;
+            return (
+              <span
+                key={e.engagementId}
+                title={e.name + " · " + size}
+                style={{ ...departmentStyle(e.leadDepartmentId), flexGrow: size }}
+              />
+            );
           })}
         </div>
       </header>
@@ -55,7 +60,9 @@ export function Engagements() {
                   <DepartmentLink id={engagement.leadDepartmentId} />
                 </td>
                 <td>{deliveryPeriod(engagement)}</td>
-                <td className="team-size" align="right">{activeTeam(engagement.engagementId).length}</td>
+                <td className="team-size" align="right">
+                  {activeTeam(engagement.engagementId).length}
+                </td>
                 <td>{BILLING_TYPE[engagement.billingType]}</td>
                 <td align="right">{formatUsd(engagement.contractValueUsd)}</td>
                 <td>{progress(engagement) ?? "—"}</td>

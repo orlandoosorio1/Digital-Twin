@@ -59,7 +59,7 @@
 }
 .primary-nav [aria-current],
 .menu-overlay [aria-current] {
-  font-weight: 600;
+  font-weight: 740;
   color: var(--accent);
 }
 .primary-nav [aria-current]::after {
@@ -67,7 +67,7 @@
   position: absolute;
   inset: auto 0 0;
   height: 5px;
-  background: var(--accent);
+  background: var(--field);
   z-index: 1;
 }
 .primary-nav [aria-current]::before {
@@ -75,8 +75,9 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: currentColor;
-  margin-right: 7px;
+  background: var(--signal);
+  box-shadow: 0 0 0 2px var(--field);
+  margin-right: 10px;
 }
 .mast-tools {
   position: relative;
@@ -365,11 +366,8 @@ body:has(.menu-overlay[open]) {
   margin-top: 32px;
   gap: 2px;
 }
-.primary-nav [aria-current] { font-weight: 740; }
-.primary-nav [aria-current]::after { background: var(--field); }
-.primary-nav [aria-current]::before {
-  background: var(--signal);
-  box-shadow: 0 0 0 2px var(--field);
-  margin-right: 10px;
+
+.footer-group [aria-current] {
+  color: var(--accent);
+  font-weight: 700;
 }
-.footer-group [aria-current] { color: var(--accent); font-weight: 700; }

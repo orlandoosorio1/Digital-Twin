@@ -35,7 +35,9 @@ export function Systems() {
     <>
       <header className="index-lead on-field bleed">
         <h1>Systems</h1>
-        <p className="price"><strong>{cost}</strong> per year across the selection</p>
+        <p className="price">
+          <strong>{cost}</strong> per year across the selection
+        </p>
       </header>
       <form className="filters" onSubmit={(event) => event.preventDefault()}>
         <div className="filter">
@@ -93,8 +95,7 @@ export function Systems() {
       </form>
 
       <p>
-        {rows.length} {rows.length === 1 ? "system" : "systems"}, costing{" "}
-        {cost} a year
+        {rows.length} {rows.length === 1 ? "system" : "systems"}, costing {cost} a year
       </p>
 
       <Table>

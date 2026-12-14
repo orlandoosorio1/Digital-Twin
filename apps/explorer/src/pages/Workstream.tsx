@@ -1,3 +1,4 @@
+import { Avatar } from "../components/Avatar";
 import { OnThisPage } from "../components/OnThisPage";
 import { useParams } from "react-router";
 import { DepartmentLink, EngagementLink, PersonLink, SystemLink } from "../components/links";
@@ -40,7 +41,12 @@ export function Workstream() {
           { label: workstream.name },
         ]}
       />
-      <RecordLead title={workstream.name} department={workstream.departmentId} count={roster.length} label="on the team">
+      <RecordLead
+        title={workstream.name}
+        department={workstream.departmentId}
+        count={roster.length}
+        label="on the team"
+      >
         {workstream.purpose}
       </RecordLead>
       <Facts
@@ -70,7 +76,10 @@ export function Workstream() {
             {roster.map((assignment) => (
               <tr key={assignment.assignmentId}>
                 <td>
-                  <PersonLink id={assignment.employeeId} />
+                  <div className="roster-person">
+                    <Avatar employee={company.employeeById.get(assignment.employeeId)!} />
+                    <PersonLink id={assignment.employeeId} />
+                  </div>
                 </td>
                 <td>
                   <CellText value={assignment.projectRole} />

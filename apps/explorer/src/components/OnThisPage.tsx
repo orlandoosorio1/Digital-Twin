@@ -14,10 +14,10 @@ const READING_LINE = 120;
  */
 export const ServerSections = createContext<string[] | null>(null);
 
-/** True while the browser adopts a pre-rendered page, whose headings and list are already in place (main.tsx). */
-let adopting = false;
+/** Capture the server labels before hydration. Read live heading elements only in effects. */
+let initialLabels: string[] | null = null;
 export function adoptPrerenderedSections() {
-  adopting = true;
+  initialLabels = readHeadings().map((heading) => heading.textContent ?? "");
 }
 
 function readHeadings() {
@@ -33,17 +33,20 @@ export function OnThisPage() {
   const serverSections = useContext(ServerSections);
   const { pathname, search } = useLocation();
   // When adopting pre-rendered HTML, the headings are already on the page, so the first render matches the HTML.
-  const [headings, setHeadings] = useState<HTMLHeadingElement[]>(() => (adopting ? readHeadings() : []));
+  const [headings, setHeadings] = useState<HTMLHeadingElement[]>([]);
+  const [labels, setLabels] = useState(serverSections ?? initialLabels ?? []);
   const [expanded, setExpanded] = useState(false);
   const [current, setCurrent] = useState(0);
 
   useLayoutEffect(() => {
-    adopting = false;
+    initialLabels = null;
   }, []);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
-    setHeadings(readHeadings());
+    const nodes = readHeadings();
+    setHeadings(nodes);
+    setLabels(nodes.map((heading) => heading.textContent ?? ""));
     setCurrent(0);
     setExpanded(false);
   }, [pathname, search]);
@@ -85,7 +88,6 @@ export function OnThisPage() {
     };
   }, [headings]);
 
-  const labels = serverSections ?? headings.map((heading) => heading.textContent ?? "");
   if (labels.length < MIN_SECTIONS) return null;
 
   function jump(heading: HTMLHeadingElement | undefined) {

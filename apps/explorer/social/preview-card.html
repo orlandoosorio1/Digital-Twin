@@ -15,18 +15,23 @@
         grid-template-columns: 1fr 542px;
         gap: 20px;
       }
+      body.on-field { background: var(--field); color: white; }
+      main img { filter: brightness(0) invert(1); }
       main {
         display: flex;
         flex-direction: column;
         align-items: start;
       }
       #name {
-        font-size: 30px;
+        font-size: 28px;
         margin: 20px 0 0;
       }
-      strong {
-        font-size: 220px;
-        letter-spacing: -0.07em;
+      #total {
+        font-size: 170px;
+        font-stretch: 119%;
+        font-weight: 800;
+        color: var(--signal);
+        letter-spacing: -0.055em;
         line-height: 1.06;
         margin: 20px 0 0 -0.04em;
       }
@@ -42,7 +47,7 @@
       }
     </style>
   </head>
-  <body>
+  <body class="on-field">
     <main>
       <img src="/osorio.svg" width="223" height="48" alt="Osorio" />
       <h1 id="name"></h1>

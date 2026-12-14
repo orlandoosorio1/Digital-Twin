@@ -4,7 +4,7 @@ import { DepartmentLink, EngagementLink, PersonLink, SystemLink, WorkstreamLink 
 import { RecordLead, Breadcrumbs, Facts, None, NotFound, usePageTitle } from "../components/Page";
 import { CellText, Table } from "../components/Table";
 import { formatDate } from "../data/dates";
-import { EFFECT, formatCount, formatUsd, PRICING_MODEL, TIER } from "../data/labels";
+import { EFFECT, formatCount, formatPercent, formatUsd, PRICING_MODEL, TIER } from "../data/labels";
 import type { Dependency } from "../data/model";
 import { recentSince } from "../data/queries";
 import { company } from "../data/snapshot";
@@ -28,7 +28,12 @@ export function System() {
   return (
     <>
       <Breadcrumbs trail={[{ label: "Systems", to: "/systems" }, { label: system.name }]} />
-      <RecordLead title={system.name} department={system.ownerDepartmentId} count={accounts.length} label="account holders">
+      <RecordLead
+        title={system.name}
+        department={system.ownerDepartmentId}
+        count={accounts.length}
+        label="account holders"
+      >
         {system.purpose}
       </RecordLead>
       <Facts
@@ -50,7 +55,7 @@ export function System() {
         />
       </section>
 
-      <section className="record-section">
+      <section className="record-section account-use">
         <h2 className="detail-heading">Accounts</h2>
         <Facts
           rows={[
@@ -59,6 +64,14 @@ export function System() {
             ["Never used", formatCount(neverUsed)],
           ]}
         />
+        {accounts.length > 0 && (
+          <div className="usage">
+            <div>
+              <i style={{ width: (100 * recentlyUsed) / accounts.length + "%" }} />
+            </div>
+            {formatPercent(recentlyUsed / accounts.length)} used since {formatDate(recentSince)}
+          </div>
+        )}
       </section>
 
       <section className="record-section">

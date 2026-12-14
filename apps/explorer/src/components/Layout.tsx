@@ -305,11 +305,16 @@ export function Layout() {
               <a href={README_URL}>README</a>
             </FooterGroup>
           </div>
-          <div className="workforce-strip" aria-label="Employees by department" role="img">
+          <div className="workforce-strip" aria-label="Employees by department, in register order" role="img">
             {company.departments.map(({ departmentId, name }) => {
               const size = company.employeesByDepartment.get(departmentId)?.filter(company.isEmployed).length ?? 0;
-              return <span key={departmentId} title={name + " · " + size}
-                style={{ flexGrow: size, background: departmentColor(departmentId).strong }} />;
+              return (
+                <span
+                  key={departmentId}
+                  title={name + " · " + size}
+                  style={{ flexGrow: size, background: departmentColor(departmentId).strong }}
+                />
+              );
             })}
           </div>
           <small>© 2026 Osorio Consulting Group, a fictional firm</small>

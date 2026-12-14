@@ -17,29 +17,29 @@ export function Search() {
   return (
     <>
       <header className="index-lead on-field bleed">
-      <h1>Search</h1>
-      <form
-        key={query}
-        className="search-page"
-        role="search"
-        aria-label="Search records"
-        onSubmit={(event) => {
-          event.preventDefault();
-          const next = String(new FormData(event.currentTarget).get("q") ?? "").trim();
-          setParams(next ? { q: next } : {});
-        }}
-      >
-        <input
-          type="search"
-          name="q"
-          defaultValue={query}
-          aria-label="Search by name or ID"
-          placeholder="Search by name or ID"
-        />
-        <button type="submit" className="button primary">
-          Search
-        </button>
-      </form>
+        <h1>Search</h1>
+        <form
+          key={query}
+          className="search-page"
+          role="search"
+          aria-label="Search records"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const next = String(new FormData(event.currentTarget).get("q") ?? "").trim();
+            setParams(next ? { q: next } : {});
+          }}
+        >
+          <input
+            type="search"
+            name="q"
+            defaultValue={query}
+            aria-label="Search by name or ID"
+            placeholder="Search by name or ID"
+          />
+          <button type="submit" className="button primary">
+            Search
+          </button>
+        </form>
       </header>
       {!query ? (
         <p>Type a name or ID in the search box, such as a person, client, engagement, workstream or system.</p>

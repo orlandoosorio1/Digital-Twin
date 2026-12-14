@@ -45,7 +45,9 @@ export function People() {
       <div className="directory-title on-field bleed">
         <h1>People</h1>
         <div className="directory-faces" aria-hidden="true">
-          {rows.slice(0, 6).map((person) => <Avatar key={person.employeeId} employee={person} />)}
+          {rows.slice(0, 6).map((person) => (
+            <Avatar key={person.employeeId} employee={person} />
+          ))}
         </div>
         <div aria-live="polite">
           <p>{people(rows.length)}</p>

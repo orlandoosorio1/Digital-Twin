@@ -181,7 +181,8 @@ export function avatarOptions(employeeId: string, look: Look) {
 
 /** The picture for one person: a transparent background, so the page can fill the circle with a department colour. */
 export function avatarSvg(employeeId: string, look: Look): string {
-  return createAvatar(avataaars, avatarOptions(employeeId, look)).toString();
+  // The smile artwork uses a fixed tongue fill outside the configurable skin, hair and clothing palettes.
+  return createAvatar(avataaars, avatarOptions(employeeId, look)).toString().replaceAll("#FF4F6D", "#886380");
 }
 
 export interface AvatarSet {

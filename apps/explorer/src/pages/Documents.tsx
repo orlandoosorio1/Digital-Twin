@@ -14,8 +14,8 @@ export function Documents() {
   return (
     <>
       <header className="index-lead on-field bleed">
-      <h1>Documents</h1>
-      <p>The statement of work agreed with each client.</p>
+        <h1>Documents</h1>
+        <p>The statement of work agreed with each client.</p>
       </header>
       <Table>
         <thead>
@@ -31,7 +31,11 @@ export function Documents() {
             const sow = statementOfWork(engagement.engagementId);
             if (!sow) return null;
             return (
-              <tr key={engagement.engagementId} className="statement-row" style={departmentStyle(engagement.leadDepartmentId)}>
+              <tr
+                key={engagement.engagementId}
+                className="statement-row"
+                style={departmentStyle(engagement.leadDepartmentId)}
+              >
                 <td>
                   <Link to={`/documents/${engagement.engagementId}`}>
                     <CellText value={engagement.name} />
@@ -64,7 +68,9 @@ export function Document() {
     <>
       <Breadcrumbs trail={[{ label: "Documents", to: "/documents" }, { label: engagement.name }]} />
       <div className="document-title bleed on-field" style={departmentStyle(engagement.leadDepartmentId)}>
-        <p>Statement of work · {engagement.engagementId} · {formatDate(sow.agreementDate)}</p>
+        <p>
+          Statement of work · {engagement.engagementId} · {formatDate(sow.agreementDate)}
+        </p>
         <h1>{sow.title}</h1>
       </div>
       <OnThisPage />

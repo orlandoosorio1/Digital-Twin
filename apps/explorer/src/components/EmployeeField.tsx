@@ -195,7 +195,7 @@ function useGlobe(
         inkColor: token("--ink", "#fff"),
         accentColor: token("--accent", "#68ffff"),
         lensColor: token("--field", "#171768"),
-        ringColor: token("--signal", "#baf6ff"),
+        ringColor: token("--signal", "#68ffff"),
         fontFamily: token("--font", "Arial, sans-serif"),
       };
     }
@@ -339,7 +339,7 @@ function useGlobe(
         camera.pitch = Math.abs(GLOBE.tilt - next) < 1e-4 ? GLOBE.tilt : next;
         tipping = camera.pitch !== GLOBE.tilt;
       }
-      art.toggleAttribute("data-tilted", Math.abs(camera.pitch - GLOBE.tilt) > 0.04);
+      art.toggleAttribute("data-tilted", Math.abs(camera.pitch - GLOBE.tilt) > 0.04 || highlight.current !== null);
       let settling = false;
       strength.forEach((value, group) => {
         const full = highlight.current === null || highlight.current === group ? 1 : DIMMED;
@@ -1000,62 +1000,64 @@ export function EmployeeField() {
     <div className="employee-field" data-exploring={stage?.exploring ? "" : undefined}>
       <figure className="workforce">
         <div className="figure-inner on-field bleed">
-        <div className="dateline">
-          <h1>{company.manifest.companyName}</h1>
-          <p>As of {formatLongDate(company.snapshotDate)}</p>
-        </div>
-        <p className="cover-total">
-          <strong>{formatCount(points.length)}</strong> <span>people across {groups.length} departments.</span>
-        </p>
-        <div className="field-art" ref={art} data-zoomed={stage?.zoomed ? "" : undefined}>
-          <GlobeStill />
-          <span className="band-note" aria-hidden="true">{largest.departmentId} · {largest.members.length}</span>
-          <canvas ref={canvas} {...surface} />
-          {stage && (
-            <>
-              {person && <PersonCard id={person} ref={card} />}
-              <p className="visually-hidden" aria-live="polite">
-                {person ? describe(person) : ""}
-              </p>
-              {stage.exploring && (
-                <button type="button" className="globe-close" onClick={() => controls.current.close()}>
-                  Close<span className="visually-hidden"> the globe</span>
-                </button>
-              )}
-              <p className="globe-hint" aria-hidden="true">
-                <span data-pointer="">{hint}</span>
-                <span data-touch="">{touchHint}</span>
-                <span data-keys="">+ and − zoom · arrows turn · Enter opens · Esc shows all</span>
-              </p>
-              <div className="globe-controls" role="group" aria-label="Globe zoom">
-                <button
-                  type="button"
-                  aria-label="Zoom in"
-                  aria-disabled={stage.closest}
-                  onClick={() => controls.current.zoomIn()}
-                >
-                  <PlusIcon />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Zoom out"
-                  aria-disabled={!stage.zoomed}
-                  onClick={() => controls.current.zoomOut()}
-                >
-                  <MinusIcon />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Show the whole globe"
-                  aria-disabled={!stage.zoomed}
-                  onClick={() => controls.current.reset()}
-                >
-                  <GlobeIcon />
-                </button>
-              </div>
-            </>
-          )}
-        </div>
+          <div className="dateline">
+            <h1>{company.manifest.companyName}</h1>
+            <p>As of {formatLongDate(company.snapshotDate)}</p>
+          </div>
+          <p className="cover-total">
+            <strong>{formatCount(points.length)}</strong> <span>people across {groups.length} departments.</span>
+          </p>
+          <div className="field-art" ref={art} data-zoomed={stage?.zoomed ? "" : undefined}>
+            <GlobeStill />
+            <span className="band-note" aria-hidden="true">
+              {largest.departmentId} · {largest.members.length}
+            </span>
+            <canvas ref={canvas} {...surface} />
+            {stage && (
+              <>
+                {person && <PersonCard id={person} ref={card} />}
+                <p className="visually-hidden" aria-live="polite">
+                  {person ? describe(person) : ""}
+                </p>
+                {stage.exploring && (
+                  <button type="button" className="globe-close" onClick={() => controls.current.close()}>
+                    Close<span className="visually-hidden"> the globe</span>
+                  </button>
+                )}
+                <p className="globe-hint" aria-hidden="true">
+                  <span data-pointer="">{hint}</span>
+                  <span data-touch="">{touchHint}</span>
+                  <span data-keys="">+ and − zoom · arrows turn · Enter opens · Esc shows all</span>
+                </p>
+                <div className="globe-controls" role="group" aria-label="Globe zoom">
+                  <button
+                    type="button"
+                    aria-label="Zoom in"
+                    aria-disabled={stage.closest}
+                    onClick={() => controls.current.zoomIn()}
+                  >
+                    <PlusIcon />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Zoom out"
+                    aria-disabled={!stage.zoomed}
+                    onClick={() => controls.current.zoomOut()}
+                  >
+                    <MinusIcon />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Show the whole globe"
+                    aria-disabled={!stage.zoomed}
+                    onClick={() => controls.current.reset()}
+                  >
+                    <GlobeIcon />
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
           <p className="plate-caption">
             <b>Plate 01</b>
             <span>
@@ -1065,24 +1067,24 @@ export function EmployeeField() {
           </p>
         </div>
         <figcaption className="department-register">
-            <h2 className="section-label">Departments</h2>
-            <ul>
-              {groups.map((group, index) => (
-                <li key={group.departmentId} data-active={highlighted === index ? "" : undefined}>
-                  <Link
-                    to={"/departments/" + group.departmentId}
-                    onMouseEnter={() => setListed(index)}
-                    onMouseLeave={() => setListed(null)}
-                    onFocus={() => setListed(index)}
-                    onBlur={() => setListed(null)}
-                  >
-                    <i style={{ background: group.color.strong }} />
-                    {group.name}
-                  </Link>
-                  <span>{group.members.length}</span>
-                </li>
-              ))}
-            </ul>
+          <h2 className="section-label">Departments</h2>
+          <ul>
+            {groups.map((group, index) => (
+              <li key={group.departmentId} data-active={highlighted === index ? "" : undefined}>
+                <Link
+                  to={"/departments/" + group.departmentId}
+                  onMouseEnter={() => setListed(index)}
+                  onMouseLeave={() => setListed(null)}
+                  onFocus={() => setListed(index)}
+                  onBlur={() => setListed(null)}
+                >
+                  <i style={{ background: group.color.strong }} />
+                  {group.name}
+                </Link>
+                <span>{group.members.length}</span>
+              </li>
+            ))}
+          </ul>
         </figcaption>
       </figure>
     </div>

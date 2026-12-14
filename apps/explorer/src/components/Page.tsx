@@ -19,7 +19,7 @@ export function takeServerTitle() {
 /** Sets the browser tab title for the current page. */
 export function usePageTitle(title: string) {
   // Effects never run on the server, so a server render notes the title for the pre-rendered page's <title>.
-  if (typeof document === "undefined") serverTitle = title;
+  if (import.meta.env.SSR) serverTitle = title;
   useEffect(() => {
     document.title = documentTitle(title);
   }, [title]);
@@ -84,7 +84,13 @@ export function None({ children = "None." }: { children?: ReactNode }) {
   return <p>{children}</p>;
 }
 /** The opening figure restates a count from the records below it. */
-export function RecordLead({ title, children, department, count, label }: {
+export function RecordLead({
+  title,
+  children,
+  department,
+  count,
+  label,
+}: {
   title: string;
   children: ReactNode;
   department: string;

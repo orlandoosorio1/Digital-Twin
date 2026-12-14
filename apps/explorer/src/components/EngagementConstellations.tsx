@@ -52,8 +52,8 @@ const topIds = new Set(largest.map((t) => t.engagement.engagementId));
 const topCount = new Set(company.activeAssignments.filter((a) => topIds.has(a.engagementId)).map((a) => a.employeeId))
   .size;
 
-function Disc({ team, practice }: { team: (typeof drawn)[number]; practice?: string | null }) {
-  const side = practice === undefined ? team.box : HEIGHT;
+function Disc({ team, practice, solo }: { team: (typeof drawn)[number]; practice?: string | null; solo?: boolean }) {
+  const side = solo ? team.box : HEIGHT;
   const edge = (team.box - side) / 2;
   return (
     <svg viewBox={`${edge} ${edge} ${side} ${side}`} role="img" aria-label={team.label}>
@@ -75,7 +75,7 @@ export function TeamPlate({ id }: { id: string }) {
   if (!team) return null;
   return (
     <figure className="team-plate">
-      <Disc team={team} />
+      <Disc team={team} solo />
       <figcaption className="plate-caption">
         <b>Plate 04</b>
         <span>

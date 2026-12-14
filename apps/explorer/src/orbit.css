@@ -329,9 +329,15 @@
   margin-bottom: 0;
   font-size: clamp(60px, 8.4vw, 134px);
 }
-.ring-intro { align-items: center; }
-.ring-intro p + p { font: italic 400 16px/1.5 var(--serif); }
-#main:has(.reporting-orbit) { padding-bottom: 0; }
+.ring-intro {
+  align-items: center;
+}
+.ring-intro p + p {
+  font: italic 400 16px/1.5 var(--serif);
+}
+#main:has(.reporting-orbit) {
+  padding-bottom: 0;
+}
 .ring-note {
   position: absolute;
   pointer-events: none;
@@ -342,11 +348,14 @@
   height: fit-content;
   color: var(--accent);
 }
-.ring-note svg { width: 100%; display: block; }
+.ring-note svg {
+  width: 100%;
+  display: block;
+}
 .ring-note b {
   position: absolute;
   bottom: 95%;
-  left: .5%;
+  left: 0.5%;
   font-size: clamp(12px, 1.25vw, 20px);
   font-stretch: 85%;
 }
@@ -360,10 +369,17 @@
   font-weight: 650;
   margin-bottom: 8px;
 }
-.orbit-search input::placeholder { color: var(--muted); }
-.orbit-key li[data-active] { background: var(--surface); }
-.orbit-key li[data-active] a { color: var(--accent); }
-.orbit-person .department-dot { outline: 1px solid white; }
+.orbit-search input::placeholder {
+  color: var(--muted);
+}
+.orbit-key li[data-active] {
+  background: var(--surface);
+}
+.orbit-key li[data-active] a {
+  color: var(--accent);
+}
 @media (min-width: 761px) and (max-width: 960px) {
-  .ring-intro { grid-template-columns: 1.45fr 1fr; }
+  .ring-intro {
+    grid-template-columns: 1.45fr 1fr;
+  }
 }

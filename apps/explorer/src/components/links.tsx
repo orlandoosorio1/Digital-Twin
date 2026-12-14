@@ -24,12 +24,12 @@ export function PersonLink({ id, arrow }: { id: string | null; arrow?: boolean }
   return <RecordLink to={`/people/${id}`} name={company.employeeById.get(id)?.displayName ?? id} arrow={arrow} />;
 }
 
-export function DepartmentLink({ id }: { id: string }) {
+export function DepartmentLink({ id, onField }: { id: string; onField?: boolean }) {
   return (
     <RecordLink
       to={`/departments/${id}`}
       name={company.departmentById.get(id)?.name ?? id}
-      color={departmentColor(id).strong}
+      color={onField ? departmentColor(id).light : departmentColor(id).strong}
     />
   );
 }

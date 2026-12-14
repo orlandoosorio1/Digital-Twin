@@ -11,15 +11,26 @@ import { company } from "../data/snapshot";
 
 const kindLabel = (kind: "practice" | "internal") => (kind === "practice" ? "Client practice" : "Internal department");
 
+function Headcount({ count, scale }: { count: number; scale: number }) {
+  return (
+    <div className="headcount">
+      <i aria-hidden="true" style={{ width: (100 * count) / Math.max(1, scale) + "%" }} />
+      <b>{count}</b>
+    </div>
+  );
+}
+
 export function Departments() {
   usePageTitle("Departments");
-  const sizes = company.departments.map((d) => company.employeesByDepartment.get(d.departmentId)?.filter(company.isEmployed).length ?? 0);
+  const sizes = company.departments.map(
+    (d) => company.employeesByDepartment.get(d.departmentId)?.filter(company.isEmployed).length ?? 0,
+  );
   const largest = Math.max(...sizes);
   return (
     <>
       <header className="index-lead on-field bleed">
-      <h1>Departments</h1>
-      <p>{company.departments.length} departments across client practices and internal operations.</p>
+        <h1>Departments</h1>
+        <p>{company.departments.length} departments across client practices and internal operations.</p>
       </header>
       <Table>
         <thead>
@@ -43,10 +54,7 @@ export function Departments() {
                 <PersonLink id={department.headEmployeeId} />
               </td>
               <td align="right">
-                <div className="headcount">
-                    <i style={{width: (100 * sizes[index]! / largest) + "%"}} />
-                    <b>{sizes[index]}</b>
-                  </div>
+                <Headcount count={sizes[index]!} scale={largest} />
               </td>
             </tr>
           ))}
@@ -130,7 +138,9 @@ export function Department() {
               <th scope="row" align="left">
                 {JOB_LEVEL[level]}
               </th>
-              <td align="right">{count}</td>
+              <td align="right" className="member-share" style={departmentStyle(departmentId)}>
+                <Headcount count={count} scale={members.length} />
+              </td>
             </tr>
           ))}
         </tbody>
@@ -145,7 +155,9 @@ export function Department() {
                   {STAFFING_STATUS[status]}
                 </Link>
               </th>
-              <td align="right">{count}</td>
+              <td align="right" className="member-share" style={departmentStyle(departmentId)}>
+                <Headcount count={count} scale={members.length} />
+              </td>
             </tr>
           ))}
         </tbody>

@@ -34,7 +34,8 @@
   --accent: #66257c;
   --signal: #fff787;
 }
-:root, .on-field {
+:root,
+.on-field {
   --hover: var(--surface);
   --ink-2: color-mix(in srgb, var(--ink) 88%, var(--bg));
   --muted: color-mix(in srgb, var(--ink) 78%, var(--bg));
@@ -280,16 +281,27 @@ select:focus-visible {
   border: 2px solid var(--accent);
   font-weight: 650;
 }
-thead, .filter label, .facts dt, .preamble dt, .profile-meta, .constellation-code,
-.plate-caption b, .contents, .practice-counts {
+thead,
+.filter label,
+.facts dt,
+.preamble dt,
+.profile-meta,
+.constellation-code,
+.plate-caption b,
+.contents,
+.practice-counts {
   font-stretch: 85%;
   font-weight: 650;
-  letter-spacing: .025em;
+  letter-spacing: 0.025em;
 }
-.plate-caption > span, .figures p {
+.plate-caption > span,
+.figures p {
   font: italic 400 15px/1.55 var(--serif);
 }
-.cover-total strong, .client-total strong, .ring-intro strong, .figures dd > a {
+.cover-total strong,
+.client-total strong,
+.ring-intro strong,
+.figures dd > a {
   font-stretch: 119%;
   font-weight: 800;
 }
@@ -306,4 +318,22 @@ thead, .filter label, .facts dt, .preamble dt, .profile-meta, .constellation-cod
   background: var(--band, var(--bg));
   box-shadow: 0 0 0 100vmax var(--band, var(--bg));
   clip-path: inset(0 -100vmax);
+}
+input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.on-field button:hover:not([aria-disabled="true"]) {
+  color: var(--bg);
+}
+.on-field ::selection {
+  color: var(--field);
+  background: var(--signal);
+}
+.line-card.is-subject ::selection {
+  color: var(--field);
+  background: var(--signal);
+}
+:where(a, button, input, select, canvas):focus-visible {
+  scroll-margin-block: 90px;
 }

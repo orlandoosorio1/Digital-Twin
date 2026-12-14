@@ -107,6 +107,7 @@ From this folder, with the Explorer dependencies installed, run `npm ci`, `npm r
 ## Recommendation
 
 Choose **Register** for the portfolio. In the first screen a hiring manager sees the firm’s name, the size of its workforce, and the shape of that workforce. The department register follows the globe in reading order. The red references are recognisable even in the comparison thumbnails, and the same discipline carries into a dense invoice table and a short profile. Counsel would be my choice for a client-facing document library. Dispatch rewards a longer analytical visit. Register gives the drawings the clearest introduction and asks the least of the existing interaction code.
+
 ## Creative pass
 
 I revisited Register in Chrome at 1440 and 390 px on the iteration 2 branch.
@@ -115,6 +116,16 @@ I revisited Register in Chrome at 1440 and 390 px on the iteration 2 branch.
 - Organization leaves the middle of its first spread empty. The 380 at the left and the fine dotted rings below it take work to connect.
 - On ENG-003 at phone width, the team of 150 fits into less space than its caption. The folio above the title and the Client number below it compete with the picture.
 - On EMP-000006, a thin baseline holds up the portrait. The surrounding paper runs all the way from the breadcrumb through the reporting diagram, so the change from personal details to relationships gets lost.
+
 ### Colour trials
 
 Run `node creative-palette.mjs` here to repeat the 15-pair checks above on the live palette. The minimum OKLab distances for typical, protan, deutan and tritan vision were 0.143, 0.125, 0.126 and 0.102 on paper and 0.130, 0.090, 0.089 and 0.083 on the fields. The closest simulated field pair was Finance and Change under tritan vision. The nearest accent was 0.107 away in typical vision. Opaque practice marks reached at least 3.73∶1 on paper and 5.00, 4.10 and 5.08∶1 on ultramarine, green and aubergine. Depth shading and interaction dimming intentionally reduce opacity. Names, counts, focus and ordered keys remain essential.
+
+The original Register screenshots above document the earlier review. The Register specimen now uses the Explorer’s updated marks on paper. The [new colourway captures](screenshots/colourways/) show full pages at 1440 px. Compare the same page across columns.
+
+| Page | Ultramarine | Bottle green | Aubergine |
+| --- | --- | --- | --- |
+| Overview | [home](screenshots/colourways/home-ultramarine-1440.png) | [home](screenshots/colourways/home-green-1440.png) | [home](screenshots/colourways/home-aubergine-1440.png) |
+| Organization | [organization](screenshots/colourways/organization-ultramarine-1440.png) | [organization](screenshots/colourways/organization-green-1440.png) | [organization](screenshots/colourways/organization-aubergine-1440.png) |
+| Engagement | [ENG-003](screenshots/colourways/ENG-003-ultramarine-1440.png) | [ENG-003](screenshots/colourways/ENG-003-green-1440.png) | [ENG-003](screenshots/colourways/ENG-003-aubergine-1440.png) |
+| Person | [EMP-000006](screenshots/colourways/EMP-000006-ultramarine-1440.png) | [EMP-000006](screenshots/colourways/EMP-000006-green-1440.png) | [EMP-000006](screenshots/colourways/EMP-000006-aubergine-1440.png) |

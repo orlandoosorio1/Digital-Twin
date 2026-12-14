@@ -70,21 +70,7 @@ export const designs = {
       rule: "#bcbcbc",
       wash: "#eeeeee",
     },
-    palette: [
-      "545454",
-      "122c63",
-      "946700",
-      "006d71",
-      "81797b",
-      "783093",
-      "568ccd",
-      "817f77",
-      "a4a4a4",
-      "647074",
-      "969087",
-      "4a5661",
-      "6a6366",
-    ],
+    palette: groups.map((group) => DEPARTMENT_COLORS[group.departmentId]!.strong.slice(1)),
   },
 };
 export type Direction = keyof typeof designs;

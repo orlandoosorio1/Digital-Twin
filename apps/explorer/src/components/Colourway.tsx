@@ -16,7 +16,7 @@ export function Colourway() {
     const root = document.documentElement;
     let choice = root.dataset.colourway;
     try {
-      choice ??= sessionStorage.getItem("colourway") ?? undefined;
+      choice = sessionStorage.getItem("colourway") ?? choice;
       if (query && options.includes(query)) sessionStorage.setItem("colourway", query);
     } catch {
       // A blocked storage API still allows previews and in-app navigation.
@@ -39,7 +39,11 @@ export function Colourway() {
         navigate({ search: params.toString(), hash }, { replace: true, preventScrollReset: true });
       }}
     >
-      {options.map((key) => <option key={key} value={key}>{key === "green" ? "Bottle green" : key[0]!.toUpperCase() + key.slice(1)}</option>)}
+      {options.map((key) => (
+        <option key={key} value={key}>
+          {key === "green" ? "Bottle green" : key[0]!.toUpperCase() + key.slice(1)}
+        </option>
+      ))}
     </select>
   );
 }

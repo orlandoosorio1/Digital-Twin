@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 /**
  * Each department's colour: a soft tint for backgrounds, such as behind an avatar, and a strong tone for small
  * marks beside the department's name.
@@ -37,5 +39,5 @@ export function departmentColor(departmentId: string): DepartmentColor {
 /** A record keeps the same identity across all three colourways. */
 export function departmentStyle(id: string) {
   const { strong, light, tint } = departmentColor(id);
-  return { "--department": strong, "--mark": light, "--tint": tint } as import("react").CSSProperties;
+  return { "--department": strong, "--mark": light, "--tint": tint } as CSSProperties;
 }
