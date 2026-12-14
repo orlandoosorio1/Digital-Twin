@@ -60,7 +60,7 @@ function reportingLine(node: OrbitNode, into = new Set<OrbitNode>()) {
   for (const child of node.children) reportingLine(child, into);
   return into;
 }
-const colorOf = (node: OrbitNode) => departments[node.group]?.color.strong ?? departmentColor("").strong;
+const colorOf = (node: OrbitNode) => departments[node.group]?.color.light ?? departmentColor("").light;
 /** Reporting lines are drawn this strong, in their report's department colour. */
 const LINE_ALPHA = 0.74;
 const MARK_SCALE = 1.13;
@@ -122,7 +122,7 @@ const OrbitStill = memo(function OrbitStill() {
               <path
                 key={department.departmentId}
                 d={linePaths[department.index]}
-                stroke={department.color.strong}
+                stroke={department.color.light}
                 vectorEffect="non-scaling-stroke"
               />
             ) : null,
@@ -209,12 +209,23 @@ function useOrbit(
     const surface = canvas.current;
     const ctx = context;
     const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    const tokens = getComputedStyle(art);
-    const token = (name: string, fallback: string) => tokens.getPropertyValue(name).trim() || fallback;
-    const inkColor = token("--ink", "#101010");
-    const haloColor = token("--bg", "#fff");
-    const accentColor = token("--accent", "#c1270b");
-    const fontFamily = token("--font", "Arial, sans-serif");
+    // Repaint even when the camera is still, without resetting focus or zoom.
+    function readPaint() {
+      const style = getComputedStyle(art);
+      const token = (key: string, fallback: string) => style.getPropertyValue(key).trim() || fallback;
+      return {
+        inkColor: token("--ink", "#fff"),
+        accentColor: token("--accent", "#68ffff"),
+        haloColor: token("--field", "#171768"),
+        fontFamily: token("--font", "Arial, sans-serif"),
+      };
+    }
+    let paintStyle = readPaint();
+    const observer = new MutationObserver(() => {
+      paintStyle = readPaint();
+      start();
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-colourway"] });
     let reduced = media?.matches ?? false;
     let camera: OrbitCamera = { x: 0, y: 0, zoom: 1 };
     /** The zoom the wheel is heading for. */
@@ -259,6 +270,7 @@ function useOrbit(
     }
 
     function paint(now: number) {
+      const { inkColor, accentColor, fontFamily, haloColor } = paintStyle;
       frame = 0;
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
@@ -342,7 +354,7 @@ function useOrbit(
       for (const level of levels) {
         for (const group of departments) {
           ctx.globalAlpha = LINE_ALPHA * level;
-          ctx.strokeStyle = group.color.strong;
+          ctx.strokeStyle = group.color.light;
           ctx.beginPath();
           for (const { node, curve } of drawn[group.index]!) {
             if (!curve || strength(node) !== level) continue;
@@ -357,7 +369,7 @@ function useOrbit(
       for (const level of levels) {
         for (const group of departments) {
           ctx.globalAlpha = level;
-          ctx.fillStyle = group.color.strong;
+          ctx.fillStyle = group.color.light;
           ctx.beginPath();
           for (const { node } of drawn[group.index]!) {
             if (strength(node) !== level || !inView(node.x, node.y)) continue;
@@ -644,6 +656,7 @@ function useOrbit(
     setStage(shown);
     start();
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(frame);
       visibility?.disconnect();
       resize?.disconnect();

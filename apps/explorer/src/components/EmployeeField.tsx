@@ -187,13 +187,24 @@ function useGlobe(
     const surface = canvas.current;
     const ctx = context;
     const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    const tokens = getComputedStyle(art);
-    const token = (name: string, fallback: string) => tokens.getPropertyValue(name).trim() || fallback;
-    const lensColor = token("--surface", "#eee");
-    const ringColor = token("--rule-strong", "#101010");
-    const inkColor = token("--ink", "#101010");
-    const accentColor = token("--accent", "#c1270b");
-    const fontFamily = token("--font", "Arial, sans-serif");
+    // Repaint even when the camera is still, without resetting focus or zoom.
+    function readPaint() {
+      const style = getComputedStyle(art);
+      const token = (key: string, fallback: string) => style.getPropertyValue(key).trim() || fallback;
+      return {
+        inkColor: token("--ink", "#fff"),
+        accentColor: token("--accent", "#68ffff"),
+        lensColor: token("--field", "#171768"),
+        ringColor: token("--signal", "#baf6ff"),
+        fontFamily: token("--font", "Arial, sans-serif"),
+      };
+    }
+    let paintStyle = readPaint();
+    const observer = new MutationObserver(() => {
+      paintStyle = readPaint();
+      start();
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-colourway"] });
     let reduced = media?.matches ?? false;
     const camera: Camera = { ...REST };
     /** The zoom the wheel is heading for. */
@@ -280,6 +291,7 @@ function useGlobe(
     }
 
     function paint(now: number) {
+      const { inkColor, accentColor, fontFamily, lensColor, ringColor } = paintStyle;
       frame = 0;
       const guided = flight !== null || anchor !== null || drag !== null || pinch !== null;
       // The spin moves the nearest dots about half a pixel in a thirtieth of a second, so it draws at most that often.
@@ -398,7 +410,7 @@ function useGlobe(
           ctx.moveTo(dot.x + r, dot.y);
           ctx.arc(dot.x, dot.y, r, 0, TURN);
         }
-        ctx.fillStyle = color.strong;
+        ctx.fillStyle = color.light;
         ctx.fill();
       });
 
@@ -429,7 +441,7 @@ function useGlobe(
         ctx.beginPath();
         ctx.arc(dot.x, dot.y, r, 0, TURN);
         ctx.lineWidth = chosen ? 2.5 : 1.5;
-        ctx.strokeStyle = chosen ? accentColor : color.strong;
+        ctx.strokeStyle = chosen ? accentColor : color.light;
         ctx.stroke();
       }
       // Names under the faces, cut short to the gap between neighbours, on a halo of the lens colour.
@@ -866,6 +878,7 @@ function useGlobe(
     return () => {
       alive = false;
       faceArrived = () => {};
+      observer.disconnect();
       cancelAnimationFrame(frame);
       visibility?.disconnect();
       resize?.disconnect();
@@ -910,7 +923,7 @@ export const GlobeStill = memo(function GlobeStill() {
               cy={tenth(dot.y)}
               r={tenth(dotRadius(dot.depth) * MARK_SCALE)}
               opacity={dotOpacity(dot.depth)}
-              fill={color.strong}
+              fill={color.light}
             />
           );
         })}
@@ -934,7 +947,7 @@ function PersonCard({ id, ref }: { id: string; ref: RefObject<HTMLDivElement | n
         <p className="globe-card-name">{person.displayName}</p>
         <p>{person.jobTitle}</p>
         <p className="globe-card-place">
-          <i style={{ background: color.strong }} />
+          <i style={{ background: color.light }} />
           {company.departmentById.get(person.departmentId)?.name ?? person.departmentId}
         </p>
         {office && (

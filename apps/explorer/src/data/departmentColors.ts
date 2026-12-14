@@ -9,27 +9,27 @@
 export interface DepartmentColor {
   tint: string;
   strong: string;
+  /** Marks on a deep field. */
+  light: string;
 }
 
 export const DEPARTMENT_COLORS: Record<string, DepartmentColor> = {
-  // Client practices
-  TECH: { tint: "#c9e0fe", strong: "#122c63" },
-  FINADV: { tint: "#fcd4c4", strong: "#b72c0b" },
-  OPS: { tint: "#bde9da", strong: "#006d71" },
-  LEGAL: { tint: "#f2daba", strong: "#a78704" },
-  CHANGE: { tint: "#fbd1df", strong: "#783093" },
-  DATA: { tint: "#cbe7c9", strong: "#568ccd" },
-  // Internal departments
-  IT: { tint: "#dadaff", strong: "#4a5661" },
-  RISK: { tint: "#fed2ce", strong: "#6a6366" },
-  SALES: { tint: "#b9e7f3", strong: "#817f77" },
-  RESOURCE: { tint: "#dde2bd", strong: "#a4a4a4" },
-  HR: { tint: "#f0d3f1", strong: "#647074" },
-  FIN: { tint: "#f0d9c7", strong: "#969087" },
-  EXEC: { tint: "#d9dee6", strong: "#545454" },
+  TECH: { tint: "#c4e6ff", strong: "#0c2e6d", light: "#61ade6" },
+  FINADV: { tint: "#ffe7ad", strong: "#996b00", light: "#ffb936" },
+  OPS: { tint: "#beeedf", strong: "#006164", light: "#4afa98" },
+  LEGAL: { tint: "#e6e7ef", strong: "#88808f", light: "#f1efff" },
+  CHANGE: { tint: "#ead6ff", strong: "#7a2cba", light: "#eebcff" },
+  DATA: { tint: "#ced8ff", strong: "#3586df", light: "#9281ff" },
+  IT: { tint: "#dadaff", strong: "#4a5661", light: "#99aabd" },
+  RISK: { tint: "#d8e3eb", strong: "#6a6366", light: "#abb1b6" },
+  SALES: { tint: "#d1edf2", strong: "#76736c", light: "#cec8bd" },
+  RESOURCE: { tint: "#dde7d7", strong: "#707976", light: "#b2bdb6" },
+  HR: { tint: "#eee0fc", strong: "#647074", light: "#b8c0cf" },
+  FIN: { tint: "#e8e8df", strong: "#737268", light: "#cfccbf" },
+  EXEC: { tint: "#d9dee6", strong: "#545454", light: "#d2d7e0" },
 };
 
-const NEUTRAL: DepartmentColor = { tint: "#e6e3dc", strong: "#5d636b" };
+const NEUTRAL: DepartmentColor = { tint: "#e6e9ed", strong: "#5d636b", light: "#bfc6d2" };
 
 export function departmentColor(departmentId: string): DepartmentColor {
   return DEPARTMENT_COLORS[departmentId] ?? NEUTRAL;

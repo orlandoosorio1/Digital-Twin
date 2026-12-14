@@ -4,14 +4,11 @@
 :root {
   color-scheme: light;
   --bg: #fff;
-  --surface: #eee;
-  --hover: #eee;
-  --ink: #101010;
-  --ink-2: #333;
-  --muted: #505050;
-  --rule: #bcbcbc;
-  --rule-strong: var(--ink);
-  --accent: #c1270b;
+  --surface: #e7ecf8;
+  --ink: #101437;
+  --field: #171768;
+  --accent: #233bce;
+  --signal: #68ffff;
   --font: Archivo, Arial, sans-serif;
   --margin: 4vw;
   --gutter: 24px;
@@ -19,9 +16,38 @@
   --width: calc(1552px + 2 * var(--margin));
   --readable: 70ch;
   --tracks: repeat(12, minmax(0, 1fr));
-  --heavy: 4px solid var(--ink);
-  --hairline: 1px solid var(--rule);
   --column: calc((100% + var(--gutter)) / 6);
+}
+:root[data-colourway="green"] {
+  --surface: #e0f1ea;
+  --ink: #092f28;
+  --field: #043a32;
+  --accent: #395b06;
+  --signal: #d2ff56;
+}
+:root[data-colourway="aubergine"] {
+  --surface: #f0e9f4;
+  --ink: #321534;
+  --field: #39133f;
+  --accent: #66257c;
+  --signal: #fff787;
+}
+:root, .on-field {
+  --hover: var(--surface);
+  --ink-2: color-mix(in srgb, var(--ink) 88%, var(--bg));
+  --muted: color-mix(in srgb, var(--ink) 78%, var(--bg));
+  --rule: color-mix(in srgb, var(--ink) 30%, var(--bg));
+  --rule-strong: var(--ink);
+  --heavy: 3px solid var(--ink);
+  --hairline: 1px solid var(--rule);
+}
+.on-field {
+  --bg: var(--field);
+  --ink: #fff;
+  --accent: var(--signal);
+  --surface: color-mix(in srgb, var(--field) 90%, white);
+  color: var(--ink);
+  background: var(--bg);
 }
 *,
 *::before,
@@ -39,7 +65,7 @@ body {
 }
 ::selection {
   background: var(--accent);
-  color: white;
+  color: var(--bg);
 }
 h1,
 h2,
@@ -116,7 +142,7 @@ button {
 .button:hover,
 button:hover {
   background: var(--accent);
-  color: white;
+  color: var(--bg);
   text-decoration: none;
   border-color: var(--accent);
 }
@@ -244,4 +270,21 @@ select:focus-visible {
     animation: none !important;
     scroll-behavior: auto !important;
   }
+}
+.field-art, .orbit-art {
+  --ink: #fff;
+  --bg: var(--field);
+  --accent: var(--signal);
+  --muted: #e2e7ee;
+  --rule-strong: var(--ink);
+  color: var(--ink);
+  background: var(--field);
+}
+.colourway {
+  position: fixed;
+  z-index: 12;
+  right: 12px;
+  bottom: 12px;
+  border: 2px solid var(--accent);
+  font-weight: 650;
 }

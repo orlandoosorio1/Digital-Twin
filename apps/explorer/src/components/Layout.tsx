@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { Link, Outlet, useLocation, useNavigate } from "react-router";
 import { formatLongDate } from "../data/dates";
 import { company, SNAPSHOT_RELEASE } from "../data/snapshot";
+import { Colourway } from "./Colourway";
 import { ClosingBand } from "../pages/Overview";
 import { SearchIcon } from "./Icons";
 import { MASTHEAD_MOVE, useMasthead, useReducedMotion } from "./motion";
@@ -261,6 +262,7 @@ export function Layout() {
       <button className="skip-link" onClick={() => main.current?.focus()}>
         Skip to content
       </button>
+      <Colourway />
       <Masthead
         reduced={reduced}
         onMenuNavigate={() => {
