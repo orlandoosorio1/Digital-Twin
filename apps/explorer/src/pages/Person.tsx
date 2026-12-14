@@ -47,7 +47,6 @@ export function Person() {
       <div className="profile bleed on-field" style={departmentStyle(employee.departmentId)}>
         <Avatar employee={employee} />
         <div>
-          <span className="profile-department">{company.departmentById.get(employee.departmentId)?.name}</span>
           <h1>{employee.displayName}</h1>
           <p>
             {employee.jobTitle}{" "}

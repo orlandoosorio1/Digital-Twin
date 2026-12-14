@@ -21,12 +21,11 @@ function Figure({ label, value, children, to }: { label: string; value: string; 
 }
 
 export function Overview() {
-  const { employed, leavers, departments, engagements, systems, offices } = company;
+  const { leavers, departments, engagements, systems, offices } = company;
   usePageTitle("Overview");
   const practices = departments.filter((d) => d.kind === "practice");
   const contractValue = engagements.reduce((sum, e) => sum + e.contractValueUsd, 0);
   const softwareCost = systems.reduce((sum, s) => sum + s.annualCostUsd, 0);
-  const onClientWork = new Set(company.activeAssignments.map((a) => a.employeeId)).size;
 
   return (
     <>
@@ -35,16 +34,16 @@ export function Overview() {
       <section className="home-section">
         <h2 className="section-label">Firm figures</h2>
         <dl className="figures">
-          <Figure label="Employees" value={formatCount(employed.length)} to="/people">
-            {formatCount(onClientWork)} on client work across the firm.{" "}
-            {offices.filter((o) => o.kind !== "remote").length} offices and remote staff.{" "}
-            <Link to="/people?status=left">{leavers.length} left this quarter</Link>.
+          <Figure label="Offices" value={formatCount(offices.filter((o) => o.kind !== "remote").length)} to="/people">
+            Staff work in offices and remotely. <Link to="/people?status=left">{leavers.length} left this quarter</Link>
+            .
           </Figure>
-          <Figure label="Departments" value={String(departments.length)} to="/departments">
-            {practices.length} client practices and {departments.length - practices.length} internal departments.
+          <Figure label="Client practices" value={String(practices.length)} to="/departments">
+            Supported by {departments.length - practices.length} internal departments.
           </Figure>
           <Figure label="Client engagements" value={String(engagements.length)} to="/engagements">
-            {formatUsd(contractValue)} in contract value.
+            {formatUsd(contractValue)} in contract value across{" "}
+            {engagements.filter((e) => statementOfWork(e.engagementId)).length} statements of work.
           </Figure>
           <Figure label="Systems" value={String(systems.length)} to="/systems">
             {formatUsd(softwareCost)} in annual software costs.
@@ -64,14 +63,9 @@ export function ClosingBand() {
           Company records
         </h2>
         <nav aria-label="Explore the data">
-          {Object.entries({
-            People: company.employed.length,
-            Engagements: company.engagements.length,
-            Systems: company.systems.length,
-            Documents: company.engagements.filter((e) => statementOfWork(e.engagementId)).length,
-          }).map(([name, count]) => (
+          {["People", "Engagements", "Systems", "Documents"].map((name) => (
             <Link key={name} to={"/" + name.toLowerCase()}>
-              <span>{formatCount(count)}</span> {name}
+              {name}
             </Link>
           ))}
         </nav>

@@ -15,7 +15,10 @@ export function Documents() {
     <>
       <header className="index-lead on-field bleed">
         <h1>Documents</h1>
-        <p>The statement of work agreed with each client.</p>
+        <p>
+          {company.engagements.filter((e) => statementOfWork(e.engagementId)).length} statements of work agreed with
+          clients.
+        </p>
       </header>
       <Table>
         <thead>
@@ -62,15 +65,11 @@ export function Document() {
   usePageTitle(sow ? `Statement of work: ${engagement?.name}` : "Not found");
   if (!engagement || !sow) return <NotFound what="document" />;
 
-  const sponsor = company.sponsorById.get(engagement.sponsorId);
-
   return (
     <>
       <Breadcrumbs trail={[{ label: "Documents", to: "/documents" }, { label: engagement.name }]} />
       <div className="document-title bleed on-field" style={departmentStyle(engagement.leadDepartmentId)}>
-        <p>
-          Statement of work · {engagement.engagementId} · {formatDate(sow.agreementDate)}
-        </p>
+        <p>Statement of work</p>
         <h1>{sow.title}</h1>
       </div>
       <OnThisPage />
@@ -83,8 +82,6 @@ export function Document() {
           <Facts
             rows={[
               ["Engagement", <EngagementLink id={engagement.engagementId} />],
-              ["Client", company.clientById.get(engagement.clientId)?.name],
-              ["Client sponsor", sponsor ? `${sponsor.displayName}, ${sponsor.jobTitle}` : undefined],
               ["Accountable partner", <PersonLink id={engagement.partnerEmployeeId} />],
               ["Delivery lead", <PersonLink id={engagement.deliveryLeadEmployeeId} />],
               ["Source file", `${SNAPSHOT_FOLDER}/${engagement.sowPath}`],

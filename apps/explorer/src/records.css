@@ -465,13 +465,10 @@ a.line-card:hover {
     --lines-card-width: 49%;
   }
 }
-.engagement-lead .lead-practice {
-  border-top: 6px solid var(--mark);
-  padding-block: 12px;
-  margin-top: var(--space-3);
+.engagement-lead p {
+  border-top: 5px solid var(--mark);
+  padding-top: var(--space-1);
   width: fit-content;
-  font-weight: 600;
-  letter-spacing: 0;
 }
 .team-plate svg {
   max-width: min(100%, 36svh, 340px);
@@ -508,14 +505,6 @@ a.line-card:hover {
   top: 50%;
   transform: translateY(-50%);
 }
-.directory-faces {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-}
-.directory-faces .avatar {
-  width: min(4vw, 56px);
-}
 .directory-title + .filters {
   margin-top: 0;
   border: none;
@@ -525,14 +514,6 @@ a.line-card:hover {
 }
 .profile h1 {
   font-size: var(--type-title);
-}
-.profile-department {
-  display: inline-block;
-  border-top: 5px solid var(--mark);
-  padding-block: 10px;
-  font-size: var(--type-body);
-  font-weight: 650;
-  margin-bottom: 14px;
 }
 .profile-meta {
   color: var(--accent);
@@ -563,24 +544,10 @@ a.line-card:hover {
     top: 0.5em;
     transform: none;
   }
-  .directory-faces {
-    margin: 20px 0 var(--space-2) var(--column);
-  }
-  .directory-faces .avatar {
-    width: min(13vw, 80px);
-  }
 }
 @media (max-width: 760px) {
-  .directory-faces {
-    margin-left: 0;
-  }
   .profile h1 {
     font-size: var(--type-title);
-  }
-  .profile-department {
-    margin-bottom: 0;
-    border: none;
-    padding-top: 0;
   }
   .lines {
     padding-inline: 8px;

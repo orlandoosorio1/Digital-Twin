@@ -109,14 +109,18 @@ export function Department() {
   return (
     <>
       <Breadcrumbs trail={[{ label: "Departments", to: "/departments" }, { label: department.name }]} />
-      <RecordLead title={department.name} department={department.departmentId} count={members.length} label="employees">
+      <RecordLead
+        title={department.name}
+        department={department.departmentId}
+        count={members.length}
+        label={members.length === 1 ? "employee" : "employees"}
+        to={"/people?department=" + department.departmentId}
+      >
         {kindLabel(department.kind)} · {department.departmentId}
       </RecordLead>
       <Facts
         rows={[
-          ["Kind", kindLabel(department.kind)],
           ["Head", <PersonLink id={department.headEmployeeId} />],
-          ["Headcount", <Link to={`/people?department=${department.departmentId}`}>{members.length} people</Link>],
           [
             "Left this quarter",
             leftCount > 0 ? (

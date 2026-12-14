@@ -29,7 +29,6 @@ export function Engagement() {
   const client = company.clientById.get(engagement.clientId);
   const sponsor = company.sponsorById.get(engagement.sponsorId);
   const workstreams = company.workstreamsByEngagement.get(engagement.engagementId) ?? [];
-  const team = activeTeam(engagement.engagementId);
   const mix = practiceMix(engagement.engagementId);
   const planned = (company.plannedByEngagement.get(engagement.engagementId) ?? []).filter(
     (row) => row.plannedCount > 0 || mix.has(row.departmentId),
@@ -51,7 +50,6 @@ export function Engagement() {
           <p>
             {engagement.engagementId} · {engagement.engagementCode} <span>{deliveryPeriod(engagement)}</span>
           </p>
-          <p className="lead-practice">Led by {company.departmentById.get(engagement.leadDepartmentId)?.name}</p>
         </div>
         <TeamPlate id={engagement.engagementId} />
       </div>
@@ -134,7 +132,7 @@ export function Engagement() {
 
       <section className="record-section">
         <h2 className="detail-heading">Staffing</h2>
-        <p>{team.length} people on the engagement, counted by home practice, against the staffing plan.</p>
+        <p>Actual staffing by home practice against the plan.</p>
         <Table>
           <thead>
             <tr>

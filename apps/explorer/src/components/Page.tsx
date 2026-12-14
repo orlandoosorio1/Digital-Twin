@@ -83,30 +83,41 @@ export function NotFound({ what = "page" }: { what?: string }) {
 export function None({ children = "None." }: { children?: ReactNode }) {
   return <p>{children}</p>;
 }
-/** The opening figure restates a count from the records below it. */
+/** The record total may link directly to its filtered directory. */
 export function RecordLead({
   title,
   children,
   department,
   count,
   label,
+  to,
 }: {
   title: string;
   children: ReactNode;
   department: string;
   count: number;
   label: string;
+  to?: string;
 }) {
+  const total = (
+    <>
+      <strong>{formatCount(count)}</strong>
+      {label}
+    </>
+  );
   return (
     <header className="record-lead on-field bleed" style={departmentStyle(department)}>
       <div>
         <h1>{title}</h1>
         <p>{children}</p>
       </div>
-      <div className="record-count">
-        <strong>{formatCount(count)}</strong>
-        {label}
-      </div>
+      {to ? (
+        <Link className="record-count" to={to}>
+          {total}
+        </Link>
+      ) : (
+        <div className="record-count">{total}</div>
+      )}
     </header>
   );
 }

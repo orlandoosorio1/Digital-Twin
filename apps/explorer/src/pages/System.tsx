@@ -59,7 +59,6 @@ export function System() {
         <h2 className="detail-heading">Accounts</h2>
         <Facts
           rows={[
-            ["Account holders", formatCount(accounts.length)],
             [`Used since ${formatDate(recentSince)}`, formatCount(recentlyUsed)],
             ["Never used", formatCount(neverUsed)],
           ]}
@@ -69,7 +68,7 @@ export function System() {
             <div>
               <i style={{ width: (100 * recentlyUsed) / accounts.length + "%" }} />
             </div>
-            {formatPercent(recentlyUsed / accounts.length)} used since {formatDate(recentSince)}
+            {formatPercent(recentlyUsed / accounts.length)} of accounts recently used
           </div>
         )}
       </section>

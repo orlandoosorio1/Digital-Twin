@@ -45,7 +45,7 @@ export function Workstream() {
         title={workstream.name}
         department={workstream.departmentId}
         count={roster.length}
-        label="on the team"
+        label="on the team on December 31"
       >
         {workstream.purpose}
       </RecordLead>
@@ -62,7 +62,6 @@ export function Workstream() {
 
       <section className="record-section">
         <h2 className="detail-heading">Team</h2>
-        <p>{roster.length} people on December 31.</p>
         <Table>
           <thead>
             <tr>

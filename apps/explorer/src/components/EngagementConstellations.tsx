@@ -110,7 +110,7 @@ export function EngagementConstellations() {
             people on client work belong to just three teams.
           </p>
           <div className="constellation-key">
-            <p>{focused ? focused.engagement.name : `All ${teams.length} teams`}</p>
+            <p>{focused ? focused.engagement.name : "All teams"}</p>
             <ul aria-label="Practice colours">
               {keyed.map(({ departmentId, name }) => {
                 const count = focused ? (focused.mix.get(departmentId) ?? 0) : totals.get(departmentId)!;
@@ -153,7 +153,7 @@ export function EngagementConstellations() {
                   onMouseLeave={() => setEngagement(null)}
                 >
                   <div className="team-drawing">
-                    {topIds.has(id) && <b aria-hidden="true">{team.size}</b>}
+                    {topIds.has(id) && <strong>{people(team.size)}</strong>}
                     <Disc team={team} practice={practice} />
                   </div>
                   <div className="constellation-text">
@@ -169,8 +169,12 @@ export function EngagementConstellations() {
                     </h3>
                     <p>{company.clientById.get(team.engagement.clientId)?.name}</p>
                     <p>
-                      <strong>{people(team.size)}</strong>
-                      <br />
+                      {!topIds.has(id) && (
+                        <>
+                          <strong>{people(team.size)}</strong>
+                          <br />
+                        </>
+                      )}
                       {standing(id)}
                     </p>
                   </div>

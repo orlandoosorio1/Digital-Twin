@@ -1061,8 +1061,8 @@ export function EmployeeField() {
           <p className="plate-caption">
             <b>Plate 01</b>
             <span>
-              {largest.name} is the largest department, with {largest.members.length} people. Each dot represents one
-              employee. Read the departments from the top down.
+              {largest.name} is the largest department. Each dot represents one employee. Read the departments from the
+              top down.
             </span>
           </p>
         </div>
