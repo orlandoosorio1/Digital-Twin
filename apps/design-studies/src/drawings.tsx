@@ -28,11 +28,29 @@ export function Teams(){return <figure className="teams"><div className="plate">
  </div><Caption i={2}>{teamNote} Each point represents one person. Read practices clockwise from the top.</Caption></figure>}
 export function Orbit(){
  const k=useDesign()
- return <svg className="orbit" viewBox="-312 -312 624 624" role="img" aria-label={d.root.person.displayName+' at the centre of '+(d.orbit.rings.length-1)+' levels of reporting.'}>
+ return <svg className="orbit" viewBox={k==='dispatch'?"-410 -385 820 770":"-312 -312 624 624"} role="img" aria-label={d.root.person.displayName+' at the centre of '+(d.orbit.rings.length-1)+' levels of reporting.'}>
  {d.orbit.rings.slice(1).map(r=><circle key={r} fill="none" stroke="currentColor" opacity=".28" strokeDasharray="1 4" r={r}/>)}
  {d.orbit.nodes.map(n=>n.parent&&<path key={n.person.employeeId} fill="none" strokeWidth={n.depth<3?1.6:.84} stroke={paint(k,n.person.departmentId)} opacity=".74" d={'M'+linkCurve(n.parent,n).join(' ').replace(/^(\S+ \S+) /,'$1 C')}/>)}
  {d.orbit.nodes.map(n=><circle key={n.person.employeeId} cx={n.x} cy={n.y} r={n.size*1.13} fill={n.parent?paint(k,n.person.departmentId):'currentColor'}/>)}
+ {k==='dispatch'&&<OrbitLabels/>}
  </svg>
+}
+function OrbitLabels(){
+ // Place each label at its department's busiest manager and spread out neighbouring labels.
+ const entries=d.groups.map(g=>{
+ const members=d.orbit.nodes.filter(n=>n.person.departmentId===g.departmentId&&n.depth>0)
+ const target=members.sort((a,b)=>b.children.length-a.children.length||b.depth-a.depth)[0]!
+ return {target,code:g.departmentId}
+ })
+ return <g fontSize="21" fontWeight="600" fill="currentColor">{[-1,1].flatMap(side=>{
+ let previous=-363
+ return entries.filter(({target:n})=>Math.sign(n.x)===side).sort((a,b)=>a.target.y/a.target.distance-b.target.y/b.target.distance).map(({target:n,code})=>{
+ const y=Math.max(previous+27,320*n.y/n.distance)
+ previous=y
+ const x=Math.min(code.length>6?286:305,Math.sqrt(Math.max(0,328**2-y**2)))*side
+ return <g key={code}><path d={'M'+n.x+' '+n.y+' L'+x+' '+y} stroke="currentColor" fill="none" strokeWidth=".9"/><text x={x+side*4} y={y+6} textAnchor={side<0?'end':'start'}>{code}</text></g>
+ })
+ })}</g>
 }
 const x=(pt:Point)=>200+pt.column*100+pt.offset
 const y=(pt:Point)=>pt.row*100+(pt.at==='bottom'?68:pt.at==='gap'?-16:0)
@@ -40,7 +58,7 @@ export function Lines(){
  return <figure className="lines"><div className="plate"><div className="lineKey"><b>Line management</b><b>Client work</b></div>
  <div className="tree" style={{height:d.lines.rows*100-32}}>
  <svg aria-hidden="true" width="100%" height="100%" viewBox={'0 0 400 '+(d.lines.rows*100-32)} preserveAspectRatio="none">
- {d.lines.segments.map(({from,to,kind},i)=><line key={i} x1={x(from)} y1={y(from)} x2={x(to)} y2={y(to)} stroke="currentColor" strokeDasharray={kind==='delivery'?'5 3':undefined} vectorEffect="non-scaling-stroke" strokeWidth="2"/>)}
+ {d.lines.segments.map(({from,to,kind},i)=><line className={kind} key={i} x1={x(from)} y1={y(from)} x2={x(to)} y2={y(to)} stroke="currentColor" strokeDasharray={kind==='delivery'?'5 3':undefined} vectorEffect="non-scaling-stroke" strokeWidth="2"/>)}
  </svg>
  {d.roles.map(n=><div className="node" key={n.employeeId} style={{top:n.row*100,left:50+n.column*25+'%'}}><b>{n.name}</b><span>{n.role}</span></div>)}</div></div>
  <Caption i={3}>{d.p.displayName}’s reporting and delivery lines for {d.e.name} both run through {d.shared}.</Caption></figure>

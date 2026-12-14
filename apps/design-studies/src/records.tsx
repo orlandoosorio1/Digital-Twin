@@ -1,3 +1,4 @@
+import {Billing,Levels} from './desk'
 import {useState,useRef,type ReactNode} from 'react'
 import * as d from './content'
 import {hasLeft,sortByName,statusLabel} from '@explorer/data/queries'
@@ -38,7 +39,7 @@ export function Engagement(){
  <Facts rows={d.client}/>,<Facts rows={d.leadership}/>,<><p>{d.e.scope}</p><p><a href={href(k,'statement')}>Read the statement of work</a></p></>,
  <Facts rows={d.status}/>,<Grid data={d.streams}/>,<><p>{d.staffCount} on the engagement, by home practice.</p><Grid data={d.staff}/></>,
  <><Facts rows={d.terms}/><h3>Milestones</h3>{d.milestones.rows.length?<Grid data={d.milestones}/>:<p>No billing milestones are recorded for this engagement.</p>}
- <h3>Invoices</h3><Grid kind="invoices" data={d.invoices}/></>,<Grid data={d.workNeeds}/>]
+ {k==='dispatch'&&<Billing/>}<h3>Invoices</h3><Grid kind="invoices" data={d.invoices}/></>,<Grid data={d.workNeeds}/>]
  return <><Title page="engagement"><p><Code text={d.id}/> · <Code text={d.e.engagementCode}/> · {d.meta[2]}</p></Title>
  <nav className="contents" aria-label="On this page">{d.sections.map((v,i)=><a key={v} href={'#part'+(i+1)}>{v}</a>)}</nav>
  <div className="parts">{parts.map((children,i)=><Part key={i} title={d.sections[i]!} i={i+1}>{children}</Part>)}</div></>
@@ -69,8 +70,8 @@ export function Statement(){
  {k==='counsel'&&<div className="colophon"><span>{d.firm}</span><span>Agreed {d.sow.agreementDate}</span></div>}</article><aside><h2>Related</h2><Facts rows={d.related}/></aside></div></>
 }
 export function Organization(){
- const leader=d.root.person
+ const k=useDesign(),leader=d.root.person
  return <><Title page="organization"/><p className="orgIntro">{d.orgIntro}</p>
  <div className="organization"><figure><div className="plate"><Orbit/></div><Caption i={4}>{leader.displayName} heads {d.orbit.rings.length-1} levels of reporting across {d.groups.length} departments.</Caption></figure>
- <aside><h2>{leader.displayName}</h2><p>{leader.jobTitle}<br/>{d.dept(leader.departmentId)}</p><p>{d.direct} · {d.below}</p><Key/></aside></div></>
+ <aside><h2>{leader.displayName}</h2><p>{leader.jobTitle}<br/>{d.dept(leader.departmentId)}</p><p>{d.direct} · {d.below}</p>{k==='dispatch'&&<Levels/>}<Key/></aside></div></>
 }

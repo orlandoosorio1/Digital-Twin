@@ -5,6 +5,7 @@ import {SNAPSHOT_RELEASE} from '@explorer/data/snapshot'
 import {portrait} from './contract'
 export function Mark(){
  const k=useDesign()
+ if(k==='dispatch')return <svg aria-hidden="true" width="34" height="36" viewBox="0 0 34 36"><path fill="currentColor" fillRule="evenodd" d="M0 18A17 17 0 1 0 34 18A17 17 0 1 0 0 18M8 18A9 9 0 1 0 26 18A9 9 0 1 0 8 18"/><path stroke="currentColor" strokeWidth="3" d="M13 5V31M21 5V31"/></svg>
  if(k==='counsel')return <svg width="50" height="52" viewBox="0 0 50 52" aria-hidden="true" stroke="currentColor" fill="none"><ellipse cx="25" cy="26" rx="20" ry="24"/><ellipse cx="25" cy="26" rx="17" ry="21" strokeWidth="2"/><path d="M34 20C29 8 14 16 15 27S29 43 34 33M34 14V21M26 27H37M32 27V36" strokeWidth="2"/></svg>
  return <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor"><circle cx="20" cy="20" r="16" strokeWidth="7"/><path strokeWidth="4" d="M20 13a7 7 0 1 0 7 7"/></svg>
 }
@@ -20,7 +21,7 @@ export function Mast({page,phone=false}:{page:View,phone?:boolean}){
  <a className="mark" href={href(k,'home')}><Mark/>Osorio</a>
  <button ref={button} aria-expanded={open} onClick={()=>set(!open)}>{open?'Close':'Menu'}</button>
  <nav aria-label="Pages">{views.map(v=><a key={v} href={href(k,v)} aria-current={v===page?'page':undefined}><span>{folio(v)}</span>{labels[v]}</a>)}</nav>
- <a className="compare" href="index.html">All studies</a>
+ {k==='dispatch'&&<time>{d.asOf}</time>}<a className="compare" href="index.html">All studies</a>
  </div></header>
 }
 export function End({page}:{page:View}){
@@ -35,7 +36,8 @@ export function Opener({i,title}:{i:number,title:string}){
  return <h2><span className="sectionNo">{num(i)}</span>{title}</h2>
 }
 export function Caption({i,children}:{i:number,children:ReactNode}){
- return <figcaption><b>Plate {num(i)}</b> <span>{children}</span></figcaption>
+ const k=useDesign()
+ return <figcaption>{k!=='dispatch'&&<b>Plate {num(i)}</b>} <span>{children}</span></figcaption>
 }
 function Linked({value}:{value:string}){
  const k=useDesign()
@@ -59,6 +61,6 @@ export function Key({practice=false,swatches=false}:{practice?:boolean,swatches?
  const entries=practice?d.practices:d.groups
  return <ol className={'key'+(practice?' practice':'')}>{entries.map((g,i)=>{
  const color=paint(k,g.departmentId)
- return <li key={g.departmentId}><i style={{background:color}}/><span>{practice&&<><Code text={g.departmentId}/> · </>}{g.name}</span><b>{swatches?color:practice?d.practices[i]!.total:g.members.length}</b></li>
+ return <li key={g.departmentId}><i style={{background:color}}/><span>{(practice||k==='dispatch'&&!swatches)&&<span className="keyCode"><Code text={g.departmentId}/> · </span>}{g.name}</span><b>{swatches?color:practice?d.practices[i]!.total:g.members.length}</b></li>
  })}</ol>
 }

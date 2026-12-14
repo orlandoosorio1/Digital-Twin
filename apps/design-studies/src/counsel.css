@@ -50,9 +50,9 @@
 .counsel .title p{font-size:var(--s1)}
 }
 
-.counsel .dispatch{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:5vw;margin-bottom:42px}
-.counsel .dispatch h1{font-size:var(--s5);max-width:10em;text-wrap:pretty}
-.counsel .dispatch p{font-size:var(--s2);font-style:italic;line-height:1.35}
+.counsel .counselIntro{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:5vw;margin-bottom:42px}
+.counsel .counselIntro h1{font-size:var(--s5);max-width:10em;text-wrap:pretty}
+.counsel .counselIntro p{font-size:var(--s2);font-style:italic;line-height:1.35}
 .counsel .opening{grid-template-columns:1.52fr 1fr;gap:0 4vw}
 .counsel .opening figcaption{grid-column:1}
 .counsel .departmentList h2{margin-bottom:22px}
@@ -112,15 +112,15 @@
 .counsel .part:has(.invoices){grid-template-columns:1fr;gap:22px}
 }
 @media(max-width:960px){
-.counsel .dispatch,.counsel .balance,.counsel .opening,.counsel .part,.counsel .organization,.counsel .discs,.counsel .agreement{grid-template-columns:1fr;gap:24px}
+.counsel .counselIntro,.counsel .balance,.counsel .opening,.counsel .part,.counsel .organization,.counsel .discs,.counsel .agreement{grid-template-columns:1fr;gap:24px}
 .counsel .opening figcaption{grid-row:2;margin:0}
 .counsel .agreement aside{border:0;border-top:var(--line);padding:24px 0 0}
 .counsel .marginal{display:none}
 }
 @media(max-width:760px){
-.counsel .dispatch{gap:16px;margin-bottom:26px}
-.counsel .dispatch h1{font-size:var(--s4);text-wrap:balance}
-.counsel .dispatch p{font-size:var(--s1)}
+.counsel .counselIntro{gap:16px;margin-bottom:26px}
+.counsel .counselIntro h1{font-size:var(--s4);text-wrap:balance}
+.counsel .counselIntro p{font-size:var(--s1)}
 .counsel .figures{gap:24px 16px}
 .counsel .title{margin-bottom:24px}
 .counsel .title img{width:88px;flex:none}
@@ -140,7 +140,7 @@
 .counsel .studyTitle{font-size:var(--s3)}
 }
 
-.counsel .dispatch h1{text-wrap:balance}
+.counsel .counselIntro h1{text-wrap:balance}
 .counsel .title .locator{flex:none}
 .counsel .controls select{border:0;border-bottom:1px solid var(--ink);padding-left:0}
 .counsel .controls label{font-style:italic}
@@ -162,7 +162,7 @@
 .counsel .team:last-child .mix{grid-column:1/-1}
 .counsel.statementPage .title h1{font-size:var(--s2);max-width:12em;text-wrap:balance}
 .counsel .agreement .facts>div{display:block}
-.counsel .dispatch h1{font-size:var(--s3)}
+.counsel .counselIntro h1{font-size:var(--s3)}
 .counsel .teamHead .display{font-size:var(--s5)}
 .counsel .directoryHead .title{margin-bottom:8px}
 }

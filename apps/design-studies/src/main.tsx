@@ -3,6 +3,7 @@ import './layout.css'
 import './register.css'
 import './annual.css'
 import './counsel.css'
+import './dispatch.css'
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { lookup } from "./pages";
 const { title, body } = lookup(
