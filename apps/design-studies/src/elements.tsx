@@ -1,0 +1,58 @@
+import {useRef,useState,type ReactNode} from 'react'
+import {type View,views,href,labels,folio,useDesign,num,paint,designs} from './design'
+import * as d from './content'
+import {SNAPSHOT_RELEASE} from '@explorer/data/snapshot'
+import {portrait} from './contract'
+export function Mark(){
+ return <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor"><circle cx="20" cy="20" r="16" strokeWidth="7"/><path strokeWidth="4" d="M20 13a7 7 0 1 0 7 7"/></svg>
+}
+export function Mast({page,phone=false}:{page:View,phone?:boolean}){
+ const k=useDesign()
+ const [open,set]=useState(phone)
+ const button=useRef<HTMLButtonElement>(null)
+ return <header className={'mast'+(phone?' phone':'')+(open?' expanded':'')} onKeyDown={ev=>{if(ev.key==='Escape'){set(false);button.current?.focus()}}}>
+ <div className="frame">
+ <a className="mark" href={href(k,'home')}><Mark/>Osorio</a>
+ <button ref={button} aria-expanded={open} onClick={()=>set(!open)}>{open?'Close':'Menu'}</button>
+ <nav aria-label="Pages">{views.map(v=><a key={v} href={href(k,v)} aria-current={v===page?'page':undefined}><span>{folio(v)}</span>{labels[v]}</a>)}</nav>
+ <a className="compare" href="index.html">All studies</a>
+ </div></header>
+}
+export function End({page}:{page:View}){
+ const k=useDesign()
+ return <footer><div className="frame"><a className="mark" href={href(k,'home')}><Mark/>{d.firm}</a><div>Fictional firm · {d.asOf}<br/>{SNAPSHOT_RELEASE}</div><a href="index.html">{designs[k].name} / All studies</a><b>{folio(page)}</b></div></footer>
+}
+export function Title({page,children,photo=false}:{page:View,children?:ReactNode,photo?:boolean}){
+ return <div className="title">{photo?<img src={portrait(d.p.employeeId)} alt=""/>:<b className="locator">{folio(page)}</b>}<div><h1>{page==='specimen'?'Specimen':d.titles[page]}</h1>{children}</div></div>
+}
+export function Opener({i,title}:{i:number,title:string}){
+ return <h2><span className="sectionNo">{num(i)}</span>{title}</h2>
+}
+export function Caption({i,children}:{i:number,children:ReactNode}){
+ return <figcaption><b>Plate {num(i)}</b> <span>{children}</span></figcaption>
+}
+function Linked({value}:{value:string}){
+ const k=useDesign()
+ const v=value===d.e.name?'engagement':value===d.p.displayName?'person':null
+ return v?<a href={href(k,v)}>{value}</a>:value
+}
+export function Facts({rows}:{rows:d.Facts}){
+ return <dl className="facts">{rows.map(([l,v])=><div key={l}><dt>{l}</dt><dd><Linked value={v}/></dd></div>)}</dl>
+}
+export function Code({text}:{text:string}){return <span className="code">{text}</span>}
+export function Grid({data,example=false,kind=''}:{data:d.Grid,example?:boolean,kind?:string}){
+ const {heads,rows,numeric}=data
+ const wide=heads.length>3
+ const align=(i:number)=>numeric.includes(i)?'numeric':''
+ return <table className={kind+(wide?' wide':'')}><thead><tr>{heads.map((h,i)=><th scope="col" key={h} className={align(i)}>{h}</th>)}</tr></thead>
+ <tbody>{rows.map((r,n)=><tr key={n} tabIndex={kind==='directory'?-1:undefined} className={example&&n===1?'hover':''}>{r.map((x,i)=>
+ <td key={i} className={align(i)}>{wide&&<span className="cellLabel" aria-hidden="true">{heads[i]}</span>}<span>{x==='—'?<span className="empty">—</span>:/^INV-/.test(x)?<Code text={x}/>:<Linked value={x}/>}</span></td>)}</tr>)}</tbody></table>
+}
+export function Key({practice=false,swatches=false}:{practice?:boolean,swatches?:boolean}){
+ const k=useDesign()
+ const entries=practice?d.practices:d.groups
+ return <ol className={'key'+(practice?' practice':'')}>{entries.map((g,i)=>{
+ const color=paint(k,g.departmentId)
+ return <li key={g.departmentId}><i style={{background:color}}/><span>{practice&&<><Code text={g.departmentId}/> · </>}{g.name}</span><b>{swatches?color:practice?d.practices[i]!.total:g.members.length}</b></li>
+ })}</ol>
+}

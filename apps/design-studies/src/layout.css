@@ -1,0 +1,91 @@
+.study .mast:not(.phone) button{display:none}
+@media(max-width:1000px){.study .mast:not(.phone) button{display:inline-flex}}
+.study .mast.phone button{display:inline-flex}
+.globe,.orbit{width:100%;display:block}
+.opening{display:grid;align-items:center;gap:var(--gap)}
+.lead .display,.teamHead .display,.figures .display{display:block;font-size:var(--s5);letter-spacing:-.07em}
+.lead p{font-size:var(--s2);line-height:1.18;max-width:19em}
+.departmentList h3{margin-bottom:16px}
+.figures{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:40px}
+.figures dt{border-top:var(--line);padding-top:10px}
+.figures .display{margin:14px 0}
+.figures p{font-size:var(--s0)}
+.teams{margin-top:32px}
+.teamHead{display:grid;grid-template-columns:1fr 2fr;gap:var(--gap)}
+.practice{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--gap);align-content:center}
+.discs{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;margin-top:40px}
+.teamText{margin-top:16px;border-top:var(--line);padding-top:10px}
+.teamText h3{margin:8px 0}
+.teamText p,.mix{font-size:var(--s0)}
+.teamSize{display:block;margin-top:14px}
+.mix{display:flex;flex-wrap:wrap;margin-top:16px;gap:4px 10px}
+.mix i{display:inline-block;width:8px;height:8px;margin-right:5px}
+.closing,.contents,.directoryHead,.ownership,.lineKey{display:flex;align-items:baseline;gap:var(--gap);justify-content:space-between;flex-wrap:wrap}
+.study .closing{margin-top:var(--space);border-top:var(--line);padding-top:16px;font-size:var(--s2)}
+.directoryHead .title{margin-bottom:0;flex:1}
+.directoryHead>p{font-size:var(--s3);font-variant-numeric:lining-nums tabular-nums}
+.directoryHead{margin-bottom:34px;align-items:end}
+.peoplePage .controls{margin-top:0}
+.peoplePage .controls label:first-child{flex-basis:34%}
+.directory td{width:15%}
+.directory td:nth-child(4),.directory td:nth-child(5){width:10%}
+.directory tr{scroll-margin-top:80px}
+.relations{display:grid;grid-template-columns:2fr 1fr;gap:var(--gap)}
+.relations .facts,.agreement .facts{grid-template-columns:1fr}
+.tree{position:relative}
+.node{display:flex;flex-direction:column;position:absolute;justify-content:center;width:48%;transform:translateX(-50%);height:68px;text-align:center;line-height:1.1;font-size:var(--s0);text-wrap:balance}
+.node:last-child{border-block:2px solid}
+.node span{font-size:var(--s0);margin-top:4px}
+.lineKey{font-size:var(--s0);margin-bottom:16px;align-items:flex-start}
+.lineKey b{border-top:2px solid;padding-top:5px;flex:none}
+.lineKey b+b{border-top-style:dashed}
+.part p{max-width:65ch;margin:0 0 16px}
+.part h3{margin:32px 0 16px}
+.part :is(table,h3):first-child{margin-top:0}
+.ownership{justify-content:flex-start}
+.study .contents{font-size:var(--s0);justify-content:flex-start;border-block:var(--line);gap:0 24px}
+.contents a{display:flex;min-height:44px;align-items:center}
+.study .agreement{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8%}
+.agreement article{max-width:70ch}
+.agreement h2{margin-block:36px 16px}
+.agreement aside h2{margin-top:0}
+.study .agreement ul{padding-left:1.2em;list-style:disc}
+.agreement :is(li,p){margin-bottom:.65em}
+.preamble{margin:24px 0 40px;font-variant-numeric:lining-nums tabular-nums}
+.preamble>div{border-top:var(--line);display:grid;grid-template-columns:30% 1fr;padding:8px 0}
+.preamble dt{color:var(--secondary)}
+.statementPage .title h1{font-size:var(--s4)}
+.organization{display:grid;grid-template-columns:1.9fr 1fr;gap:4vw;margin-top:32px}
+.orbit{max-width:760px;margin:auto}
+.organization aside p{margin:10px 0 18px}
+.orgIntro{max-width:70ch}
+@media(max-width:1180px){
+.discs{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:960px){
+.relations,.organization,.study .agreement{grid-template-columns:1fr;gap:32px}
+.relations aside{order:-1}
+.figures{grid-template-columns:1fr 1fr}
+.study .title h1{font-size:var(--s4)}
+.teamHead,.practice{grid-template-columns:1fr}
+.study .directory td{width:auto}
+.study .directoryHead{display:block}
+}
+@media(max-width:760px){
+.study .title h1{font-size:var(--s3)}
+.study .studyTitle{margin-bottom:24px}
+.study .opening{grid-template-columns:1fr}
+.study .discs{grid-template-columns:1fr 1fr}
+.study .figures .display,.study .lead .display{font-size:var(--s4)}
+.study .closing{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.study .closing a{font-size:var(--s1)}
+.study .directoryHead p{font-size:var(--s2)}
+.peoplePage .controls label:first-child{flex-basis:100%}
+.directoryHead .title{margin-bottom:10px}
+.preamble>div{display:block}
+.preamble dt{font-size:var(--s0)}
+.study .teamText h3{font-size:var(--s1)}
+.study .controls{gap:12px}
+.study .controls label{flex:1 1 100%}
+.study .node{font-size:var(--s0)}
+}

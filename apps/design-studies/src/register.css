@@ -1,0 +1,11 @@
+@import '@fontsource/archivo/latin-400.css';
+@import '@fontsource/archivo/latin-600.css';
+@import '@fontsource/archivo/latin-400-italic.css';
+.register{--body:'Archivo',sans-serif}
+.register .mast .mark{letter-spacing:-.07em}
+.register .code{font-size:var(--s0);letter-spacing:.05em}
+.register .specimen section{display:grid;grid-template-columns:1fr 2fr;column-gap:var(--gap)}
+.register .specimen section>*{grid-column:2}
+.register .specimen section h2{grid-column:1;grid-row:1}
+.register .specimen section:has(.mast){display:block}
+@media(max-width:1000px){.register .specimen section{display:block}}

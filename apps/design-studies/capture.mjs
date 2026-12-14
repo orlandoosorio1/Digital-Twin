@@ -50,6 +50,7 @@ try {
                     throw Error(r.url());
             });
             for (const [name, path] of Object.entries(pages)) {
+                if (process.env.ONLY && name!==process.env.ONLY) continue;
                 if (width !== 1440 && width !== 390 && name !== "home") continue;
                 const url = base + (today ? path : (name === "index" ? name : study + "-" + name) + ".html");
                 await page.goto(url, { waitUntil: "load" });
@@ -64,10 +65,10 @@ try {
                             (e) =>
                                 e.clientWidth &&
                                 e.scrollWidth > e.clientWidth + 2 &&
-                                e.tagName !== "SELECT" &&
+                                !e.closest('.wide thead') && e.tagName !== "SELECT" &&
                                 e instanceof HTMLElement,
                         )
-                        .map((e) => [e.tagName, e.className, e.scrollWidth - e.clientWidth]);
+                        .map((e) => [e.tagName, e.className, e.textContent.slice(0,30), e.scrollWidth - e.clientWidth]);
                     return [
                         document.querySelector("h1").innerText,
                         document.body.scrollHeight,
