@@ -1,6 +1,6 @@
 # Register · Osorio Explorer
 
-One thousand people appear twice on the cover. The figure gives the total at a glance. The globe shows who makes it up, down to a monogram, name and job.
+One thousand people appear twice on the cover. The figure gives the total at a glance. The globe shows who makes it up, down to a face, name and job.
 
 ## Colour
 
@@ -14,11 +14,11 @@ One thousand people appear twice on the cover. The figure gives the total at a g
 | muted | 66% ink on paper | Labels, folios, captions |
 | rule | 18% ink on paper | Hairlines |
 
-The six client practices take muted, earthen hues: slate for Technology Consulting, ochre for Finance & Accounting Advisory, sage for Strategy & Operations, umber for Legal Operations & Regulatory Advisory, mauve for People & Change Consulting and steel for Data & Analytics. Internal departments take warm greys, so client work reads first. Each department has a dark mark for text on paper, a drawing mark for the stone plate and a pale tint behind its monograms. Names and counts accompany the marks. Colour alone cannot reliably identify a tiny or partly transparent dot. Hover or focus the corresponding name to isolate a group.
+The six client practices take muted, earthen hues: slate for Technology Consulting, ochre for Finance & Accounting Advisory, sage for Strategy & Operations, umber for Legal Operations & Regulatory Advisory, mauve for People & Change Consulting and steel for Data & Analytics. Internal departments take warm greys, so client work reads first. Each department has a dark mark for text on paper, a drawing mark for the stone plate and a pale tint behind its portraits. Names and counts accompany the marks. Colour alone cannot reliably identify a tiny or partly transparent dot. Hover or focus the corresponding name to isolate a group.
 
 Ink reaches 16.3∶1 on paper and 14.8∶1 on stone, and muted labels 5.4∶1 and 5.2∶1. Every department's dark mark reaches at least 5.5∶1 on paper and 4.6∶1 on its own tint. Every drawing mark reaches at least 3∶1 on stone.
 
-People are shown by monogram, never by an illustrated face: first and last initials in the serif, in the department's dark mark on its tint. The globe draws the same monograms on its canvas when it zooms in to people.
+People are shown by an illustrated portrait (Avataaars, through DiceBear, made at build time as one small SVG per person by `plugins/avatars.ts`) in a circle on the department's tint. The globe draws the same portraits on its canvas when it zooms in to people.
 
 ## Type and layout
 
@@ -44,7 +44,7 @@ Section headings use 2.3vw or 4svh, whichever is smaller, bounded by 24 and 34 p
 
 - The masthead takes 64 px, or 56 below 1100 px. The globe uses the width of its column up to the remaining height after the masthead and field padding. The dateline, workforce and caption share its height on desktop.
 - Organization puts its title and explanation side by side. The orbit reserves room for the masthead, introduction, hint and zoom controls. Desktop search sits beside it. On phones the hint and controls sit above and below the circle.
-- A person starts with a 112–148 px desktop monogram, name, role and facts followed by the first reporting card. The engagement plate uses at most 36svh and 340 px on desktop, leaving room for Client. Mobile plates use the available width up to 52svh. All teams share one coordinate scale within each presentation.
+- A person starts with a 112–148 px desktop portrait, name, role and facts followed by the first reporting card. The engagement plate uses at most 36svh and 340 px on desktop, leaving room for Client. Mobile plates use the available width up to 52svh. All teams share one coordinate scale within each presentation.
 - Directories show the title, count, filters if present and at least eight complete rows on desktop, or all seven for Engagements and Documents. A three-line phone People row pairs the name with level and office, job with department, and status with engagement. Longer values wrap onto extra lines. Record links within this text run inline. The column headers stay in the table for assistive technology.
 - Department, system and workstream headers leave room for the facts and first section. Statements reach Scope on desktop. Search shows the query and first result group. The complete missing-page recovery and footer fit on desktop.
 - Totals appear once in the main reading sequence. Leader labels identify positions in the drawings, while linked indexes, accessible descriptions and record tables retain their identifying names and values.
@@ -62,12 +62,12 @@ Section headings use 2.3vw or 4svh, whichever is smaller, bounded by 24 and 34 p
 | Overview | The biggest department has a leader into its band. Further down, three count leaders pick out the teams behind the 565 of 650 headline. |
 | Organization | A leader lands on the ring with 380 people. It steps aside when a person or department takes focus in the drawing. |
 | People | The live total faces the title, leaving the first row of names directly below the filters. |
-| Person | A monogram on the department's tint and the employee code introduce the person. The shared and diverging paths meet on an ink tile bearing their name. |
+| Person | A portrait on the department's tint and the employee code introduce the person. The shared and diverging paths meet on an ink tile bearing their name. |
 | Departments | Bars inside the headcount column compare every department with the largest. |
 | Department | Bars show each level and staffing status as a share of this department’s headcount. |
 | Engagements | Seven spans in table order show team size in each lead practice’s colour. |
 | Engagement | The team beside the title keeps the common dot scale. The rule above the codes matches the lead practice. |
-| Workstream | The team count leads into a monogram roster with the workstream lead first. |
+| Workstream | The team count leads into a portrait roster with the workstream lead first. |
 | Systems | Filtering recalculates the annual cost in the headline. |
 | System | The account total leads into a usage bar showing the share active since the stated date. |
 | Documents | Practice-coloured edges identify individual agreements beside their serif titles. |
@@ -89,7 +89,7 @@ The strip beneath the footer links compresses the workforce into department shar
 
 Press `/` to search, Enter to open the results or Escape to return. The mobile menu traps focus while open and returns it to the trigger on dismissal. Navigating to a record focuses the main landmark. The masthead hides on downward scroll past 120 px and returns on upward scroll or focus. Sticky table headings follow it over 300 ms. One hairline marks the current page in the masthead and the current section in a page's contents list, and slides and stretches to the next over 300 ms. Reduced motion keeps the masthead visible, stops automatic globe rotation and makes zoom changes immediate.
 
-The first time the globe comes into view, its dots knit together from the north pole down, one department's band after another, over 1.5 seconds while it turns. The band note follows once it is whole. Any zoom, drag, tap or key finishes the arrival at once. The globe pauses under the pointer and off screen. Drag to turn it. Wheel, click or use the zoom controls to move closer. The stops at 2.7×, 4.7× and 8.3× successively show monograms, names and a profile card. A new person's card rises 6 px as it fades in over 0.2 s. Pointing at a department in the key tips the globe until that department's band faces the viewer, settling in about 0.6 s, and leaving the key tips it back. On a phone, tap the globe to open it full screen, then drag, pinch or use the buttons. The globe grows out of its place in the page over 0.4 s while the screen behind fades in, and Close shrinks it back. Tap a monogram for its card and again for its profile. Close returns to the same page position.
+The first time the globe comes into view, its dots knit together from the north pole down, one department's band after another, over 1.5 seconds while it turns. The band note follows once it is whole. Any zoom, drag, tap or key finishes the arrival at once. The globe pauses under the pointer and off screen. Drag to turn it. Wheel, click or use the zoom controls to move closer. The stops at 2.7×, 4.7× and 8.3× successively show faces, names and a profile card. A new person's card rises 6 px as it fades in over 0.2 s. Pointing at a department in the key tips the globe until that department's band faces the viewer, settling in about 0.6 s, and leaving the key tips it back. On a phone, tap the globe to open it full screen, then drag, pinch or use the buttons. The globe grows out of its place in the page over 0.4 s while the screen behind fades in, and Close shrinks it back. Tap a face for its card and again for its profile. Close returns to the same page position.
 
 On arrival the orbit is first seen from the side as a cone, with the managing partner at the top and each level of reporting a ring below. Over 1.8 seconds the view swings up to look straight down while the levels settle into one plane, and the cone becomes the orbit. The ring annotation, controls and hint appear once it lands. A wheel, press or key during the swing ends it at once.
 

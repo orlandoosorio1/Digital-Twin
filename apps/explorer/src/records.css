@@ -95,19 +95,12 @@ nav[aria-label="Breadcrumb"] span + span {
 .team-plate {
   margin: 0;
 }
-.avatar {
-  display: grid;
-  place-items: center;
+.avatar,
+.avatar img {
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1;
-  container-type: inline-size;
-}
-.avatar > span {
-  font: 400 40cqi/1 var(--serif);
-  letter-spacing: 0.02em;
-  color: var(--department);
-  translate: 0 -0.02em;
 }
 .profile .avatar {
   max-width: clamp(112px, min(11vw, 17svh), 148px);
@@ -493,6 +486,7 @@ a.line-card:hover {
 .avatar {
   background: var(--tint);
   border-radius: 50%;
+  overflow: hidden;
 }
 #main:has(.directory-title) {
   padding-top: 0;
