@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, ViewTransition, type ReactNode } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router";
 import { formatLongDate } from "../data/dates";
 import { company, SNAPSHOT_RELEASE } from "../data/snapshot";
@@ -278,13 +278,13 @@ export function Layout() {
       />
       <main id="main" ref={main} tabIndex={-1} className="frame">
         <div className={"page-grid" + (location.pathname === "/" ? " home-grid" : "")}>
-          <div
-            className="page"
-            style={{ "--folio": JSON.stringify(folio) } as React.CSSProperties}
-            key={location.pathname}
-          >
-            <Outlet />
-          </div>
+          {/* Going to another page, the old one fades out and the new one rises in (styles.css), while the masthead
+              stays put. A filter or other change within a page is left to the page itself. */}
+          <ViewTransition key={location.pathname} enter="page-in" exit="page-out" update="none" default="none">
+            <div className="page" style={{ "--folio": JSON.stringify(folio) } as React.CSSProperties}>
+              <Outlet />
+            </div>
+          </ViewTransition>
         </div>
       </main>
       {location.pathname === "/" && <ClosingBand />}
