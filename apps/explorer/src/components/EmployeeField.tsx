@@ -1251,27 +1251,29 @@ export function EmployeeField() {
               top down.
             </span>
           </p>
+          {/* The key shares the plate with the globe: on wide screens it stands beside it (overview.css), so pointing
+              at a department shows its band turning to face the reader. */}
+          <div className="department-register">
+            <h2 className="section-label">Departments</h2>
+            <ul>
+              {groups.map((group, index) => (
+                <li key={group.departmentId} data-active={highlighted === index ? "" : undefined}>
+                  <Link
+                    to={"/departments/" + group.departmentId}
+                    onMouseEnter={() => setListed(index)}
+                    onMouseLeave={() => setListed(null)}
+                    onFocus={() => setListed(index)}
+                    onBlur={() => setListed(null)}
+                  >
+                    <i style={{ background: group.color.strong }} />
+                    {group.name}
+                  </Link>
+                  <span>{group.members.length}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <figcaption className="department-register">
-          <h2 className="section-label">Departments</h2>
-          <ul>
-            {groups.map((group, index) => (
-              <li key={group.departmentId} data-active={highlighted === index ? "" : undefined}>
-                <Link
-                  to={"/departments/" + group.departmentId}
-                  onMouseEnter={() => setListed(index)}
-                  onMouseLeave={() => setListed(null)}
-                  onFocus={() => setListed(index)}
-                  onBlur={() => setListed(null)}
-                >
-                  <i style={{ background: group.color.strong }} />
-                  {group.name}
-                </Link>
-                <span>{group.members.length}</span>
-              </li>
-            ))}
-          </ul>
-        </figcaption>
       </figure>
     </div>
   );

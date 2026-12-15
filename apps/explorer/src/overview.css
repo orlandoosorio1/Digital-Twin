@@ -78,7 +78,10 @@
   gap: 7px;
   max-width: 50ch;
 }
+/* The departments' key shares the plate with the globe, set across it below the globe; on screens with room, it
+   stands beside the globe instead (below). */
 .department-register {
+  grid-column: 1 / -1;
   margin-top: var(--section-gap);
 }
 .department-register ul,
@@ -132,6 +135,51 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
+}
+/* With room for both, the key stands beside the globe, under the total, so pointing at a department shows its band
+   turning to face the reader while both are in view. The globe's column is only as wide as the globe, which the
+   screen's height limits, and the key takes the rest. Shorter or narrower screens keep it below the globe. */
+@media (min-width: 1400px) and (min-height: 790px) {
+  .figure-inner {
+    grid-template-columns:
+      minmax(0, 1fr)
+      min(calc((100% - var(--gutter)) * 7 / 12), 100svh - var(--mast-height) - 2 * var(--band-space));
+    grid-template-rows: auto 1fr auto auto;
+  }
+  .field-art {
+    grid-area: 1 / 2 / 5;
+  }
+  .cover-total {
+    align-self: end;
+    padding-bottom: 0;
+  }
+  .department-register {
+    grid-area: 3 / 1;
+    margin-top: 0;
+  }
+  .department-register .section-label {
+    font-size: var(--type-sub);
+    padding-top: var(--space-1);
+    margin-bottom: var(--space-1);
+  }
+  .department-register ul {
+    margin-left: 0;
+  }
+  .figure-inner .plate-caption {
+    grid-area: 4 / 1;
+    max-width: none;
+  }
+}
+/* With a fine pointer, the key's rows sit closer, so that it fits beside the globe on a laptop. */
+@media (min-width: 1400px) and (min-height: 790px) and (pointer: fine) {
+  .department-register a {
+    min-height: 32px;
+    padding-block: 6px;
+    font-size: var(--type-small);
+  }
+  .department-register li span {
+    font-size: var(--type-body);
+  }
 }
 /* Once scripts run, the dots are drawn on a canvas over the SVG, and the SVG's still copy of them steps aside. */
 .field-art canvas {

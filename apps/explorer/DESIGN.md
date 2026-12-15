@@ -79,7 +79,7 @@ The strip beneath the footer links compresses the workforce into department shar
 
 ## Plates
 
-1. **Workforce.** The globe and its department list run from the north pole down. Each dot is one employee. Hover or focus a department to find the same band on the globe. The SVG and live canvas use the same crop and dot scale.
+1. **Workforce.** The globe and its department list run from the north pole down. Each dot is one employee. Hover or focus a department to find the same band on the globe. The list shares the plate with the globe: on screens of at least 1400 × 790 it stands beside the globe under the total, with the globe's column only as wide as the globe, so both stay in view; smaller screens set it across the plate below the globe. The SVG and live canvas use the same crop and dot scale.
 2. **Client teams.** The headline compares the largest three teams with everyone on client work. The overview uses one scale for every constellation. Engagement records use the same largest-team box, so smaller teams occupy less of the plate. Wedges start with the lead practice at twelve o’clock. Point to a team or focus its name to see its practice counts. Point to a practice or focus its link to isolate it across teams.
 3. **Reporting lines.** Solid ink traces line management. Dashed ink traces client work. Shared people appear once, in the centre. The paths turn between rows. A text alternative gives the full ordered paths. Every other person links to their profile. A person off client work has one line, and the managing partner has none.
 4. **Engagement.** Repeat the selected team’s constellation beside the title. The caption gives the number of people and practices. Staffing below compares planned and active counts.
