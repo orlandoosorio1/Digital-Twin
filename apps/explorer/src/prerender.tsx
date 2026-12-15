@@ -19,6 +19,7 @@ export function routes(): string[] {
     "/engagements",
     "/systems",
     "/documents",
+    "/simulations",
     "/search",
     ...company.employees.map((e) => `/people/${e.employeeId}`),
     ...company.departments.map((d) => `/departments/${d.departmentId}`),

@@ -10,6 +10,7 @@ import { Overview } from "./pages/Overview";
 import { People } from "./pages/People";
 import { Person } from "./pages/Person";
 import { Search } from "./pages/Search";
+import { Simulations } from "./pages/Simulations";
 import { System } from "./pages/System";
 import { Systems } from "./pages/Systems";
 import { Workstream } from "./pages/Workstream";
@@ -32,6 +33,7 @@ export function App() {
         <Route path="systems/:systemId" element={<System />} />
         <Route path="documents" element={<Documents />} />
         <Route path="documents/:engagementId" element={<Document />} />
+        <Route path="simulations" element={<Simulations />} />
         <Route path="search" element={<Search />} />
         <Route path="*" element={<NotFound />} />
       </Route>

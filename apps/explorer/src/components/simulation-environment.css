@@ -1,0 +1,773 @@
+/* Keep the masthead in place across the library, transition and running scene. */
+#root:has(.simulation-content) .masthead {
+  transform: none;
+}
+#main:has(.simulation-session) {
+  padding-block: 0;
+}
+.simulation-session {
+  --bar-height: calc(44px + 2 * var(--space-1));
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--mast-height));
+  padding-top: var(--bar-height);
+}
+.simulation-bar {
+  position: fixed;
+  top: var(--mast-height);
+  inset-inline: 0;
+  height: var(--bar-height);
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-1);
+  background: var(--bg);
+}
+.simulation-bar::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--margin) 0;
+  border-bottom: var(--hairline);
+}
+.simulation-bar > div {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  font-size: var(--type-small);
+  color: var(--muted);
+}
+.simulation-bar > div span {
+  font-weight: 600;
+  color: var(--ink);
+}
+.simulation-bar button {
+  flex: none;
+}
+.simulation-bar button span {
+  font-size: var(--type-sub);
+  line-height: 1;
+}
+
+.simulation-heading {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--gutter);
+  padding-block: clamp(16px, 2.8svh, 32px);
+}
+.simulation-heading h1 {
+  margin: 0;
+  font-size: clamp(34px, min(3.5vw, 6svh), 54px);
+  outline: none;
+}
+.simulation-heading p {
+  grid-column: 1/-1;
+  margin: 0;
+  max-width: none;
+  font-size: clamp(var(--type-body), 1.3vw, 18px);
+}
+.simulation-heading ul {
+  grid-area: 1/2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--type-table);
+}
+.simulation-heading li + li::before {
+  content: "·";
+  margin-inline: var(--space-1);
+}
+/* The workspace keeps the system and the people it serves in one view. */
+.simulation-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(318px, 27vw, 410px);
+  gap: clamp(24px, 2.6vw, 44px);
+  flex: 1;
+  padding-bottom: var(--space-3);
+}
+.simulation-stage,
+.simulation-details {
+  scroll-margin-top: calc(var(--mast-height) + var(--bar-height) + 10px);
+}
+.simulation-workspace :is(button, input, select, canvas) {
+  scroll-margin-block: calc(var(--mast-height) + var(--bar-height) + 8px) 12px;
+}
+.simulation-stage {
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3) clamp(18px, 2vw, 32px) var(--space-2);
+}
+.simulation-figure-head,
+.simulation-figure-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 4px var(--space-2);
+}
+.simulation-figure-head {
+  justify-content: space-between;
+}
+.simulation-figure-head h2 {
+  display: block;
+  font-size: clamp(26px, 2.4vw, 38px);
+  margin: 0;
+}
+.simulation-figure-head h2 > span:last-child {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font: 400 var(--type-table)/1.25 var(--font);
+  letter-spacing: 0;
+}
+.simulation-workspace
+  :is(.simulation-reset, .simulation-zoom button, .simulation-employee button, .simulation-details button) {
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  font-size: var(--type-table);
+  padding: 0;
+}
+.simulation-workspace
+  :is(.simulation-reset, .simulation-zoom button, .simulation-employee button, .simulation-details button):hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+.simulation-workspace .simulation-reset {
+  padding-inline: 10px;
+  flex: none;
+}
+.simulation-diagram {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  padding: var(--space-1) 5% var(--space-1) 0;
+}
+.simulation-source {
+  --offset: clamp(38px, 5vw, 88px);
+  flex: 1;
+  display: grid;
+  grid-template-rows: 1fr 64px 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  text-align: center;
+  position: relative;
+  align-items: center;
+  justify-items: center;
+  padding-right: var(--offset);
+  gap: 8px;
+}
+.simulation-node {
+  display: contents;
+}
+.simulation-node h3,
+.simulation-node select {
+  grid-row: 1;
+  align-self: end;
+  margin: 0;
+  max-width: 100%;
+}
+.simulation-node h3 {
+  font: 400 clamp(20px, 1.9vw, 30px)/1.1 var(--serif);
+}
+.simulation-node select {
+  padding-inline: 6px;
+  font-size: var(--type-table);
+  border-color: var(--muted);
+  text-overflow: ellipsis;
+}
+.simulation-switch {
+  grid-row: 3;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+.simulation-node .simulation-condition {
+  font-size: var(--type-table);
+}
+.simulation-node .simulation-toggle {
+  font-size: var(--type-table);
+  min-width: min(100%, 150px);
+}
+.simulation-connection {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  color: var(--ink);
+  width: 100%;
+  padding-right: var(--offset);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --icon: 52px;
+}
+.simulation-server {
+  width: var(--icon);
+}
+.simulation-wire {
+  position: absolute;
+  left: calc((100% - var(--offset)) / 2 + var(--icon) / 2 + 4px);
+  right: -8px;
+  height: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.simulation-wire span {
+  width: 50%;
+  height: 1.5px;
+  background: var(--ink);
+  position: relative;
+}
+.simulation-wire span::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--bg);
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+}
+.simulation-wire span:first-child::after {
+  right: 0;
+}
+.simulation-wire span:nth-child(2)::after {
+  left: 0;
+}
+.simulation-wire svg {
+  position: absolute;
+  width: 24px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.65);
+  opacity: 0;
+}
+.simulation-connection[data-broken="true"] .simulation-wire span {
+  width: calc(50% - 16px);
+}
+.simulation-connection[data-broken="true"] .simulation-wire span::after {
+  opacity: 1;
+}
+.simulation-connection[data-broken="true"] .simulation-wire svg {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+@media (hover: hover) {
+  .simulation-toggle:hover .simulation-server {
+    transform: scale(1.08);
+  }
+  .simulation-toggle:hover .simulation-wire span {
+    height: 2.5px;
+  }
+}
+.simulation-globe {
+  position: relative;
+  flex: none;
+  width: min(58%, clamp(272px, calc(100svh - 466px), 580px));
+  aspect-ratio: 1;
+}
+.simulation-globe canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  touch-action: none;
+  cursor: grab;
+}
+.simulation-globe canvas:active {
+  cursor: grabbing;
+}
+.simulation-pin {
+  width: clamp(36px, 14%, 60px);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+.simulation-globe .globe-name {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  font-size: var(--type-table);
+  text-align: center;
+  color: var(--bg);
+  background: var(--ink);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.simulation-zoom {
+  position: absolute;
+  display: flex;
+  bottom: 0;
+  right: min(-7%, -32px);
+  flex-direction: column;
+  background: var(--bg);
+}
+.simulation-workspace .simulation-zoom button,
+.simulation-workspace .simulation-employee button {
+  width: 44px;
+  flex: none;
+}
+.simulation-workspace .simulation-zoom button {
+  border: var(--hairline);
+}
+.simulation-zoom button + button {
+  margin-top: -1px;
+}
+.simulation-zoom button:disabled {
+  cursor: default;
+  color: var(--muted);
+}
+.simulation-zoom button:focus-visible {
+  z-index: 1;
+}
+.simulation-stage figcaption {
+  border-top: var(--hairline);
+  display: flex;
+  align-items: center;
+  min-height: 70px;
+  padding-top: 12px;
+  margin-top: var(--space-1);
+  font-size: var(--type-table);
+  color: var(--ink-2);
+}
+.simulation-hint,
+.simulation-employee {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  align-items: center;
+}
+.simulation-key {
+  display: block;
+  width: 9px;
+  height: 9px;
+  flex: none;
+  margin-left: 4px;
+  background: var(--ink-2);
+  border-radius: 50%;
+}
+.simulation-key[data-broken="true"] {
+  outline: 1.5px solid var(--ink-2);
+  outline-offset: 2px;
+}
+.simulation-employee .avatar {
+  width: 48px;
+  flex: none;
+}
+.simulation-employee div span:last-child {
+  display: block;
+  color: var(--muted);
+  font-size: var(--type-small);
+}
+.simulation-workspace .simulation-employee button {
+  margin-left: auto;
+  font-size: 24px;
+}
+
+/* The list and globe respond to the same selection. Keep long rosters inside the inspector. */
+.simulation-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.simulation-grouping {
+  display: flex;
+  gap: var(--space-2);
+  border-bottom: var(--hairline);
+}
+.simulation-workspace .simulation-grouping button {
+  margin-bottom: -1px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.simulation-workspace .simulation-grouping button[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: currentColor;
+}
+.simulation-workspace .simulation-grouping button:hover {
+  color: var(--ink);
+  background: transparent;
+}
+.simulation-details h2 {
+  font-size: clamp(22px, 1.9vw, 30px);
+  margin: var(--space-3) 0 var(--space-1);
+}
+.simulation-details p {
+  color: var(--muted);
+  font-size: var(--type-small);
+  margin: 0 0 var(--space-2);
+}
+.simulation-details ul {
+  flex: 1 0 auto;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow: auto;
+  scroll-padding-block: 2px;
+  scrollbar-width: thin;
+}
+.simulation-details .simulation-groups {
+  max-height: max(352px, calc(100svh - 550px));
+}
+.simulation-details .simulation-roster-title {
+  font-size: 22px;
+  margin: 8px 0 0;
+}
+.simulation-details li button {
+  width: 100%;
+  text-align: left;
+  scroll-margin-block: 4px;
+}
+.simulation-details li button:focus-visible {
+  outline-offset: -2px;
+}
+.simulation-workspace .simulation-groups button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding: 10px 0 12px;
+  align-items: baseline;
+  gap: 6px var(--space-1);
+  line-height: 1.25;
+}
+.simulation-workspace .simulation-groups:has(li:nth-child(5)) button {
+  padding-block: 7px;
+}
+.simulation-group-count {
+  color: var(--muted);
+  font-size: var(--type-small);
+}
+.simulation-group-count strong {
+  color: var(--ink);
+  font-size: var(--type-table);
+}
+.simulation-share {
+  grid-column: 1/-1;
+  height: 5px;
+  background: var(--rule);
+}
+.simulation-share span {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  background: var(--mark, var(--ink-2));
+}
+.simulation-workspace .simulation-open-people,
+.simulation-workspace .simulation-back {
+  align-self: flex-start;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.simulation-workspace .simulation-open-people {
+  margin-top: var(--space-1);
+}
+.simulation-workspace :is(.simulation-back, .simulation-open-people):hover {
+  background: none;
+  text-decoration-thickness: 2px;
+}
+.simulation-details .simulation-note {
+  border-top: var(--heavy);
+  margin: auto 0 0;
+  padding-top: 12px;
+  text-wrap: wrap;
+}
+.simulation-find {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: var(--space-2) 0;
+}
+.simulation-find input {
+  width: 100%;
+  min-width: 0;
+  font-size: var(--type-body);
+}
+.simulation-find span {
+  flex: none;
+  font-size: var(--type-small);
+}
+.simulation-details .simulation-roster {
+  max-height: clamp(220px, calc(100svh - 538px), 740px);
+}
+.simulation-roster li {
+  border-top: var(--hairline);
+}
+.simulation-workspace .simulation-roster button {
+  padding: 8px 4px;
+  justify-content: flex-start;
+  gap: 12px;
+}
+.simulation-workspace .simulation-roster button[aria-pressed="true"] {
+  background: var(--surface);
+  box-shadow: inset 2px 0 var(--ink);
+}
+.simulation-roster .avatar {
+  width: 38px;
+  flex: none;
+}
+.simulation-roster button span span {
+  display: block;
+  font-size: var(--type-small);
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .simulation-server {
+    transition: transform 150ms ease;
+  }
+  .simulation-wire span {
+    transition: width 260ms ease;
+  }
+  .simulation-wire span::after,
+  .simulation-wire svg {
+    transition:
+      opacity 200ms ease,
+      transform 240ms ease;
+  }
+  .simulation-employee {
+    animation: simulation-person 160ms ease-out;
+  }
+}
+@keyframes simulation-person {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+/* The drawing keeps its position while a longer list scrolls beside it. */
+@media (min-width: 991px) {
+  .simulation-stage {
+    position: sticky;
+    top: calc(var(--mast-height) + var(--bar-height) + 8px);
+    align-self: start;
+    min-height: calc(100svh - 282px);
+  }
+}
+@media (min-width: 991px) and (max-height: 750px) {
+  .simulation-heading {
+    padding-block: 12px;
+  }
+  .simulation-stage {
+    padding-block: 12px;
+    min-height: calc(100svh - 240px);
+  }
+  .simulation-workspace {
+    padding-bottom: 12px;
+  }
+  .simulation-stage figcaption {
+    min-height: 60px;
+    padding-top: 8px;
+  }
+  .simulation-details h2 {
+    margin-top: var(--space-2);
+  }
+  .simulation-details .simulation-roster {
+    max-height: clamp(184px, calc(100svh - 490px), 300px);
+  }
+}
+@media (max-width: 1130px) {
+  .simulation-heading ul {
+    font-size: var(--type-small);
+  }
+  .simulation-diagram {
+    padding-right: 34px;
+  }
+  .simulation-stage {
+    padding-inline: var(--space-2);
+  }
+  .simulation-node .simulation-toggle {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 990px) {
+  .simulation-heading {
+    grid-template-columns: 1fr;
+    padding-block: var(--space-2);
+  }
+  .simulation-heading ul {
+    grid-area: auto;
+  }
+  .simulation-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+  .simulation-stage {
+    padding-block: var(--space-2);
+  }
+  .simulation-globe {
+    width: min(55%, 380px);
+  }
+  .simulation-details .simulation-groups {
+    max-height: none;
+  }
+  .simulation-details .simulation-roster {
+    max-height: clamp(180px, calc(100svh - 362px), 420px);
+  }
+  .simulation-stage figcaption {
+    min-height: 58px;
+  }
+  .simulation-details .simulation-note {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 680px) {
+  .simulation-heading h1 {
+    font-size: clamp(29px, 6vw, 34px);
+    line-height: 1.05;
+  }
+  .simulation-heading p {
+    font-size: var(--type-table);
+  }
+  .simulation-figure-head h2 {
+    font-size: 23px;
+  }
+  .simulation-figure-head h2 > span:last-child {
+    font-size: var(--type-small);
+  }
+  .simulation-diagram {
+    flex-direction: column;
+    padding: 12px 0 0;
+  }
+  .simulation-source {
+    display: flex;
+    flex: none;
+    width: 100%;
+    text-align: left;
+    justify-content: space-between;
+    padding: 0 0 56px;
+    gap: 8px;
+  }
+  .simulation-switch {
+    display: contents;
+  }
+  .simulation-node h3 {
+    text-align: left;
+    align-self: center;
+    max-width: calc(100% - 142px);
+    font: 500 var(--type-body)/1.2 var(--font);
+  }
+  .simulation-node .simulation-toggle {
+    margin: 0;
+    min-width: 0;
+    width: 134px;
+    padding: 4px 6px;
+  }
+  .simulation-node .simulation-condition {
+    position: absolute;
+    left: 0;
+    top: calc(100% - 50px);
+    align-self: auto;
+    max-width: 45%;
+    font-size: var(--type-small);
+  }
+  .simulation-source:has(select) {
+    flex-wrap: wrap;
+  }
+  .simulation-node select {
+    width: 100%;
+    font-size: var(--type-body);
+  }
+  .simulation-node:has(select) .simulation-switch {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .simulation-node:has(select) .simulation-condition {
+    position: static;
+    max-width: none;
+  }
+  .simulation-node:has(select) .simulation-toggle {
+    flex: none;
+  }
+  .simulation-connection {
+    top: auto;
+    transform: translateX(-50%);
+    left: 50%;
+    bottom: -4px;
+    height: 56px;
+    width: 44px;
+    padding-right: 0;
+  }
+  .simulation-server {
+    display: none;
+  }
+  .simulation-wire {
+    width: 56px;
+    left: auto;
+    right: auto;
+    transform: rotate(90deg);
+  }
+  .simulation-globe {
+    width: min(78%, clamp(196px, 31svh, 284px));
+  }
+  .simulation-zoom {
+    right: -38px;
+  }
+  .simulation-stage figcaption {
+    font-size: var(--type-small);
+  }
+  .simulation-workspace .simulation-reset {
+    padding-inline: 4px;
+  }
+  .simulation-details h2 {
+    margin-top: 16px;
+  }
+  .simulation-employee {
+    gap: 8px;
+  }
+  .simulation-employee .avatar {
+    width: 38px;
+  }
+}
+@media (max-width: 460px) {
+  .simulation-bar,
+  .simulation-bar > div {
+    gap: var(--space-1);
+  }
+  .simulation-bar button {
+    font-size: var(--type-table);
+    padding-inline: 10px;
+  }
+  .simulation-details .simulation-grouping {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .simulation-stage {
+    padding: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .simulation-node .simulation-toggle {
+    width: 108px;
+    font-size: var(--type-small);
+  }
+  .simulation-node h3 {
+    max-width: calc(100% - 116px);
+  }
+  .simulation-workspace .simulation-grouping button {
+    font-size: 14px;
+  }
+  .simulation-figure-head h2 {
+    font-size: 21px;
+  }
+}

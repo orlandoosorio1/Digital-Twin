@@ -4,10 +4,11 @@ import { formatLongDate } from "../data/dates";
 import { company, SNAPSHOT_RELEASE } from "../data/snapshot";
 import { departmentColor } from "../data/departmentColors";
 import { ClosingBand } from "../pages/Overview";
+import { AboutProject } from "./AboutProject";
 import { SearchIcon } from "./Icons";
 import { MASTHEAD_MOVE, useMasthead, useReducedMotion, useSlidingMark } from "./motion";
 
-const pages = ["Overview", "People", "Organization", "Departments", "Engagements", "Systems", "Documents"];
+const pages = ["Overview", "People", "Organization", "Departments", "Engagements", "Systems", "Documents", "Simulations"];
 /** The repository's README, which describes the firm and how the data is organized. GitHub renders the Markdown. */
 const README_URL = "https://github.com/orlandoosorio1/Digital-Twin#readme";
 const pathFor = (name: string) => (name === "Overview" ? "/" : "/" + name.toLowerCase());
@@ -297,6 +298,7 @@ export function Layout() {
                 {company.manifest.companyName}
               </Link>
               <p>Synthetic company. All names and figures are fictional.</p>
+              <AboutProject />
             </div>
             <FooterGroup title="Explore">
               <nav aria-label="Explore">
