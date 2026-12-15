@@ -9,6 +9,7 @@ import "./overview.css";
 import "./directories.css";
 import "./records.css";
 import "./orbit.css";
+import "./department-globes.css";
 
 export function mountExplorer() {
   const root = document.getElementById("root");

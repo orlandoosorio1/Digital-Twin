@@ -1,0 +1,155 @@
+/* The Departments page's plate (DepartmentGlobes.tsx): a small globe for each department, standing on two shelves,
+   client practices and internal departments, which together span the table's width. A unit (departmentGlobe.ts) is
+   sized so that both shelves fit side by side, less 144px: 64px between them, and the rest for the labels that
+   are wider than their globes, as RESOURCE, RISK and EXEC are on a laptop. Where the plate is too narrow for that,
+   the shelves stand one above the other, sized to the longer one. The canvas draws over the still globes once
+   scripts run. */
+.globe-plate {
+  grid-column: 1 / -1;
+  container-type: inline-size;
+  margin-top: var(--space-4);
+}
+/* On wide screens the header indents its title by a column (directories.css). The plate steps back out to the page's
+   left edge, so the shelves span the table's width below: the page's column is (page + gutter) / 6, and the plate,
+   a column narrower than the page, is (column × 5 − gutter) wide, so the column is (plate + gutter) / 5. */
+@media (min-width: 961px) {
+  .globe-plate {
+    margin-left: calc((100% + var(--gutter)) / -5);
+  }
+}
+.department-globes {
+  --unit: clamp(2.4px, (100cqi - 144px) / var(--row-units), 6px);
+  position: relative;
+}
+.department-globes canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.shelves {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4) 64px;
+}
+.shelf {
+  display: flex;
+  flex-direction: column;
+}
+/* Both shelves' names sit on one line at the top, whatever the height of the globes below them. */
+.shelf-heading {
+  margin: 0 0 20px;
+  font-size: var(--type-small);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--muted);
+}
+.shelf-heading span {
+  margin-left: 6px;
+  color: var(--ink-2);
+}
+.globes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: calc(4 * var(--unit)) calc(3 * var(--unit));
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* Each item is as wide as its globe, or its label where that is wider, as on a phone. */
+.globes li {
+  position: relative;
+  min-width: calc(2 * var(--radius) * var(--unit));
+  transition: opacity 200ms ease;
+}
+/* The shelf: a hairline between the globes and their names. Each globe draws its own stretch and half the gap to
+   either side, so the line runs unbroken along each row and fades with the globes it does not hold. It sits the label's
+   two 16px lines and half the gap above the item's foot. */
+.globes li::before {
+  content: "";
+  position: absolute;
+  inset: auto calc(-1.5 * var(--unit)) 39px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 26%, var(--bg));
+  pointer-events: none;
+}
+.globes li:first-child::before {
+  left: 0;
+}
+.globes li:last-child::before {
+  right: 0;
+}
+.globes a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+@container (max-width: 899px) {
+  .department-globes {
+    --unit: clamp(2px, (100cqi - 48px) / var(--shelf-units), 6px);
+  }
+  .shelves {
+    flex-direction: column;
+  }
+}
+.globe-still {
+  display: block;
+  width: calc(2 * var(--radius) * var(--unit));
+  height: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+  fill: var(--mark);
+}
+.globe-seams {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.28;
+}
+.globe-label {
+  display: grid;
+  justify-items: center;
+  font-size: var(--type-small);
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.globe-label b {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--ink-2);
+}
+.globe-caption {
+  margin-top: var(--space-3);
+}
+
+/* While one globe is pointed at, the canvas fades the others; their labels fade with them. Its row in the table is
+   marked just as hovering the row does. */
+.shelves[data-active] li:not([data-active]) {
+  opacity: 0.3;
+}
+.globe-row[data-lit] {
+  background: var(--tint, var(--surface));
+  box-shadow: inset 3px 0 var(--department, var(--accent));
+}
+
+/* Once the canvas draws, the still globes give way to it. Until then, while an arrival may yet play, they wait, so the
+   finished globes never show first; should scripts not arrive, they show after a moment anyway. */
+.department-globes[data-live] .globe-still {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-arrive] .department-globes:not([data-live]) .globe-still {
+    animation: department-globes-await 0s 2.5s backwards;
+  }
+}
+@keyframes department-globes-await {
+  from {
+    visibility: hidden;
+  }
+}

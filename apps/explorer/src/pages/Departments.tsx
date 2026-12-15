@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { DepartmentGlobes } from "../components/DepartmentGlobes";
+import { shelve } from "../components/departmentGlobe";
 import { OnThisPage } from "../components/OnThisPage";
 import { Link, useParams } from "react-router";
 import { DepartmentLink, EngagementLink, PersonLink, SystemLink, WorkstreamLink } from "../components/links";
@@ -22,15 +25,19 @@ function Headcount({ count, scale }: { count: number; scale: number }) {
 
 export function Departments() {
   usePageTitle("Departments");
-  const sizes = company.departments.map(
-    (d) => company.employeesByDepartment.get(d.departmentId)?.filter(company.isEmployed).length ?? 0,
-  );
-  const largest = Math.max(...sizes);
+  const size = (departmentId: string) =>
+    company.employeesByDepartment.get(departmentId)?.filter(company.isEmployed).length ?? 0;
+  // In the globes' order: client practices, then internal departments, each largest first.
+  const listed = shelve(company.departments, (d) => size(d.departmentId)).flatMap((shelf) => shelf.departments);
+  const largest = Math.max(...listed.map((d) => size(d.departmentId)));
+  // The department pointed at, on its globe or its row: the two light each other.
+  const [active, setActive] = useState<string | null>(null);
   return (
     <>
       <header className="index-lead on-field bleed">
         <h1>Departments</h1>
         <p>{company.departments.length} departments across client practices and internal operations.</p>
+        <DepartmentGlobes active={active} onActive={setActive} />
       </header>
       <Table>
         <thead>
@@ -44,8 +51,17 @@ export function Departments() {
           </tr>
         </thead>
         <tbody>
-          {company.departments.map((department, index) => (
-            <tr key={department.departmentId} style={departmentStyle(department.departmentId)}>
+          {listed.map((department) => (
+            <tr
+              key={department.departmentId}
+              className="globe-row"
+              data-lit={active === department.departmentId ? "" : undefined}
+              style={departmentStyle(department.departmentId)}
+              onMouseEnter={() => setActive(department.departmentId)}
+              onMouseLeave={() => setActive(null)}
+              onFocus={() => setActive(department.departmentId)}
+              onBlur={() => setActive(null)}
+            >
               <td>
                 <DepartmentLink id={department.departmentId} />
               </td>
@@ -54,7 +70,7 @@ export function Departments() {
                 <PersonLink id={department.headEmployeeId} />
               </td>
               <td align="right">
-                <Headcount count={sizes[index]!} scale={largest} />
+                <Headcount count={size(department.departmentId)} scale={largest} />
               </td>
             </tr>
           ))}
