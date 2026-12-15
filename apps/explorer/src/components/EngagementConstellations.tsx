@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { Link } from "react-router";
 import { departmentColor } from "../data/departmentColors";
 import { formatCount, people } from "../data/labels";
 import { activeTeam, practiceMix, progress } from "../data/queries";
 import { company } from "../data/snapshot";
-import { discBox, dotsPath, wedges } from "./constellation";
+import { DOT_RADIUS, bloomOffset, discBox, dotsPath, growDelay, growSeconds, wedges } from "./constellation";
 
 const departmentOrder = new Map(company.departments.map((department, index) => [department.departmentId, index]));
 
@@ -31,14 +31,34 @@ const teams = company.engagements.map((engagement) => {
 
 /** The largest disc's box, which sets the height of a row of discs, so their names line up beneath. */
 const HEIGHT = Math.max(...teams.map((team) => team.box));
-const drawn = teams.map((team) => ({
+const LARGEST = Math.max(...teams.map((team) => team.size));
+const drawn = teams.map((team, index) => ({
   ...team,
   wedges: team.wedges.map((wedge) => ({
     departmentId: wedge.departmentId,
     color: departmentColor(wedge.departmentId),
     d: dotsPath(wedge.dots, team.box / 2, team.box / 2),
+    // For the arrival only: each dot on its own, with the moment it starts to show and where it sets out from.
+    dots: wedge.dots.map((dot) => {
+      const { dx, dy } = bloomOffset(dot.x, dot.y);
+      return {
+        cx: team.box / 2 + dot.x,
+        cy: team.box / 2 + dot.y,
+        at: { "--at": growDelay(dot.order, index, LARGEST) + "s", "--dx": dx + "px", "--dy": dy + "px" } as CSSProperties,
+      };
+    }),
   })),
 }));
+/** How long the arrival lasts, in milliseconds, from the moment the discs come into view. */
+const GROW_MS = Math.ceil(growSeconds(teams.length) * 1000);
+
+/**
+ * The overview's arrival, as the section carries it in data-arrival. Without scripts there is none, and the discs show
+ * as drawn. `waiting`: the dots are held back until the discs come into view. `growing`: each dot is drawn on its own
+ * and blooms out from the centre (constellation.ts). `done`: the discs are drawn as at rest. `still`: no arrival,
+ * because motion is unwelcome or the dots were already showing when scripts arrived.
+ */
+type Arrival = "waiting" | "growing" | "done" | "still";
 
 const totals = new Map<string, number>();
 for (const team of teams) {
@@ -52,22 +72,87 @@ const topIds = new Set(largest.map((t) => t.engagement.engagementId));
 const topCount = new Set(company.activeAssignments.filter((a) => topIds.has(a.engagementId)).map((a) => a.employeeId))
   .size;
 
-function Disc({ team, practice }: { team: (typeof drawn)[number]; practice?: string | null }) {
+/**
+ * One team's disc. At rest each practice's wedge is a single path of dots. While `growing`, the dots are drawn one by
+ * one instead, each starting to show at its own moment, and the paths return once the arrival is over.
+ */
+function Disc({
+  team,
+  practice,
+  growing = false,
+}: {
+  team: (typeof drawn)[number];
+  practice?: string | null;
+  growing?: boolean;
+}) {
   const side = HEIGHT;
   const edge = (team.box - side) / 2;
   return (
     <svg viewBox={`${edge} ${edge} ${side} ${side}`} role="img" aria-label={team.label}>
-      {team.wedges.map((wedge) => (
-        <path
-          key={wedge.departmentId}
-          d={wedge.d}
-          fill={wedge.color.light}
-          data-practice={wedge.departmentId}
-          data-dim={practice && practice !== wedge.departmentId ? "" : undefined}
-        />
-      ))}
+      {team.wedges.map((wedge) => {
+        const dim = practice && practice !== wedge.departmentId ? "" : undefined;
+        return growing ? (
+          <g key={wedge.departmentId} fill={wedge.color.light} data-practice={wedge.departmentId} data-dim={dim}>
+            {wedge.dots.map((dot, index) => (
+              <circle key={index} cx={dot.cx} cy={dot.cy} r={DOT_RADIUS} style={dot.at} />
+            ))}
+          </g>
+        ) : (
+          <path
+            key={wedge.departmentId}
+            d={wedge.d}
+            fill={wedge.color.light}
+            data-practice={wedge.departmentId}
+            data-dim={dim}
+          />
+        );
+      })}
     </svg>
   );
+}
+
+/**
+ * The section's arrival. The page holds the still dots back while an arrival may yet play (overview.css); if they
+ * already show, because motion is unwelcome or scripts came late, they stay as they are. Otherwise the dots wait until
+ * a fair share of the discs is in view, grow, and settle back into the drawing at rest.
+ */
+function useArrival(row: RefObject<HTMLOListElement | null>) {
+  const [arrival, setArrival] = useState<Arrival | undefined>(undefined);
+  useLayoutEffect(() => {
+    const discs = row.current;
+    const still = discs?.querySelector("path");
+    const motion = window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches ?? false;
+    if (!discs || !still || !motion || typeof IntersectionObserver === "undefined") {
+      setArrival("still");
+      return;
+    }
+    if (getComputedStyle(still).visibility !== "hidden") {
+      setArrival("still");
+      return;
+    }
+    setArrival("waiting");
+    // About a third of the discs in view, or, where the row is taller than the screen, a third of the screen.
+    const seen = new IntersectionObserver(
+      (entries) => {
+        const entry = entries.find((e) => e.isIntersecting);
+        if (!entry) return;
+        const enough =
+          entry.intersectionRatio >= 0.3 || entry.intersectionRect.height >= 0.3 * (entry.rootBounds?.height ?? Infinity);
+        if (!enough) return;
+        seen.disconnect();
+        setArrival("growing");
+      },
+      { threshold: [0, 0.1, 0.2, 0.3] },
+    );
+    seen.observe(discs);
+    return () => seen.disconnect();
+  }, [row]);
+  useEffect(() => {
+    if (arrival !== "growing") return;
+    const timer = window.setTimeout(() => setArrival("done"), GROW_MS + 50);
+    return () => window.clearTimeout(timer);
+  }, [arrival]);
+  return arrival;
 }
 
 export function TeamPlate({ id }: { id: string }) {
@@ -92,14 +177,18 @@ export function TeamPlate({ id }: { id: string }) {
  * home practice, so the firm's people on the globe above can be found again in the teams they work on. Pointing at a
  * team, or focusing its name, fades the others and turns the key to that team's practices; pointing at a practice in
  * the key fades everyone else.
+ *
+ * The first time the discs come into view, each team grows from its centre out, one team after another (useArrival).
  */
 export function EngagementConstellations() {
   const [engagement, setEngagement] = useState<string | null>(null);
   const [practice, setPractice] = useState<string | null>(null);
   const focused = teams.find((team) => team.engagement.engagementId === engagement);
+  const row = useRef<HTMLOListElement>(null);
+  const arrival = useArrival(row);
 
   return (
-    <section className="home-section teams on-field bleed">
+    <section className="home-section teams on-field bleed" data-arrival={arrival}>
       <h2 className="section-label">Client engagements</h2>
       <div className="constellations">
         <div className="constellation-intro">
@@ -140,7 +229,7 @@ export function EngagementConstellations() {
           </div>
         </div>
         <div className="constellation-frame">
-          <ol className="constellation-row">
+          <ol className="constellation-row" ref={row}>
             {drawn.map((team) => {
               const id = team.engagement.engagementId;
               const dim = (engagement !== null && engagement !== id) || (practice !== null && !team.mix.has(practice));
@@ -154,7 +243,7 @@ export function EngagementConstellations() {
                 >
                   <div className="team-drawing">
                     {topIds.has(id) && <strong>{people(team.size)}</strong>}
-                    <Disc team={team} practice={practice} />
+                    <Disc team={team} practice={practice} growing={arrival === "growing"} />
                   </div>
                   <div className="constellation-text">
                     <span className="constellation-code">{team.engagement.engagementCode}</span>

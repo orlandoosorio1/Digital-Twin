@@ -551,8 +551,37 @@
   margin: auto;
 }
 .constellation[data-dim] svg,
-.constellation path[data-dim] {
+.constellation :is(path, g)[data-dim] {
   opacity: 0.16;
+}
+/* The first time the discs come into view, each team blooms from its centre out (EngagementConstellations.tsx). Until
+   scripts take over, the still dots wait for them, so the finished discs never show first; should scripts not arrive,
+   they show after a moment anyway. While waiting for the reader to scroll to them, they stay hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-arrive] .teams:not([data-arrival]) .constellation-row path {
+    animation: teams-await 0s 2.5s backwards;
+  }
+  .teams[data-arrival="waiting"] .constellation-row path {
+    visibility: hidden;
+  }
+  .teams[data-arrival="growing"] .constellation-row circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: team-dot 500ms cubic-bezier(0.25, 0.8, 0.3, 1) var(--at, 0s) backwards;
+  }
+}
+@keyframes teams-await {
+  from {
+    visibility: hidden;
+  }
+}
+/* Each dot sets out near its disc's centre, turned back a little (bloomOffset), and grows as it travels to its place:
+   the 500 ms is GROW.dot. */
+@keyframes team-dot {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx, 0), var(--dy, 0)) scale(0.15);
+  }
 }
 .constellation-text {
   border-top: var(--hairline);

@@ -93,7 +93,9 @@ The first time the globe comes into view, its dots knit together from the north 
 
 On arrival the orbit is first seen from the side as a cone, with the managing partner at the top and each level of reporting a ring below. Over 1.8 seconds the view swings up to look straight down while the levels settle into one plane, and the cone becomes the orbit. The ring annotation, controls and hint appear once it lands. A wheel, press or key during the swing ends it at once.
 
-Both arrivals hold back the pre-rendered still drawing until their canvas starts, so the finished picture never flashes first. If scripts are late and the still drawing is already showing, the arrival is skipped. Reduced motion shows both drawings whole immediately.
+The first time the client teams come into view, each disc blooms from its centre out: its dots appear in the order the spiral placed them, each setting out near the centre, turned back a little, and growing as it travels to its place, so the spiral unfurls. One team starts 100 ms after the one before, over about 2 seconds.
+
+The globe, orbit and client teams hold back their pre-rendered still drawings until scripts can play the arrival, so the finished picture never flashes first. If scripts are late and the still drawing is already showing, the arrival is skipped. Reduced motion shows every drawing whole immediately.
 
 The orbit supports panning and zooming. Choose a person to trace their managers and direct or indirect reports. The rest dims over 0.2 s while their line of managers draws out from the managing partner, each manager lighting as it passes; chosen from the search, the line lands with the camera. Pointing at a department dims the others the same way. The person panel fades between people and its height glides. The search field offers up to eight matches. Arrow keys move through them and Enter selects one.
 
