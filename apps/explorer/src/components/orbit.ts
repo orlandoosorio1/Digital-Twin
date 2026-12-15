@@ -151,6 +151,170 @@ export function linkCurve(from: OrbitNode, to: OrbitNode) {
   ] as const;
 }
 
+/** A cubic curve as linkCurve gives it: [x0, y0, x1, y1, x2, y2, x3, y3]. */
+export type Curve = readonly [number, number, number, number, number, number, number, number];
+
+/** The first part of a curve, from its start to parameter `u` between 0 and 1, as a curve of its own. */
+export function splitCurve(curve: Curve, u: number): Curve {
+  const [x0, y0, x1, y1, x2, y2, x3, y3] = curve;
+  const mix = (a: number, b: number) => a + (b - a) * u;
+  const ax = mix(x0, x1);
+  const ay = mix(y0, y1);
+  const bx = mix(x1, x2);
+  const by = mix(y1, y2);
+  const cx = mix(x2, x3);
+  const cy = mix(y2, y3);
+  const dx = mix(ax, bx);
+  const dy = mix(ay, by);
+  const ex = mix(bx, cx);
+  const ey = mix(by, cy);
+  return [x0, y0, ax, ay, dx, dy, mix(dx, ex), mix(dy, ey)];
+}
+
+/** Steps along each curve when measuring it: enough that a share of its length lands within a fraction of a unit. */
+const MEASURE_STEPS = 32;
+
+/** The length of a curve from its start to each of MEASURE_STEPS even steps of its parameter, from 0 to the whole. */
+function measureCurve(curve: Curve) {
+  const [x0, y0, x1, y1, x2, y2, x3, y3] = curve;
+  const lengths = new Float64Array(MEASURE_STEPS + 1);
+  let x = x0;
+  let y = y0;
+  for (let i = 1; i <= MEASURE_STEPS; i++) {
+    const u = i / MEASURE_STEPS;
+    const v = 1 - u;
+    const nx = v * v * v * x0 + 3 * v * v * u * x1 + 3 * v * u * u * x2 + u * u * u * x3;
+    const ny = v * v * v * y0 + 3 * v * v * u * y1 + 3 * v * u * u * y2 + u * u * u * y3;
+    lengths[i] = lengths[i - 1]! + Math.hypot(nx - x, ny - y);
+    x = nx;
+    y = ny;
+  }
+  return lengths;
+}
+
+/** The parameter at which a curve measured as `lengths` is `length` long. */
+function parameterAt(lengths: Float64Array, length: number) {
+  const whole = lengths[MEASURE_STEPS]!;
+  if (length <= 0) return 0;
+  if (length >= whole) return 1;
+  let i = 1;
+  while (lengths[i]! < length) i++;
+  const before = lengths[i - 1]!;
+  return (i - 1 + (length - before) / (lengths[i]! - before)) / MEASURE_STEPS;
+}
+
+/**
+ * Drawing a chosen person's line: it runs from the managing partner out to them at TRACE.seconds for a line as long as
+ * the orbit's radius, and in proportion down to `shortest` of that for the shortest lines. Each manager lights up over
+ * `light` seconds as the line reaches them.
+ */
+export const TRACE = { seconds: 0.5, shortest: 0.4, light: 0.12 } as const;
+
+/** How long the orbit takes to dim what is not highlighted, or to bring it back, in seconds. */
+export const DIM_SECONDS = 0.2;
+
+/** A person's line of managers from the centre out to them, measured so that any share of it can be drawn. */
+export interface Trace {
+  /** Everyone along it, from the managing partner out to the person. */
+  nodes: OrbitNode[];
+  /** The curve from each of them to the next. */
+  curves: Curve[];
+  /** Each curve's measurements (measureCurve). */
+  lengths: Float64Array[];
+  /** How far along the line each person stands, from 0 at the centre. */
+  reached: number[];
+  total: number;
+  /** How long the line takes to draw, in seconds: none for the managing partner. */
+  seconds: number;
+}
+
+/** The line of managers from the centre out to `to`, measured for drawing. */
+export function traceLine(to: OrbitNode): Trace {
+  const nodes: OrbitNode[] = [];
+  for (let node: OrbitNode | null = to; node; node = node.parent) nodes.unshift(node);
+  const curves: Curve[] = [];
+  const lengths: Float64Array[] = [];
+  const reached = [0];
+  for (let i = 1; i < nodes.length; i++) {
+    const curve = linkCurve(nodes[i - 1]!, nodes[i]!);
+    const measured = measureCurve(curve);
+    curves.push(curve);
+    lengths.push(measured);
+    reached.push(reached[i - 1]! + measured[MEASURE_STEPS]!);
+  }
+  const total = reached[reached.length - 1]!;
+  const seconds = total
+    ? TRACE.seconds * (TRACE.shortest + (1 - TRACE.shortest) * Math.min(1.3, total / ORBIT.radius))
+    : 0;
+  return { nodes, curves, lengths, reached, total, seconds };
+}
+
+/** The share of a line drawn `elapsed` seconds into a trace taking `seconds`: it sets off briskly and slows into the
+ *  person. */
+export function traceShare(elapsed: number, seconds: number) {
+  if (seconds <= 0) return 1;
+  const t = Math.min(1, Math.max(0, elapsed / seconds));
+  return 1 - (1 - t) ** 2;
+}
+
+/** When, in a trace taking `seconds`, the line reaches `share` of the way along: the inverse of traceShare. */
+export function traceTime(share: number, seconds: number) {
+  return seconds * (1 - Math.sqrt(1 - Math.min(1, Math.max(0, share))));
+}
+
+/**
+ * What is drawn of a trace once the line is `distance` along it: how many of its curves are whole, and the first part
+ * of the next one, if it has begun.
+ */
+export function traceCut(trace: Trace, distance: number): { whole: number; part: Curve | null } {
+  let whole = 0;
+  while (whole < trace.curves.length && trace.reached[whole + 1]! <= distance + 1e-9) whole++;
+  const into = distance - trace.reached[whole]!;
+  if (whole === trace.curves.length || into <= 0) return { whole, part: null };
+  return { whole, part: splitCurve(trace.curves[whole]!, parameterAt(trace.lengths[whole]!, into)) };
+}
+
+/** A gentle ease in and out: it answers at once, unlike a steeper curve that would hold back and then snap. */
+const easeInOut = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
+
+/**
+ * Everyone's strength in the drawing, from 0 (dimmed) to 1 (full), easing in and out over `seconds` whenever their
+ * target changes. Someone whose target changes partway through a fade sets off from where they are, so a switch from
+ * one highlight straight to another cross-fades rather than flashing everyone to full and back.
+ */
+export function fades(count: number, seconds = DIM_SECONDS) {
+  const shown = new Float32Array(count).fill(1);
+  const from = new Float32Array(count).fill(1);
+  const to = new Float32Array(count).fill(1);
+  const elapsed = new Float64Array(count).fill(seconds);
+  return {
+    shown: shown as Readonly<Float32Array>,
+    /** Sets person `index`'s target; `now` takes them there at once. */
+    aim(index: number, target: number, now = false) {
+      if (now) {
+        shown[index] = from[index] = to[index] = target;
+        elapsed[index] = seconds;
+      } else if (to[index] !== target) {
+        from[index] = shown[index]!;
+        to[index] = target;
+        elapsed[index] = 0;
+      }
+    },
+    /** Moves every fade on by `dt` seconds. True while any is still under way. */
+    advance(dt: number) {
+      let busy = false;
+      for (let i = 0; i < count; i++) {
+        if (elapsed[i]! >= seconds) continue;
+        elapsed[i] = Math.min(seconds, elapsed[i]! + dt);
+        const t = elapsed[i]! / seconds;
+        shown[i] = t >= 1 ? to[i]! : from[i]! + (to[i]! - from[i]!) * easeInOut(t);
+        if (t < 1) busy = true;
+      }
+      return busy;
+    },
+  };
+}
+
 /**
  * The orbit's arrival. It opens seen from the side: the managing partner at the top and each level of reporting a
  * layer below, its ring wider than the one above, so the hierarchy stands as a cone. The view then swings up to look

@@ -1,5 +1,6 @@
-import { createContext, useContext, useEffect, useLayoutEffect, useState } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
+import { useSlidingMark } from "./motion";
 
 /** Pages with fewer sections than this are short enough to scan without a contents list. */
 export const MIN_SECTIONS = 3;
@@ -37,6 +38,11 @@ export function OnThisPage() {
   const [labels, setLabels] = useState(serverSections ?? initialLabels ?? []);
   const [expanded, setExpanded] = useState(false);
   const [current, setCurrent] = useState(0);
+  const list = useRef<HTMLElement>(null);
+  const mark = useRef<HTMLSpanElement>(null);
+  const listed = labels.length >= MIN_SECTIONS;
+  // The section being read is marked by one hairline that slides from link to link as the reader scrolls.
+  useSlidingMark(list, mark, "button[aria-current]", `${pathname}|${labels.join("|")}|${current}`, listed);
 
   useLayoutEffect(() => {
     initialLabels = null;
@@ -88,7 +94,7 @@ export function OnThisPage() {
     };
   }, [headings]);
 
-  if (labels.length < MIN_SECTIONS) return null;
+  if (!listed) return null;
 
   function jump(heading: HTMLHeadingElement | undefined) {
     if (!heading) return;
@@ -101,7 +107,7 @@ export function OnThisPage() {
   }
 
   return (
-    <nav className="contents" aria-label="On this page">
+    <nav className="contents" aria-label="On this page" ref={list}>
       <strong>On this page</strong>
       <button
         type="button"
@@ -125,6 +131,7 @@ export function OnThisPage() {
           </li>
         ))}
       </ul>
+      <span className="slide-mark" ref={mark} aria-hidden="true" />
     </nav>
   );
 }

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  bandPitches,
   DETAIL,
   detailShown,
   dotOpacity,
@@ -9,9 +10,13 @@ import {
   GLOBE,
   KNIT,
   knitShown,
+  layCircle,
+  PITCH_LIMIT,
   placeOnGlobe,
   pointerReach,
   projectGlobe,
+  springStep,
+  TIP_RATE,
   toGlobe,
   turnToward,
   viewDirection,
@@ -226,5 +231,69 @@ describe("employee globe", () => {
     }
     // A spot between the samples lies at most half a unit square's diagonal from one, so it is no farther from a dot.
     expect(farthest + Math.SQRT1_2).toBeLessThan(reach);
+  });
+
+  it("tips each department's band to face the viewer, northern bands one way and southern the other", () => {
+    const counts = groups.map((members) => members.length);
+    const pitches = bandPitches(counts);
+    expect(pitches).toHaveLength(counts.length);
+    for (const pitch of pitches) expect(Math.abs(pitch)).toBeLessThanOrEqual(PITCH_LIMIT);
+    // From the north pole down: the first band tips the globe toward the viewer, the last away.
+    expect(pitches[0]!).toBeGreaterThan(0);
+    expect(pitches.at(-1)!).toBeLessThan(0);
+    for (let i = 1; i < pitches.length; i++) expect(pitches[i]!).toBeLessThanOrEqual(pitches[i - 1]!);
+    // Tipped by its pitch, the middle of each band (short of a pole) is drawn at the middle of the view, facing out.
+    let before = 0;
+    counts.forEach((count, group) => {
+      const y = 1 - (2 * (before + count / 2)) / points.length;
+      before += count;
+      if (Math.abs(Math.asin(y)) >= PITCH_LIMIT) return;
+      const dot = drawAt([0, y, Math.sqrt(1 - y * y)], 0, pitches[group]!, 1);
+      expect(dot.x).toBeCloseTo(GLOBE.cx, 6);
+      expect(dot.y).toBeCloseTo(GLOBE.cy, 6);
+      expect(dot.depth).toBeCloseTo(1, 6);
+    });
+    // Equal bands lie evenly about the equator.
+    const even = bandPitches([10, 10, 10]);
+    expect(even[1]).toBeCloseTo(0, 9);
+    expect(even[0]).toBeCloseTo(-even[2]!, 9);
+  });
+
+  it("tips the globe as a spring that settles in about 0.6 s, without overshooting, and bends to a new aim", () => {
+    expect(TIP_RATE).toBeGreaterThan(0);
+    let value = 0;
+    let speed = 0;
+    let elapsed = 0;
+    let previous = value;
+    while (elapsed < 0.6 - 1e-9) {
+      ({ value, speed } = springStep(value, speed, 1, 1 / 60));
+      elapsed += 1 / 60;
+      expect(value).toBeGreaterThanOrEqual(previous);
+      expect(value).toBeLessThanOrEqual(1);
+      previous = value;
+    }
+    expect(value).toBeGreaterThan(0.95);
+    // The step is exact: one long frame lands where many short ones do.
+    const long = springStep(0, 0, 1, 0.6);
+    expect(long.value).toBeCloseTo(value, 6);
+    // A new aim keeps the motion going rather than restarting it: position and speed carry over unchanged.
+    const midway = springStep(0, 0, 1, 0.2);
+    const turned = springStep(midway.value, midway.speed, -1, 0);
+    expect(turned.value).toBeCloseTo(midway.value, 12);
+    expect(turned.speed).toBeCloseTo(midway.speed, 12);
+    // At rest on its aim, it stays there.
+    expect(springStep(0.36, 0, 0.36, 0.1)).toEqual({ value: 0.36, speed: 0 });
+  });
+
+  it("lays one circle over another with a scale and a shift from the corner", () => {
+    const from = { x: 195, y: 422, r: 180 };
+    const onto = { x: 210, y: 640, r: 150 };
+    const { scale, x, y } = layCircle(from, onto);
+    const lay = (px: number, py: number) => [x + px * scale, y + py * scale];
+    expect(lay(from.x, from.y)[0]).toBeCloseTo(onto.x, 9);
+    expect(lay(from.x, from.y)[1]).toBeCloseTo(onto.y, 9);
+    const rim = lay(from.x + from.r, from.y);
+    expect(rim[0]! - onto.x).toBeCloseTo(onto.r, 9);
+    expect(layCircle(from, from)).toEqual({ scale: 1, x: 0, y: 0 });
   });
 });

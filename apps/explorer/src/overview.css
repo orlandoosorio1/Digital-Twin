@@ -320,7 +320,37 @@
 }
 .employee-field[data-exploring] .field-art canvas {
   position: fixed;
+}
+/* The screen behind the explored globe is a layer of its own, beneath the canvas, so the globe can grow out of its
+   place in the page over it while it fades in. */
+.employee-field[data-exploring] .field-art::before {
+  content: "";
+  position: fixed;
+  inset: 0;
   background: var(--field-bg);
+}
+/* Opening, the screen behind fades in as the globe grows (EmployeeField.tsx), and Close, the hint and the controls
+   follow once it is nearly full size. Closing, they all fade as the globe shrinks back into the page. */
+@media (prefers-reduced-motion: no-preference) {
+  .employee-field[data-exploring] .field-art::before {
+    animation: globe-fade 400ms ease backwards;
+  }
+  .employee-field[data-exploring] :is(.globe-close, .globe-hint, .globe-controls) {
+    animation: globe-fade 250ms ease 250ms backwards;
+  }
+  .field-art[data-closing]::before {
+    opacity: 0;
+    transition: opacity 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .field-art[data-closing] :is(.globe-close, .globe-hint, .globe-controls, .globe-card) {
+    opacity: 0 !important;
+    transition: opacity 150ms ease;
+  }
+}
+@keyframes globe-fade {
+  from {
+    opacity: 0;
+  }
 }
 .employee-field[data-exploring] .globe-card,
 .employee-field[data-exploring] .globe-hint,

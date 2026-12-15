@@ -151,6 +151,53 @@ const clamp = (value: number, low: number, high: number) => Math.min(high, Math.
 const wrap = (angle: number) => Math.atan2(Math.sin(angle), Math.cos(angle));
 
 /**
+ * The tilt that turns each group's band to face the viewer, for groups of `counts` people laid out as placeOnGlobe
+ * lays them, from the north pole down. A band's middle lies at the latitude where half its people are placed, and
+ * tipping the globe by that latitude brings it to the middle of the view. Bands near a pole stop at PITCH_LIMIT.
+ */
+export function bandPitches(counts: readonly number[]): number[] {
+  const total = counts.reduce((sum, count) => sum + count, 0);
+  let before = 0;
+  return counts.map((count) => {
+    const y = total ? 1 - (2 * (before + count / 2)) / total : 0;
+    before += count;
+    return clamp(Math.asin(clamp(y, -1, 1)), -PITCH_LIMIT, PITCH_LIMIT);
+  });
+}
+
+/** How briskly the globe tips toward a new tilt: the rate of a critically damped spring that settles in about 0.6 s. */
+export const TIP_RATE = 8;
+
+/**
+ * One step of `dt` seconds for a critically damped spring at `value`, moving at `speed` a second, pulled toward `aim`.
+ * It starts gently, never overshoots from rest, and keeps its speed when the aim changes, so a new aim bends the
+ * motion rather than restarting it. The step is exact, so a long frame lands where many short ones would.
+ */
+export function springStep(value: number, speed: number, aim: number, dt: number, rate: number = TIP_RATE) {
+  const away = value - aim;
+  const pull = speed + rate * away;
+  const decay = Math.exp(-rate * dt);
+  return { value: aim + (away + pull * dt) * decay, speed: (speed - rate * pull * dt) * decay };
+}
+
+/** A circle on the screen: its centre and radius, in CSS pixels. */
+export interface Circle {
+  x: number;
+  y: number;
+  r: number;
+}
+
+/**
+ * The scale and then shift, about an element's top left corner, that lay circle `from` over circle `onto`, both
+ * measured from that corner as the element stands untransformed. The explored globe grows from, and shrinks back to,
+ * its circle in the page this way, without resizing its canvas.
+ */
+export function layCircle(from: Circle, onto: Circle) {
+  const scale = onto.r / from.r;
+  return { scale, x: onto.x - from.x * scale, y: onto.y - from.y * scale };
+}
+
+/**
  * The direction from the globe's centre toward the surface point drawn at (x, y) at this zoom, in the viewer's frame:
  * x to the right, y up, z toward the viewer. A spot beyond the rim is taken as the rim.
  */

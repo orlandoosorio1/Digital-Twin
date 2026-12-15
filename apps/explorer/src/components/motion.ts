@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 
 const REDUCE = "(prefers-reduced-motion: reduce)";
 
@@ -14,6 +14,69 @@ export function useReducedMotion() {
     return () => media.removeEventListener("change", sync);
   }, []);
   return reduced;
+}
+
+/**
+ * Keeps one hairline, `mark`, under whichever item in `box` matches `selector`, and slides and stretches it to the
+ * next item whenever `current` changes (styles.css times it). It is placed at once when it first appears and when the
+ * layout changes, so only a change of item moves it. Once placed, `box` carries data-marked and its items stop drawing
+ * their own underline, which the server's HTML shows until then. `ready` is false while `box` is not rendered.
+ */
+export function useSlidingMark(
+  box: RefObject<HTMLElement | null>,
+  mark: RefObject<HTMLElement | null>,
+  selector: string,
+  current: unknown,
+  ready = true,
+) {
+  const place = useRef<(slide: boolean) => void>(() => {});
+  useLayoutEffect(() => {
+    const container = box.current;
+    const line = mark.current;
+    if (!ready || !container || !line) return;
+    let last = "";
+    place.current = (slide) => {
+      const item = container.querySelector<HTMLElement>(selector);
+      const rect = item?.getBoundingClientRect();
+      // No current item, or one hidden by the layout: the mark steps aside and appears in place next time.
+      if (!item || !rect?.width) {
+        line.style.opacity = "0";
+        last = "";
+        return;
+      }
+      const outer = container.getBoundingClientRect();
+      // The mark sits where the item's own underline would: at the foot of its text, above any padding below it.
+      const lift = parseFloat(getComputedStyle(item).paddingBottom) || 0;
+      const x = rect.left - outer.left - container.clientLeft;
+      const y = rect.bottom - outer.top - container.clientTop - lift - 1;
+      const transform = `translate(${x}px, ${y}px) scaleX(${rect.width})`;
+      if (transform === last) return;
+      const appearing = !last;
+      if (appearing || !slide) line.style.transition = "none";
+      line.style.transform = transform;
+      line.style.opacity = "1";
+      if (appearing || !slide) {
+        // Commit the jump before the transition returns, so it does not animate.
+        void line.offsetWidth;
+        line.style.transition = "";
+      }
+      last = transform;
+    };
+    container.dataset.marked = "";
+    place.current(false);
+    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => place.current(false));
+    resize?.observe(container);
+    let alive = true;
+    // Text widths change once the page's fonts arrive.
+    document.fonts?.ready.then(() => alive && place.current(false));
+    return () => {
+      alive = false;
+      resize?.disconnect();
+      place.current = () => {};
+      delete container.dataset.marked;
+    };
+  }, [box, mark, selector, ready]);
+  useLayoutEffect(() => place.current(true), [current, ready]);
 }
 
 /** Sent on the document as the masthead starts to slide away or back, so sticky table labels can follow it. */

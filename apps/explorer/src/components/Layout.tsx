@@ -5,7 +5,7 @@ import { company, SNAPSHOT_RELEASE } from "../data/snapshot";
 import { departmentColor } from "../data/departmentColors";
 import { ClosingBand } from "../pages/Overview";
 import { SearchIcon } from "./Icons";
-import { MASTHEAD_MOVE, useMasthead, useReducedMotion } from "./motion";
+import { MASTHEAD_MOVE, useMasthead, useReducedMotion, useSlidingMark } from "./motion";
 
 const pages = ["Overview", "People", "Organization", "Departments", "Engagements", "Systems", "Documents"];
 /** The repository's README, which describes the firm and how the data is organized. GitHub renders the Markdown. */
@@ -39,6 +39,9 @@ function Masthead({ reduced, onMenuNavigate }: { reduced: boolean; onMenuNavigat
   const menuButton = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const concealed = hidden && !menuOpen && !searching;
+  const nav = useRef<HTMLElement>(null);
+  const navMark = useRef<HTMLSpanElement>(null);
+  useSlidingMark(nav, navMark, "[aria-current]", location.pathname);
 
   // Tell sticky table labels the masthead is moving, before the browser paints its first step (Table.tsx).
   useLayoutEffect(() => {
@@ -104,10 +107,11 @@ function Masthead({ reduced, onMenuNavigate }: { reduced: boolean; onMenuNavigat
           <img src="/favicon.svg" width="26" height="26" alt="" />
           <span className="wordmark-name">Osorio</span>
         </Link>
-        <nav className="primary-nav" aria-label="Company">
+        <nav className="primary-nav" aria-label="Company" ref={nav}>
           {pages.map((name) => (
             <PageLink key={name} name={name} />
           ))}
+          <span className="slide-mark" ref={navMark} aria-hidden="true" />
         </nav>
         <div className="mast-tools">
           <button

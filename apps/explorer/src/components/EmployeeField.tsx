@@ -1,4 +1,5 @@
 import { memo, useEffect, useRef, useState, type RefObject } from "react";
+import { flushSync } from "react-dom";
 import { Link, useNavigate } from "react-router";
 import { departmentColor } from "../data/departmentColors";
 import { formatLongDate } from "../data/dates";
@@ -6,6 +7,7 @@ import { formatCount } from "../data/labels";
 import { Avatar, initials } from "./Avatar";
 import { company } from "../data/snapshot";
 import {
+  bandPitches,
   DETAIL,
   detailShown,
   dotOpacity,
@@ -15,17 +17,20 @@ import {
   GLOBE,
   KNIT,
   knitShown,
+  layCircle,
   OPACITY_STEPS,
   placeOnGlobe,
   pointerReach,
   projectGlobe,
   smoothstep,
   SPIN_SECONDS,
+  springStep,
   toGlobe,
   turnToward,
   viewDirection,
   ZOOM,
   type Camera,
+  type Circle,
   type DrawnPoint,
   type Vector,
 } from "./globe";
@@ -42,6 +47,13 @@ const points = placeOnGlobe(groups.map((group) => group.members));
 const placed = new Map(points.map((point, index) => [point, index]));
 /** The share of the globe's canvas that must be in view before its arrival starts. */
 const ARRIVE_IN_VIEW = 0.3;
+/** The tilt that turns each department's band to face the viewer, for when it is pointed at in the key. */
+const BAND_PITCH = bandPitches(groups.map((group) => group.members.length));
+/** Explored full screen, the globe grows out of its place in the page over this long, and shrinks back on Close. */
+const EXPLORE_SECONDS = 0.4;
+/** The card about a newly chosen person rises this many CSS pixels into place as it fades in, over CARD_SECONDS. */
+const CARD_RISE = 6;
+const CARD_SECONDS = 0.2;
 /** The camera at rest: the whole globe, tipped toward the viewer. */
 const REST: Camera = { yaw: 0, pitch: GLOBE.tilt, zoom: 1 };
 /** The globe at rest: what the server draws, and where the spin starts. */
@@ -141,16 +153,23 @@ interface GlobeParts {
  * turns and pinches it too; at rest a finger scrolls the page.
  *
  * Closer in, the dots become people (DETAIL): their faces, then their names, then a card about one of them, which
- * follows the pointer, or the middle of the view when the keyboard moves it. Clicking a person there opens them.
+ * follows the pointer, or the middle of the view when the keyboard moves it. Clicking a person there opens them. Each
+ * new person's card rises a few pixels into place as it fades in.
+ *
+ * Pointing at a department in the key, or focusing it, tips the whole globe until that department's band faces the
+ * viewer, while it keeps turning; leaving the key tips it back. A tap that opens the globe full screen grows it out of
+ * its place in the page, and Close shrinks it back there.
  */
 function useGlobe(
   { box, canvas, card }: GlobeParts,
   highlighted: number | null,
+  facing: number | null,
   onPoint: (group: number | null) => void,
   onFeature: (id: string | null) => void,
   onOpen: (id: string) => void,
 ) {
   const highlight = useRef(highlighted);
+  const face = useRef(facing);
   const open = useRef(onOpen);
   const wake = useRef(() => {});
   const controls = useRef<Controls>(NO_CONTROLS);
@@ -159,6 +178,10 @@ function useGlobe(
     highlight.current = highlighted;
     wake.current();
   }, [highlighted]);
+  useEffect(() => {
+    face.current = facing;
+    wake.current();
+  }, [facing]);
   useEffect(() => {
     open.current = onOpen;
   }, [onOpen]);
@@ -201,6 +224,16 @@ function useGlobe(
     /** The keyboard moved the view last: the card follows the middle of the view rather than the pointer. */
     let keyed = false;
     let spin = 0;
+    /** How fast the globe is tipping toward its resting tilt or a band's, in radians a second. */
+    let tipSpeed = 0;
+    /** The tilt was still easing at the last frame, so the next one draws at the full rate. */
+    let tipping = false;
+    /** When the card last changed person, for its rise into place. */
+    let cardSince = 0;
+    /** The explored globe growing out of the page or shrinking back into it, while it does. */
+    let growth: Animation | null = null;
+    /** Close was pressed: the globe is shrinking back into the page, and holds still for it. */
+    let closing = false;
     let last = 0;
     let frame = 0;
     let onScreen = true;
@@ -291,9 +324,16 @@ function useGlobe(
       const { inkColor, accentColor, fontFamily, lensColor, ringColor } = paintStyle;
       frame = 0;
       const arriving = knitting && seen;
-      const guided = arriving || flight !== null || anchor !== null || drag !== null || pinch !== null;
+      const guided =
+        arriving ||
+        tipping ||
+        now - cardSince < 1000 * CARD_SECONDS ||
+        flight !== null ||
+        anchor !== null ||
+        drag !== null ||
+        pinch !== null;
       // The spin moves the nearest dots about half a pixel in a thirtieth of a second, so it draws at most that often.
-      // The arrival, zooming and turning by hand draw every frame.
+      // The arrival, tipping, a card rising, zooming and turning by hand draw every frame.
       if (!guided && last && now - last < 1000 / 30 - 4) {
         frame = requestAnimationFrame(paint);
         return;
@@ -338,12 +378,19 @@ function useGlobe(
       spin = reduced ? speed : spin + (speed - spin) * Math.min(1, dt * 5);
       if (speed === 0 && spin < 0.002) spin = 0;
       camera.yaw -= spin * dt;
-      // Left alone with the whole globe in view, it tips back to its resting tilt.
-      let tipping = false;
-      if (alone && camera.pitch !== GLOBE.tilt) {
-        const next = reduced ? GLOBE.tilt : camera.pitch + (GLOBE.tilt - camera.pitch) * Math.min(1, dt * 4);
-        camera.pitch = Math.abs(GLOBE.tilt - next) < 1e-4 ? GLOBE.tilt : next;
-        tipping = camera.pitch !== GLOBE.tilt;
+      // Left alone with the whole globe in view, it tips back to its resting tilt or, while a department in the key is
+      // pointed at, toward the tilt that turns that department's band to face the viewer, as a spring that bends to a
+      // new aim rather than starting over. In a reader's hands, zoomed in or still arriving, it keeps the tilt it has.
+      const facing = face.current;
+      const aim = facing !== null && !reduced && !knitting ? BAND_PITCH[facing]! : GLOBE.tilt;
+      tipping = false;
+      if (!alone) tipSpeed = 0;
+      else if (camera.pitch !== aim || tipSpeed !== 0) {
+        const next = reduced ? { value: aim, speed: 0 } : springStep(camera.pitch, tipSpeed, aim, dt);
+        const settled = Math.abs(next.value - aim) < 1e-4 && Math.abs(next.speed) < 1e-3;
+        camera.pitch = settled ? aim : next.value;
+        tipSpeed = settled ? 0 : next.speed;
+        tipping = !settled;
       }
       art.toggleAttribute("data-tilted", Math.abs(camera.pitch - GLOBE.tilt) > 0.04 || highlight.current !== null);
       let settling = false;
@@ -561,12 +608,19 @@ function useGlobe(
         if (!pick && card.current?.contains(document.activeElement)) surface.focus();
         featured = pick;
         onFeature(pick);
+        cardSince = now;
       }
       const panel = card.current;
+      let rising = false;
       if (panel) {
         if (chosen) {
+          // A new person's card rises into place as it fades in, quickly at first and settling gently, so it never
+          // flashes up whole where the last one stood.
+          const rise = reduced ? 1 : 1 - (1 - clamp((now - cardSince) / (1000 * CARD_SECONDS), 0, 1)) ** 3;
+          rising = rise < 1;
           placeCard(panel, chosen, faceRadius(zoom, chosen.depth, facesShown));
-          panel.style.opacity = String(cardShown);
+          panel.style.opacity = String(cardShown * rise);
+          panel.style.translate = rising ? `0 ${((1 - rise) * CARD_RISE).toFixed(2)}px` : "";
           panel.style.pointerEvents = cardShown > 0.5 ? "auto" : "none";
         } else {
           panel.style.opacity = "0";
@@ -606,6 +660,7 @@ function useGlobe(
         spin > 0 ||
         settling ||
         tipping ||
+        rising ||
         flight !== null ||
         anchor !== null;
       const again = changed || relayout;
@@ -702,13 +757,95 @@ function useGlobe(
     function reset() {
       if (!isWhole(camera.zoom) || flight) flyTo(1);
     }
-    /** Ends exploring at once, so its controls go, and glides back to the whole globe. */
+    /** The globe's circle as last drawn, measured from the canvas's own top left corner. */
+    function drawnCircle(): Circle {
+      const { left, top, scale } = view;
+      return { x: left + GLOBE.cx * scale, y: top + GLOBE.cy * scale, r: GLOBE.radius * scale };
+    }
+    /**
+     * Commits whether the globe is explored, and draws a frame for its new layout straight away, before the screen
+     * shows it, so the switch never shows a stale or stretched frame.
+     */
+    function relayOut() {
+      shown = { ...shown, exploring };
+      flushSync(() => setStage(shown));
+      cancelAnimationFrame(frame);
+      frame = 0;
+      paint(performance.now());
+    }
+    /** Eases the canvas between where its globe is drawn and circle `onto`, in either direction. */
+    function grow(drawn: Circle, onto: Circle, outward: boolean) {
+      const { scale, x, y } = layCircle(drawn, onto);
+      const placed = { transformOrigin: "0 0", transform: `translate(${x}px, ${y}px) scale(${scale})` };
+      const whole = { transformOrigin: "0 0", transform: "none" };
+      growth?.cancel();
+      growth = surface.animate(outward ? [placed, whole] : [whole, placed], {
+        duration: 1000 * EXPLORE_SECONDS,
+        easing: outward ? "cubic-bezier(0.2, 0.7, 0.2, 1)" : "cubic-bezier(0.4, 0, 0.2, 1)",
+        fill: outward ? "none" : "forwards",
+      });
+      return growth;
+    }
+    /**
+     * Opens the globe full screen. It grows out of its circle in the page: the canvas takes the whole screen at once
+     * and is drawn there, then eases from a transform that lays its globe over the old circle to none.
+     */
+    function explore() {
+      const smooth = !reduced && typeof surface.animate === "function";
+      const before = surface.getBoundingClientRect();
+      const was = drawnCircle();
+      exploring = true;
+      if (!smooth) return start();
+      relayOut();
+      const after = surface.getBoundingClientRect();
+      const opened = grow(
+        drawnCircle(),
+        { x: before.left + was.x - after.left, y: before.top + was.y - after.top, r: was.r },
+        true,
+      );
+      opened.onfinish = () => {
+        if (growth === opened) growth = null;
+      };
+      start();
+    }
+    /**
+     * Ends exploring, so its controls go, and glides back to the whole globe. With motion welcome, the globe first
+     * shrinks back onto its circle in the page while the screen behind it fades; the page then takes it back in the
+     * same frame, where it is already drawn the same.
+     */
     function close() {
-      exploring = false;
+      if (!exploring || closing) return;
       if (document.activeElement !== surface && art.contains(document.activeElement)) {
         surface.focus({ preventScroll: true });
       }
       reset();
+      if (reduced || typeof surface.animate !== "function") {
+        exploring = false;
+        return start();
+      }
+      closing = true;
+      art.toggleAttribute("data-closing", true);
+      const page = art.getBoundingClientRect();
+      const rest = fitGlobe(art.clientWidth, art.clientHeight, false, cover);
+      const here = surface.getBoundingClientRect();
+      const shrunk = grow(
+        drawnCircle(),
+        {
+          x: page.left + rest.left + GLOBE.cx * rest.scale - here.left,
+          y: page.top + rest.top + GLOBE.cy * rest.scale - here.top,
+          r: GLOBE.radius * rest.scale,
+        },
+        false,
+      );
+      shrunk.onfinish = () => {
+        if (growth !== shrunk || !alive) return;
+        growth = null;
+        closing = false;
+        exploring = false;
+        art.removeAttribute("data-closing");
+        relayOut();
+        shrunk.cancel();
+      };
       start();
     }
     controls.current = { zoomIn: () => step(1), zoomOut: () => step(-1), reset, close };
@@ -725,6 +862,7 @@ function useGlobe(
         else {
           featured = person;
           onFeature(person);
+          cardSince = performance.now();
           relayout = true;
           start();
         }
@@ -765,7 +903,7 @@ function useGlobe(
       start();
     }
     function down(event: PointerEvent) {
-      if (event.target !== surface || (event.pointerType !== "touch" && event.button !== 0)) return;
+      if (closing || event.target !== surface || (event.pointerType !== "touch" && event.button !== 0)) return;
       const spot = local(event);
       if (!spot) return;
       // A drag starts on the globe; a pinch's second finger may land beside it.
@@ -828,11 +966,10 @@ function useGlobe(
         const spot = tap;
         tap = null;
         if (event.type === "pointerup" && event.timeStamp - spot.time < 600) {
-          exploring = true;
           arrive();
           keyed = false;
           clickAt(spot);
-          start();
+          explore();
         }
         return;
       }
@@ -926,6 +1063,8 @@ function useGlobe(
     return () => {
       alive = false;
       cancelAnimationFrame(frame);
+      growth?.cancel();
+      art.removeAttribute("data-closing");
       visibility?.disconnect();
       arrival?.disconnect();
       resize?.disconnect();
@@ -1018,7 +1157,7 @@ export function EmployeeField() {
   const [pointed, setPointed] = useState<number | null>(null);
   const [person, setPerson] = useState<string | null>(null);
   const highlighted = listed ?? pointed;
-  const { stage, controls } = useGlobe({ box: art, canvas, card }, highlighted, setPointed, setPerson, (id) =>
+  const { stage, controls } = useGlobe({ box: art, canvas, card }, highlighted, listed, setPointed, setPerson, (id) =>
     navigate("/people/" + id),
   );
 

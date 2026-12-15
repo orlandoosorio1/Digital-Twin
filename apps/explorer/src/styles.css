@@ -82,6 +82,33 @@
   background: var(--ink);
   z-index: 1;
 }
+/* Once scripts run, one hairline marks the current page or section and slides and stretches to the next
+   (useSlidingMark in motion.ts). Until then, each current item draws its own. */
+.primary-nav,
+.contents {
+  position: relative;
+}
+.slide-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 1px;
+  height: 1px;
+  background: var(--ink);
+  transform-origin: 0 0;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 300ms cubic-bezier(0.3, 0.7, 0.2, 1),
+    opacity 150ms ease;
+}
+.primary-nav[data-marked] [aria-current]::after {
+  content: none;
+}
+.contents[data-marked] button[aria-current] {
+  text-decoration: none;
+}
 .mast-tools {
   position: relative;
   gap: var(--space-1);

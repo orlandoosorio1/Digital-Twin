@@ -2,6 +2,7 @@ import {
   memo,
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -16,11 +17,14 @@ import type { Employee } from "../data/model";
 import { company } from "../data/snapshot";
 import { MinusIcon, OrbitIcon, PlusIcon } from "./Icons";
 import { DepartmentLink, PersonLink } from "./links";
+import { useReducedMotion } from "./motion";
 import {
   ARRIVAL,
   arrivalPoint,
   arrivalPose,
   closestZoom,
+  DIM_SECONDS,
+  fades,
   fitOrbit,
   holding,
   keepInView,
@@ -30,11 +34,18 @@ import {
   peopleFinder,
   toDrawing,
   toScreen,
+  TRACE,
+  traceCut,
+  traceLine,
+  traceShare,
+  traceTime,
   zoomStops,
   type ArrivalPoint,
+  type Curve,
   type OrbitCamera,
   type OrbitFit,
   type OrbitNode,
+  type Trace,
 } from "./orbit";
 
 const departments = company.departments.map((department, index) => ({
@@ -52,11 +63,17 @@ const ringCounts = layout.rings.map((_, depth) => ({
   count: layout.nodes.filter((node) => node.depth === depth).length,
 }));
 export const largestRing = ringCounts.reduce((a, b) => (a.count >= b.count ? a : b));
+/** Each person's place in the layout's order, by which the canvas keeps their strength. */
+const indexOf = new Map(layout.nodes.map((node, index) => [node, index]));
 /** Each department's people, with the curve from their manager, worked out once for the canvas to draw. */
 const drawn = departments.map((department) =>
   layout.nodes
     .filter((node) => node.group === department.index)
-    .map((node) => ({ node, curve: node.parent ? linkCurve(node.parent, node) : null })),
+    .map((node) => ({
+      node,
+      index: indexOf.get(node)!,
+      curve: node.parent ? (linkCurve(node.parent, node) as Curve) : null,
+    })),
 );
 /** Everyone in someone's reporting line: them, their reports, their reports' reports and so on. */
 function reportingLine(node: OrbitNode, into = new Set<OrbitNode>()) {
@@ -71,6 +88,8 @@ const MARK_SCALE = 1.13;
 /** What is not highlighted fades to this strength at the whole view, and less as the view comes closer. */
 const DIMMED = 0.16;
 const DIMMED_CLOSEST = 0.4;
+/** Strengths between dimmed and full come in this many steps, so the canvas draws each step's people in one pass. */
+const SHADES = 20;
 const RING_COLOR = "rgba(27,28,30,.3)";
 /** Straight steps in each ring the arrival draws, which perspective turns from a circle into an ellipse. */
 const RING_STEPS = 180;
@@ -187,8 +206,9 @@ interface Spot {
  * chooses them, or elsewhere comes one stop closer to the spot clicked. Once zoomed, a finger moves and pinches it too;
  * at the whole view a finger scrolls the page.
  *
- * The person chosen is drawn with their line of managers back to the centre, and everything else dims; pointing at a
- * department in the key dims the others.
+ * Choosing someone dims everything else over DIM_SECONDS while their line of managers draws out from the centre to
+ * them, each manager lighting up as the line passes (TRACE); everyone reporting up to them comes back once it lands.
+ * Pointing at a department in the key dims the others the same way. Nothing is drawn for a person merely pointed at.
  *
  * Where motion is welcome, the orbit arrives as a cone of levels seen from the side, which swings round to face the
  * viewer and settles into the drawing (see ARRIVAL). A wheel, a press or a key during the swing ends it at once.
@@ -274,6 +294,22 @@ function useOrbit(
     /** Each person as the arrival draws them, reused from frame to frame and drawn far to near. */
     const placed = layout.nodes.map((node) => ({ node, color: colorOf(node), x: 0, y: 0, r: 0, near: 0 }));
     const spare = [0, 1, 2, 3].map(() => ({ x: 0, y: 0, scale: 1, near: 0 }));
+    /** Everyone's strength, which eases whenever what is highlighted changes. */
+    const strength = fades(layout.nodes.length);
+    /** What the strengths were last aimed at: the person chosen, the department pointed at, and whether the line to
+     *  the person chosen has reached them. */
+    let aimed: { picked: OrbitNode | null; lit: number | null; arrived: boolean } = {
+      picked: null,
+      lit: null,
+      arrived: true,
+    };
+    /**
+     * The line drawing out to the person chosen, last, after any lines to people chosen before, which fade where they
+     * stand. `seconds` is how long the line takes, which a glide to the person may stretch.
+     */
+    const traces: { trace: Trace; seconds: number; elapsed: number; fading: number | null }[] = [];
+    /** Each step of strength's people, a department at a time, refilled every frame. */
+    const batches = Array.from({ length: (SHADES + 1) * departments.length }, () => [] as (typeof drawn)[number]);
 
     /** Ends the arrival, leaving the orbit at rest, and lets the controls and notes in. */
     function settle() {
@@ -366,7 +402,7 @@ function useOrbit(
     }
 
     function paint(now: number) {
-      const { inkColor, accentColor, fontFamily, haloColor } = paintStyle;
+      const { inkColor, fontFamily, haloColor } = paintStyle;
       frame = 0;
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
@@ -439,13 +475,44 @@ function useOrbit(
       const inView = (x: number, y: number) => x > left && x < right && y > top && y < bottom;
 
       const picked = choice.current ? (layout.byId.get(choice.current) ?? null) : null;
-      if (picked !== line.of) line = { of: picked, people: picked ? reportingLine(picked) : null };
+      if (picked !== line.of) {
+        line = { of: picked, people: picked ? reportingLine(picked) : null };
+        // The line to whoever was chosen before fades where it stands, and a new one sets off from the centre.
+        for (const tracing of traces) tracing.fading ??= 1;
+        if (picked) {
+          const trace = traceLine(picked);
+          // Chosen from the search, the view glides to the person: the line takes as long and lands with it.
+          const seconds = flight ? Math.max(trace.seconds, (1 - flight.t) * flight.seconds) : trace.seconds;
+          traces.push({ trace, seconds, elapsed: 0, fading: null });
+        }
+      }
+      for (let i = traces.length - 1; i >= 0; i--) {
+        const tracing = traces[i]!;
+        if (tracing.fading === null) tracing.elapsed = reduced ? Infinity : tracing.elapsed + dt;
+        else tracing.fading = reduced ? 0 : Math.max(0, tracing.fading - dt / DIM_SECONDS);
+        if (tracing.fading === 0) traces.splice(i, 1);
+      }
+      const drawing = traces.at(-1)?.fading === null ? traces.at(-1)! : null;
+      const arrived = !drawing || drawing.elapsed >= drawing.seconds;
       const lit = highlight.current;
-      // The person chosen and everyone reporting up to them stay; otherwise a department pointed at in the key stays.
+      if (picked !== aimed.picked || lit !== aimed.lit || arrived !== aimed.arrived) {
+        aimed = { picked, lit, arrived };
+        // The person chosen and everyone reporting up to them stay, once the line has reached them; otherwise a
+        // department pointed at in the key stays. Everything else dims.
+        for (const node of layout.nodes) {
+          const full = line.people ? arrived && line.people.has(node) : lit === null || lit === node.group;
+          strength.aim(indexOf.get(node)!, full ? 1 : 0, reduced);
+        }
+      }
+      const easing = strength.advance(dt);
       const dim = DIMMED + (DIMMED_CLOSEST - DIMMED) * (Math.log(zoom) / Math.log(closest));
-      const strength = (node: OrbitNode) =>
-        line.people ? (line.people.has(node) ? 1 : dim) : lit !== null && lit !== node.group ? dim : 1;
-      const levels = picked || lit !== null ? [dim, 1] : [1];
+      for (const batch of batches) batch.length = 0;
+      for (const group of departments) {
+        for (const item of drawn[group.index]!) {
+          const shade = Math.round(strength.shown[item.index]! * SHADES);
+          batches[shade * departments.length + group.index]!.push(item);
+        }
+      }
 
       ctx.lineWidth = 0.7 * px;
       ctx.strokeStyle = RING_COLOR;
@@ -458,15 +525,17 @@ function useOrbit(
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Reporting lines, a department at a time, then the dots over them.
+      // Reporting lines, faintest first and a department at a time, then the dots over them.
       ctx.lineWidth = 0.95 * px;
-      for (const level of levels) {
+      for (let shade = 0; shade <= SHADES; shade++) {
         for (const group of departments) {
-          ctx.globalAlpha = LINE_ALPHA * level;
+          const batch = batches[shade * departments.length + group.index]!;
+          if (!batch.length) continue;
+          ctx.globalAlpha = LINE_ALPHA * (dim + (1 - dim) * (shade / SHADES));
           ctx.strokeStyle = group.color.light;
           ctx.beginPath();
-          for (const { node, curve } of drawn[group.index]!) {
-            if (!curve || strength(node) !== level) continue;
+          for (const { curve } of batch) {
+            if (!curve) continue;
             const [x0, y0, x1, y1, x2, y2, x3, y3] = curve;
             if (!inView(x0, y0) && !inView(x3, y3) && !inView(x1, y1) && !inView(x2, y2)) continue;
             ctx.moveTo(x0, y0);
@@ -475,13 +544,15 @@ function useOrbit(
           ctx.stroke();
         }
       }
-      for (const level of levels) {
+      for (let shade = 0; shade <= SHADES; shade++) {
         for (const group of departments) {
-          ctx.globalAlpha = level;
+          const batch = batches[shade * departments.length + group.index]!;
+          if (!batch.length) continue;
+          ctx.globalAlpha = dim + (1 - dim) * (shade / SHADES);
           ctx.fillStyle = group.color.light;
           ctx.beginPath();
-          for (const { node } of drawn[group.index]!) {
-            if (strength(node) !== level || !inView(node.x, node.y)) continue;
+          for (const { node } of batch) {
+            if (!inView(node.x, node.y)) continue;
             const r = dotRadius(node, fit, zoom) * px;
             ctx.moveTo(node.x + r, node.y);
             ctx.arc(node.x, node.y, r, 0, 2 * Math.PI);
@@ -491,33 +562,8 @@ function useOrbit(
       }
       ctx.globalAlpha = 1;
 
-      // The person chosen and their line of managers back to the centre.
-      if (picked) {
-        ctx.lineWidth = 2.4 * px;
-        ctx.strokeStyle = inkColor;
-        ctx.beginPath();
-        for (let node: OrbitNode | null = picked; node?.parent; node = node.parent) {
-          const [x0, y0, x1, y1, x2, y2, x3, y3] = linkCurve(node.parent, node);
-          ctx.moveTo(x0, y0);
-          ctx.bezierCurveTo(x1, y1, x2, y2, x3, y3);
-        }
-        ctx.stroke();
-        for (let node: OrbitNode | null = picked; node; node = node.parent) {
-          const r = Math.max(3.5, dotRadius(node, fit, zoom) + 1) * px;
-          ctx.beginPath();
-          ctx.arc(node.x, node.y, r, 0, 2 * Math.PI);
-          ctx.fillStyle = colorOf(node);
-          ctx.fill();
-          ctx.lineWidth = 1.6 * px;
-          ctx.strokeStyle = inkColor;
-          ctx.stroke();
-        }
-        ctx.beginPath();
-        ctx.arc(picked.x, picked.y, (Math.max(3.5, dotRadius(picked, fit, zoom) + 1) + 4) * px, 0, 2 * Math.PI);
-        ctx.lineWidth = 2 * px;
-        ctx.strokeStyle = accentColor;
-        ctx.stroke();
-      }
+      // The person chosen and their line of managers back to the centre, over any line still fading from before.
+      for (const tracing of traces) drawTrace(tracing, zoom, px);
 
       // The person under the pointer: a ring, and their name beside it.
       const steady = pointer && !drag?.moved && !pinch;
@@ -574,8 +620,63 @@ function useOrbit(
         setStage(shown);
       }
 
-      if (onScreen && (flight || anchor)) frame = requestAnimationFrame(paint);
+      // A line is still drawing until its person's ring has settled, and a line from before until it has faded.
+      const tracing = traces.some(
+        (tracing) => tracing.fading !== null || tracing.elapsed < tracing.seconds + Math.max(TRACE.light, DIM_SECONDS),
+      );
+      if (onScreen && (flight || anchor || easing || tracing)) frame = requestAnimationFrame(paint);
       else last = 0;
+    }
+
+    /**
+     * One person's line of managers: drawn from the centre out as far as it has come, each manager lighting up as the
+     * line reaches them, and the person's own ring settling in as it lands. A line from a choice since changed fades.
+     */
+    function drawTrace(
+      { trace, seconds, elapsed, fading }: (typeof traces)[number],
+      zoom: number,
+      px: number,
+    ) {
+      const { inkColor, accentColor } = paintStyle;
+      const strong = fading ?? 1;
+      const { whole, part } = traceCut(trace, traceShare(elapsed, seconds) * trace.total);
+      ctx.globalAlpha = strong;
+      ctx.lineWidth = 2.4 * px;
+      ctx.strokeStyle = inkColor;
+      ctx.beginPath();
+      for (const curve of part ? [...trace.curves.slice(0, whole), part] : trace.curves.slice(0, whole)) {
+        const [x0, y0, x1, y1, x2, y2, x3, y3] = curve;
+        ctx.moveTo(x0, y0);
+        ctx.bezierCurveTo(x1, y1, x2, y2, x3, y3);
+      }
+      ctx.stroke();
+      trace.nodes.forEach((node, i) => {
+        const since = elapsed - traceTime(trace.total ? trace.reached[i]! / trace.total : 0, seconds);
+        const lit = since >= TRACE.light ? 1 : since > 0 ? 1 - (1 - since / TRACE.light) ** 2 : 0;
+        if (!lit) return;
+        const r = Math.max(3.5, dotRadius(node, fit, zoom) + 1) * px * (0.6 + 0.4 * lit);
+        ctx.globalAlpha = strong * lit;
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, r, 0, 2 * Math.PI);
+        ctx.fillStyle = colorOf(node);
+        ctx.fill();
+        ctx.lineWidth = 1.6 * px;
+        ctx.strokeStyle = inkColor;
+        ctx.stroke();
+      });
+      const landing = clamp((elapsed - seconds) / DIM_SECONDS, 0, 1);
+      if (landing > 0) {
+        const settled = 1 - (1 - landing) ** 3;
+        const person = trace.nodes[trace.nodes.length - 1]!;
+        const r = Math.max(3.5, dotRadius(person, fit, zoom) + 1) + 4 + 4 * (1 - settled);
+        ctx.globalAlpha = strong * settled;
+        ctx.beginPath();
+        ctx.arc(person.x, person.y, r * px, 0, 2 * Math.PI);
+        ctx.lineWidth = 2 * px;
+        ctx.strokeStyle = accentColor;
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
     }
     function start() {
       if (!frame && onScreen) frame = requestAnimationFrame(paint);
@@ -933,6 +1034,86 @@ function PersonDetails({ id, onClear }: { id: string | null; onClear: () => void
   );
 }
 
+/** How long the panel takes to let the person shown go, and then to bring the next in, in milliseconds. */
+const PANEL_OUT = 90;
+const PANEL_IN = 200;
+
+/**
+ * The panel's person, changing smoothly: whoever is shown fades out, the next fades in with their name rising into
+ * place, and the panel's height glides between theirs, so the key beneath it never jumps. The first person shown, and
+ * every change with reduced motion, simply appears.
+ */
+function PersonPanel({ id, onClear }: { id: string | null; onClear: () => void }) {
+  const reduced = useReducedMotion();
+  const frame = useRef<HTMLDivElement>(null);
+  const wanted = useRef(id);
+  const timer = useRef(0);
+  const [shown, setShown] = useState(id);
+  const [leaving, setLeaving] = useState(false);
+  /** How many times the person shown has changed: each change replays the entrance and the glide. */
+  const [swaps, setSwaps] = useState(0);
+
+  useEffect(() => {
+    wanted.current = id;
+    // A change while the person shown is still fading out joins that change, which shows whoever is wanted by then.
+    if (timer.current || id === shown) return;
+    const box = frame.current;
+    if (reduced || !box) {
+      setShown(id);
+      return;
+    }
+    // The panel holds its height while the person shown fades out.
+    delete box.dataset.gliding;
+    box.style.height = box.offsetHeight + "px";
+    setLeaving(true);
+    timer.current = window.setTimeout(() => {
+      timer.current = 0;
+      setLeaving(false);
+      setShown(wanted.current);
+      setSwaps((count) => count + 1);
+    }, PANEL_OUT);
+  }, [id, shown, reduced]);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  // With the next person in place, the panel glides from the height it held to theirs.
+  useLayoutEffect(() => {
+    const box = frame.current;
+    if (!swaps || !box) return;
+    const from = box.getBoundingClientRect().height;
+    box.style.height = "";
+    const to = box.getBoundingClientRect().height;
+    if (Math.abs(to - from) < 1) return;
+    box.style.height = from + "px";
+    box.dataset.gliding = "";
+    void box.offsetHeight;
+    box.style.height = to + "px";
+    const done = () => {
+      box.style.height = "";
+      delete box.dataset.gliding;
+    };
+    const ended = (event: TransitionEvent) => {
+      if (event.target === box && event.propertyName === "height") done();
+    };
+    const fallback = window.setTimeout(done, PANEL_IN + 150);
+    box.addEventListener("transitionend", ended);
+    return () => {
+      window.clearTimeout(fallback);
+      box.removeEventListener("transitionend", ended);
+    };
+  }, [swaps]);
+
+  return (
+    <div
+      className="orbit-person-frame"
+      ref={frame}
+      data-leaving={leaving ? "" : undefined}
+      data-entering={swaps ? "" : undefined}
+    >
+      <PersonDetails key={swaps} id={shown} onClear={onClear} />
+    </div>
+  );
+}
+
 /**
  * The reporting orbit: everyone on rings around the managing partner, one ring per level, with a slim panel beside it
  * for finding and following one person, and a key of department colours beneath.
@@ -944,6 +1125,8 @@ export function ReportingOrbit() {
   const [chosen, setChosen] = useState<string | null>(null);
   const [department, setDepartment] = useState<number | null>(null);
   const { stage, controls } = useOrbit(art, canvas, chosen, department, setChosen, (id) => navigate("/people/" + id));
+  // The ring's note steps aside, fading as the drawing dims, whenever anything is highlighted or the view zoomed.
+  const quiet = Boolean(chosen) || department !== null || Boolean(stage?.zoomed);
 
   // Until scripts run the canvas is a blank layer; after, it is the orbit itself, which takes keyboard focus.
   const surface = stage
@@ -965,7 +1148,7 @@ export function ReportingOrbit() {
           <div
             className="ring-note"
             aria-hidden="true"
-            style={{ visibility: chosen || department !== null || stage?.zoomed ? "hidden" : "visible" }}
+            style={{ visibility: quiet ? "hidden" : "visible", opacity: quiet ? 0 : undefined }}
           >
             <svg
               viewBox={`-${ORBIT_EXTENT} -${ORBIT_EXTENT} ${2 * ORBIT_EXTENT} ${2 * ORBIT_EXTENT}`}
@@ -1031,7 +1214,7 @@ export function ReportingOrbit() {
             controls.current.show(id);
           }}
         />
-        <PersonDetails id={chosen} onClear={() => setChosen(null)} />
+        <PersonPanel id={chosen} onClear={() => setChosen(null)} />
         <p className="visually-hidden" aria-live="polite">
           {chosen ? describe(chosen) : ""}
         </p>

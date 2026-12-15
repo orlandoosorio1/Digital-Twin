@@ -3,6 +3,8 @@ import {
   arrivalPoint,
   arrivalPose,
   closestZoom,
+  DIM_SECONDS,
+  fades,
   fitOrbit,
   keepInView,
   layOutOrbit,
@@ -10,10 +12,17 @@ import {
   ORBIT,
   ORBIT_EXTENT,
   peopleFinder,
+  splitCurve,
   toDrawing,
   toScreen,
+  TRACE,
+  traceCut,
+  traceLine,
+  traceShare,
+  traceTime,
   zoomAbout,
   zoomStops,
+  type Curve,
   type OrbitNode,
 } from "../components/orbit";
 import type { Employee } from "../data/model";
@@ -177,6 +186,121 @@ describe("the orbit's arrival", () => {
         }
       }
     }
+  });
+});
+
+/** A curve's length, measured finely. */
+function lengthOf(curve: Curve) {
+  const [x0, y0, x1, y1, x2, y2, x3, y3] = curve;
+  let length = 0;
+  let x = x0;
+  let y = y0;
+  for (let i = 1; i <= 2000; i++) {
+    const u = i / 2000;
+    const v = 1 - u;
+    const nx = v * v * v * x0 + 3 * v * v * u * x1 + 3 * v * u * u * x2 + u * u * u * x3;
+    const ny = v * v * v * y0 + 3 * v * v * u * y1 + 3 * v * u * u * y2 + u * u * u * y3;
+    length += Math.hypot(nx - x, ny - y);
+    x = nx;
+    y = ny;
+  }
+  return length;
+}
+
+describe("drawing a chosen person's line", () => {
+  const deepest = layout.nodes.reduce((a, b) => (b.depth > a.depth ? b : a));
+  const trace = traceLine(deepest);
+
+  it("runs from the managing partner out to the person, one curve per manager", () => {
+    expect(trace.nodes[0]).toBe(layout.root);
+    expect(trace.nodes.at(-1)).toBe(deepest);
+    expect(trace.curves).toHaveLength(deepest.depth);
+    trace.nodes.forEach((node, i) => i && expect(node.parent).toBe(trace.nodes[i - 1]));
+    expect(trace.reached[0]).toBe(0);
+    expect(trace.total).toBeCloseTo(
+      trace.curves.reduce((sum, curve) => sum + lengthOf(curve), 0),
+      0,
+    );
+  });
+
+  it("splits a curve into a first part that starts where it does and ends on it", () => {
+    const curve = trace.curves[1]!;
+    expect(splitCurve(curve, 1)).toEqual(curve.map((n) => expect.closeTo(n, 9)));
+    const [x0, y0, x1, y1, x2, y2, x3, y3] = curve;
+    for (const u of [0.25, 0.5, 0.9]) {
+      const part = splitCurve(curve, u);
+      const v = 1 - u;
+      expect(part.slice(0, 2)).toEqual([x0, y0]);
+      expect(part[6]).toBeCloseTo(v * v * v * x0 + 3 * v * v * u * x1 + 3 * v * u * u * x2 + u * u * u * x3, 9);
+      expect(part[7]).toBeCloseTo(v * v * v * y0 + 3 * v * v * u * y1 + 3 * v * u * u * y2 + u * u * u * y3, 9);
+      expect(lengthOf(part)).toBeLessThan(lengthOf(curve));
+    }
+  });
+
+  it("draws at an even pace along the line, edge by edge", () => {
+    for (const share of [0.1, 0.35, 0.5, 0.8]) {
+      const distance = share * trace.total;
+      const { whole, part } = traceCut(trace, distance);
+      const drawn = trace.curves.slice(0, whole).reduce((sum, curve) => sum + lengthOf(curve), 0);
+      expect(drawn + (part ? lengthOf(part) : 0)).toBeCloseTo(distance, 0);
+    }
+    expect(traceCut(trace, 0)).toEqual({ whole: 0, part: null });
+    expect(traceCut(trace, trace.total)).toEqual({ whole: trace.curves.length, part: null });
+  });
+
+  it("sets off briskly, slows into the person and lands on time", () => {
+    const { seconds } = trace;
+    expect(traceShare(0, seconds)).toBe(0);
+    expect(traceShare(seconds, seconds)).toBe(1);
+    expect(traceShare(seconds / 4, seconds)).toBeGreaterThan(0.25);
+    let before = 0;
+    for (let t = 0.02; t <= seconds; t += 0.02) {
+      const share = traceShare(t, seconds);
+      expect(share).toBeGreaterThanOrEqual(before);
+      before = share;
+      expect(traceTime(share, seconds)).toBeCloseTo(t, 6);
+    }
+  });
+
+  it("takes about half a second to the outer ring, less for a shorter line and none for the centre", () => {
+    expect(trace.seconds).toBeGreaterThan(0.4);
+    expect(trace.seconds).toBeLessThan(0.7);
+    const near = traceLine(layout.root.children[0]!);
+    expect(near.seconds).toBeLessThan(trace.seconds);
+    expect(near.seconds).toBeGreaterThanOrEqual(TRACE.seconds * TRACE.shortest);
+    expect(traceLine(layout.root)).toMatchObject({ curves: [], total: 0, seconds: 0 });
+  });
+});
+
+describe("dimming in the orbit", () => {
+  it("eases each person to their target over the fade, and holds them there", () => {
+    const strength = fades(3);
+    strength.aim(0, 0);
+    expect(strength.advance(DIM_SECONDS / 2)).toBe(true);
+    expect(strength.shown[0]).toBeCloseTo(0.5, 5);
+    expect(strength.shown[1]).toBe(1);
+    expect(strength.advance(DIM_SECONDS)).toBe(false);
+    expect(strength.shown[0]).toBe(0);
+    expect(strength.advance(1)).toBe(false);
+  });
+
+  it("turns back from where a person is, rather than jumping to full first", () => {
+    const strength = fades(1);
+    strength.aim(0, 0);
+    strength.advance(DIM_SECONDS * 0.75);
+    const partway = strength.shown[0]!;
+    strength.aim(0, 1);
+    strength.advance(0.001);
+    expect(strength.shown[0]).toBeCloseTo(partway, 3);
+    strength.advance(DIM_SECONDS);
+    expect(strength.shown[0]).toBe(1);
+  });
+
+  it("takes a person to their target at once when asked", () => {
+    const strength = fades(1);
+    strength.aim(0, 0, true);
+    expect(strength.shown[0]).toBe(0);
+    expect(strength.advance(0.016)).toBe(false);
   });
 });
 
