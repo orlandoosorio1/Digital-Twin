@@ -89,9 +89,11 @@ The strip beneath the footer links compresses the workforce into department shar
 
 Press `/` to search, Enter to open the results or Escape to return. The mobile menu traps focus while open and returns it to the trigger on dismissal. Navigating to a record focuses the main landmark. The masthead hides on downward scroll past 120 px and returns on upward scroll or focus. Sticky table headings follow it over 300 ms. Reduced motion keeps the masthead visible, stops automatic globe rotation and makes zoom changes immediate.
 
-The globe pauses under the pointer and off screen. Drag to turn it. Wheel, click or use the zoom controls to move closer. The stops at 2.7×, 4.7× and 8.3× successively show monograms, names and a profile card. On a phone, tap the globe to open it full screen, then drag, pinch or use the buttons. Tap a monogram for its card and again for its profile. Close returns to the same page position.
+The first time the globe comes into view, its dots knit together from the north pole down, one department's band after another, over 1.5 seconds while it turns. The band note follows once it is whole. Any zoom, drag, tap or key finishes the arrival at once. The globe pauses under the pointer and off screen. Drag to turn it. Wheel, click or use the zoom controls to move closer. The stops at 2.7×, 4.7× and 8.3× successively show monograms, names and a profile card. On a phone, tap the globe to open it full screen, then drag, pinch or use the buttons. Tap a monogram for its card and again for its profile. Close returns to the same page position.
 
-On arrival the reporting branches unfold from the managing partner to the outer ring over 1.5 seconds. The drawing settles over 1.7 seconds. The ring annotation, controls and hint appear as the branches reach the rim. Reduced motion shows the full chart immediately.
+On arrival the orbit is first seen from the side as a cone, with the managing partner at the top and each level of reporting a ring below. Over 1.8 seconds the view swings up to look straight down while the levels settle into one plane, and the cone becomes the orbit. The ring annotation, controls and hint appear once it lands. A wheel, press or key during the swing ends it at once.
+
+Both arrivals hold back the pre-rendered still drawing until their canvas starts, so the finished picture never flashes first. If scripts are late and the still drawing is already showing, the arrival is skipped. Reduced motion shows both drawings whole immediately.
 
 The orbit supports panning and zooming. Choose a person to trace their managers and direct or indirect reports. The search field offers up to eight matches. Arrow keys move through them and Enter selects one.
 

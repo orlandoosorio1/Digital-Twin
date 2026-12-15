@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  arrivalPoint,
+  arrivalPose,
   closestZoom,
   fitOrbit,
   keepInView,
@@ -113,6 +115,67 @@ describe("reporting orbit", () => {
       expect(stops[0]).toBe(1);
       expect(stops.at(-1)).toBeCloseTo(closest, 9);
       for (let i = 1; i < stops.length; i++) expect(stops[i]! / stops[i - 1]!).toBeCloseTo(closest ** 0.25, 9);
+    }
+  });
+});
+
+describe("the orbit's arrival", () => {
+  const levels = layout.rings.length - 1;
+  const steps = Array.from({ length: 51 }, (_, i) => i / 50);
+
+  it("ends on the flat drawing exactly, at its own size", () => {
+    const pose = arrivalPose(1, levels);
+    for (const node of layout.nodes) {
+      const at = arrivalPoint(node.x, node.y, node.depth, pose);
+      expect([at.x, at.y, at.scale]).toEqual([node.x, node.y, 1]);
+    }
+    // Just short of the end, it is already all but there, so handing over to the resting orbit shows no jump.
+    const almost = arrivalPose(0.995, levels);
+    for (const node of layout.nodes) {
+      const at = arrivalPoint(node.x, node.y, node.depth, almost);
+      expect(Math.hypot(at.x - node.x, at.y - node.y)).toBeLessThan(0.05);
+    }
+  });
+
+  it("opens as a cone: the managing partner on top and each deeper level lower", () => {
+    const pose = arrivalPose(0, levels);
+    const ys = layout.rings.map((_, depth) => {
+      const level = layout.nodes.filter((node) => node.depth === depth);
+      return level.reduce((sum, node) => sum + arrivalPoint(node.x, node.y, node.depth, pose).y, 0) / level.length;
+    });
+    for (let depth = 1; depth < ys.length; depth++) expect(ys[depth]!).toBeGreaterThan(ys[depth - 1]! + 20);
+    const top = arrivalPoint(layout.root.x, layout.root.y, 0, pose).y;
+    for (const node of layout.nodes) {
+      if (node !== layout.root) expect(arrivalPoint(node.x, node.y, node.depth, pose).y).toBeGreaterThan(top);
+    }
+  });
+
+  it("swings up and settles without overshooting", () => {
+    const poses = steps.map((t) => arrivalPose(t, levels));
+    for (let i = 1; i < poses.length; i++) {
+      expect(poses[i]!.sinPitch).toBeGreaterThanOrEqual(poses[i - 1]!.sinPitch);
+      expect(poses[i]!.sinYaw).toBeLessThanOrEqual(poses[i - 1]!.sinYaw);
+      expect(poses[i]!.sinYaw).toBeGreaterThanOrEqual(0);
+      expect(poses[i]!.lift).toBeLessThanOrEqual(poses[i - 1]!.lift);
+    }
+  });
+
+  it("keeps every dot and ring inside the drawing's frame throughout", () => {
+    for (const t of steps) {
+      const pose = arrivalPose(t, levels);
+      for (const node of layout.nodes) {
+        const at = arrivalPoint(node.x, node.y, node.depth, pose);
+        const r = node.size * 1.13 * at.scale;
+        expect(Math.abs(at.x) + r).toBeLessThanOrEqual(ORBIT_EXTENT);
+        expect(Math.abs(at.y) + r).toBeLessThanOrEqual(ORBIT_EXTENT);
+      }
+      for (let depth = 1; depth <= levels; depth++) {
+        for (let a = 0; a < 2 * Math.PI; a += Math.PI / 24) {
+          const radius = layout.rings[depth]!;
+          const at = arrivalPoint(radius * Math.cos(a), radius * Math.sin(a), depth, pose);
+          expect(Math.max(Math.abs(at.x), Math.abs(at.y))).toBeLessThanOrEqual(ORBIT_EXTENT);
+        }
+      }
     }
   });
 });

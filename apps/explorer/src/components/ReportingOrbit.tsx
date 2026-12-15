@@ -17,6 +17,9 @@ import { company } from "../data/snapshot";
 import { MinusIcon, OrbitIcon, PlusIcon } from "./Icons";
 import { DepartmentLink, PersonLink } from "./links";
 import {
+  ARRIVAL,
+  arrivalPoint,
+  arrivalPose,
   closestZoom,
   fitOrbit,
   holding,
@@ -28,6 +31,7 @@ import {
   toDrawing,
   toScreen,
   zoomStops,
+  type ArrivalPoint,
   type OrbitCamera,
   type OrbitFit,
   type OrbitNode,
@@ -68,6 +72,10 @@ const MARK_SCALE = 1.13;
 const DIMMED = 0.16;
 const DIMMED_CLOSEST = 0.4;
 const RING_COLOR = "rgba(27,28,30,.3)";
+/** Straight steps in each ring the arrival draws, which perspective turns from a circle into an ellipse. */
+const RING_STEPS = 180;
+/** In the arrival, the farthest dots fade by up to this much while the levels still stand apart. */
+const HAZE = 0.5;
 const busyRadius = layout.rings[largestRing.depth]!;
 const diagonal = -busyRadius / Math.SQRT2;
 const tenth = (n: number) => Math.round(n * 10) / 10;
@@ -104,7 +112,10 @@ const linePaths = departments.map((department) =>
     .join(""),
 );
 
-/** The orbit as the server draws it, and as it stays until scripts run: the canvas then draws the same over it. */
+/**
+ * The orbit as the server draws it, and as it stays until scripts run: the canvas then draws the same over it. Where
+ * the arrival may play, the page holds it back until then (orbit.css).
+ */
 const OrbitStill = memo(function OrbitStill() {
   return (
     <svg
@@ -178,6 +189,9 @@ interface Spot {
  *
  * The person chosen is drawn with their line of managers back to the centre, and everything else dims; pointing at a
  * department in the key dims the others.
+ *
+ * Where motion is welcome, the orbit arrives as a cone of levels seen from the side, which swings round to face the
+ * viewer and settles into the drawing (see ARRIVAL). A wheel, a press or a key during the swing ends it at once.
  */
 function useOrbit(
   box: RefObject<HTMLDivElement | null>,
@@ -249,6 +263,92 @@ function useOrbit(
     let closest = 8;
     let stops = zoomStops(closest);
     let shown: Stage = { zoomed: false, closest: false };
+    const levels = layout.rings.length - 1;
+    // The page holds the still drawing back while an arrival may yet play (orbit.css). If it already shows, because
+    // motion is unwelcome or scripts came late, the orbit stays as it is rather than swinging in over it again.
+    const still = art.querySelector(".orbit-marks");
+    const waiting = still ? getComputedStyle(still).opacity === "0" : false;
+    /** The arrival's progress from 0 to 1 while it plays, or null once the orbit is at rest. */
+    let arrival: number | null = !reduced && waiting ? 0 : null;
+    if (arrival !== null) art.dataset.arriving = "";
+    /** Each person as the arrival draws them, reused from frame to frame and drawn far to near. */
+    const placed = layout.nodes.map((node) => ({ node, color: colorOf(node), x: 0, y: 0, r: 0, near: 0 }));
+    const spare = [0, 1, 2, 3].map(() => ({ x: 0, y: 0, scale: 1, near: 0 }));
+
+    /** Ends the arrival, leaving the orbit at rest, and lets the controls and notes in. */
+    function settle() {
+      if (arrival === null) return;
+      arrival = null;
+      delete art.dataset.arriving;
+      art.dataset.arrived = "";
+    }
+
+    /** One frame of the arrival at progress `t`: the rings, the reporting lines and then the dots, far to near. */
+    function drawArrival(t: number, ratio: number) {
+      const pose = arrivalPose(t, levels);
+      const px = 1 / fit.scale;
+      const [a, b, c, d] = spare as [ArrivalPoint, ArrivalPoint, ArrivalPoint, ArrivalPoint];
+      // The cone fades in over the swing's first tenth, rather than appearing at once on the empty frame.
+      const appear = Math.min(1, t / 0.1);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, surface.width, surface.height);
+      ctx.setTransform(ratio * fit.scale, 0, 0, ratio * fit.scale, ratio * fit.cx, ratio * fit.cy);
+
+      ctx.globalAlpha = appear;
+      ctx.lineWidth = 0.7 * px;
+      ctx.strokeStyle = RING_COLOR;
+      ctx.setLineDash([2 * px, 5 * px]);
+      ctx.beginPath();
+      for (let depth = 1; depth <= levels; depth++) {
+        const radius = layout.rings[depth]!;
+        // From three o'clock round, as the resting orbit draws its rings, so the dashes land where they will stay.
+        for (let i = 0; i <= RING_STEPS; i++) {
+          const angle = (i / RING_STEPS) * 2 * Math.PI;
+          arrivalPoint(radius * Math.cos(angle), radius * Math.sin(angle), depth, pose, a);
+          if (i) ctx.lineTo(a.x, a.y);
+          else ctx.moveTo(a.x, a.y);
+        }
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Each line falls evenly from its manager's level to its report's.
+      ctx.lineWidth = 0.95 * px;
+      ctx.globalAlpha = LINE_ALPHA * appear;
+      for (const group of departments) {
+        ctx.strokeStyle = group.color.light;
+        ctx.beginPath();
+        for (const { node, curve } of drawn[group.index]!) {
+          if (!curve) continue;
+          const from = node.depth - 1;
+          arrivalPoint(curve[0], curve[1], from, pose, a);
+          arrivalPoint(curve[2], curve[3], from + 1 / 3, pose, b);
+          arrivalPoint(curve[4], curve[5], from + 2 / 3, pose, c);
+          arrivalPoint(curve[6], curve[7], node.depth, pose, d);
+          ctx.moveTo(a.x, a.y);
+          ctx.bezierCurveTo(b.x, b.y, c.x, c.y, d.x, d.y);
+        }
+        ctx.stroke();
+      }
+
+      for (const dot of placed) {
+        arrivalPoint(dot.node.x, dot.node.y, dot.node.depth, pose, a);
+        dot.x = a.x;
+        dot.y = a.y;
+        dot.near = a.near;
+        dot.r = dotRadius(dot.node, fit, 1) * a.scale * px;
+      }
+      placed.sort((p, q) => p.near - q.near);
+      const haze = HAZE * pose.lift;
+      for (const dot of placed) {
+        ctx.globalAlpha = (1 - haze * clamp((1 - dot.near) / 2, 0, 1)) * appear;
+        ctx.fillStyle = dot.color;
+        ctx.beginPath();
+        ctx.arc(dot.x, dot.y, dot.r, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
 
     /** The person whose dot is at canvas spot `spot`, within reach of a pointer or a finger. */
     function nodeAt(spot: Spot, reach: number) {
@@ -282,6 +382,19 @@ function useOrbit(
       fit = fitOrbit(width, height);
       closest = closestZoom(layout.spacing, fit);
       stops = zoomStops(closest);
+
+      if (arrival !== null) {
+        arrival = reduced ? 1 : Math.min(1, arrival + dt / ARRIVAL.seconds);
+        if (arrival < 1) {
+          drawArrival(arrival, ratio);
+          art.dataset.live = "";
+          if (onScreen) frame = requestAnimationFrame(paint);
+          else last = 0;
+          return;
+        }
+        // The swing's last frame is the resting orbit itself, drawn below.
+        settle();
+      }
 
       if (flight) {
         flight.t = reduced ? 1 : Math.min(1, flight.t + dt / flight.seconds);
@@ -470,6 +583,7 @@ function useOrbit(
     wake.current = start;
 
     function flyTo(to: OrbitCamera, seconds = 0.8) {
+      settle();
       anchor = null;
       flight = { from: { ...camera }, to: keepInView({ ...to, zoom: clamp(to.zoom, 1, closest) }), seconds, t: 0 };
       start();
@@ -507,6 +621,10 @@ function useOrbit(
     // Over the orbit the wheel zooms toward the cursor. At the whole view, scrolling down is the page's.
     function wheel(event: WheelEvent) {
       if (event.target !== surface) return;
+      if (arrival !== null) {
+        settle();
+        start();
+      }
       const spot = local(event);
       if (!spot) return;
       const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 400 : 1);
@@ -522,6 +640,12 @@ function useOrbit(
     }
     function down(event: PointerEvent) {
       if (event.target !== surface || (event.pointerType !== "touch" && event.button !== 0)) return;
+      // A press during the arrival only ends it: it neither chooses anyone nor zooms.
+      if (arrival !== null) {
+        settle();
+        start();
+        return;
+      }
       const spot = local(event);
       if (!spot) return;
       // At the whole view a finger scrolls the page, and a tap comes one stop closer; zoomed in, it moves and pinches.
@@ -606,6 +730,10 @@ function useOrbit(
       start();
     }
     function key(event: globalThis.KeyboardEvent) {
+      if (arrival !== null) {
+        settle();
+        start();
+      }
       const nudge = 0.3 * Math.min(fit.cx, fit.cy);
       const moves: Record<string, Spot> = {
         ArrowLeft: { x: -nudge, y: 0 },
@@ -664,6 +792,8 @@ function useOrbit(
       art.removeEventListener("pointerleave", leave);
       surface.removeEventListener("keydown", key);
       delete art.dataset.live;
+      delete art.dataset.arriving;
+      delete art.dataset.arrived;
       surface.style.cursor = "";
       wake.current = () => {};
       controls.current = NO_CONTROLS;

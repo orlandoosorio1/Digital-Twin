@@ -31,40 +31,27 @@
 .orbit-art canvas:focus-visible {
   outline-offset: -2px;
 }
-/* The pre-rendered SVG and the canvas start together, so hydration doesn't restart the reveal. */
+/* The canvas plays the orbit's arrival: a cone of levels seen from the side swings round into the drawing (see
+   ReportingOrbit.tsx). Until the canvas takes over, the still drawing waits for it, so the finished orbit never flashes
+   up first; should scripts not arrive, it shows after a moment anyway. The ring's note and the controls come in once
+   the swing has landed. */
 @media (prefers-reduced-motion: no-preference) {
-  .orbit-art > svg,
-  .orbit-art > canvas {
-    mask-position: center;
-    mask-repeat: no-repeat;
-    animation:
-      orbit-reveal 1.5s cubic-bezier(0.45, 0.05, 0.25, 1),
-      orbit-settle 1.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  html[data-arrive] .orbit-art:not([data-live]) :is(.orbit-marks, .ring-note) {
+    animation: orbit-wait 0s 2.5s backwards;
   }
-  .ring-note,
-  .orbit-controls,
-  .orbit-hint {
-    animation: orbit-details 400ms ease 1.1s backwards;
+  .orbit-art[data-arriving] :is(.ring-note, .orbit-controls, .orbit-hint) {
+    opacity: 0;
+  }
+  .orbit-art[data-arrived] :is(.ring-note, .orbit-controls, .orbit-hint) {
+    animation: orbit-details 450ms ease backwards;
   }
   .orbit-art:focus-within :is(.orbit-controls, .orbit-hint) {
     opacity: 1 !important;
   }
 }
-@keyframes orbit-reveal {
-  from,
-  to {
-    mask-image: radial-gradient(circle closest-side, #000 72%, transparent);
-  }
+@keyframes orbit-wait {
   from {
-    mask-size: 0% 0%;
-  }
-  to {
-    mask-size: 145% 145%;
-  }
-}
-@keyframes orbit-settle {
-  from {
-    transform: scale(0.86) rotate(-8deg);
+    opacity: 0;
   }
 }
 @keyframes orbit-details {

@@ -7,6 +7,8 @@ import {
   EXPLORE_MARGIN,
   fitGlobe,
   GLOBE,
+  KNIT,
+  knitShown,
   placeOnGlobe,
   pointerReach,
   projectGlobe,
@@ -159,6 +161,44 @@ describe("employee globe", () => {
       levels.forEach((level, k) => expect(detailShown(level, stop)).toBe(k < index ? 1 : 0));
     });
     expect(ZOOM.stops.at(-1)).toBe(ZOOM.max);
+  });
+
+  it("knits the globe together from the north pole down, whole at the end of its arrival", () => {
+    const count = points.length;
+    const times = Array.from({ length: 61 }, (_, k) => (k / 60) * KNIT.seconds);
+    // Nothing shows before the arrival starts, and everyone shows, exactly, once it ends.
+    for (let index = 0; index < count; index++) {
+      expect(knitShown(index, count, 0)).toBe(0);
+      expect(knitShown(index, count, KNIT.seconds)).toBe(1);
+      expect(knitShown(index, count, KNIT.seconds + 5)).toBe(1);
+    }
+    for (const elapsed of times) {
+      for (let index = 1; index < count; index++) {
+        const shown = knitShown(index, count, elapsed);
+        expect(shown).toBeGreaterThanOrEqual(0);
+        expect(shown).toBeLessThanOrEqual(1);
+        // A dot placed earlier, which lies farther north, has come at least as far as any placed after it.
+        expect(points[index - 1]!.y).toBeGreaterThan(points[index]!.y);
+        expect(knitShown(index - 1, count, elapsed)).toBeGreaterThanOrEqual(shown);
+      }
+    }
+    // Each dot only ever grows in, and takes KNIT.dot to do so: never a pop.
+    for (const index of [0, 1, Math.floor(count / 2), count - 1]) {
+      let previous = 0;
+      let first = Infinity;
+      let whole = Infinity;
+      for (let elapsed = 0; elapsed <= KNIT.seconds; elapsed += 0.005) {
+        const shown = knitShown(index, count, elapsed);
+        expect(shown).toBeGreaterThanOrEqual(previous);
+        if (shown > 0 && first === Infinity) first = elapsed;
+        if (shown === 1 && whole === Infinity) whole = elapsed;
+        previous = shown;
+      }
+      expect(whole - first).toBeGreaterThan(KNIT.dot - 0.011);
+    }
+    // Halfway through, the north is in and the south still to come; each department's band arrives in turn.
+    expect(knitShown(0, count, KNIT.seconds / 2)).toBe(1);
+    expect(knitShown(count - 1, count, KNIT.seconds / 2)).toBe(0);
   });
 
   it("puts a dot within the pointer's reach from every spot on the front of the resting globe", () => {

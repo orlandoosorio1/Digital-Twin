@@ -143,6 +143,26 @@
 .field-art[data-live] .globe-dots {
   visibility: hidden;
 }
+/* With scripts running and motion allowed, the canvas knits the globe together on arrival, so the still dots never
+   show first. The band note waits for the globe and then fades in. Should the canvas not start, both appear anyway
+   after a moment. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-arrive] .field-art:not([data-live]) :is(.globe-dots, .band-note) {
+    animation: globe-await 0s 2.5s backwards;
+  }
+  .band-note {
+    transition: opacity 400ms ease;
+  }
+  .field-art[data-arriving] .band-note {
+    opacity: 0;
+    transition: none;
+  }
+}
+@keyframes globe-await {
+  from {
+    visibility: hidden;
+  }
+}
 /* Over the globe the wheel zooms and a drag turns it, so it never starts a text selection. Once zoomed, a finger
    turns and pinches it too; at rest a finger scrolls the page, and a tap opens it to explore. */
 .field-art {

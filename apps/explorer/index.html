@@ -23,6 +23,12 @@
     <meta name="twitter:card" content="summary_large_image" />
 
     <title>Osorio Explorer</title>
+    <script>
+      // Set before the first paint: with scripts running and motion allowed, the globe and the orbit hold back their
+      // still drawings so that their canvases can play the arrival instead (overview.css, orbit.css).
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: no-preference)").matches)
+        document.documentElement.setAttribute("data-arrive", "");
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -151,6 +151,125 @@ export function linkCurve(from: OrbitNode, to: OrbitNode) {
   ] as const;
 }
 
+/**
+ * The orbit's arrival. It opens seen from the side: the managing partner at the top and each level of reporting a
+ * layer below, its ring wider than the one above, so the hierarchy stands as a cone. The view then swings up to look
+ * straight down while the layers settle into one plane, and the cone becomes the orbit.
+ */
+export const ARRIVAL = {
+  /** How long the swing takes, in seconds. */
+  seconds: 1.8,
+  /** How far above the horizon the view starts, in radians: low enough to see the levels stacked, high enough to see
+   *  each ring as an ellipse. */
+  pitch: 0.26,
+  /** How far the drawing starts turned about its centre, in radians. It turns back to none as the view rises. */
+  yaw: 0.45,
+  /** The height between neighbouring levels as the arrival begins, in drawing units. */
+  levelGap: 64,
+  /** The viewer's distance from the centre, in drawing units: the nearer, the stronger the perspective. */
+  distance: 1800,
+} as const;
+
+/**
+ * A timing curve from (0, 0) to (1, 1) through control points (x1, y1) and (x2, y2), as CSS's cubic-bezier() draws
+ * it: for a share of the time taken, the share of the way travelled.
+ */
+function cubicBezier(x1: number, y1: number, x2: number, y2: number) {
+  const along = (a: number, b: number, s: number) => 3 * a * (1 - s) ** 2 * s + 3 * b * (1 - s) * s * s + s ** 3;
+  return (t: number) => {
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    let low = 0;
+    let high = 1;
+    for (let i = 0; i < 32; i++) {
+      const middle = (low + high) / 2;
+      if (along(x1, x2, middle) < t) low = middle;
+      else high = middle;
+    }
+    return along(y1, y2, (low + high) / 2);
+  };
+}
+
+/** The swing's pace: it sets off gently, turns most in its first half and spends the rest landing. */
+const swing = cubicBezier(0.35, 0, 0.25, 1);
+
+/** Which way the view looks at a moment of the arrival, and how tall the layers stand. */
+export interface ArrivalPose {
+  cosPitch: number;
+  sinPitch: number;
+  cosYaw: number;
+  sinYaw: number;
+  /** The share of the layers' starting height that remains, from 1 down to 0. */
+  lift: number;
+  /** The height between neighbouring levels now, in drawing units. */
+  rise: number;
+  /** The managing partner's height above the drawing's plane, with the layers centred about it. */
+  top: number;
+  /** How far the picture moves up to keep the cone in the middle of the frame, in drawing units. */
+  shift: number;
+}
+
+/** The view at progress `t` of the arrival, from 0 to 1, for an orbit of `levels` levels below the centre. */
+export function arrivalPose(t: number, levels: number): ArrivalPose {
+  if (t >= 1) return { cosPitch: 0, sinPitch: 1, cosYaw: 1, sinYaw: 0, lift: 0, rise: 0, top: 0, shift: 0 };
+  const e = swing(Math.max(0, t));
+  const pitch = ARRIVAL.pitch + (Math.PI / 2 - ARRIVAL.pitch) * e;
+  const yaw = ARRIVAL.yaw * (1 - e);
+  // The layers keep most of their height while the view climbs, and settle into one plane as it lands.
+  const lift = 1 - e ** 1.5;
+  const rise = ARRIVAL.levelGap * lift;
+  const top = (levels / 2) * rise;
+  const cosPitch = Math.cos(pitch);
+  const sinPitch = Math.sin(pitch);
+  // The cone's top is the managing partner, or the far side of the outermost ring once the view is high enough.
+  const highest = Math.min(-top * cosPitch, top * cosPitch - ORBIT.radius * sinPitch);
+  const lowest = top * cosPitch + ORBIT.radius * sinPitch;
+  return {
+    cosPitch,
+    sinPitch,
+    cosYaw: Math.cos(yaw),
+    sinYaw: Math.sin(yaw),
+    lift,
+    rise,
+    top,
+    shift: (highest + lowest) / 2,
+  };
+}
+
+/** A point of the arrival as drawn: where it falls, in drawing units about the centre, how much nearer perspective
+ *  makes it look, and how near the viewer it is, from about -1 (far) to 1 (near). */
+export interface ArrivalPoint {
+  x: number;
+  y: number;
+  scale: number;
+  near: number;
+}
+
+/**
+ * Where the drawing point (x, y) falls in the arrival, lifted to the height of level `depth`, which may lie between
+ * levels, as for a point along a reporting line. At the end of the arrival every point falls on itself. Pass `into`
+ * to reuse it.
+ */
+export function arrivalPoint(
+  x: number,
+  y: number,
+  depth: number,
+  pose: ArrivalPose,
+  into: ArrivalPoint = { x: 0, y: 0, scale: 1, near: 0 },
+) {
+  const across = x * pose.cosYaw - y * pose.sinYaw;
+  // The drawing's lower half lies on the viewer's side.
+  const toward = x * pose.sinYaw + y * pose.cosYaw;
+  const height = pose.top - depth * pose.rise;
+  const nearer = height * pose.sinPitch + toward * pose.cosPitch;
+  const scale = ARRIVAL.distance / (ARRIVAL.distance - nearer);
+  into.x = across * scale;
+  into.y = (toward * pose.sinPitch - height * pose.cosPitch) * scale - pose.shift;
+  into.scale = scale;
+  into.near = nearer / ORBIT_EXTENT;
+  return into;
+}
+
 /** The view: the drawing point at the middle of the canvas, and how far the view has zoomed in on it. */
 export interface OrbitCamera {
   x: number;

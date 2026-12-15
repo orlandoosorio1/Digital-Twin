@@ -13,6 +13,8 @@ import {
   dotSpacing,
   fitGlobe,
   GLOBE,
+  KNIT,
+  knitShown,
   OPACITY_STEPS,
   placeOnGlobe,
   pointerReach,
@@ -36,6 +38,10 @@ const groups = company.departments.map((department) => ({
 }));
 const largest = groups.reduce((a, b) => (a.members.length >= b.members.length ? a : b));
 const points = placeOnGlobe(groups.map((group) => group.members));
+/** Each dot's place in the order the globe was laid out, from the north pole down: the order it arrives in. */
+const placed = new Map(points.map((point, index) => [point, index]));
+/** The share of the globe's canvas that must be in view before its arrival starts. */
+const ARRIVE_IN_VIEW = 0.3;
 /** The camera at rest: the whole globe, tipped toward the viewer. */
 const REST: Camera = { yaw: 0, pitch: GLOBE.tilt, zoom: 1 };
 /** The globe at rest: what the server draws, and where the spin starts. */
@@ -126,6 +132,10 @@ interface GlobeParts {
  * on the globe, pauses while the globe is off screen, and never starts with reduced motion. It is the overview's one
  * animation drawn frame by frame (DESIGN.md).
  *
+ * The first time the globe comes into view it arrives: its dots knit together from the north pole down, one
+ * department's band after another (KNIT), while it turns. Anything that zooms, turns or opens it finishes the arrival
+ * at once. With reduced motion it is whole from the start.
+ *
  * The view zooms inside the globe's own circle, which never grows on the page: the wheel zooms toward the cursor, a
  * click comes one stop closer to the spot clicked, and a drag turns the globe under the pointer. Once zoomed, a finger
  * turns and pinches it too; at rest a finger scrolls the page.
@@ -206,6 +216,17 @@ function useGlobe(
     /** A finger down on the resting globe that may yet be a tap rather than the start of a scroll. */
     let tap: (Spot & { id: number; time: number }) | null = null;
     let shown: Stage = { zoomed: false, closest: false, people: false, exploring: false };
+    // The page holds the still dots back while an arrival may yet play (overview.css). If they already show, because
+    // motion is unwelcome or scripts came late, the globe stays whole rather than knitting itself again over them.
+    const still = art.querySelector(".globe-dots");
+    const waiting = still ? getComputedStyle(still).visibility === "hidden" : false;
+    /** The arrival is still to finish: how many seconds into it the globe is, counted only while it is in view. */
+    let knitting = !reduced && waiting;
+    let knitted = 0;
+    /** Enough of the globe has come into view for its arrival to start. */
+    let seen = typeof IntersectionObserver === "undefined";
+    /** How fully each dot shows during the arrival, by its place in the layout. */
+    const arrived = new Float32Array(points.length);
     let cursor = "";
     let fontsAsked = false;
     let view = { scale: 1, left: 0, top: 0 };
@@ -269,15 +290,24 @@ function useGlobe(
     function paint(now: number) {
       const { inkColor, accentColor, fontFamily, lensColor, ringColor } = paintStyle;
       frame = 0;
-      const guided = flight !== null || anchor !== null || drag !== null || pinch !== null;
+      const arriving = knitting && seen;
+      const guided = arriving || flight !== null || anchor !== null || drag !== null || pinch !== null;
       // The spin moves the nearest dots about half a pixel in a thirtieth of a second, so it draws at most that often.
-      // Zooming and turning by hand draw every frame.
+      // The arrival, zooming and turning by hand draw every frame.
       if (!guided && last && now - last < 1000 / 30 - 4) {
         frame = requestAnimationFrame(paint);
         return;
       }
-      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+      const passed = last ? (now - last) / 1000 : 0;
+      const dt = Math.min(0.05, passed);
       last = now;
+      // The arrival keeps its own clock from the frames it draws: a long frame while the page settles moves it on by
+      // at most a tenth of a second, so none of it is skipped, yet a slow phone still finishes it on time. The frame
+      // it ends on shows the whole globe, as it rests.
+      if (arriving) {
+        knitted += Math.min(0.1, passed);
+        if (knitted >= KNIT.seconds) knitting = false;
+      }
 
       if (flight) {
         flight.t = reduced ? 1 : Math.min(1, flight.t + dt / flight.seconds);
@@ -368,10 +398,17 @@ function useGlobe(
         ctx.fillStyle = lensColor;
         ctx.fillRect(GLOBE.cx - rim, GLOBE.cy - rim, 2 * rim, 2 * rim);
       }
-      // One path per shade and department, faintest (farthest) first: about 150 fills a frame instead of 1,000.
+      // One path per shade and department, faintest (farthest) first: about 150 fills a frame instead of 1,000. While
+      // the globe arrives, each dot's share of its arrival scales its shade, so arriving dots join the same batches.
       for (const batch of batches) batch.length = 0;
       for (const dot of projectGlobe(points, camera, drawn)) {
-        const shade = Math.round(dotOpacity(dot.depth) * (dot.depth < 0 ? back : 1 - facesShown) * OPACITY_STEPS);
+        let strong = dotOpacity(dot.depth) * (dot.depth < 0 ? back : 1 - facesShown);
+        if (knitting) {
+          const index = placed.get(dot.point)!;
+          arrived[index] = knitShown(index, points.length, knitted);
+          strong *= arrived[index]!;
+        }
+        const shade = Math.round(strong * OPACITY_STEPS);
         if (!shade || (zoomed && Math.hypot(dot.x - GLOBE.cx, dot.y - GLOBE.cy) > rim + 8)) continue;
         batches[shade * groups.length + dot.point.group]!.push(dot);
       }
@@ -383,7 +420,9 @@ function useGlobe(
         ctx.globalAlpha = (Math.floor(key / groups.length) / OPACITY_STEPS) * strength[group]!;
         ctx.beginPath();
         for (const dot of batch) {
-          const r = dotRadius(dot.depth) * MARK_SCALE * grow;
+          // An arriving dot grows from half its size as it appears.
+          const size = knitting ? 0.5 + 0.5 * arrived[placed.get(dot.point)!]! : 1;
+          const r = dotRadius(dot.depth) * MARK_SCALE * grow * size;
           ctx.moveTo(dot.x + r, dot.y);
           ctx.arc(dot.x, dot.y, r, 0, TURN);
         }
@@ -472,11 +511,13 @@ function useGlobe(
       }
       ctx.globalAlpha = 1;
       art.dataset.live = "";
+      art.toggleAttribute("data-arriving", knitting);
 
       const steady = over && !drag?.moved && !pinch;
       // Zoomed out, the department of the front dot nearest the pointer, within reach of one from anywhere on the front.
+      // The pointer starts picking departments once the globe has arrived.
       let nearest: number | null = null;
-      if (steady && zoom < DEPARTMENT_ZOOM) {
+      if (steady && zoom < DEPARTMENT_ZOOM && !knitting) {
         let reach = REACH * zoom;
         for (const dot of drawn) {
           const distance = Math.hypot(dot.x - pointer!.x, dot.y - pointer!.y);
@@ -559,7 +600,14 @@ function useGlobe(
       }
 
       // A new card is laid out after this frame, so one more frame places it.
-      const moving = speed > 0 || spin > 0 || settling || tipping || flight !== null || anchor !== null;
+      const moving =
+        (knitting && seen) ||
+        speed > 0 ||
+        spin > 0 ||
+        settling ||
+        tipping ||
+        flight !== null ||
+        anchor !== null;
       const again = changed || relayout;
       relayout = false;
       if (onScreen && (moving || again)) frame = requestAnimationFrame(paint);
@@ -631,6 +679,10 @@ function useGlobe(
       if (!frame && onScreen) frame = requestAnimationFrame(paint);
     }
     wake.current = start;
+    /** Someone reached for the globe while it was still arriving: it is whole at once. */
+    function arrive() {
+      knitting = false;
+    }
 
     /** Glides to `end`, bringing the globe's point drawn at `at` to the centre. */
     function flyTo(end: number, at: Spot = { x: GLOBE.cx, y: GLOBE.cy }, seconds = 0.8) {
@@ -702,6 +754,7 @@ function useGlobe(
       const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 400 : 1);
       if (!delta || (isWhole(goal) && delta > 0 && !flight)) return;
       event.preventDefault();
+      arrive();
       keyed = false;
       if (flight) {
         goal = camera.zoom;
@@ -727,6 +780,7 @@ function useGlobe(
       }
       surface.setPointerCapture(event.pointerId);
       pressed.set(event.pointerId, spot);
+      arrive();
       keyed = false;
       flight = null;
       anchor = null;
@@ -775,6 +829,7 @@ function useGlobe(
         tap = null;
         if (event.type === "pointerup" && event.timeStamp - spot.time < 600) {
           exploring = true;
+          arrive();
           keyed = false;
           clickAt(spot);
           start();
@@ -811,6 +866,7 @@ function useGlobe(
       } else if (turns[event.key]) flyTo(flight ? flight.end : camera.zoom, turns[event.key], 0.3);
       else return;
       event.preventDefault();
+      arrive();
       keyboard = true;
       keyed = true;
       start();
@@ -825,6 +881,7 @@ function useGlobe(
     }
     function motion() {
       reduced = media?.matches ?? false;
+      if (reduced) arrive();
       start();
     }
 
@@ -835,9 +892,24 @@ function useGlobe(
             onScreen = entry?.isIntersecting ?? true;
             start();
           });
+    // The arrival waits until a fair share of the globe is in view, so on a phone, where it sits below the fold, it
+    // plays when scrolled to rather than unseen.
+    const arrival =
+      seen || !knitting
+        ? null
+        : new IntersectionObserver(
+            (entries) => {
+              if (!entries.some((entry) => entry.intersectionRatio >= ARRIVE_IN_VIEW)) return;
+              seen = true;
+              arrival?.disconnect();
+              start();
+            },
+            { threshold: ARRIVE_IN_VIEW },
+          );
     const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => start());
     // The canvas, not the art: explored, the canvas fills the screen while the art keeps its place in the page.
     visibility?.observe(surface);
+    arrival?.observe(surface);
     resize?.observe(surface);
     media?.addEventListener("change", motion);
     art.addEventListener("wheel", wheel, { passive: false });
@@ -855,6 +927,7 @@ function useGlobe(
       alive = false;
       cancelAnimationFrame(frame);
       visibility?.disconnect();
+      arrival?.disconnect();
       resize?.disconnect();
       media?.removeEventListener("change", motion);
       art.removeEventListener("wheel", wheel);
@@ -867,6 +940,7 @@ function useGlobe(
       surface.removeEventListener("focus", focus);
       surface.removeEventListener("blur", blur);
       delete art.dataset.live;
+      art.removeAttribute("data-arriving");
       art.style.removeProperty("--globe-inset-x");
       art.style.removeProperty("--globe-inset-y");
       surface.style.cursor = "";

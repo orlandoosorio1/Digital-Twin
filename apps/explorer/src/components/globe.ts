@@ -32,6 +32,24 @@ export function smoothstep(from: number, to: number, value: number) {
 export const detailShown = (level: { at: number; fade: number }, zoom: number) =>
   smoothstep(level.at - level.fade, level.at + level.fade, zoom);
 
+/**
+ * The globe's arrival: its dots appear in the order they were placed, from the north pole down, so each department's
+ * band fills in turn. The whole knit takes `seconds`, and each dot takes `dot` of them to ease in.
+ */
+export const KNIT = { seconds: 1.5, dot: 0.24 } as const;
+
+/**
+ * How fully the `index`th of `count` dots, in placement order, shows `elapsed` seconds into the arrival, from 0 to 1.
+ * The dots start in turn, a little slower at the poles than across the middle, and the last one is whole at exactly
+ * KNIT.seconds. Each rises quickly and settles gently, so the edge that sweeps down the globe stays soft.
+ */
+export function knitShown(index: number, count: number, elapsed: number) {
+  const place = count > 1 ? index / (count - 1) : 0;
+  const start = (KNIT.seconds - KNIT.dot) * (0.55 * place + 0.45 * place * place * (3 - 2 * place));
+  const t = Math.min(1, Math.max(0, (elapsed - start) / KNIT.dot));
+  return 1 - (1 - t) ** 3;
+}
+
 /** The furthest the globe tips toward or away from the viewer, short of looking straight down a pole. */
 export const PITCH_LIMIT = 1.35;
 
