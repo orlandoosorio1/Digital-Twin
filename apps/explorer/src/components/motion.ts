@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 
 const REDUCE = "(prefers-reduced-motion: reduce)";
 
@@ -77,6 +77,36 @@ export function useSlidingMark(
     };
   }, [box, mark, selector, ready]);
   useLayoutEffect(() => place.current(true), [current, ready]);
+}
+
+/** At most this many new rows settle in, a screen's worth; any further new rows, out of sight below, simply appear. */
+const SETTLING_ROWS = 20;
+
+/** The attributes that make a row settle in (directories.css), merged with any style of its own. */
+export type Settle = (id: string, style?: CSSProperties) => { "data-settle"?: ""; style?: CSSProperties };
+
+/**
+ * Marks the rows that are new to a list, so that they settle in, a few milliseconds apart (directories.css), while
+ * rows that were already shown stay still. On arrival every row is new; after a filter or "See more", only those not
+ * shown before. `ids` are the rows shown, in order. Pass `memory` to remember them across a remount of the list.
+ * The first render marks rows the same way on the server and in the browser, so hydration matches.
+ */
+export function useSettling(ids: readonly string[], memory?: RefObject<Set<string>>): Settle {
+  const own = useRef(new Set<string>());
+  const shown = memory ?? own;
+  const order = new Map<string, number>();
+  for (const id of ids) {
+    if (order.size === SETTLING_ROWS) break;
+    if (!shown.current.has(id)) order.set(id, order.size);
+  }
+  useEffect(() => {
+    shown.current = new Set(ids);
+  });
+  return (id, style) => {
+    const place = order.get(id);
+    if (place === undefined) return style ? { style } : {};
+    return { "data-settle": "", style: { ...style, "--settle": place } as CSSProperties };
+  };
 }
 
 /** Sent on the document as the masthead starts to slide away or back, so sticky table labels can follow it. */

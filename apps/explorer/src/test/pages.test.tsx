@@ -66,7 +66,9 @@ describe("every page renders", { timeout: 60_000 }, () => {
   });
 
   it("filters the people directory from the URL", () => {
-    expect(unescape(render("/people?status=left"))).toContain("<p>35 people</p>");
-    expect(unescape(render("/people"))).toContain("<p>1,000 people</p>");
+    // The count rolls over when a filter changes it, so its number sits in spans: read the text without them.
+    const text = (url: string) => unescape(render(url)).replace(/<\/?span[^>]*>/g, "");
+    expect(text("/people?status=left")).toContain("<p>35 people</p>");
+    expect(text("/people")).toContain("<p>1,000 people</p>");
   });
 });

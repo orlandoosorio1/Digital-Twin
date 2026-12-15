@@ -3,6 +3,7 @@ import { OnThisPage } from "../components/OnThisPage";
 import { Link, useParams } from "react-router";
 import { Blocks } from "../components/Blocks";
 import { EngagementLink, PersonLink } from "../components/links";
+import { useSettling } from "../components/motion";
 import { Breadcrumbs, Facts, NotFound, usePageTitle } from "../components/Page";
 import { CellText, Table } from "../components/Table";
 import { formatDate } from "../data/dates";
@@ -11,13 +12,15 @@ import { company, SNAPSHOT_FOLDER } from "../data/snapshot";
 
 export function Documents() {
   usePageTitle("Documents");
+  const agreed = company.engagements.filter((e) => statementOfWork(e.engagementId));
+  // The statements settle in as the page opens.
+  const settle = useSettling(agreed.map((e) => e.engagementId));
   return (
     <>
-      <header className="index-lead on-field bleed">
+      <header className="index-lead on-field bleed" data-rise="">
         <h1>Documents</h1>
         <p>
-          {company.engagements.filter((e) => statementOfWork(e.engagementId)).length} statements of work agreed with
-          clients.
+          {agreed.length} statements of work agreed with clients.
         </p>
       </header>
       <Table>
@@ -37,7 +40,7 @@ export function Documents() {
               <tr
                 key={engagement.engagementId}
                 className="statement-row"
-                style={departmentStyle(engagement.leadDepartmentId)}
+                {...settle(engagement.engagementId, departmentStyle(engagement.leadDepartmentId))}
               >
                 <td>
                   <Link to={`/documents/${engagement.engagementId}`}>

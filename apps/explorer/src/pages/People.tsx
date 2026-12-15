@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { useSearchParams } from "react-router";
 import { DepartmentLink, EngagementLink, OfficeName, PersonLink } from "../components/links";
+import { useSettling } from "../components/motion";
 import { usePageTitle } from "../components/Page";
+import { Rolling } from "../components/Rolling";
 import { CellText, Table } from "../components/Table";
-import { JOB_LEVEL, people, STAFFING_STATUS } from "../data/labels";
+import { formatCount, JOB_LEVEL, STAFFING_STATUS } from "../data/labels";
 import type { Employee, StaffingStatus } from "../data/model";
 import { hasLeft, sortByName, statusLabel } from "../data/queries";
 import { company } from "../data/snapshot";
@@ -31,6 +33,8 @@ export function People() {
   usePageTitle("People");
   const [params, setParams] = useSearchParams();
   const rows = sortByName(company.employees.filter((employee) => matches(employee, params)));
+  // The people the list showed last, kept here because a change of filter builds the list afresh.
+  const shown = useRef(new Set<string>());
 
   function setFilter(name: Filter, value: string) {
     const next = new URLSearchParams(params);
@@ -44,7 +48,9 @@ export function People() {
       <div className="directory-title on-field bleed">
         <h1>People</h1>
         <div aria-live="polite">
-          <p>{people(rows.length)}</p>
+          <p>
+            <Rolling>{formatCount(rows.length)}</Rolling> {rows.length === 1 ? "person" : "people"}
+          </p>
         </div>
       </div>
       <form className="filters" onSubmit={(event) => event.preventDefault()}>
@@ -107,14 +113,21 @@ export function People() {
         )}
       </form>
 
-      <PeopleTable key={JSON.stringify(["department", "office", "status"].map((key) => params.get(key)))} rows={rows} />
+      <PeopleTable
+        key={JSON.stringify(["department", "office", "status"].map((key) => params.get(key)))}
+        rows={rows}
+        shown={shown}
+      />
     </>
   );
 }
 
 /** The first batch of rows, with "See more" adding the next batch in place. */
-function PeopleTable({ rows }: { rows: Employee[] }) {
+function PeopleTable({ rows, shown }: { rows: Employee[]; shown: RefObject<Set<string>> }) {
   const [limit, setLimit] = useState(BATCH);
+  const visible = rows.slice(0, limit);
+  // Rows new to the list settle in; those it already showed stay still.
+  const settle = useSettling(visible.map((employee) => employee.employeeId), shown);
   const body = useRef<HTMLTableSectionElement>(null);
   // The first row a "See more" added, which takes keyboard focus once it is drawn.
   const firstAdded = useRef<number | null>(null);
@@ -142,10 +155,10 @@ function PeopleTable({ rows }: { rows: Employee[] }) {
           </tr>
         </thead>
         <tbody ref={body}>
-          {rows.slice(0, limit).map((employee) => {
+          {visible.map((employee) => {
             const assignment = company.currentAssignmentByEmployee.get(employee.employeeId);
             return (
-              <tr key={employee.employeeId}>
+              <tr key={employee.employeeId} {...settle(employee.employeeId)}>
                 <td>
                   <PersonLink id={employee.employeeId} />
                 </td>

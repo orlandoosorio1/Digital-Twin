@@ -55,7 +55,8 @@ describe("editorial content in server HTML", () => {
     ] as const) {
       const html = render(url);
       const body = html.slice(html.indexOf("<tbody>"), html.indexOf("</tbody>"));
-      expect(body.match(/<tr>/g)).toHaveLength(size);
+      // The first rows carry the attributes that let them settle in, so match the tag rather than its exact text.
+      expect(body.match(/<tr[\s>]/g)).toHaveLength(size);
       expect(html.includes("See more ↓")).toBe(size === 100);
     }
   });

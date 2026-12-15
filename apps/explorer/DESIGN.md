@@ -97,6 +97,8 @@ The first time the client teams come into view, each disc blooms from its centre
 
 The globe, orbit and client teams hold back their pre-rendered still drawings until scripts can play the arrival, so the finished picture never flashes first. If scripts are late and the still drawing is already showing, the arrival is skipped. Reduced motion shows every drawing whole immediately.
 
+The lists move only as something arrives or changes. Rows new to a list settle in, rising 6 px as they fade in over 0.3 s, 20 ms apart and at most twenty, after arrival, a filter or See more; rows already shown stay still. A figure a filter changes, such as the People count or the Systems cost, rolls over in 0.24 s, the old one sliding up out of a window the width of the new. On Engagements, Systems and Documents the title and its line rise in, and the Engagements team strip fills from left to right. Nothing moves while a page is being read.
+
 The orbit supports panning and zooming. Choose a person to trace their managers and direct or indirect reports. The rest dims over 0.2 s while their line of managers draws out from the managing partner, each manager lighting as it passes; chosen from the search, the line lands with the camera. Pointing at a department dims the others the same way. The person panel fades between people and its height glides. The search field offers up to eight matches. Arrow keys move through them and Enter selects one.
 
 Both drawings accept plus and minus for zoom, arrows for movement, Enter for the selected profile and Escape to clear or reset. Each has a pre-rendered SVG and a canvas that takes over when the page becomes interactive. Content is readable immediately, including when scripts are disabled.

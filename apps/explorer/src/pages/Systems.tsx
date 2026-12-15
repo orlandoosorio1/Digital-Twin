@@ -1,6 +1,8 @@
 import { useSearchParams } from "react-router";
 import { DepartmentLink, PersonLink, SystemLink } from "../components/links";
+import { useSettling } from "../components/motion";
 import { usePageTitle } from "../components/Page";
+import { Rolling } from "../components/Rolling";
 import { Table } from "../components/Table";
 import { formatUsd, TIER } from "../data/labels";
 import { company } from "../data/snapshot";
@@ -22,6 +24,8 @@ export function Systems() {
   );
   const owningDepartments = company.departments.filter((d) => company.systemsByDepartment.has(d.departmentId));
   const capabilities = [...new Set(company.systems.map((s) => s.capability))].sort();
+  // Systems a filter brings into the list settle in; those already listed stay still.
+  const settle = useSettling(rows.map((s) => s.systemId));
 
   function setFilter(name: Filter, value: string) {
     const next = new URLSearchParams(params);
@@ -33,10 +37,13 @@ export function Systems() {
   const cost = formatUsd(rows.reduce((sum, s) => sum + s.annualCostUsd, 0));
   return (
     <>
-      <header className="index-lead on-field bleed">
+      <header className="index-lead on-field bleed" data-rise="">
         <h1>Systems</h1>
         <p className="price">
-          <strong>{cost}</strong> per year across {rows.length} {rows.length === 1 ? "system" : "systems"}
+          <strong>
+            <Rolling>{cost}</Rolling>
+          </strong>{" "}
+          per year across <Rolling>{String(rows.length)}</Rolling> {rows.length === 1 ? "system" : "systems"}
         </p>
       </header>
       <form className="filters" onSubmit={(event) => event.preventDefault()}>
@@ -110,7 +117,7 @@ export function Systems() {
         </thead>
         <tbody>
           {rows.map((system) => (
-            <tr key={system.systemId}>
+            <tr key={system.systemId} {...settle(system.systemId)}>
               <td>
                 <SystemLink id={system.systemId} />
               </td>

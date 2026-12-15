@@ -475,3 +475,72 @@ tbody tr:is(:hover, :focus-within) {
     font-stretch: inherit;
   }
 }
+
+/* Motion on the list pages, only as something arrives or changes: rows new to a list settle in (useSettling), figures
+   roll over when a filter changes them (Rolling), a page's header rises in, and the engagements' team strip fills
+   from left to right. Nothing moves while the page is being read. */
+/* A rolling figure shows through a window as wide as the new figure; the old one, rolling away, takes no room. */
+.rolling {
+  display: inline-grid;
+  overflow: clip;
+  overflow-clip-margin: 0.1em;
+}
+.rolling > * {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+.rolling-was {
+  display: none;
+  width: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  tbody tr[data-settle] {
+    animation: row-settle 300ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--settle) * 20ms) backwards;
+  }
+  .rolling [data-rolled] {
+    animation: roll-in 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .rolling-was {
+    display: block;
+    animation: roll-out 240ms cubic-bezier(0.4, 0, 0.6, 1) forwards;
+  }
+  .index-lead[data-rise] > :is(h1, p) {
+    animation: lead-rise 320ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .index-lead[data-rise] > p {
+    animation-delay: 60ms;
+  }
+  .distribution span {
+    transform-origin: left;
+    animation: segment-fill 360ms cubic-bezier(0.3, 0.7, 0.2, 1) calc(140ms + var(--segment, 0) * 70ms) backwards;
+  }
+}
+@keyframes row-settle {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes roll-in {
+  from {
+    opacity: 0;
+    translate: 0 0.45em;
+  }
+}
+@keyframes roll-out {
+  to {
+    opacity: 0;
+    translate: 0 -0.45em;
+  }
+}
+@keyframes lead-rise {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes segment-fill {
+  from {
+    transform: scaleX(0);
+  }
+}

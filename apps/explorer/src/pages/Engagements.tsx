@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { DepartmentLink, EngagementLink } from "../components/links";
 import { usePageTitle } from "../components/Page";
 import { Table } from "../components/Table";
@@ -10,17 +11,17 @@ export function Engagements() {
   usePageTitle("Engagements");
   return (
     <>
-      <header className="index-lead on-field bleed">
+      <header className="index-lead on-field bleed" data-rise="">
         <h1>Engagements</h1>
         <p>{company.engagements.length} client engagements and their delivery teams, commercial terms and progress.</p>
         <div className="distribution" role="img" aria-label="Team sizes in table order, coloured by lead practice">
-          {company.engagements.map((e) => {
+          {company.engagements.map((e, index) => {
             const size = activeTeam(e.engagementId).length;
             return (
               <span
                 key={e.engagementId}
                 title={e.name + " · " + size}
-                style={{ ...departmentStyle(e.leadDepartmentId), flexGrow: size }}
+                style={{ ...departmentStyle(e.leadDepartmentId), flexGrow: size, "--segment": index } as CSSProperties}
               />
             );
           })}
