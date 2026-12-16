@@ -9,9 +9,10 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run typecheck && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "typecheck": "node ./node_modules/typescript7/bin/tsc --noEmit",
     "test": "vitest run",
     "test:browser": "playwright test --grep-invert @sweep",
     "test:routes": "playwright test --grep @sweep"
@@ -31,7 +32,12 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "typescript": "^7.0.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-x": "^5.30.9",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.76.0",
+    "typescript7": "npm:typescript@^7.0.2",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
   }

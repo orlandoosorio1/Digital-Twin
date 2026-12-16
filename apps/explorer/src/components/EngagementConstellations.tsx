@@ -123,6 +123,7 @@ function useArrival(row: RefObject<HTMLOListElement | null>) {
     const still = discs?.querySelector("path");
     const motion = window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches ?? false;
     if (!discs || !still || !motion || typeof IntersectionObserver === "undefined") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- The mounted drawing and its computed visibility determine the first frame.
       setArrival("still");
       return;
     }

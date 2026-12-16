@@ -57,6 +57,7 @@ export function OnThisPage() {
   useEffect(() => {
     if (typeof document === "undefined") return;
     const nodes = readHeadings();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Sync with the rendered headings, including their actual focus targets.
     setHeadings(nodes);
     setLabels(nodes.map((heading) => heading.textContent ?? ""));
     setCurrent(0);

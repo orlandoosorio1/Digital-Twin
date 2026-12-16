@@ -198,6 +198,7 @@ function useSimulationView(requested: Scenario | undefined, origin?: LibraryPlac
     const panel = content.current;
     if (reduced || !panel?.animate || document.hidden) {
       footerTop.current = null;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- With no browser animation to finish, swap before moving focus.
       if (active !== requested) setActive(requested);
       return;
     }

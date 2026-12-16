@@ -10,6 +10,7 @@ Use Node.js 24.x to match CI and the package engine. The app has its own lockfil
 cd apps/explorer
 npm ci
 npm run dev        # development server, normally http://localhost:5173
+npm run lint       # focused Hooks, JSX and TypeScript checks
 npm run typecheck  # optional standalone check, also included in the build
 npm test           # model, rendering, drawings, records and build contracts
 npm run build      # check types and write the static site to dist/
@@ -18,6 +19,8 @@ npm run test:browser  # production Chromium checks against dist/
 npm run test:routes   # extended adoption sweep for every fixed page
 npm run preview    # production files, normally http://localhost:4173
 ```
+
+[ESLint](eslint.config.js) checks Hooks, JSX keys and a small set of TypeScript and control-flow rules. The `typescript` alias supplies the [TypeScript 6 API](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) required by typescript-eslint. `npm run typecheck` and the build call the `typescript7` compiler explicitly because both packages can install a command named `tsc`.
 
 The browser tests start their own preview on 127.0.0.1 port 4191 and close it afterwards. Run them after a build. The production preview approximates clean paths locally. Verify redirects, response headers and caches on the actual host separately.
 

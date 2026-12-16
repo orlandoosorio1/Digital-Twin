@@ -2,6 +2,8 @@
 
 Use Python 3.12 to match CI. The generator uses only the standard library and supports Python 3.11 or newer. To check the supported minimum, repeat the verification with Python 3.11. On Windows set `PYTHON` to the installed interpreter path if `scripts\python.cmd` cannot find it. On macOS or Linux use `python3`. The [Explorer](../apps/explorer/README.md#run-it) has its own Node 24 installation steps.
 
+Inside `apps/explorer`, run `npm run lint` to check the app, browser tests and build plugins. Treat changes to effect dependencies as behavior changes and recheck the interactions they control.
+
 ## Generate and verify
 
 ```powershell

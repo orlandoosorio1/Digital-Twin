@@ -44,7 +44,7 @@ python3 -B scripts/explore.py ENG-003 --roster --snapshot data/2026-12-31-r2
 python3 -B scripts/explore.py EMP-000006 --snapshot data/2026-12-31-r2
 ```
 
-The [data workflow](.github/workflows/verify.yml) runs the Python suite, replays both releases with different hash seeds and checks the generated review and answer keys on pushes to main and pull requests. The [Explorer workflow](.github/workflows/explorer.yml) tests and builds the site for changes to the app, release 2 or its workflow.
+The [data workflow](.github/workflows/verify.yml) runs the Python suite, replays both releases with different hash seeds and checks the generated review and answer keys on pushes to main and pull requests. The [Explorer workflow](.github/workflows/explorer.yml) runs lint and unit tests, builds the site and tests it in Chromium for changes to the app, release 2 or its workflow.
 
 ## Repository guide
 

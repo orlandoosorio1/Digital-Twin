@@ -24,6 +24,8 @@ jobs:
           cache: npm
           cache-dependency-path: apps/explorer/package-lock.json
       - run: npm ci
+      - name: Check Hooks and TypeScript sources
+        run: npm run lint
       - name: Test the data model and render every page
         run: npm test
       - name: Build and check first-visit script sizes

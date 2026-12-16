@@ -217,6 +217,7 @@ export function AboutProject() {
   const [target, setTarget] = useState<HTMLElement | null>(null);
   const open = () => setTarget(document.body);
   useLayoutEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Storage and the portal target are available only after mount.
     if (firstVisit()) open();
   }, []);
   return (
