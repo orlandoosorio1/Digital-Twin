@@ -480,6 +480,23 @@ class ReleaseTwo(unittest.TestCase):
             for system, spare in expect.get("fallbacks", {}).items():
                 self.assertEqual(got["fallbacks"].get(system), spare, spec["id"])
 
+    def test_billing_issue_dates_and_face_value(self):
+        result = json.loads(scenario_answers.ANSWER_KEY.read_text(encoding="utf-8"))["scenarios"]["S4"]
+        self.assertIn("Which invoices would be issued late, and what is their combined face value?", result["question"])
+        scheduled = {row["invoiceId"]: row for row in self.t["invoices.csv"]
+                     if row["status"] == "scheduled" and "2027-01-04" <= row["issueDate"] <= "2027-01-08"}
+        delayed = result["invoicesDelayed"]
+        self.assertCountEqual([row["invoiceId"] for row in delayed], list(scheduled))
+        self.assertEqual(len(delayed), 4)
+        for row in delayed:
+            invoice = scheduled[row["invoiceId"]]
+            self.assertEqual(row["issueDate"], invoice["issueDate"])
+            self.assertEqual(row["newIssueDate"], "2027-01-11")
+            self.assertEqual(Decimal(str(row["amountUsd"])), Decimal(invoice["amountUsd"]))
+        face_value = sum(Decimal(row["amountUsd"]) for row in scheduled.values())
+        self.assertEqual(face_value, Decimal("15772348.80"))
+        self.assertEqual(Decimal(str(result["totals"]["billingDelayedUsd"])), face_value)
+
     def test_savings_preserve_capabilities(self):
         # Reconstruct the approved six proposals from the published rows, independently of the evaluator.
         review = json.loads(scenario_answers.ANSWER_KEY.read_text(encoding="utf-8"))["scenarios"]["S7"]

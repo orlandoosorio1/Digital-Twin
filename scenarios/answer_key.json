@@ -510,7 +510,7 @@
     },
     "S4": {
       "title": "Finance and billing down for the first week of January",
-      "question": "Finance and billing is down from January 4 to 8, 2027. Which invoices are held up, and how much cash arrives late?",
+      "question": "Finance and billing is down from January 4 to 8, 2027. Which invoices would be issued late, and what is their combined face value?",
       "systemsDown": [
         "Finance and billing"
       ],

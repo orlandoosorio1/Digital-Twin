@@ -97,7 +97,7 @@ Still available, with how many affected people already hold an account:
 
 ## S4. Finance and billing down for the first week of January
 
-Finance and billing is down from January 4 to 8, 2027. Which invoices are held up, and how much cash arrives late?
+Finance and billing is down from January 4 to 8, 2027. Which invoices would be issued late, and what is their combined face value?
 
 Unavailable to the people in scope: Finance and billing. 5 working day(s), 40 hours per person.
 
