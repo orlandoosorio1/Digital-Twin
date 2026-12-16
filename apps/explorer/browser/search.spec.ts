@@ -6,6 +6,7 @@ test("the search shortcut needs Control and leaves forms and dialogs alone", asy
   await visit(page, "/people");
   const trigger = page.locator(".search-trigger");
   const field = page.locator(".mast-search input");
+  await expect(trigger).toHaveAccessibleName("Search");
   await expect(trigger).toHaveAttribute("aria-keyshortcuts", "Control+/");
   await expect(trigger.locator("kbd")).toHaveText("Ctrl+/");
   await page.setViewportSize({ width: 1100, height: 800 });
@@ -33,6 +34,8 @@ test("the search shortcut needs Control and leaves forms and dialogs alone", asy
   await expect(field).toHaveCount(0);
   await page.keyboard.press("Escape");
   await page.setViewportSize({ width: 390, height: 750 });
+  await expect(trigger).toHaveAccessibleName("Search");
+  await expect(trigger.locator("kbd")).toBeHidden();
   await page.locator(".menu-trigger").click();
   await page.keyboard.press("Control+/");
   await expect(field).toHaveCount(0);

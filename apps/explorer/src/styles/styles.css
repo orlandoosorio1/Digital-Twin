@@ -349,7 +349,11 @@ body:has(.menu-overlay[open]) {
   }
 }
 @media (max-width: 760px) {
-  .search-trigger span,
+  /* Keep the button's name available when only the icon fits. */
+  .search-trigger span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
   .search-trigger kbd {
     display: none;
   }

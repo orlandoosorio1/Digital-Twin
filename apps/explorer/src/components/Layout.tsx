@@ -129,14 +129,13 @@ function Masthead({ reduced, onMenuNavigate }: { reduced: boolean; onMenuNavigat
             type="button"
             className="search-trigger"
             ref={trigger}
-            aria-label="Open search"
             aria-keyshortcuts="Control+/"
             aria-expanded={searching}
             onClick={() => setSearching(true)}
           >
             <SearchIcon />
             <span>Search</span>
-            <kbd>Ctrl+/</kbd>
+            <kbd aria-hidden="true">Ctrl+/</kbd>
           </button>
           {searching && (
             <form
