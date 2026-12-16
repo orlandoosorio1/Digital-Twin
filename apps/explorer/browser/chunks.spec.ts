@@ -91,9 +91,32 @@ test("Back can abandon a slow transition without a late view or focus change", a
   expect(errors).toEqual([]);
 });
 
+test("the Fairmont walkthrough reuses the delivery and account views", async ({ page }) => {
+  const errors = await observe(page);
+  const files: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().endsWith(".js")) files.push(request.url());
+  });
+  await visit(page, "/documents/ENG-003");
+  async function follow(path: string) {
+    const start = files.length;
+    await page.locator(`main a[href="${path}"]`).first().click();
+    await expect(page).toHaveURL(path);
+    await expect(page.locator("main")).toBeFocused();
+    return files.slice(start);
+  }
+  expect(await follow("/engagements/ENG-003")).toEqual([]);
+  expect(await follow("/workstreams/WS-003-BAL")).toEqual([]);
+  const scripts = await follow("/people/EMP-000006");
+  expect(scripts.some((url) => url.includes("/AccountRecords-"))).toBe(true);
+  expect(scripts.some((url) => url.includes("/system_access"))).toBe(true);
+  expect(await follow("/systems/SYS-025")).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
 test("a first record requests its view and account data in parallel", async ({ page }) => {
   const errors = await observe(page);
-  const module = await pauseRequests(page, /\/assets\/Person-[^/]+\.js$/);
+  const module = await pauseRequests(page, /\/assets\/AccountRecords-[^/]+\.js$/);
   const data = await pauseRequests(page, /\/assets\/system_access[^/]*\.js$/);
   await visit(page, "/workstreams/WS-003-BAL");
   await page.locator('main a[href="/people/EMP-000006"]').first().click();
