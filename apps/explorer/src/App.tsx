@@ -1,4 +1,4 @@
-import { use, type ComponentType } from "react";
+import { use, useEffect, type ComponentType } from "react";
 import { matchRoutes, useLocation, useParams, useRoutes } from "react-router";
 import { Layout } from "./components/Layout";
 import { NotFound } from "./components/Page";
@@ -39,7 +39,7 @@ function page(
     return <View />;
   }
 
-  return { path, file, prepare, needsAccounts, Component };
+  return { path, file, request, prepare, needsAccounts, Component };
 }
 
 // Follow the contract into its delivery team or cross between an employee
@@ -73,11 +73,31 @@ export function matchedPage(path: string, search = "") {
   if (!match) return;
   const { route, params } = match;
   const accounts = route.needsAccounts(params, search);
-  return { file: route.file, accounts, prepare: () => route.prepare(accounts) };
+  return {
+    file: route.file,
+    accounts,
+    prepare: () => route.prepare(accounts),
+    start: () => route.request(accounts),
+  };
 }
 
 const routes = [{ Component: Layout, children: [...pages, { path: "*", Component: NotFound }] }];
 
 export function App() {
+  useEffect(() => {
+    const navigation = window.navigation;
+    if (!navigation) return;
+
+    // Start the same request the route reads, as soon as the address
+    // changes. Without this event the route starts it during render.
+    function startPage() {
+      const { pathname, search } = window.location;
+      // Keep the rejection on the cached promise for the route boundary.
+      matchedPage(pathname, search)?.start().catch(() => {});
+    }
+    navigation.addEventListener("currententrychange", startPage);
+    return () => navigation.removeEventListener("currententrychange", startPage);
+  }, []);
+
   return useRoutes(routes);
 }

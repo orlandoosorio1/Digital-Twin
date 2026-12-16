@@ -45,7 +45,12 @@ test("a warm transition keeps the old page, then moves focus and reuses the modu
   const errors = await observe(page);
   const { requests, release } = await pauseRequests(page, orbit);
   await visit(page, "/people");
-  await page.locator('.primary-nav a[href="/organization"]').click();
+  const link = page.locator('.primary-nav a[href="/organization"]');
+  await link.hover();
+  await link.focus();
+  await expect(link).toBeFocused();
+  expect(requests).toHaveLength(0);
+  await link.press("Enter");
   await expect.poll(() => requests.length).toBe(1);
   await expect(page.locator("main h1")).toHaveText("People");
   release();
@@ -56,6 +61,20 @@ test("a warm transition keeps the old page, then moves focus and reuses the modu
   await page.goForward();
   await expect(page.locator("main h1")).toHaveText("Organization");
   expect(requests).toHaveLength(1);
+  expect(errors).toEqual([]);
+});
+
+test("the route still loads its view and data without the Navigation API", async ({ page }) => {
+  const errors = await observe(page);
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "navigation", { value: undefined });
+  });
+  await visit(page, "/workstreams/WS-003-BAL");
+  await page.locator('main a[href="/people/EMP-000006"]').first().click();
+  await expect(page.locator("main h1")).toHaveText("María Elena García");
+  await expect(page.locator("main")).toBeFocused();
+  await page.goBack();
+  await expect(page.locator("main h1")).toHaveText("Loan balance reconciliation");
   expect(errors).toEqual([]);
 });
 
