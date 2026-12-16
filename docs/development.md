@@ -4,6 +4,8 @@ Use Python 3.12 to match CI. The generator uses only the standard library and su
 
 Inside `apps/explorer`, run `npm run lint` to check the app, browser tests and build plugins. Treat changes to effect dependencies as behavior changes and recheck the interactions they control.
 
+The two verification workflows use read-only repository access. When updating GitHub Actions, check the release and full commit ID against the publisher’s repository and update the version comment with the pin. Keep the Explorer npm cache tied to its own lockfile.
+
 ## Generate and verify
 
 ```powershell
