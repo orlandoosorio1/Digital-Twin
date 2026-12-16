@@ -25,7 +25,7 @@ export function usePageTitle(title: string) {
   }, [title]);
 }
 
-export interface Crumb {
+interface Crumb {
   label: string;
   to?: string;
 }

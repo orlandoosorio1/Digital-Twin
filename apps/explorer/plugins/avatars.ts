@@ -94,12 +94,12 @@ const PROBE_STEP = 7919;
 
 type Hairstyle = (typeof HAIRSTYLES)[Presentation][number];
 
-export interface Person {
+interface Person {
   employeeId: string;
   displayName: string;
 }
 
-export interface Look {
+interface Look {
   presentation: Presentation;
   hairstyle: Hairstyle;
   hairColor: HairColor;
@@ -180,12 +180,12 @@ export function avatarOptions(employeeId: string, look: Look) {
 }
 
 /** The picture for one person: a transparent background, so the page can fill the circle with a department colour. */
-export function avatarSvg(employeeId: string, look: Look): string {
+function avatarSvg(employeeId: string, look: Look): string {
   // The smile artwork uses a fixed tongue fill outside the configurable skin, hair and clothing palettes.
   return createAvatar(avataaars, avatarOptions(employeeId, look)).toString().replaceAll("#FF4F6D", "#886380");
 }
 
-export interface AvatarSet {
+interface AvatarSet {
   /** Changes whenever any picture changes, so the files can be cached for good under it. */
   version: string;
   files: Map<string, string>;

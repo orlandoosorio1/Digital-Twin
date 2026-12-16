@@ -83,7 +83,7 @@ export function useSlidingMark(
 const SETTLING_ROWS = 20;
 
 /** The attributes that make a row settle in (directories.css), merged with any style of its own. */
-export type Settle = (id: string, style?: CSSProperties) => { "data-settle"?: ""; style?: CSSProperties };
+type Settle = (id: string, style?: CSSProperties) => { "data-settle"?: ""; style?: CSSProperties };
 
 /** Give the first new rows a short stagger. The initial server and client lists
  * both start with no previous rows. Only a committed render advances the list. */

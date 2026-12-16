@@ -7,13 +7,13 @@
  */
 
 /** Distance between neighbouring dots, and each dot's radius, in drawing units. */
-export const DOT_SPACING = 6.5;
+const DOT_SPACING = 6.5;
 export const DOT_RADIUS = 2.6;
 /** Room around the outermost dots for their radius and stroke. */
 const PAD = DOT_RADIUS + 1.4;
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 
-export interface Wedge {
+interface Wedge {
   departmentId: string;
   /** Dot centres, relative to the disc's centre, each with its place in the spiral: 0 at the centre, rising outward. */
   dots: { x: number; y: number; order: number }[];

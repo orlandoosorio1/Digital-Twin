@@ -2,7 +2,7 @@ import { parseCsv } from "./csv";
 import { coversDate } from "./dates";
 
 /** Calendar date as written in the exports: YYYY-MM-DD, local to America/New_York. */
-export type IsoDate = string;
+type IsoDate = string;
 
 export type JobLevel =
   | "executive"
@@ -38,27 +38,27 @@ export interface Employee {
   officeId: string;
 }
 
-export interface Department {
+interface Department {
   departmentId: string;
   name: string;
   kind: "practice" | "internal";
   headEmployeeId: string;
 }
 
-export interface Office {
+interface Office {
   officeId: string;
   name: string;
   kind: "headquarters" | "office" | "remote";
   city: string | null;
 }
 
-export interface Client {
+interface Client {
   clientId: string;
   name: string;
   industry: string;
 }
 
-export interface Sponsor {
+interface Sponsor {
   sponsorId: string;
   clientId: string;
   displayName: string;
@@ -93,7 +93,7 @@ export interface Engagement {
   workEnvironment: "firm" | "client";
 }
 
-export interface Workstream {
+interface Workstream {
   workstreamId: string;
   engagementId: string;
   name: string;
@@ -117,7 +117,7 @@ export interface Assignment {
   isPrimary: boolean;
 }
 
-export interface PlannedStaffing {
+interface PlannedStaffing {
   engagementId: string;
   departmentId: string;
   plannedCount: number;
@@ -182,7 +182,7 @@ interface Account {
   lastActiveDate: IsoDate | null;
 }
 
-export interface EngagementSystem {
+interface EngagementSystem {
   engagementId: string;
   /** Null when the whole engagement team needs the system. */
   workstreamId: string | null;
@@ -191,7 +191,7 @@ export interface EngagementSystem {
   reason: string;
 }
 
-export interface Manifest {
+interface Manifest {
   companyName: string;
   snapshotDate: IsoDate;
   quarterStart: IsoDate;

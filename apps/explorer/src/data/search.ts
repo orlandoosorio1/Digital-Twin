@@ -1,13 +1,13 @@
 import type { Company } from "./model";
 import { byEmployee } from "./order";
 
-export interface SearchHit {
+interface SearchHit {
   to: string;
   label: string;
   detail: string;
 }
 
-export interface SearchGroup {
+interface SearchGroup {
   title: string;
   hits: SearchHit[];
 }

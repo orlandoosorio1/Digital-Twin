@@ -359,7 +359,7 @@ function cubicBezier(x1: number, y1: number, x2: number, y2: number) {
 const swing = cubicBezier(0.35, 0, 0.25, 1);
 
 /** Which way the view looks at a moment of the arrival, and how tall the layers stand. */
-export interface ArrivalPose {
+interface ArrivalPose {
   cosPitch: number;
   sinPitch: number;
   cosYaw: number;
