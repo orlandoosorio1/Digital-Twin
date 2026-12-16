@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { lastDay } from "../data/dates";
-import { activeTeam, practiceMix, statementOfWork } from "../data/queries";
+import { activeTeam, describeEmployee, practiceMix, statementOfWork } from "../data/queries";
 import { search } from "../data/search";
 import { accountIndex, company } from "../data/snapshot";
 
@@ -38,6 +38,14 @@ describe("published figures", () => {
 
 describe("references resolve", () => {
   const employee = (id: string | null) => id === null || company.employeeById.has(id);
+
+  it("announces a full name, role and home department for every person in both drawings", () => {
+    expect(describeEmployee("unknown")).toBe("");
+    for (const person of company.employed) {
+      const department = company.departments.find((row) => row.departmentId === person.departmentId)!;
+      expect(describeEmployee(person.employeeId)).toBe(`${person.displayName}, ${person.jobTitle}, ${department.name}`);
+    }
+  });
 
   it("links people to managers, departments and offices", () => {
     for (const e of company.employees) {

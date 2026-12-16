@@ -5,6 +5,15 @@ import { byEmployee } from "./order";
 import { company } from "./snapshot";
 import { parseStatementOfWork, type StatementOfWork } from "./sow";
 
+/** The live description shared by the employee globe and reporting orbit. */
+export function describeEmployee(id: string) {
+  const person = company.employeeById.get(id);
+  if (!person) return "";
+  return [person.displayName, person.jobTitle, company.departmentById.get(person.departmentId)?.name]
+    .filter(Boolean)
+    .join(", ");
+}
+
 export function sortByName(employees: Employee[]): Employee[] {
   return [...employees].sort(byEmployee);
 }

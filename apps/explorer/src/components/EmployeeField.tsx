@@ -8,7 +8,9 @@ import { formatCount } from "../data/labels";
 import { Avatar } from "./Avatar";
 import { releaseContact } from "./contacts";
 import { useExpandedGlobe } from "./expandedGlobe";
+import { describeEmployee } from "../data/queries";
 import { company } from "../data/snapshot";
+import { clamp, easeInOut, isWhole, tenth } from "../geometry/drawing";
 import {
   bandPitches,
   DETAIL,
@@ -71,25 +73,12 @@ const FACE_MAX = 40;
 /** Faces start loading a little before they appear. */
 const FACES_FROM = DETAIL.face.at - DETAIL.face.fade - 0.15;
 const TURN = 2 * Math.PI;
-const tenth = (n: number) => Math.round(n * 10) / 10;
-const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-const isWhole = (zoom: number) => zoom < 1.0001;
 /**
  * A face's radius in drawing units: at most 0.3 of the gap to its neighbours, so faces never touch, smaller toward the
  * rim, and growing as faces fade in.
  */
 const faceRadius = (zoom: number, depth: number, shown: number) =>
   Math.min(0.3 * SPACING * zoom, FACE_MAX) * (0.55 + 0.45 * Math.max(0, depth)) * (0.6 + 0.4 * shown);
-
-/** Who someone is, in one line, as the globe announces the person its card is about. */
-function describe(id: string) {
-  const person = company.employeeById.get(id);
-  if (!person) return "";
-  return [person.displayName, person.jobTitle, company.departmentById.get(person.departmentId)?.name]
-    .filter(Boolean)
-    .join(", ");
-}
 
 /** What the controls and hint show: whether the view is zoomed in, can come any closer, and has reached the card. */
 interface Stage {
@@ -1171,7 +1160,7 @@ export function EmployeeField() {
               <>
                 {person && <PersonCard id={person} ref={card} />}
                 <p className="visually-hidden" aria-live="polite">
-                  {person ? describe(person) : ""}
+                  {person ? describeEmployee(person) : ""}
                 </p>
                 {stage.exploring && (
                   <button type="button" className="globe-close" onClick={() => controls.current.close()}>

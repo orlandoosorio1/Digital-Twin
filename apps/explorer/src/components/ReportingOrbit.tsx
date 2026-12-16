@@ -2,7 +2,9 @@ import { memo, useEffect, useRef, useState, type RefObject } from "react";
 import { Link, useNavigate } from "react-router";
 import { departmentColor } from "../data/departmentColors";
 import { formatCount } from "../data/labels";
+import { describeEmployee } from "../data/queries";
 import { company } from "../data/snapshot";
+import { clamp, easeInOut, isWhole, tenth } from "../geometry/drawing";
 import { releaseContact } from "./contacts";
 import { ZoomControls } from "./ZoomControls";
 import { PersonPanel, PersonSearch } from "./OrbitPanel";
@@ -82,12 +84,9 @@ const RING_COLOR = "rgba(27,28,30,.3)";
 const RING_STEPS = 180;
 /** In the arrival, the farthest dots fade by up to this much while the levels still stand apart. */
 const HAZE = 0.5;
+const rings = layout.rings.slice(1);
 const busyRadius = layout.rings[largestRing.depth]!;
 const diagonal = -busyRadius / Math.SQRT2;
-const tenth = (n: number) => Math.round(n * 10) / 10;
-const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-const isWhole = (zoom: number) => zoom < 1.0001;
 
 /**
  * A dot's radius in CSS pixels: as the server draws it at the whole view, growing more slowly than the view as it
@@ -97,15 +96,6 @@ const dotRadius = (node: OrbitNode, fit: OrbitFit, zoom: number) => {
   const whole = node.size * MARK_SCALE * fit.scale;
   return Math.min(whole * zoom ** 0.8, Math.max(whole, 4 + 2.5 * Math.sqrt(whole)));
 };
-
-/** Who someone is, in one line, as the orbit announces the person chosen. */
-function describe(id: string) {
-  const person = company.employeeById.get(id);
-  if (!person) return "";
-  return [person.displayName, person.jobTitle, company.departmentById.get(person.departmentId)?.name]
-    .filter(Boolean)
-    .join(", ");
-}
 
 /** Each department's reporting lines as one path, in drawing units: the server's copy of what the canvas draws. */
 const linePaths = departments.map((department) =>
@@ -131,7 +121,7 @@ const OrbitStill = memo(function OrbitStill() {
     >
       <g className="orbit-marks">
         <g fill="none" stroke={RING_COLOR} strokeWidth={0.7} strokeDasharray="2 5" aria-hidden="true">
-          {layout.rings.slice(1).map((radius) => (
+          {rings.map((radius) => (
             <circle key={radius} r={tenth(radius)} vectorEffect="non-scaling-stroke" />
           ))}
         </g>
@@ -506,7 +496,7 @@ function useOrbit(
       ctx.strokeStyle = RING_COLOR;
       ctx.setLineDash([2 * px, 5 * px]);
       ctx.beginPath();
-      for (const radius of layout.rings.slice(1)) {
+      for (const radius of rings) {
         ctx.moveTo(radius, 0);
         ctx.arc(0, 0, radius, 0, 2 * Math.PI);
       }
@@ -984,7 +974,7 @@ export function ReportingOrbit() {
         />
         <PersonPanel id={chosen} layout={layout} colorOf={colorOf} onClear={() => setChosen(null)} />
         <p className="visually-hidden" aria-live="polite">
-          {chosen ? describe(chosen) : ""}
+          {chosen ? describeEmployee(chosen) : ""}
         </p>
       </aside>
       <ul className="orbit-key" aria-label="Department colours">
