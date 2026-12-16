@@ -7,7 +7,7 @@ const paths = readdirSync("dist", { recursive: true, encoding: "utf8" })
   .map((name) => (name === "index.html" ? "/" : "/" + name.slice(0, -5).replaceAll("\\", "/")))
   .sort();
 
-for (const locale of ["en-US"]) {
+for (const locale of ["en-US", "da-DK", "cs-CZ"]) {
   test.describe(`@sweep ${locale}`, () => {
     test.use({ locale });
     test("includes all fixed addresses", () => {

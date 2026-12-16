@@ -6,6 +6,7 @@ import { CellText, Table } from "../components/Table";
 import { formatDate } from "../data/dates";
 import { EFFECT, formatCount, formatPercent, formatUsd, PRICING_MODEL, TIER } from "../data/labels";
 import type { Dependency } from "../data/model";
+import { byName } from "../data/order";
 import { recentSince } from "../data/queries";
 import { company } from "../data/snapshot";
 
@@ -17,7 +18,7 @@ export function System() {
 
   const name = (id: string) => company.employeeById.get(id)?.displayName ?? id;
   const accounts = [...(company.accountsBySystem.get(system.systemId) ?? [])].sort((a, b) =>
-    name(a.employeeId).localeCompare(name(b.employeeId)),
+    byName(name(a.employeeId), name(b.employeeId), a.employeeId, b.employeeId),
   );
   const recentlyUsed = accounts.filter((a) => a.lastActiveDate !== null && a.lastActiveDate >= recentSince).length;
   const neverUsed = accounts.filter((a) => a.lastActiveDate === null).length;

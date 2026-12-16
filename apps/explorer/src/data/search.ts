@@ -1,4 +1,5 @@
 import type { Company } from "./model";
+import { byEmployee } from "./order";
 
 export interface SearchHit {
   to: string;
@@ -28,7 +29,7 @@ export function search(company: Company, query: string): SearchGroup[] {
       title: "People",
       hits: company.employees
         .filter((e) => matches(e.displayName, e.employeeId))
-        .sort((a, b) => a.displayName.localeCompare(b.displayName))
+        .sort(byEmployee)
         .map((e) => ({
           to: `/people/${e.employeeId}`,
           label: e.displayName,

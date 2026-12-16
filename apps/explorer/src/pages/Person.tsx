@@ -15,6 +15,7 @@ import { CellText, Table } from "../components/Table";
 import { duration, formatDate, lastDay } from "../data/dates";
 import { EFFECT, JOB_LEVEL } from "../data/labels";
 import type { Employee } from "../data/model";
+import { byName } from "../data/order";
 import { deliveryReports, hasLeft, sortByName, statusLabel } from "../data/queries";
 import { company } from "../data/snapshot";
 
@@ -31,7 +32,12 @@ export function Person() {
   const delivery = deliveryReports(employee.employeeId);
   const owned = company.systemsByOwner.get(employee.employeeId) ?? [];
   const accounts = [...(company.accountsByEmployee.get(employee.employeeId) ?? [])].sort((a, b) =>
-    (company.systemById.get(a.systemId)?.name ?? "").localeCompare(company.systemById.get(b.systemId)?.name ?? ""),
+    byName(
+      company.systemById.get(a.systemId)?.name ?? "",
+      company.systemById.get(b.systemId)?.name ?? "",
+      a.systemId,
+      b.systemId,
+    ),
   );
   const needs = current
     ? (company.needsByEngagement.get(current.engagementId) ?? []).filter(

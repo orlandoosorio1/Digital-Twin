@@ -1,13 +1,12 @@
 import { addDays, formatDate, lastDay } from "./dates";
 import { STAFFING_STATUS } from "./labels";
 import type { Assignment, Employee, Engagement } from "./model";
+import { byEmployee } from "./order";
 import { company } from "./snapshot";
 import { parseStatementOfWork, type StatementOfWork } from "./sow";
 
-const byName = (a: Employee, b: Employee) => a.displayName.localeCompare(b.displayName);
-
 export function sortByName(employees: Employee[]): Employee[] {
-  return [...employees].sort(byName);
+  return [...employees].sort(byEmployee);
 }
 
 /** Active assignments on an engagement, optionally narrowed to one workstream. */

@@ -10,6 +10,7 @@ import { formatUsd, JOB_LEVEL, JOB_LEVELS, STAFFING_STATUS, TIER } from "../data
 import type { StaffingStatus } from "../data/model";
 import { hasLeft, sortByName } from "../data/queries";
 import { departmentStyle } from "../data/departmentColors";
+import { byId } from "../data/order";
 import { company } from "../data/snapshot";
 
 const kindLabel = (kind: "practice" | "internal") => (kind === "practice" ? "Client practice" : "Internal department");
@@ -119,7 +120,7 @@ export function Department() {
   }
   const placementRows = [...placements.values()].sort(
     (a, b) =>
-      a.engagementId.localeCompare(b.engagementId) || (a.workstreamId ?? "").localeCompare(b.workstreamId ?? ""),
+      byId(a.engagementId, b.engagementId) || byId(a.workstreamId ?? "", b.workstreamId ?? ""),
   );
 
   return (

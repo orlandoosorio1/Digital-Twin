@@ -1,4 +1,5 @@
 import type { Employee } from "../data/model";
+import { byEmployee } from "../data/order";
 import { normalize } from "../data/search";
 
 /**
@@ -68,7 +69,7 @@ export function layOutOrbit(people: Employee[], departmentOrder: string[]): Orbi
   }
   const order = (person: Employee) => group.get(person.departmentId) ?? departmentOrder.length;
   for (const team of reports.values()) {
-    team.sort((a, b) => order(a) - order(b) || a.displayName.localeCompare(b.displayName));
+    team.sort((a, b) => order(a) - order(b) || byEmployee(a, b));
   }
 
   const nodes: OrbitNode[] = [];
@@ -498,7 +499,7 @@ export function zoomStops(closest: number) {
  */
 export function peopleFinder(people: Employee[], limit = 8) {
   const entries = [...people]
-    .sort((a, b) => a.displayName.localeCompare(b.displayName))
+    .sort(byEmployee)
     .map((person) => ({
       person,
       name: normalize(person.displayName),

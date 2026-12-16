@@ -13,6 +13,19 @@ test("adopts the fixed document for each page family", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+for (const locale of ["da-DK", "cs-CZ"]) {
+  test.describe(locale, () => {
+    test.use({ locale });
+    test("adopts sorted names and the orbit independently of visitor language", async ({ page }) => {
+      const errors = await observe(page);
+      for (const path of ["/people", "/systems/SYS-002", "/organization", "/workstreams/WS-003-BAL"]) {
+        await visit(page, path);
+      }
+      expect(errors).toEqual([]);
+    });
+  });
+}
+
 test("focuses the initial guide, completes it and remembers dismissal", async ({ page }) => {
   const errors = await observe(page, false);
   await visit(page, "/");

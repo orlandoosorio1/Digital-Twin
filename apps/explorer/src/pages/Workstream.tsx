@@ -7,6 +7,7 @@ import { CellText, Table } from "../components/Table";
 import { formatDate, lastDay } from "../data/dates";
 import { EFFECT } from "../data/labels";
 import type { Assignment } from "../data/model";
+import { byName } from "../data/order";
 import { activeTeam, hasLeft } from "../data/queries";
 import { company } from "../data/snapshot";
 
@@ -22,7 +23,7 @@ export function Workstream() {
   const roster = activeTeam(workstream.engagementId, workstream.workstreamId).sort(
     (a, b) =>
       Number(b.employeeId === workstream.leadEmployeeId) - Number(a.employeeId === workstream.leadEmployeeId) ||
-      name(a).localeCompare(name(b)),
+      byName(name(a), name(b), a.employeeId, b.employeeId),
   );
   const departed = (company.assignmentsByWorkstream.get(workstream.workstreamId) ?? []).filter((a) => {
     const employee = company.employeeById.get(a.employeeId);
