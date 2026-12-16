@@ -139,8 +139,7 @@ const faceCache = new Map<string, Face>();
 /** Tells the globe on screen, if any, that a face has arrived. */
 let faceArrived = () => {};
 
-function loadFace(id: string): Face {
-  const face: Face = { image: null, tile: null, size: 0 };
+function loadFace(id: string, face: Face) {
   fetch(`${avatarBase}${id}.svg`)
     .then((response) => (response.ok ? response.text() : Promise.reject(new Error(response.statusText))))
     .then((svg) => {
@@ -160,7 +159,6 @@ function loadFace(id: string): Face {
     })
     // A face that does not arrive stays a circle in the person's colour.
     .catch(() => {});
-  return face;
 }
 
 interface GlobeParts {
@@ -296,6 +294,7 @@ function useGlobe(
     const strength = groups.map(() => 1);
     const drawn: DrawnPoint[] = [];
     const front: DrawnPoint[] = [];
+    const requested: [id: string, face: Face][] = [];
     const batches = Array.from({ length: (OPACITY_STEPS + 1) * groups.length }, (): DrawnPoint[] => []);
     const labels = new Map<string, string>();
     const inside = (spot: Spot | null): spot is Spot =>
@@ -305,7 +304,11 @@ function useGlobe(
     /** The face's tile at the requested size or larger, once its avatar has arrived. */
     function faceTile(dot: DrawnPoint, size: number) {
       const id = dot.point.employeeId;
-      const face = faceCache.get(id) ?? loadFace(id);
+      let face = faceCache.get(id);
+      if (!face) {
+        face = { image: null, tile: null, size: 0 };
+        requested.push([id, face]);
+      }
       faceCache.delete(id);
       faceCache.set(id, face);
       if (faceCache.size > FACES_KEPT) faceCache.delete(faceCache.keys().next().value!);
@@ -530,6 +533,9 @@ function useGlobe(
         ctx.strokeStyle = chosen ? accentColor : color.light;
         ctx.stroke();
       }
+      // Paint and update recency back to front, then fetch from the centre
+      // out. Those portraits stay in view longest as the lens closes in.
+      while (requested.length) loadFace(...requested.pop()!);
       // Names under the faces, cut short to the gap between neighbours, on a halo of the lens colour.
       if (namesShown > 0) {
         if (!fontsAsked) {

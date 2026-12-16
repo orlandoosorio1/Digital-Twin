@@ -7,6 +7,11 @@ for (const deviceScaleFactor of [1, 2, 3]) {
 
     test("each loaded face is drawn at most once per tile size across all zoom stops", async ({ page }) => {
       const errors = await observe(page);
+      const requests: string[] = [];
+      page.on("request", (request) => {
+        const id = request.url().match(/\/(EMP-\d+)\.svg$/)?.[1];
+        if (id && request.resourceType() === "fetch") requests.push(id);
+      });
       await page.addInitScript(() => {
         const sizes = new WeakMap<HTMLImageElement, Set<number>>();
         const stats = { built: 0, repeats: 0, upgrades: 0, largest: 0, displayed: 0 };
@@ -41,6 +46,9 @@ for (const deviceScaleFactor of [1, 2, 3]) {
         if (i === 0) await expect.poll(async () => (await stats()).built).toBeGreaterThanOrEqual(40);
       }
       await expect(page.getByRole("button", { name: "Zoom in" })).toHaveAttribute("aria-disabled", "true");
+      // With the camera at rest, the first fetched face should be the
+      // person closest to us, who gets the card on the last zoom stop.
+      await expect(page.locator(".globe-card a")).toHaveAttribute("href", "/people/" + requests[0]);
       const before = (await stats()).displayed;
       await page.setViewportSize({ width: 1440, height: 800 });
       await expect.poll(async () => (await stats()).displayed).toBeGreaterThan(before);
