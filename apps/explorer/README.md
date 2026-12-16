@@ -48,7 +48,7 @@ Source Serif 4 sets headings, large figures, captions and agreements. Archivo ca
 
 ## Rendering and data
 
-The [build plugin](plugins/prerender.ts) uses [server rendering](src/prerender.tsx) to write 1,135 fixed paths with their own HTML and title. For example, `dist/people/EMP-000006.html` serves `/people/EMP-000006`. [The browser entry](src/main.tsx) adopts matching HTML with React hydration. Queries and mismatched paths get a fresh render. Early `#/people` bookmarks are rewritten to clean paths. Unknown addresses currently return the shell with status 200 and show **Not found** after the script loads.
+The [build plugin](plugins/prerender.ts) uses [server rendering](src/prerender.tsx) to write 1,135 fixed paths with their own HTML and title. For example, `dist/people/EMP-000006.html` serves `/people/EMP-000006`. [The browser entry](src/main.tsx) adopts matching HTML with React hydration. It also preserves the page when a query contains only campaign tags (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term` or `utm_content`). Real filters, search terms, scenario choices, unknown parameters and mismatched paths get a fresh render. Early `#/people` bookmarks are rewritten to clean paths. Unknown addresses currently return the shell with status 200 and show **Not found** after the script loads.
 
 [Snapshot imports](src/data/snapshot.ts) select 15 of the 18 [release 2 CSVs](../../data/2026-12-31-r2/), the manifest and seven agreements. The build reads those files in place. The [model](src/data/model.ts) joins records using the [date rules](../../docs/data-dictionary.md). Active assignments require employment, assignment and engagement to cover December 31, 2026.
 

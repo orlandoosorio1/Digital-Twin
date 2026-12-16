@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
 import { App } from "./App";
+import { canAdopt } from "./entry";
 import { adoptPrerenderedSections } from "./components/OnThisPage";
 import "./foundation.css";
 import "./styles.css";
@@ -31,10 +32,9 @@ export function mountExplorer() {
   );
 
   // Built pages arrive already rendered for their address (plugins/prerender.ts). The app adopts that HTML when it
-  // was rendered for this very address. Otherwise, as for a filtered list, search results or an unknown address, the
-  // host sent the nearest page or the empty shell, and the app renders afresh, replacing whatever HTML was there.
+  // matches the path and query. A filter, selection or unknown parameter needs a fresh view.
   const here = window.location.pathname.replace(/(.)\/+$/, "$1");
-  if (root.dataset.route === here && !window.location.search) {
+  if (canAdopt(root.dataset.route, here, window.location.search)) {
     adoptPrerenderedSections(here);
     hydrateRoot(root, app);
   } else {
