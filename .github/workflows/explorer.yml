@@ -30,3 +30,7 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+      - name: Install headless Chromium
+        run: npx playwright install --with-deps chromium --only-shell
+      - name: Exercise the production site
+        run: npm run test:browser

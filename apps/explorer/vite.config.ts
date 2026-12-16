@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 import { avatarsPlugin } from "./plugins/avatars.ts";
+import { blindBoundary } from "./plugins/blindBoundary.ts";
 import { prerenderPlugin } from "./plugins/prerender.ts";
 
 const repositoryRoot = fileURLToPath(new URL("../..", import.meta.url));
@@ -38,6 +39,7 @@ export default defineConfig({
   plugins: [
     react(),
     siteUrlInHtml(),
+    blindBoundary(repositoryRoot),
     avatarsPlugin(`${snapshot}/employees.csv`),
     prerenderPlugin("/src/prerender.tsx"),
   ],
@@ -54,5 +56,6 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    include: ["src/test/**/*.test.{ts,tsx}"],
   },
 });

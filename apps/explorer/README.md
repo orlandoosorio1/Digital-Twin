@@ -13,10 +13,13 @@ npm run dev        # development server, normally http://localhost:5173
 npm run typecheck
 npm test           # model, rendering, drawings, records and build contracts
 npm run build      # check types and write the static site to dist/
+npx playwright install chromium --only-shell
+npm run test:browser  # production Chromium checks against dist/
+npm run test:routes   # extended adoption sweep for every fixed page
 npm run preview    # production files, normally http://localhost:4173
 ```
 
-The production preview approximates clean paths locally. Verify redirects, response headers and caches on the actual host separately.
+The browser tests start their own preview on 127.0.0.1 port 4191 and close it afterwards. Run them after a build. The production preview approximates clean paths locally. Verify redirects, response headers and caches on the actual host separately.
 
 ## Reading the firm
 
@@ -49,7 +52,7 @@ The [build plugin](plugins/prerender.ts) uses [server rendering](src/prerender.t
 
 [Snapshot imports](src/data/snapshot.ts) select 15 of the 18 [release 2 CSVs](../../data/2026-12-31-r2/), the manifest and seven agreements. The build reads those files in place. The [model](src/data/model.ts) joins records using the [date rules](../../docs/data-dictionary.md). Active assignments require employment, assignment and engagement to cover December 31, 2026.
 
-The hand-written exercises show account holders. They exclude propagated outage impact, estimated savings, the scoring engine and the answer keys. See the [scenario guide](../../docs/scenarios.md) for blind-test distribution.
+The [production build guard](plugins/blindBoundary.ts) checks resolved modules against the release allowlist and scans every generated JavaScript chunk for scoring fields. The hand-written exercises show account holders. They exclude propagated outage impact, estimated savings, the scoring engine and the answer keys. See the [scenario guide](../../docs/scenarios.md) for blind-test distribution.
 
 ## Portraits
 

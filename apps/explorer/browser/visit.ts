@@ -1,0 +1,37 @@
+import { expect, type Page } from "@playwright/test";
+
+/** Save the parser's main element before a module script can hydrate or replace it. */
+export async function observe(page: Page, seen = true) {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(`${page.url()} ${error.message}`));
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.protocol !== "data:" && url.origin !== new URL(page.url()).origin && !request.isNavigationRequest()) {
+      errors.push(`External request: ${url.href}`);
+    }
+  });
+  await page.addInitScript((remember) => {
+    if (remember) localStorage.setItem("osorio.welcome.seen", "1");
+    const observer = new MutationObserver(() => {
+      const main = document.querySelector("#root[data-route] main");
+      if (!main) return;
+      Object.assign(window, { originalMain: main });
+      observer.disconnect();
+    });
+    observer.observe(document, { childList: true, subtree: true });
+  }, seen);
+  return errors;
+}
+
+export async function visit(page: Page, path: string, adopted = true) {
+  const response = await page.goto(path, { waitUntil: "domcontentloaded" });
+  expect(response?.status(), path).toBe(200);
+  await page.locator(".primary-nav[data-marked]").waitFor({ state: "attached" });
+  const result = await page.evaluate(() => {
+    const main = document.querySelector("main");
+    const original = (window as Window & { originalMain?: Element }).originalMain;
+    return { adopted: original === main, heading: main?.querySelector("h1")?.textContent };
+  });
+  expect(result.heading, path).toBeTruthy();
+  expect(result.adopted, path).toBe(adopted);
+}

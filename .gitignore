@@ -9,6 +9,8 @@ scratch/
 # Explorer app (apps/explorer)
 node_modules/
 dist/
+apps/explorer/test-results/
+apps/explorer/playwright-report/
 
 # Editors and operating systems
 .vscode/
