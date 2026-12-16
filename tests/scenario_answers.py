@@ -12,6 +12,7 @@ from decimal import Decimal
 import json
 import math
 from pathlib import Path
+from typing import NotRequired, TypedDict
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,17 +32,22 @@ BENCHMARKS = {
 }
 
 
-def read(directory, name):
+# These types describe the published inputs the evaluator reads. Keep the
+# calculations here independent of the generator and the Explorer.
+CsvRow = dict[str, str]
+
+
+def read(directory: Path, name: str) -> list[CsvRow]:
     with (directory / name).open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
 
 
-def whole(value):
+def whole(value: int | Decimal) -> int:
     return int(Decimal(value).quantize(Decimal(1), rounding="ROUND_HALF_UP"))
 
 
 class Release:
-    def __init__(self, directory):
+    def __init__(self, directory: Path) -> None:
         manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
         self.as_of = date.fromisoformat(manifest["snapshotDate"])
         self.quarter_start = date.fromisoformat(manifest["quarterStart"])
@@ -69,26 +75,100 @@ class Release:
             if a["isPrimary"] == "true" and self.employed(person) and start <= self.as_of < end:
                 self.active[a["employeeId"]] = a
 
-    def employed(self, person, day=None):
+    def employed(self, person: CsvRow, day: date | None = None) -> bool:
         day = day or self.as_of
         end = person["employmentEnd"]
         return date.fromisoformat(person["employmentStart"]) <= day and (not end or day < date.fromisoformat(end))
 
-    def working(self, day):
+    def working(self, day: date) -> bool:
         return day.weekday() < 5 and day not in self.holidays
 
-    def working_days(self, first, last):
+    def working_days(self, first: date, last: date) -> list[date]:
         days = [first + timedelta(days=n) for n in range((last - first).days + 1)]
         return [d for d in days if self.working(d)]
 
-    def next_working(self, day, n=1):
+    def next_working(self, day: date, n: int = 1) -> date:
         while n:
             day += timedelta(days=1)
             n -= self.working(day)
         return day
 
 
-def outage(r, scenario, assumptions):
+class Assumptions(TypedDict):
+    slowedShareLost: float
+    stoppedWhenShareLost: float
+    activeWithinDays: int
+    minimumSeatUse: float
+    seatHeadroom: float
+
+
+class OutageWindow(TypedDict):
+    start: str
+    end: str
+    hoursPerDay: int
+    office: NotRequired[str]
+
+
+class VendorOutage(OutageWindow):
+    vendor: str
+
+
+class SystemOutage(OutageWindow):
+    systems: list[str]
+
+
+class DelayedInvoice(TypedDict):
+    invoiceId: str
+    engagementId: str
+    basis: str
+    amountUsd: float
+    issueDate: str
+    newIssueDate: str
+    daysLate: int
+
+
+class TeamTotals(TypedDict):
+    people: int
+    affected: int
+    teamHours: Decimal
+    lostHours: Decimal
+    revenueLostUsd: Decimal
+    costAbsorbedUsd: Decimal
+
+
+class InternalTotals(TypedDict):
+    people: int
+    lostHours: Decimal
+    costUsd: Decimal
+
+
+class EngagementImpact(TypedDict):
+    name: str
+    billingType: str
+    status: str
+    teamSize: int
+    peopleAffected: int
+    hoursLost: float
+    shareOfTeamHoursLost: float
+    revenueLostUsd: int
+    costAbsorbedUsd: int
+    milestonesAtRisk: list[str]
+
+
+class OutageResult(TypedDict):
+    systemsDown: list[str]
+    remoteStaffAlsoLose: list[str]
+    workingDays: int
+    hoursPerPerson: int
+    totals: dict[str, int | float]
+    peopleAffectedByOffice: dict[str, int]
+    engagements: dict[str, EngagementImpact]
+    invoicesDelayed: list[DelayedInvoice]
+    fallbacks: dict[str, list[str]]
+    fallbackHolders: dict[str, dict[str, int]]
+
+
+def outage(r: Release, scenario: VendorOutage | SystemOutage, assumptions: Assumptions) -> OutageResult:
     if "vendor" in scenario:
         failed = {s for s, row in r.systems.items() if row["vendor"] == scenario["vendor"]}
     else:
@@ -96,7 +176,7 @@ def outage(r, scenario, assumptions):
     identity, remote = r.by_name["Identity and access"], r.by_name["Remote access"]
     remote_office = {o for o, row in r.offices.items() if row["kind"] == "remote"}
 
-    def closure(down):
+    def closure(down: set[str]) -> set[str]:
         down = set(down)
         while True:
             more = {d["systemId"] for d in r.dependencies if d["effect"] == "stops" and d["dependsOnSystemId"] in down}
@@ -104,10 +184,11 @@ def outage(r, scenario, assumptions):
                 return down
             down |= more
 
+    office = scenario.get("office")
     cache = {}
 
-    def down_for(person):
-        in_scope = not scenario.get("office") or person["officeId"] == scenario["office"]
+    def down_for(person: CsvRow) -> tuple[set[str], bool]:
+        in_scope = not office or person["officeId"] == office
         is_remote = person["officeId"] in remote_office
         key = (in_scope, is_remote)
         if key not in cache:
@@ -125,16 +206,18 @@ def outage(r, scenario, assumptions):
     for n in r.needs:
         needs[n["engagementId"]].append(n)
 
-    teams = defaultdict(lambda: dict(people=0, affected=0, teamHours=Decimal(0), lostHours=Decimal(0),
-                                     revenueLostUsd=Decimal(0), costAbsorbedUsd=Decimal(0)))
-    internal = dict(people=0, lostHours=Decimal(0), costUsd=Decimal(0))
+    teams = defaultdict(lambda: TeamTotals(
+        people=0, affected=0, teamHours=Decimal(0), lostHours=Decimal(0),
+        revenueLostUsd=Decimal(0), costAbsorbedUsd=Decimal(0),
+    ))
+    internal = InternalTotals(people=0, lostHours=Decimal(0), costUsd=Decimal(0))
     offices = Counter()
     groups = defaultdict(list)
     for pid, person in r.employees.items():
         if not r.employed(person):
             continue
         down, signed_out = down_for(person)
-        groups[(not scenario.get("office") or person["officeId"] == scenario["office"],
+        groups[(not office or person["officeId"] == office,
                 person["officeId"] in remote_office)].append(pid)
         bill, cost = r.rates[person["jobLevel"]]
         assignment = r.active.get(pid)
@@ -155,6 +238,8 @@ def outage(r, scenario, assumptions):
                 team["lostHours"] += lost
                 offices[person["officeId"]] += 1
                 if e["billingType"] == "time_and_materials":
+                    if bill is None:
+                        raise ValueError(f"Missing bill rate for {person['jobLevel']}")
                     team["revenueLostUsd"] += lost * bill * (100 - int(e["rateDiscountPct"])) / 100
                 else:
                     team["costAbsorbedUsd"] += lost * cost
@@ -165,7 +250,7 @@ def outage(r, scenario, assumptions):
             offices[person["officeId"]] += 1
 
     in_window = {d.isoformat() for d in days}
-    engagements = {}
+    engagements: dict[str, EngagementImpact] = {}
     for engagement_id, e in sorted(r.engagements.items()):
         team = teams[engagement_id]
         share = team["lostHours"] / team["teamHours"] if team["teamHours"] else Decimal(0)
@@ -178,15 +263,15 @@ def outage(r, scenario, assumptions):
             at_risk += [f"{m['plannedDate']}: {m['name']} (${int(m['amountUsd']):,} billing milestone)"
                         for m in r.milestones if m["engagementId"] == engagement_id
                         and m["status"] == "pending" and m["plannedDate"] in in_window]
-        engagements[engagement_id] = dict(
+        engagements[engagement_id] = EngagementImpact(
             name=e["name"], billingType=e["billingType"], status=status, teamSize=team["people"],
             peopleAffected=team["affected"], hoursLost=float(round(team["lostHours"], 1)),
             shareOfTeamHoursLost=float(round(share, 3)), revenueLostUsd=whole(team["revenueLostUsd"]),
             costAbsorbedUsd=whole(team["costAbsorbedUsd"]), milestonesAtRisk=at_risk)
 
     # Invoices wait for a firm-wide outage of the systems that issue them.
-    delayed = []
-    if not scenario.get("office") and days:
+    delayed: list[DelayedInvoice] = []
+    if not office and days:
         down = closure(failed)
         outage_days = set(days)
         billing, timesheets = r.by_name["Finance and billing"], r.by_name["Time and expense"]
@@ -207,9 +292,11 @@ def outage(r, scenario, assumptions):
                 while new in outage_days:
                     new = r.next_working(new)
             if new > issued:
-                delayed.append(dict(invoiceId=inv["invoiceId"], engagementId=inv["engagementId"], basis=inv["basis"],
-                                    amountUsd=float(inv["amountUsd"]), issueDate=inv["issueDate"],
-                                    newIssueDate=new.isoformat(), daysLate=(new - issued).days))
+                delayed.append(DelayedInvoice(
+                    invoiceId=inv["invoiceId"], engagementId=inv["engagementId"], basis=inv["basis"],
+                    amountUsd=float(inv["amountUsd"]), issueDate=inv["issueDate"],
+                    newIssueDate=new.isoformat(), daysLate=(new - issued).days,
+                ))
 
     # Other systems with the same capability that stay up for each affected group, and how many of
     # the people who lost a system already hold an account on its alternative.
@@ -228,7 +315,7 @@ def outage(r, scenario, assumptions):
     fallbacks = {k: sorted(v) for k, v in sorted(spare.items())}
     fallback_holders = {k: {alt: len(v) for alt, v in sorted(holders[k].items())} for k in fallbacks}
 
-    totals = dict(
+    totals: dict[str, int | float] = dict(
         peopleAffected=sum(t["peopleAffected"] for t in engagements.values()) + internal["people"],
         clientHoursLost=float(round(sum(t["lostHours"] for t in teams.values()), 1)),
         revenueLostUsd=sum(t["revenueLostUsd"] for t in engagements.values()),
@@ -237,14 +324,52 @@ def outage(r, scenario, assumptions):
         invoicesDelayed=len(delayed), billingDelayedUsd=round(sum(d["amountUsd"] for d in delayed), 2))
     office_down = closure(failed)
     remote_down = closure(office_down | {identity}) if remote in office_down else office_down
-    return dict(systemsDown=sorted(r.systems[s]["name"] for s in office_down),
-                remoteStaffAlsoLose=sorted(r.systems[s]["name"] for s in remote_down - office_down), workingDays=len(days),
-                hoursPerPerson=window, totals=totals, peopleAffectedByOffice=dict(sorted(offices.items())),
-                engagements=engagements, invoicesDelayed=delayed, fallbacks=fallbacks,
-                fallbackHolders=fallback_holders)
+    return OutageResult(
+        systemsDown=sorted(r.systems[s]["name"] for s in office_down),
+        remoteStaffAlsoLose=sorted(r.systems[s]["name"] for s in remote_down - office_down), workingDays=len(days),
+        hoursPerPerson=window, totals=totals, peopleAffectedByOffice=dict(sorted(offices.items())),
+        engagements=engagements, invoicesDelayed=delayed, fallbacks=fallbacks,
+        fallbackHolders=fallback_holders,
+    )
 
 
-def savings(r, assumptions):
+class SavingsFinding(TypedDict):
+    action: str
+    system: str
+    activeUsers: int
+    accountHolders: int
+    annualSavingUsd: int
+    savingKeepingAccessUsd: int
+    requiresAccessChange: bool
+    actBy: str | None
+    keep: NotRequired[str]
+    usersNeedingSeats: NotRequired[int]
+    seatsToBuy: NotRequired[int]
+    holdersNeedingSeats: NotRequired[int]
+    seatsToBuyKeepingAccess: NotRequired[int]
+    seatsPurchased: NotRequired[int]
+    targetSeats: NotRequired[int]
+
+
+class OrphanedAccount(TypedDict):
+    employeeId: str
+    name: str
+    left: str
+    openAccounts: int
+    systems: list[str]
+
+
+class SavingsResult(TypedDict):
+    softwareSpendUsd: int
+    annualSavingUsd: int
+    shareOfSpend: float
+    savingKeepingAccessUsd: int
+    shareKeepingAccess: float
+    findings: list[SavingsFinding]
+    orphanedAccounts: list[OrphanedAccount]
+
+
+def savings(r: Release, assumptions: Assumptions) -> SavingsResult:
     cutoff = r.as_of - timedelta(days=assumptions["activeWithinDays"])
     holders, users = defaultdict(set), defaultdict(set)
     orphans = defaultdict(list)
@@ -257,13 +382,14 @@ def savings(r, assumptions):
         if a["lastActiveDate"] and date.fromisoformat(a["lastActiveDate"]) >= cutoff:
             users[a["systemId"]].add(a["employeeId"])
 
-    def deadline(system):
+    def deadline(system: CsvRow) -> str | None:
         return system["cancelByDate"] or None
 
-    def unit(system):
+    def unit(system: CsvRow) -> Decimal:
         return Decimal(system["annualCostUsd"]) / int(system["seatsPurchased"])
 
-    findings, retired = [], set()
+    findings: list[SavingsFinding] = []
+    retired: set[str] = set()
     by_capability = defaultdict(list)
     for sid, s in r.systems.items():
         by_capability[s["capability"]].append(sid)
@@ -276,7 +402,7 @@ def savings(r, assumptions):
         unrestricted = holders[keep].copy()
         protected = holders[keep].copy()
 
-        def migrate(covered, incoming):
+        def migrate(covered: set[str], incoming: set[str]) -> tuple[int, int, Decimal | int]:
             moving = incoming - covered
             buy = 0
             if kept["pricingModel"] == "per_user":
@@ -292,11 +418,13 @@ def savings(r, assumptions):
             all_moving, all_buy, all_cost = migrate(protected, holders[sid])
             annual = Decimal(s["annualCostUsd"])
             retired.add(sid)
-            findings.append(dict(action="retire", system=s["name"], keep=kept["name"], activeUsers=len(users[sid]),
-                                 accountHolders=len(holders[sid]), usersNeedingSeats=moving, seatsToBuy=buy,
-                                 holdersNeedingSeats=all_moving, seatsToBuyKeepingAccess=all_buy,
-                                 annualSavingUsd=whole(annual - cost), savingKeepingAccessUsd=whole(annual - all_cost),
-                                 requiresAccessChange=not holders[sid] <= unrestricted, actBy=deadline(s)))
+            findings.append(SavingsFinding(
+                action="retire", system=s["name"], keep=kept["name"], activeUsers=len(users[sid]),
+                accountHolders=len(holders[sid]), usersNeedingSeats=moving, seatsToBuy=buy,
+                holdersNeedingSeats=all_moving, seatsToBuyKeepingAccess=all_buy,
+                annualSavingUsd=whole(annual - cost), savingKeepingAccessUsd=whole(annual - all_cost),
+                requiresAccessChange=not holders[sid] <= unrestricted, actBy=deadline(s),
+            ))
     for sid, s in sorted(r.systems.items()):
         if sid in retired:
             continue
@@ -305,25 +433,35 @@ def savings(r, assumptions):
             if active < assumptions["minimumSeatUse"] * seats:
                 target = math.ceil(active * assumptions["seatHeadroom"] - 1e-9)
                 keep_target = max(target, len(holders[sid]))
-                findings.append(dict(action="right_size", system=s["name"], seatsPurchased=seats, activeUsers=active,
-                                     accountHolders=len(holders[sid]), targetSeats=target,
-                                     annualSavingUsd=whole((seats - target) * unit(s)),
-                                     savingKeepingAccessUsd=whole(max(0, seats - keep_target) * unit(s)),
-                                     requiresAccessChange=keep_target > target, actBy=deadline(s)))
+                findings.append(SavingsFinding(
+                    action="right_size", system=s["name"], seatsPurchased=seats, activeUsers=active,
+                    accountHolders=len(holders[sid]), targetSeats=target,
+                    annualSavingUsd=whole((seats - target) * unit(s)),
+                    savingKeepingAccessUsd=whole(max(0, seats - keep_target) * unit(s)),
+                    requiresAccessChange=keep_target > target, actBy=deadline(s),
+                ))
         elif s["pricingModel"] == "flat" and holders[sid] and not users[sid]:
-            findings.append(dict(action="cancel", system=s["name"], accountHolders=len(holders[sid]), activeUsers=0,
-                                 annualSavingUsd=int(s["annualCostUsd"]), savingKeepingAccessUsd=0,
-                                 requiresAccessChange=True, actBy=deadline(s)))
+            findings.append(SavingsFinding(
+                action="cancel", system=s["name"], accountHolders=len(holders[sid]), activeUsers=0,
+                annualSavingUsd=int(s["annualCostUsd"]), savingKeepingAccessUsd=0,
+                requiresAccessChange=True, actBy=deadline(s),
+            ))
     findings.sort(key=lambda f: (f["actBy"] or "9999", f["system"]))
     total_spend = sum(int(s["annualCostUsd"]) for s in r.systems.values())
     total = sum(f["annualSavingUsd"] for f in findings)
     keeping = sum(f["savingKeepingAccessUsd"] for f in findings)
-    accounts = [dict(employeeId=pid, name=r.employees[pid]["displayName"], left=r.employees[pid]["employmentEnd"],
-                     openAccounts=len(ids), systems=sorted(r.systems[s]["name"] for s in ids))
-                for pid, ids in sorted(orphans.items())]
-    return dict(softwareSpendUsd=total_spend, annualSavingUsd=total, shareOfSpend=round(total / total_spend, 3),
-                savingKeepingAccessUsd=keeping, shareKeepingAccess=round(keeping / total_spend, 3),
-                findings=findings, orphanedAccounts=accounts)
+    accounts = [
+        OrphanedAccount(
+            employeeId=pid, name=r.employees[pid]["displayName"], left=r.employees[pid]["employmentEnd"],
+            openAccounts=len(ids), systems=sorted(r.systems[s]["name"] for s in ids),
+        )
+        for pid, ids in sorted(orphans.items())
+    ]
+    return SavingsResult(
+        softwareSpendUsd=total_spend, annualSavingUsd=total, shareOfSpend=round(total / total_spend, 3),
+        savingKeepingAccessUsd=keeping, shareKeepingAccess=round(keeping / total_spend, 3),
+        findings=findings, orphanedAccounts=accounts,
+    )
 
 
 def realism(r):
@@ -357,10 +495,11 @@ def realism(r):
                                 withinRange=BENCHMARKS[k][0] <= v <= BENCHMARKS[k][1]) for k, v in values.items()})
 
 
-def answer(directory=RELEASE, definitions=DEFINITIONS):
+def answer(directory: Path = RELEASE, definitions: Path = DEFINITIONS):
     spec = json.loads(definitions.read_text(encoding="utf-8"))
     r = Release(directory)
     results = {}
+    body: SavingsResult | OutageResult
     for scenario in spec["scenarios"]:
         if scenario["type"] == "savings":
             body = savings(r, spec["assumptions"])
@@ -370,11 +509,11 @@ def answer(directory=RELEASE, definitions=DEFINITIONS):
     return dict(release=spec["release"], realism=realism(r), scenarios=results)
 
 
-def usd(value):
+def usd(value: int | float | Decimal) -> str:
     return f"${value:,.0f}"
 
 
-def report(key):
+def report(key) -> str:
     lines = ["# Scenario answer key", "",
              f"Calculated by `tests/scenario_answers.py` from the CSVs and manifest in `{key['release']}` "
              "and the questions and assumptions in `scenarios/definitions.json`.", "",

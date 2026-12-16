@@ -39,7 +39,7 @@ ORPHANED = {"EMP-001003", "EMP-001008", "EMP-001013", "EMP-001020", "EMP-001027"
 APPLIES_TO = {"all", "department", "department_kind", "practice_level", "specialty", "engagement", "workstream"}
 
 
-def tables(directory):
+def tables(directory: Path) -> dict[str, list[dict[str, str]]]:
     return {path.name: read_csv(path) for path in sorted(directory.glob("*.csv"))}
 
 
@@ -64,7 +64,7 @@ def stops_cycle(edges):
     return None
 
 
-def invoice_status(issued, due, paid, day=AS_OF):
+def invoice_status(issued: date, due: date, paid: date | None, day: date = AS_OF) -> str:
     if issued > day:
         return "scheduled"
     if paid and paid <= day:
@@ -73,7 +73,7 @@ def invoice_status(issued, due, paid, day=AS_OF):
 
 
 class WorkingDays:
-    def __init__(self, holidays, origin=date(2025, 1, 1), span=1500):
+    def __init__(self, holidays: set[date], origin: date = date(2025, 1, 1), span: int = 1500) -> None:
         self.origin = origin
         self.holidays = holidays
         self.cumulative = [0]
@@ -81,26 +81,26 @@ class WorkingDays:
             day = origin + timedelta(days=n)
             self.cumulative.append(self.cumulative[-1] + self.working(day))
 
-    def working(self, day):
+    def working(self, day: date) -> bool:
         return day.weekday() < 5 and day not in self.holidays
 
-    def count(self, start, end):
+    def count(self, start: date, end: date) -> int:
         return self.cumulative[(end - self.origin).days] - self.cumulative[(start - self.origin).days]
 
-    def after(self, day, n):
+    def after(self, day: date, n: int) -> date:
         """The nth working day after day."""
         while n:
             day += timedelta(days=1)
             n -= self.working(day)
         return day
 
-    def on_or_before(self, day):
+    def on_or_before(self, day: date) -> date:
         while not self.working(day):
             day -= timedelta(days=1)
         return day
 
 
-def three_figures(value, up):
+def three_figures(value: Decimal, up: bool) -> int:
     """Three significant figures, rounded up or to the nearest, as in the README."""
     unit = Decimal(10) ** (len(str(int(value))) - 3)
     steps = (value / unit).to_integral_value(rounding="ROUND_CEILING" if up else "ROUND_HALF_UP")
@@ -128,11 +128,11 @@ class ReleaseTwo(unittest.TestCase):
             if a["employeeId"] in cls.employed and open_on(a["startDate"], end):
                 cls.active[a["employeeId"]] = a
 
-    def period(self, a):
+    def period(self, a: dict[str, str]) -> tuple[date, date]:
         return date.fromisoformat(a["startDate"]), date.fromisoformat(a["endDate"] or self.engagements[a["engagementId"]]["endDate"])
 
-    def hours_by_level(self, engagement_id, start, end):
-        hours = Counter()
+    def hours_by_level(self, engagement_id: str, start: date, end: date) -> Counter[str]:
+        hours: Counter[str] = Counter()
         for a in self.t["assignments.csv"]:
             if a["engagementId"] == engagement_id:
                 first, last = self.period(a)
@@ -485,7 +485,16 @@ class ReleaseTwo(unittest.TestCase):
             for system, spare in expect.get("fallbacks", {}).items():
                 self.assertEqual(got["fallbacks"].get(system), spare, spec["id"])
 
-    def test_billing_issue_dates_and_face_value(self):
+    def test_missing_outage_bill_rate(self) -> None:
+        release = scenario_answers.Release(RELEASE)
+        for level, (_, cost) in release.rates.items():
+            release.rates[level] = (None, cost)
+        definitions = json.loads(scenario_answers.DEFINITIONS.read_text(encoding="utf-8"))
+        case = next(s for s in definitions["scenarios"] if s["id"] == "S1")
+        with self.assertRaisesRegex(ValueError, r"Missing bill rate for \w+"):
+            scenario_answers.outage(release, case, definitions["assumptions"])
+
+    def test_billing_issue_dates_and_face_value(self) -> None:
         result = json.loads(scenario_answers.ANSWER_KEY.read_text(encoding="utf-8"))["scenarios"]["S4"]
         self.assertIn("Which invoices would be issued late, and what is their combined face value?", result["question"])
         scheduled = {row["invoiceId"]: row for row in self.t["invoices.csv"]
@@ -502,7 +511,7 @@ class ReleaseTwo(unittest.TestCase):
         self.assertEqual(face_value, Decimal("15772348.80"))
         self.assertEqual(Decimal(str(result["totals"]["billingDelayedUsd"])), face_value)
 
-    def test_savings_preserve_capabilities(self):
+    def test_savings_preserve_capabilities(self) -> None:
         # Reconstruct the approved six proposals from the published rows, independently of the evaluator.
         review = json.loads(scenario_answers.ANSWER_KEY.read_text(encoding="utf-8"))["scenarios"]["S7"]
         findings = {self.by_name[f["system"]]["systemId"]: f for f in review["findings"]}
@@ -564,7 +573,7 @@ class ReleaseTwo(unittest.TestCase):
         self.assertEqual(review["annualSavingUsd"], sum(unrestricted.values()))
         self.assertEqual(review["savingKeepingAccessUsd"], sum(protected.values()))
 
-    def test_inactive_holder_needs_a_replacement_seat(self):
+    def test_inactive_holder_needs_a_replacement_seat(self) -> None:
         # In the published pair everyone lacking an equivalent account happens to be active.
         release = scenario_answers.Release(RELEASE)
         account = next(a for a in release.access if a["systemId"] == "SYS-021" and a["employeeId"] in self.employed)
@@ -572,7 +581,7 @@ class ReleaseTwo(unittest.TestCase):
         assumptions = json.loads(scenario_answers.DEFINITIONS.read_text(encoding="utf-8"))["assumptions"]
         review = scenario_answers.savings(release, assumptions)
         finding = next(f for f in review["findings"] if f["system"] == self.systems["SYS-021"]["name"])
-        self.assertEqual((finding["seatsToBuy"], finding["seatsToBuyKeepingAccess"]), (36, 37))
+        self.assertEqual((finding.get("seatsToBuy"), finding.get("seatsToBuyKeepingAccess")), (36, 37))
         self.assertEqual((finding["annualSavingUsd"], finding["savingKeepingAccessUsd"]), (10800, 10500))
         self.assertTrue(finding["requiresAccessChange"])
 
