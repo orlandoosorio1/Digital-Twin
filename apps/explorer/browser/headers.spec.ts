@@ -3,15 +3,17 @@ import { expect, test } from "@playwright/test";
 import { checkArrivalScript } from "../plugins/headers";
 import { observe, visit } from "./visit";
 
-const policy = "content-security-policy-report-only";
+const policy = "content-security-policy";
 const fresh = "public, max-age=0, must-revalidate";
 const immutable = "public, max-age=31536000, immutable";
 
 test("the gate hash follows parser newlines and fails on unreviewed changes", () => {
   const html = readFileSync("dist/index.html", "utf8");
+  checkArrivalScript(readFileSync("dist/404.html", "utf8"));
   checkArrivalScript(html.replace(/\r?\n/g, "\r\n"));
   expect(() => checkArrivalScript(html.replace("<script>", "<script> "))).toThrow(/arrival script/);
   expect(() => checkArrivalScript(html + "<script></script>")).toThrow(/one inline/);
+  expect(() => checkArrivalScript(html + '<script data-src="test"></script>')).toThrow(/one inline/);
 });
 
 test("the same-origin policy and cache lifetimes cover both page and asset responses", async ({ request }) => {
@@ -31,6 +33,11 @@ test("the same-origin policy and cache lifetimes cover both page and asset respo
     expect(headers["x-content-type-options"]).toBe("nosniff");
     expect(headers["permissions-policy"]).toBe("camera=(), microphone=(), geolocation=()");
     const rules = headers[policy]?.split(/;\s*/);
+    expect(rules).toContain("default-src 'self'");
+    expect(rules).toContain("base-uri 'none'");
+    expect(rules).toContain("object-src 'none'");
+    expect(rules).toContain("form-action 'self'");
+    expect(rules).toContain("font-src 'self'");
     expect(rules).toContain("frame-ancestors 'none'");
     expect(rules).toContain("img-src 'self' blob:");
     expect(rules).toContain("connect-src 'self'");
@@ -40,7 +47,22 @@ test("the same-origin policy and cache lifetimes cover both page and asset respo
   }
 });
 
-test("a benign unlisted inline script triggers the trial policy", async ({ page }) => {
+test("HTML revalidates with the current ETag and reloads for an old one", async ({ request }) => {
+  const path = "/systems/SYS-002";
+  const response = await request.get(path);
+  expect(response.status()).toBe(200);
+  const tag = response.headers().etag;
+  expect(tag).toBeTruthy();
+  const unchanged = await request.get(path, { headers: { "If-None-Match": tag! } });
+  expect(unchanged.status()).toBe(304);
+  expect(unchanged.headers()["cache-control"]).toBe(fresh);
+  expect(await unchanged.text()).toBe("");
+  const updated = await request.get(path, { headers: { "If-None-Match": '"old"' } });
+  expect(updated.status()).toBe(200);
+  expect(await updated.text()).toBe(await response.text());
+});
+
+test("the policy blocks an unlisted inline script", async ({ page }) => {
   await page.goto("/people");
   const result = await page.evaluate(async () => {
     const check = new Promise<string>((resolve) => {
@@ -55,7 +77,7 @@ test("a benign unlisted inline script triggers the trial policy", async ({ page 
     document.body.append(tag);
     return { mode: await check, ran: document.documentElement.dataset.trial === "ran" };
   });
-  expect(result).toEqual({ mode: "report", ran: true });
+  expect(result).toEqual({ mode: "enforce", ran: false });
 });
 
 test("normal navigation, campaign links and the simulation need no policy exceptions", async ({ page }) => {
@@ -70,4 +92,18 @@ test("normal navigation, campaign links and the simulation need no policy except
   await page.keyboard.press("Escape");
   await expect(page.locator("#S7")).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test("even a same-origin page cannot frame the explorer", async ({ page }) => {
+  await page.goto("/people");
+  const refusal = page.waitForEvent("console", (message) => message.text().includes("frame-ancestors"));
+  const embedded = await page.evaluate(() => new Promise<boolean>((resolve) => {
+    const frame = document.createElement("iframe");
+    frame.onload = () => resolve(Boolean(frame.contentDocument?.querySelector("main")));
+    frame.onerror = () => resolve(false);
+    frame.src = "/systems";
+    document.body.append(frame);
+  }));
+  await refusal;
+  expect(embedded).toBe(false);
 });

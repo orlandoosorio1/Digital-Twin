@@ -21,7 +21,7 @@ export function applyHeaders(response: ServerResponse, path: string) {
  * after the HTML parser's newline normalization, including indentation. */
 export function checkArrivalScript(html: string) {
   const inline = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
-    .filter(([, attributes]) => !/\bsrc\s*=/i.test(attributes!));
+    .filter(([, attributes]) => !/\ssrc\s*=/i.test(attributes!));
   if (inline.length !== 1) throw new Error("Expected one inline arrival script.");
   const text = inline[0]![2]!.replace(/\r\n?/g, "\n");
   const hash = createHash("sha256").update(text).digest("base64");
