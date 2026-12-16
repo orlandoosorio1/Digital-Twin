@@ -9,7 +9,7 @@ import {
   shelfUnits,
   shelve,
   turn,
-} from "../components/departmentGlobe";
+} from "../geometry/departmentGlobe";
 
 describe("department globes", () => {
   const counts = [1, 3, 0, 12, 30, 60, 40, 0];

@@ -6,7 +6,7 @@ import { formatCount } from "../data/labels";
 import { activeTeam, practiceMix } from "../data/queries";
 import { company } from "../data/snapshot";
 import { Avatar } from "./Avatar";
-import { discBox, dotsPath, wedges } from "./constellation";
+import { discBox, dotsPath, wedges } from "../geometry/constellation";
 import "./welcome.css";
 
 const SEEN = "osorio.welcome.seen";

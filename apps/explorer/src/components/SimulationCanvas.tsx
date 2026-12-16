@@ -6,7 +6,7 @@ import { company } from "../data/snapshot";
 import { Avatar } from "./Avatar";
 import { Rolling } from "./Rolling";
 import { SimulationGlobe } from "./SimulationGlobe";
-import type { Preview } from "./simulationPreview";
+import type { Preview } from "../data/simulationPreview";
 
 type CanvasProps = {
   preview: Preview;

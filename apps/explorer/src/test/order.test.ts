@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { layOutOrbit, peopleFinder } from "../components/orbit";
+import { layOutOrbit, peopleFinder } from "../geometry/orbit";
 import { byEmployee, byId, byName } from "../data/order";
 import { sortByName } from "../data/queries";
 import { company } from "../data/snapshot";

@@ -24,7 +24,7 @@ import {
   zoomStops,
   type Curve,
   type OrbitNode,
-} from "../components/orbit";
+} from "../geometry/orbit";
 import type { Employee } from "../data/model";
 import { company } from "../data/snapshot";
 

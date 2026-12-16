@@ -36,7 +36,7 @@ import {
   type Circle,
   type DrawnPoint,
   type Vector,
-} from "./globe";
+} from "../geometry/globe";
 import { GlobeIcon, MinusIcon, PlusIcon } from "./Icons";
 
 const groups = company.departments.map((department) => ({

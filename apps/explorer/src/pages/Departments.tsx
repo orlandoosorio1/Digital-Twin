@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { DepartmentGlobes } from "../components/DepartmentGlobes";
-import { shelve } from "../components/departmentGlobe";
+import { shelve } from "../geometry/departmentGlobe";
 import { OnThisPage } from "../components/OnThisPage";
 import { Link, useParams } from "react-router";
 import { DepartmentLink, EngagementLink, PersonLink, SystemLink, WorkstreamLink } from "../components/links";

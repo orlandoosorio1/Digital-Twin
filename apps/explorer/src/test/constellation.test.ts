@@ -9,7 +9,7 @@ import {
   growDelay,
   growSeconds,
   wedges,
-} from "../components/constellation";
+} from "../geometry/constellation";
 
 const turn = ({ x, y }: { x: number; y: number }) => (Math.atan2(x, -y) + 2 * Math.PI) % (2 * Math.PI);
 

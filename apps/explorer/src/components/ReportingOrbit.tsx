@@ -47,7 +47,7 @@ import {
   type OrbitFit,
   type OrbitNode,
   type Trace,
-} from "./orbit";
+} from "../geometry/orbit";
 
 const departments = company.departments.map((department, index) => ({
   ...department,

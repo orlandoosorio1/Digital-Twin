@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { render, routes, sectionTitles } from "../prerender";
 import { company } from "../data/snapshot";
-import { buildPreview, staffGroups } from "../components/simulationPreview";
+import { buildPreview, staffGroups } from "../data/simulationPreview";
 import { recentSince } from "../data/queries";
 
 describe("Simulations and the first-visit guide", () => {

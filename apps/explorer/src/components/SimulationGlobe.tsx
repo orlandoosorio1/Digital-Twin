@@ -4,7 +4,7 @@ import type { Employee } from "../data/model";
 import { company } from "../data/snapshot";
 import { Avatar } from "./Avatar";
 import { MinusIcon, PlusIcon } from "./Icons";
-import { GLOBE, PITCH_LIMIT, dotOpacity, dotRadius, placeOnGlobe, projectGlobe, type Camera } from "./globe";
+import { GLOBE, PITCH_LIMIT, dotOpacity, dotRadius, placeOnGlobe, projectGlobe, type Camera } from "../geometry/globe";
 import { useReducedMotion } from "./motion";
 
 // Use the same positions as the overview. Filtering never moves a person to a different dot.

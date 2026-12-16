@@ -1,6 +1,6 @@
-import type { Employee } from "../data/model";
-import { recentSince } from "../data/queries";
-import { company } from "../data/snapshot";
+import type { Employee } from "./model";
+import { recentSince } from "./queries";
+import { company } from "./snapshot";
 
 /** The public brief defines which accounts to inspect. No scenario results are loaded. */
 export type PreviewScope = {

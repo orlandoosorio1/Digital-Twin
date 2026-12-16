@@ -24,7 +24,7 @@ import {
   type Camera,
   type DrawnPoint,
   type Vector,
-} from "../components/globe";
+} from "../geometry/globe";
 import { company } from "../data/snapshot";
 
 const groups = company.departments.map((department) =>

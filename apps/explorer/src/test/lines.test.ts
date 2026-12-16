@@ -6,7 +6,7 @@ import {
   type LinesLayout,
   type Point,
   reportingLine,
-} from "../components/lines";
+} from "../geometry/lines";
 import { company } from "../data/snapshot";
 
 const name = (id: string) => company.employeeById.get(id)?.displayName;

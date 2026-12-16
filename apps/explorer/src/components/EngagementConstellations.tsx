@@ -4,7 +4,7 @@ import { departmentColor } from "../data/departmentColors";
 import { formatCount, people } from "../data/labels";
 import { activeTeam, practiceMix, progress } from "../data/queries";
 import { company } from "../data/snapshot";
-import { DOT_RADIUS, bloomOffset, discBox, dotsPath, growDelay, growSeconds, wedges } from "./constellation";
+import { DOT_RADIUS, bloomOffset, discBox, dotsPath, growDelay, growSeconds, wedges } from "../geometry/constellation";
 
 const departmentOrder = new Map(company.departments.map((department, index) => [department.departmentId, index]));
 

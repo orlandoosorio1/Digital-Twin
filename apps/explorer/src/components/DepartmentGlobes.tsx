@@ -15,8 +15,8 @@ import {
   turn,
   type DepartmentGlobe,
   type TurnedDot,
-} from "./departmentGlobe";
-import { dotOpacity, springStep } from "./globe";
+} from "../geometry/departmentGlobe";
+import { dotOpacity, springStep } from "../geometry/globe";
 
 const members = (departmentId: string) =>
   company.employeesByDepartment.get(departmentId)?.filter(company.isEmployed) ?? [];
