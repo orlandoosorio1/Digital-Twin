@@ -292,7 +292,13 @@ export function Layout() {
         <div className={"page-grid" + (location.pathname === "/" ? " home-grid" : "")}>
           {/* Going to another page, the old one fades out and the new one rises in (styles.css), while the masthead
               stays put. A filter or other change within a page is left to the page itself. */}
-          <ViewTransition key={location.pathname} enter="page-in" exit="page-out" update="none" default="none">
+          <ViewTransition
+            key={location.pathname}
+            enter={reduced ? "none" : "page-in"}
+            exit={reduced ? "none" : "page-out"}
+            update="none"
+            default="none"
+          >
             <div className="page" style={{ "--folio": JSON.stringify(folio) } as React.CSSProperties}>
               <RouteBoundary address={location.pathname + location.search}>
                 <Outlet />
