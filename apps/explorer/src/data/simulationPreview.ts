@@ -1,5 +1,5 @@
 import type { Employee } from "./model";
-import { recentSince } from "./queries";
+import { activeTeam, recentSince } from "./queries";
 import { accountIndex, company } from "./snapshot";
 
 /** The public brief defines which accounts to inspect. No scenario results are loaded. */
@@ -36,9 +36,7 @@ export function buildPreview({ systemIds, officeId }: PreviewScope, inactiveOnly
   const assigned = new Set(company.activeAssignments.map((a) => a.employeeId));
   const projects: StaffGroup[] = company.engagements
     .map(({ engagementId, name, leadDepartmentId }) => {
-      const team = new Set(
-        (company.assignmentsByEngagement.get(engagementId) ?? []).filter(company.isActive).map((a) => a.employeeId),
-      );
+      const team = new Set(activeTeam(engagementId).map((a) => a.employeeId));
       return {
         id: engagementId,
         name,

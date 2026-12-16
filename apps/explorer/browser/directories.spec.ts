@@ -1,6 +1,30 @@
 import { expect, test } from "@playwright/test";
 import { observe, visit } from "./visit";
 
+for (const [directory, key] of [["people", "office"], ["systems", "tier"]] as const) {
+  test(`${directory} edits filters in place and clears the full query`, async ({ page }) => {
+    const errors = await observe(page);
+    await visit(page, "/");
+    await page.locator(`.primary-nav a[href="/${directory}"]`).click();
+    const select = page.locator("#filter-" + key);
+    await select.focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(page).toHaveURL(new RegExp("/" + directory + "\\?" + key + "="));
+    await page.goBack();
+    await expect(page).toHaveURL("/");
+    await visit(page, "/" + directory + "?utm_source=x&" + key + "=", false);
+    await expect(select).toHaveValue("");
+    await expect(page.getByRole("button", { name: "Clear filters" })).toHaveCount(directory === "people" ? 1 : 0);
+    const [value] = await select.selectOption({ index: 1 });
+    await expect(page).toHaveURL("/" + directory + "?utm_source=x&" + key + "=" + value);
+    await expect(select).toHaveValue(value!);
+    await page.getByRole("button", { name: "Clear filters" }).click();
+    await expect(page).toHaveURL("/" + directory);
+    await expect(select).toHaveValue("");
+    expect(errors).toEqual([]);
+  });
+}
+
 test("empty filtered directories recover and keep their cell titles", async ({ page }) => {
   const errors = await observe(page);
   await page.setViewportSize({ width: 390, height: 750 });

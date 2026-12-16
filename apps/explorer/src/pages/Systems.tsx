@@ -1,4 +1,4 @@
-import { useSearchParams } from "react-router";
+import { DirectorySelect, useDirectoryFilters } from "../components/DirectorySelect";
 import { DepartmentLink, PersonLink, SystemLink } from "../components/links";
 import { useSettling } from "../components/motion";
 import { usePageTitle } from "../components/Page";
@@ -21,7 +21,7 @@ const systemColumns = [
 
 export function Systems() {
   usePageTitle("Systems");
-  const [params, setParams] = useSearchParams();
+  const { params, field, clear } = useDirectoryFilters<Filter>();
   const department = params.get("department");
   const capability = params.get("capability");
   const tier = params.get("tier");
@@ -37,13 +37,6 @@ export function Systems() {
   // Systems a filter brings into the list settle in; those already listed stay still.
   const settle = useSettling(rows.map((s) => s.systemId));
 
-  function setFilter(name: Filter, value: string) {
-    const next = new URLSearchParams(params);
-    if (value) next.set(name, value);
-    else next.delete(name);
-    setParams(next, { replace: true });
-  }
-
   const cost = formatUsd(rows.reduce((sum, s) => sum + s.annualCostUsd, 0));
   return (
     <>
@@ -57,55 +50,32 @@ export function Systems() {
         </p>
       </header>
       <form className="filters" onSubmit={(event) => event.preventDefault()}>
-        <div className="filter">
-          <label htmlFor="filter-owning-department">Owning department</label>
-          <div>
-            <select
-              id="filter-owning-department"
-              value={department ?? ""}
-              onChange={(e) => setFilter("department", e.target.value)}
-            >
-              <option value="">All departments</option>
-              {owningDepartments.map((d) => (
-                <option key={d.departmentId} value={d.departmentId}>
-                  {d.name}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>{" "}
-        <div className="filter">
-          <label htmlFor="filter-capability">Capability</label>
-          <div>
-            <select
-              id="filter-capability"
-              value={capability ?? ""}
-              onChange={(e) => setFilter("capability", e.target.value)}
-            >
-              <option value="">All capabilities</option>
-              {capabilities.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>{" "}
-        <div className="filter">
-          <label htmlFor="filter-tier">Tier</label>
-          <div>
-            <select id="filter-tier" value={tier ?? ""} onChange={(e) => setFilter("tier", e.target.value)}>
-              <option value="">All tiers</option>
-              {([1, 2, 3] as const).map((t) => (
-                <option key={t} value={t}>
-                  {TIER[t]}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>{" "}
+        <DirectorySelect label="Owning department" {...field("department", "filter-owning-department")}>
+          <option value="">All departments</option>
+          {owningDepartments.map((d) => (
+            <option key={d.departmentId} value={d.departmentId}>
+              {d.name}
+            </option>
+          ))}
+        </DirectorySelect>{" "}
+        <DirectorySelect label="Capability" {...field("capability")}>
+          <option value="">All capabilities</option>
+          {capabilities.map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </DirectorySelect>{" "}
+        <DirectorySelect label="Tier" {...field("tier")}>
+          <option value="">All tiers</option>
+          {([1, 2, 3] as const).map((t) => (
+            <option key={t} value={t}>
+              {TIER[t]}
+            </option>
+          ))}
+        </DirectorySelect>{" "}
         {(department || capability || tier) && (
-          <button type="button" onClick={() => setParams({}, { replace: true })}>
+          <button type="button" onClick={clear}>
             Clear filters
           </button>
         )}

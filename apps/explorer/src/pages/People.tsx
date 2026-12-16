@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "react-router";
+import { DirectorySelect, useDirectoryFilters } from "../components/DirectorySelect";
 import { DepartmentLink, EngagementLink, OfficeName, PersonLink } from "../components/links";
 import { useSettling } from "../components/motion";
 import { usePageTitle } from "../components/Page";
@@ -18,10 +18,8 @@ const LEFT = "left";
 /** Rows shown at first, and added by each "See more". */
 const BATCH = 100;
 
-function matches(employee: Employee, params: URLSearchParams): boolean {
-  const department = params.get("department");
-  const office = params.get("office");
-  const status = params.get("status");
+function matches(employee: Employee, filters: Record<Filter, string | null>): boolean {
+  const { department, office, status } = filters;
   if (department && employee.departmentId !== department) return false;
   if (office && employee.officeId !== office) return false;
   if (status === LEFT) return hasLeft(employee);
@@ -33,16 +31,13 @@ const peopleColumns = ["Name", "Job title", "Department", "Level", "Office", "St
 
 export function People() {
   usePageTitle("People");
-  const [params, setParams] = useSearchParams();
-  const rows = sortByName(company.employees.filter((employee) => matches(employee, params)));
-  const filter = JSON.stringify(["department", "office", "status"].map((key) => params.get(key)));
-
-  function setFilter(name: Filter, value: string) {
-    const next = new URLSearchParams(params);
-    if (value) next.set(name, value);
-    else next.delete(name);
-    setParams(next, { replace: true });
-  }
+  const { params, field, clear } = useDirectoryFilters<Filter>();
+  const filters = {
+    department: params.get("department"),
+    office: params.get("office"),
+    status: params.get("status"),
+  };
+  const rows = sortByName(company.employees.filter((employee) => matches(employee, filters)));
 
   return (
     <>
@@ -55,66 +50,39 @@ export function People() {
         </div>
       </div>
       <form className="filters" onSubmit={(event) => event.preventDefault()}>
-        <div className="filter">
-          <label htmlFor="filter-department">Department</label>
-          <div>
-            <select
-              id="filter-department"
-              value={params.get("department") ?? ""}
-              onChange={(e) => setFilter("department", e.target.value)}
-            >
-              <option value="">All departments</option>
-              {company.departments.map((d) => (
-                <option key={d.departmentId} value={d.departmentId}>
-                  {d.name}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>{" "}
-        <div className="filter">
-          <label htmlFor="filter-office">Office</label>
-          <div>
-            <select
-              id="filter-office"
-              value={params.get("office") ?? ""}
-              onChange={(e) => setFilter("office", e.target.value)}
-            >
-              <option value="">All offices</option>
-              {company.offices.map((o) => (
-                <option key={o.officeId} value={o.officeId}>
-                  {o.name}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>{" "}
-        <div className="filter">
-          <label htmlFor="filter-status">Status</label>
-          <div>
-            <select
-              id="filter-status"
-              value={params.get("status") ?? ""}
-              onChange={(e) => setFilter("status", e.target.value)}
-            >
-              <option value="">Everyone employed</option>
-              {(Object.keys(STAFFING_STATUS) as StaffingStatus[]).map((status) => (
-                <option key={status} value={status}>
-                  {STAFFING_STATUS[status]}
-                </option>
-              ))}
-              <option value={LEFT}>Left this quarter</option>
-            </select>
-          </div>
-        </div>{" "}
-        {["department", "office", "status"].some((key) => params.has(key)) && (
-          <button type="button" onClick={() => setParams({}, { replace: true })}>
+        <DirectorySelect label="Department" {...field("department")}>
+          <option value="">All departments</option>
+          {company.departments.map((d) => (
+            <option key={d.departmentId} value={d.departmentId}>
+              {d.name}
+            </option>
+          ))}
+        </DirectorySelect>{" "}
+        <DirectorySelect label="Office" {...field("office")}>
+          <option value="">All offices</option>
+          {company.offices.map((o) => (
+            <option key={o.officeId} value={o.officeId}>
+              {o.name}
+            </option>
+          ))}
+        </DirectorySelect>{" "}
+        <DirectorySelect label="Status" {...field("status")}>
+          <option value="">Everyone employed</option>
+          {(Object.keys(STAFFING_STATUS) as StaffingStatus[]).map((status) => (
+            <option key={status} value={status}>
+              {STAFFING_STATUS[status]}
+            </option>
+          ))}
+          <option value={LEFT}>Left this quarter</option>
+        </DirectorySelect>{" "}
+        {Object.values(filters).some((value) => value !== null) && (
+          <button type="button" onClick={clear}>
             Clear filters
           </button>
         )}
       </form>
 
-      <PeopleTable filter={filter} rows={rows} />
+      <PeopleTable filter={JSON.stringify(filters)} rows={rows} />
     </>
   );
 }
