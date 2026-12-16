@@ -12,6 +12,14 @@ dist/
 apps/explorer/test-results/
 apps/explorer/playwright-report/
 
+# Retain the old studies project’s local review exclusions after archiving it.
+/apps/design-studies/.review/
+
+# Local Vercel project and per-developer settings
+.vercel/
+.env.local
+.env.*.local
+
 # Editors and operating systems
 .vscode/
 .idea/
