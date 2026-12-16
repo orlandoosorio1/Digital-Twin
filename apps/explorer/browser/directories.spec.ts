@@ -25,6 +25,30 @@ for (const [directory, key] of [["people", "office"], ["systems", "tier"]] as co
   });
 }
 
+test("navigation leaves the first focused filter in control", async ({ page }) => {
+  const errors = await observe(page);
+  await visit(page, "/");
+  // Move to the filter at its first appearance. A round trip to the test
+  // runner can otherwise miss a late focus change from the page layout.
+  await page.evaluate(() => {
+    const observer = new MutationObserver(() => {
+      const office = document.getElementById("filter-office");
+      if (!office) return;
+      observer.disconnect();
+      office.focus();
+    });
+    observer.observe(document.querySelector("main")!, { childList: true, subtree: true });
+  });
+  await page.locator('.primary-nav a[href="/people"]').click();
+  const office = page.locator("#filter-office");
+  await expect(office).toBeVisible();
+  await page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
+  await expect(office).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(page).toHaveURL(/\/people\?office=OFF-/);
+  expect(errors).toEqual([]);
+});
+
 test("empty filtered directories recover and keep their cell titles", async ({ page }) => {
   const errors = await observe(page);
   await page.setViewportSize({ width: 390, height: 750 });

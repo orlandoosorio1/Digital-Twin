@@ -273,7 +273,9 @@ export function Layout() {
   const returningToMenu = useRef(false);
   const lastPath = useRef(location.pathname);
   const reduced = useReducedMotion();
-  useEffect(() => {
+  // Focus the destination before paint so the visitor's first choice of
+  // control on the new page takes precedence.
+  useLayoutEffect(() => {
     if (typeof window === "undefined") return;
     if (lastPath.current !== location.pathname || location.pathname === "/search") {
       window.scrollTo(0, 0);
