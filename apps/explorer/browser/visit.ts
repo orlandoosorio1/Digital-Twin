@@ -15,6 +15,11 @@ export async function observe(page: Page, seen = true, baseURL = test.info().pro
     }
   });
   await page.addInitScript((remember) => {
+    // Treat even report-only violations during ordinary visits as browser
+    // errors, including fonts and portraits loaded after navigation.
+    document.addEventListener("securitypolicyviolation", (event) => {
+      throw new Error(`Policy violation: ${event.effectiveDirective} ${event.blockedURI}`);
+    });
     if (remember) localStorage.setItem("osorio.welcome.seen", "1");
     const observer = new MutationObserver(() => {
       const main = document.querySelector("#root[data-route] main");

@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { normalizePath, type Connect } from "vite";
+import { applyHeaders } from "./headers.ts";
 
 /** Serve only exact output names. A directory like /people has a sibling
  * people.html and must never fall through to Vite's index.html fallback. */
@@ -14,6 +15,7 @@ export function previewFiles(directory: string): Connect.NextHandleFunction {
     const url = request.url ?? "/";
     const [raw = "/"] = url.split("?", 1);
     const query = url.slice(raw.length);
+    applyHeaders(response, raw);
     let path: string;
     try {
       path = decodeURIComponent(raw);

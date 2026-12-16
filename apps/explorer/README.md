@@ -87,6 +87,8 @@ Every page links to `/third-party-licenses.txt`. The [build](plugins/notices.ts)
 
 Set the [Vercel](https://vercel.com) project root to `apps/explorer`, use Node 24 and include source files outside that directory so the build can read release 2 and the root license. [Hosting settings](vercel.json) define clean paths, trailing slash redirects and immutable caching for fingerprinted assets and portraits.
 
+[The local preview](plugins/preview.ts) mirrors the configured HTTP headers. Fingerprinted files under `assets/` and `avatars/` are immutable for a year. The HTML, share image, icon, notices and discovery files revalidate. The content security policy is in report-only mode for local testing. Check the browser console for violations. The [build check](plugins/headers.ts) hashes the inline arrival script after newline normalization. Review any change before updating that hash in `vercel.json`.
+
 [Page metadata](src/metadata.ts) describes each fictional record. The build uses `SITE_URL` first, then Vercel’s `VERCEL_PROJECT_PRODUCTION_URL` for each page’s canonical URL, preview and [share image](public/og-image.png). Rebuild after a domain change. With neither set, local builds use a relative image and omit absolute canonicals, `og:url` and the sitemap.
 
 With a configured origin, `robots.txt` points to `sitemap.xml` with 99 fixed addresses. The 1,035 individual employees and the unfiltered search form remain accessible with explicit `noindex` and stay out of the sitemap. Crawlers can still fetch those pages to read the directive. Filters and campaign tags share their fixed page’s canonical address. [The build helper](plugins/discovery.ts) escapes metadata for HTML and XML.

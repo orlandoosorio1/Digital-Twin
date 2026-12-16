@@ -3,6 +3,7 @@ import { dirname, join, resolve } from "node:path";
 import { createServer, type Plugin, type ResolvedConfig } from "vite";
 import { pageAssets } from "./pageAssets.ts";
 import { previewFiles } from "./preview.ts";
+import { checkArrivalScript } from "./headers.ts";
 import { discoveryFiles, pageHead } from "./discovery.ts";
 
 const ROOT = '<div id="root"></div>';
@@ -38,6 +39,7 @@ export function prerenderPlugin(entry: string, origin: string): Plugin {
       if (this.environment.name !== "client") return;
       const outDir = resolve(config.root, config.build.outDir);
       const shell = readFileSync(join(outDir, "index.html"), "utf8");
+      checkArrivalScript(shell);
       if (!shell.includes(ROOT)) throw new Error(`index.html has no ${ROOT} to render pages into.`);
 
       const server = await createServer({
