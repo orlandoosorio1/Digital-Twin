@@ -23,7 +23,8 @@
       "Fallbacks list systems with the same capability that stay up, and how many of the affected people already hold an account on them.",
       "Money is valued at standard rates: bill rates less the engagement discount for time and materials work, and cost rates for fixed fee work and internal staff. Neither is recognized revenue.",
       "A user is active on a system if they used it on or after the date 90 days before the snapshot (October 2, 2026).",
-      "Savings retire the less-used of two systems with the same capability, moving its active users to the other and buying seats only beyond spare ones. Per-user systems used by fewer than 80% of paid seats are cut to active users plus 10%. Flat-fee systems nobody used in 90 days are cancelled. Each finding also gives the saving if every current employee keeps the access they hold, and says whether reaching the full saving means withdrawing access.",
+      "Unrestricted savings retire the less-used service for a shared capability, moving active users to the retained service. Per-user systems used by fewer than 80% of paid seats are cut to active users plus 10%, rounded up. Flat-fee services with current holders but no recent users are cancelled.",
+      "Protected savings retain equivalent capabilities for every current holder, including inactive holders. Migrations can use existing equivalent accounts, spare seats and new seats at the retained service's unit price. Keep enough seats for all holders and exclude cancellations without an equivalent replacement. requiresAccessChange flags a loss of equivalent access in the unrestricted proposal.",
       "The act-by date is the systems file's cancelByDate: the renewal date less the notice period, moved back to a working day.",
       "Dollar amounts are rounded to whole dollars for each engagement before totals are added."
     ]
@@ -137,12 +138,12 @@
       "id": "S7",
       "title": "Where can the firm save on software?",
       "type": "savings",
-      "question": "Which software services is the firm paying for without needing them, and by when must it act?",
+      "question": "Where can the firm save on software, and by when must it act? Compare unrestricted savings with savings that preserve equivalent capabilities for every current account holder.",
       "expect": {
         "retire": ["HR and procurement e-signature", "Marketing video meetings"],
         "rightSize": ["Analytics workspace", "Document management", "Survey tool"],
         "cancel": ["Industry research subscription"],
-        "requiresAccessChange": ["Analytics workspace", "Survey tool"],
+        "requiresAccessChange": ["Analytics workspace", "Industry research subscription", "Survey tool"],
         "orphanedAccounts": ["EMP-001003", "EMP-001008", "EMP-001013", "EMP-001020", "EMP-001027", "EMP-001033"]
       }
     },

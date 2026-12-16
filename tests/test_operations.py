@@ -480,6 +480,80 @@ class ReleaseTwo(unittest.TestCase):
             for system, spare in expect.get("fallbacks", {}).items():
                 self.assertEqual(got["fallbacks"].get(system), spare, spec["id"])
 
+    def test_savings_preserve_capabilities(self):
+        # Reconstruct the approved six proposals from the published rows, independently of the evaluator.
+        review = json.loads(scenario_answers.ANSWER_KEY.read_text(encoding="utf-8"))["scenarios"]["S7"]
+        findings = {self.by_name[f["system"]]["systemId"]: f for f in review["findings"]}
+        holders, recent = defaultdict(set), defaultdict(set)
+        for row in self.t["system_access.csv"]:
+            if row["employeeId"] in self.employed:
+                holders[row["systemId"]].add(row["employeeId"])
+                if row["lastActiveDate"] >= "2026-10-02":
+                    recent[row["systemId"]].add(row["employeeId"])
+
+        unrestricted, protected, changes = {}, {}, set()
+        for sid in ("SYS-004", "SYS-023", "SYS-024"):
+            system = self.systems[sid]
+            seats = int(system["seatsPurchased"])
+            price = Decimal(system["annualCostUsd"]) / seats
+            target = (11 * len(recent[sid]) + 9) // 10
+            self.assertEqual(findings[sid]["targetSeats"], target)
+            unrestricted[sid] = (seats - target) * price
+            protected[sid] = (seats - max(len(holders[sid]), target)) * price
+            if target < len(holders[sid]):
+                changes.add(sid)
+
+        for sid, keep, count, overlap, extra in (("SYS-017", "SYS-016", 90, 90, 0),
+                                                  ("SYS-021", "SYS-020", 42, 0, 37)):
+            source, replacement = self.systems[sid], self.systems[keep]
+            self.assertEqual(source["capability"], replacement["capability"])
+            self.assertEqual(findings[sid]["keep"], replacement["name"])
+            self.assertEqual(len(holders[sid]), count)
+            self.assertEqual(len(holders[sid] & holders[keep]), overlap)
+            capacity = int(replacement["seatsPurchased"])
+            price = Decimal(replacement["annualCostUsd"]) / capacity
+            for people, amounts, field in ((recent[sid], unrestricted, "seatsToBuy"),
+                                           (holders[sid], protected, "seatsToBuyKeepingAccess")):
+                needed = len(holders[keep] | people)
+                purchases = max(0, needed - capacity)
+                self.assertEqual(purchases, extra)
+                self.assertEqual(findings[sid][field], purchases)
+                amounts[sid] = int(source["annualCostUsd"]) - purchases * price
+            if holders[sid] - holders[keep] - recent[sid]:
+                changes.add(sid)
+
+        research = self.systems["SYS-029"]
+        self.assertEqual((len(holders["SYS-029"]), len(recent["SYS-029"])), (38, 0))
+        self.assertEqual([sid for sid, system in self.systems.items()
+                          if system["capability"] == research["capability"]], ["SYS-029"])
+        unrestricted["SYS-029"] = int(research["annualCostUsd"])
+        protected["SYS-029"] = 0
+        changes.add("SYS-029")
+
+        self.assertEqual(set(findings), set(protected))
+        self.assertEqual(changes, {"SYS-023", "SYS-024", "SYS-029"})
+        for sid, finding in findings.items():
+            self.assertEqual(finding["accountHolders"], len(holders[sid]), sid)
+            self.assertEqual(finding["annualSavingUsd"], unrestricted[sid], sid)
+            self.assertEqual(finding["savingKeepingAccessUsd"], protected[sid], sid)
+            self.assertIs(finding["requiresAccessChange"], sid in changes, sid)
+        self.assertEqual(sum(unrestricted.values()), 521220)
+        self.assertEqual(sum(protected.values()), 271860)
+        self.assertEqual(review["annualSavingUsd"], sum(unrestricted.values()))
+        self.assertEqual(review["savingKeepingAccessUsd"], sum(protected.values()))
+
+    def test_inactive_holder_needs_a_replacement_seat(self):
+        # In the published pair everyone lacking an equivalent account happens to be active.
+        release = scenario_answers.Release(RELEASE)
+        account = next(a for a in release.access if a["systemId"] == "SYS-021" and a["employeeId"] in self.employed)
+        account["lastActiveDate"] = ""
+        assumptions = json.loads(scenario_answers.DEFINITIONS.read_text(encoding="utf-8"))["assumptions"]
+        review = scenario_answers.savings(release, assumptions)
+        finding = next(f for f in review["findings"] if f["system"] == self.systems["SYS-021"]["name"])
+        self.assertEqual((finding["seatsToBuy"], finding["seatsToBuyKeepingAccess"]), (36, 37))
+        self.assertEqual((finding["annualSavingUsd"], finding["savingKeepingAccessUsd"]), (10800, 10500))
+        self.assertTrue(finding["requiresAccessChange"])
+
     def test_11_realism(self):
         key = scenario_answers.answer(RELEASE)
         for name, c in key["realism"]["checks"].items():

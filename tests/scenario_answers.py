@@ -1,4 +1,4 @@
-"""Answer each scenario from the published release 2 records alone.
+"""Evaluate the scenario definitions and assumptions against the published release 2 records.
 
 This is the reference evaluator behind the scenario answer key. It reads only the published
 CSVs, the manifest and the scenario definitions, and never imports the generator.
@@ -272,18 +272,31 @@ def savings(r, assumptions):
             continue
         keep, *others = sorted(ids, key=lambda sid: (-len(users[sid]), sid))
         kept = r.systems[keep]
-        for sid in others:
-            s = r.systems[sid]
-            moving = users[sid] - holders[keep]
+        # Track each proposal separately. A holder already covered needs no second account.
+        unrestricted = holders[keep].copy()
+        protected = holders[keep].copy()
+
+        def migrate(covered, incoming):
+            moving = incoming - covered
             buy = 0
             if kept["pricingModel"] == "per_user":
-                free = max(0, int(kept["seatsPurchased"]) - len(holders[keep]))
+                free = max(0, int(kept["seatsPurchased"]) - len(covered))
                 buy = max(0, len(moving) - free)
-            saving = whole(Decimal(s["annualCostUsd"]) - (buy * unit(kept) if buy else 0))
+            covered.update(moving)
+            cost = buy * unit(kept) if buy else 0
+            return len(moving), buy, cost
+
+        for sid in others:
+            s = r.systems[sid]
+            moving, buy, cost = migrate(unrestricted, users[sid])
+            all_moving, all_buy, all_cost = migrate(protected, holders[sid])
+            annual = Decimal(s["annualCostUsd"])
             retired.add(sid)
             findings.append(dict(action="retire", system=s["name"], keep=kept["name"], activeUsers=len(users[sid]),
-                                 usersNeedingSeats=len(moving), seatsToBuy=buy, annualSavingUsd=saving,
-                                 savingKeepingAccessUsd=saving, requiresAccessChange=False, actBy=deadline(s)))
+                                 accountHolders=len(holders[sid]), usersNeedingSeats=moving, seatsToBuy=buy,
+                                 holdersNeedingSeats=all_moving, seatsToBuyKeepingAccess=all_buy,
+                                 annualSavingUsd=whole(annual - cost), savingKeepingAccessUsd=whole(annual - all_cost),
+                                 requiresAccessChange=not holders[sid] <= unrestricted, actBy=deadline(s)))
     for sid, s in sorted(r.systems.items()):
         if sid in retired:
             continue
@@ -299,8 +312,8 @@ def savings(r, assumptions):
                                      requiresAccessChange=keep_target > target, actBy=deadline(s)))
         elif s["pricingModel"] == "flat" and holders[sid] and not users[sid]:
             findings.append(dict(action="cancel", system=s["name"], accountHolders=len(holders[sid]), activeUsers=0,
-                                 annualSavingUsd=int(s["annualCostUsd"]), savingKeepingAccessUsd=int(s["annualCostUsd"]),
-                                 requiresAccessChange=False, actBy=deadline(s)))
+                                 annualSavingUsd=int(s["annualCostUsd"]), savingKeepingAccessUsd=0,
+                                 requiresAccessChange=True, actBy=deadline(s)))
     findings.sort(key=lambda f: (f["actBy"] or "9999", f["system"]))
     total_spend = sum(int(s["annualCostUsd"]) for s in r.systems.values())
     total = sum(f["annualSavingUsd"] for f in findings)
@@ -363,8 +376,8 @@ def usd(value):
 
 def report(key):
     lines = ["# Scenario answer key", "",
-             f"Calculated by `tests/scenario_answers.py` from `{key['release']}` alone. "
-             "Assumptions are listed in `scenarios/definitions.json`.", "",
+             f"Calculated by `tests/scenario_answers.py` from the CSVs and manifest in `{key['release']}` "
+             "and the questions and assumptions in `scenarios/definitions.json`.", "",
              "## Realism checks", "", key["realism"]["basis"], "",
              "| Measure | Value | Expected range | In range |", "|---|---:|---|---|"]
     for name, c in key["realism"]["checks"].items():
@@ -372,12 +385,23 @@ def report(key):
     for sid, s in key["scenarios"].items():
         lines += ["", f"## {sid}. {s['title']}", "", s["question"], ""]
         if "findings" in s:
-            lines += [f"Software spend {usd(s['softwareSpendUsd'])}. Savings found {usd(s['annualSavingUsd'])} a year "
-                      f"({s['shareOfSpend']:.1%}) if access is also withdrawn, or {usd(s['savingKeepingAccessUsd'])} "
-                      f"({s['shareKeepingAccess']:.1%}) if every current employee keeps the access they hold.", "",
-                      "| Action | System | Saving a year | Keeping current access | Act by |", "|---|---|---:|---:|---|"]
+            lines += [f"Annual software spend is {usd(s['softwareSpendUsd'])}. Unrestricted savings total "
+                      f"{usd(s['annualSavingUsd'])} ({s['shareOfSpend']:.1%}). Keeping equivalent capabilities for "
+                      f"every current holder saves {usd(s['savingKeepingAccessUsd'])} ({s['shareKeepingAccess']:.1%}). "
+                      "This allows migrations and includes the cost of extra seats. A cancellation without "
+                      "a replacement contributes nothing to the protected amount.", "",
+                      "| Action | System | Unrestricted | Protected | Act by |", "|---|---|---:|---:|---|"]
             lines += [f"| {f['action'].replace('_', ' ')} | {f['system']} | {usd(f['annualSavingUsd'])} | "
                       f"{usd(f['savingKeepingAccessUsd'])} | {f['actBy'] or ''} |" for f in s["findings"]]
+            lines.append("")
+            for f in s["findings"]:
+                if f["action"] == "retire":
+                    moving, buy = f["holdersNeedingSeats"], f["seatsToBuyKeepingAccess"]
+                    if moving:
+                        detail = f"Move {moving} holders using {moving - buy} spare seats and {buy} new seats."
+                    else:
+                        detail = f"All {f['accountHolders']} holders already have an account there."
+                    lines.append(f"- Replace {f['system']} with {f['keep']}. {detail}")
             lines += ["", f"{len(s['orphanedAccounts'])} people who have left still hold open accounts:", ""]
             lines += [f"- {a['name']} ({a['employeeId']}), left {a['left']}: {a['openAccounts']} accounts"
                       for a in s["orphanedAccounts"]]

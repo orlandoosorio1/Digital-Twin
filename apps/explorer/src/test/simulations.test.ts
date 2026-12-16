@@ -27,6 +27,14 @@ describe("Simulations and the first-visit guide", () => {
     expect(ids.sort()).toEqual(["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"]);
   });
 
+  it("asks about equivalent access and replacement seats without scoring the proposals", () => {
+    const { html } = render("/simulations?scenario=S7");
+    const review = html.match(/<article id="S7"[\s\S]*?<\/article>/)?.[0];
+    expect(review).toContain("every current holder keeps equivalent access");
+    expect(review).toContain("extra seats");
+    expect(review).not.toMatch(/\$|\bUSD\b|annualSavingUsd|savingKeepingAccessUsd/);
+  });
+
   it("selects the same single brief in the list and mobile picker for each shared link", () => {
     for (let index = 1; index <= 8; index++) {
       const id = "S" + index;

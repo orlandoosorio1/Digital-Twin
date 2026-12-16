@@ -1,6 +1,6 @@
 # Scenario answer key
 
-Calculated by `tests/scenario_answers.py` from `data/2026-12-31-r2` alone. Assumptions are listed in `scenarios/definitions.json`.
+Calculated by `tests/scenario_answers.py` from the CSVs and manifest in `data/2026-12-31-r2` and the questions and assumptions in `scenarios/definitions.json`.
 
 ## Realism checks
 
@@ -169,18 +169,21 @@ Milestones inside the outage:
 
 ## S7. Where can the firm save on software?
 
-Which software services is the firm paying for without needing them, and by when must it act?
+Where can the firm save on software, and by when must it act? Compare unrestricted savings with savings that preserve equivalent capabilities for every current account holder.
 
-Software spend $3,393,840. Savings found $521,220 a year (15.4%) if access is also withdrawn, or $391,860 (11.5%) if every current employee keeps the access they hold.
+Annual software spend is $3,393,840. Unrestricted savings total $521,220 (15.4%). Keeping equivalent capabilities for every current holder saves $271,860 (8.0%). This allows migrations and includes the cost of extra seats. A cancellation without a replacement contributes nothing to the protected amount.
 
-| Action | System | Saving a year | Keeping current access | Act by |
+| Action | System | Unrestricted | Protected | Act by |
 |---|---|---:|---:|---|
 | retire | Marketing video meetings | $60,000 | $60,000 | 2026-12-31 |
-| cancel | Industry research subscription | $120,000 | $120,000 | 2027-01-14 |
+| cancel | Industry research subscription | $120,000 | $0 | 2027-01-14 |
 | right size | Survey tool | $169,440 | $48,480 | 2027-01-29 |
 | right size | Analytics workspace | $84,600 | $76,200 | 2027-03-01 |
 | right size | Document management | $76,680 | $76,680 | 2027-04-02 |
 | retire | HR and procurement e-signature | $10,500 | $10,500 | 2027-04-30 |
+
+- Replace Marketing video meetings with Video meetings. All 90 holders already have an account there.
+- Replace HR and procurement e-signature with E-signature. Move 42 holders using 5 spare seats and 37 new seats.
 
 6 people who have left still hold open accounts:
 

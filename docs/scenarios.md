@@ -8,4 +8,7 @@ Run `python3 -B scripts/verify.py` from the root to check the publication. Use `
 
 Supply only the [release 2 folder](../data/2026-12-31-r2/), [data dictionary](data-dictionary.md) and the questions copied from the definitions. For a calculation exercise, include the relevant assumptions. Withhold the repository, full definitions, answer keys, tests, scripts, historical briefs, audit and this guide. They can reveal the answers.
 
-The Explorer’s interactive previews show recorded accounts. Scoring also considers effects on delivery and costs. In the original software review, the lower savings figure limits seat reductions to spare capacity but still counts cancellations and retirements.
+The Explorer’s interactive previews show recorded accounts. Scoring also considers effects on delivery and costs. The S7 software review compares two annual amounts.
+
+- **Unrestricted savings** allow removal of unused access. A finding marked `requiresAccessChange` would deprive a current holder of an equivalent capability at the proposed level of savings.
+- **Protected savings** keep equivalent capabilities for every current holder, including those with no recent activity. A migration counts existing accounts once, uses spare capacity first and deducts the cost of any extra seats. A cancellation without an equivalent replacement contributes zero. Accounts left open after employment ends are reported separately.
