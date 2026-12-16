@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import { useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { globeGroups, globePlacement } from "./globeInputs";
 import type { Employee } from "../data/model";
 import { company } from "../data/snapshot";
@@ -35,16 +35,23 @@ export function SimulationGlobe({ scope, members, selected, onSelect, disconnect
   const showPortrait = focus && focus.depth > 0.2 && Math.hypot(focus.x - GLOBE.cx, focus.y - GLOBE.cy) < size * 0.46;
   const turn = useRef(0);
 
-  // A change of team can otherwise leave every matching dot outside the zoomed viewport.
-  useLayoutEffect(() => {
-    setCamera((current) => (current.zoom === 1 ? current : { ...current, zoom: 1 }));
-  }, [scope]);
+  // A new group may be outside the zoomed viewport. Fit it before
+  // committing the drawing and keep the camera's current orientation.
+  const [shownScope, setShownScope] = useState(scope);
+  if (scope !== shownScope) {
+    setShownScope(scope);
+    if (camera.zoom !== 1) setCamera({ ...camera, zoom: 1 });
+  }
+
+  // Take one reading per turn. Each frame updates the camera and must
+  // leave the original starting position intact.
+  const turnOrigin = useEffectEvent(() => camera);
 
   // Bring a person chosen from either the list or the drawing to the front.
   useLayoutEffect(() => {
     if (!selected) return;
     const point = pointFor(selected.employeeId)!;
-    const from = camera;
+    const from = turnOrigin();
     const delta = Math.atan2(-point.x, point.z) - from.yaw;
     const yaw = Math.atan2(Math.sin(delta), Math.cos(delta));
     const to = Math.asin(point.y);

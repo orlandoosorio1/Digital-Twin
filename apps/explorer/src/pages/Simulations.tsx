@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { SystemLink } from "../components/links";
 import { useReducedMotion } from "../components/motion";
@@ -283,16 +283,17 @@ export function Simulations() {
   }
 
   // Escape is available from the start of the transition, before the scene mounts.
+  const exitOnEscape = useEffectEvent(exit);
   useEffect(() => {
     if (!requested) return;
     function escape(event: KeyboardEvent) {
       if (event.key !== "Escape" || event.defaultPrevented || event.repeat) return;
       if (document.querySelector("dialog[open], .mast-search")) return;
-      exit();
+      exitOnEscape();
     }
     window.addEventListener("keydown", escape);
     return () => window.removeEventListener("keydown", escape);
-  }, [requested, exit]);
+  }, [requested]);
 
   return (
     <div className="simulation-content" ref={content} inert={active !== requested}>

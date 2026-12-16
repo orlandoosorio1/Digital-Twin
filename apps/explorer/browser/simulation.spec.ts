@@ -36,6 +36,15 @@ for (const width of [390, 1440]) {
       await expect(names).toHaveText(matches);
       await search.fill("emp-000006");
       await expect(names).toHaveText(["María Elena García"]);
+      await names.first().click();
+      const offset = () => page.locator(".simulation-pin").evaluate((pin: HTMLElement) =>
+        Math.hypot(parseFloat(pin.style.left) - 50, parseFloat(pin.style.top) - 50),
+      );
+      await expect.poll(offset).toBeLessThan(0.1);
+      await expect(out).toBeEnabled();
+      // After the 320 ms turn is complete the user takes over the camera.
+      await page.locator(".simulation-globe canvas").press("ArrowRight");
+      await expect.poll(offset).toBeGreaterThan(2);
       await search.fill("zzz");
       await expect(names).toHaveCount(0);
       await search.press("Escape");
