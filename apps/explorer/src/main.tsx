@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
 import { App } from "./App";
 import { canAdopt } from "./entry";
+import { prepareAccess } from "./requirements";
 import { adoptPrerenderedSections } from "./components/OnThisPage";
 
 // Match the original production cascade, including the three feature sheets ahead of the base rules.
@@ -17,7 +18,7 @@ import "./styles/records.css";
 import "./styles/orbit.css";
 import "./styles/department-globes.css";
 
-export function mountExplorer() {
+export async function mountExplorer() {
   const root = document.getElementById("root");
   if (!root) throw new Error("The page has no #root element.");
 
@@ -39,7 +40,21 @@ export function mountExplorer() {
   // Built pages arrive already rendered for their address (plugins/prerender.ts). The app adopts that HTML when it
   // matches the path and query. A filter, selection or unknown parameter needs a fresh view.
   const here = window.location.pathname.replace(/(.)\/+$/, "$1");
-  if (canAdopt(root.dataset.route, here, window.location.search)) {
+  const adopt = canAdopt(root.dataset.route, here, window.location.search);
+  const pending = prepareAccess(here, window.location.search);
+  if (pending) {
+    try {
+      await pending;
+    } catch {
+      // A complete static page is still readable when a chunk fails. A fresh
+      // view can present the rejected import inside the usual route boundary.
+      if (adopt) {
+        document.documentElement.removeAttribute("data-arrive");
+        return;
+      }
+    }
+  }
+  if (adopt) {
     adoptPrerenderedSections(here);
     hydrateRoot(root, app);
   } else {

@@ -6,6 +6,8 @@ import { documentTitle, takeServerTitle } from "./components/Page";
 import { statementOfWork } from "./data/queries";
 import { company } from "./data/snapshot";
 
+export { needsAccounts } from "./requirements";
+
 /**
  * Server rendering for the build (plugins/prerender.ts), which writes each page with a fixed address as its own HTML
  * file. Filtered lists and search results depend on the query string, so the browser draws those.

@@ -23,6 +23,19 @@ export async function observe(page: Page, seen = true) {
   return errors;
 }
 
+/** Hold a real transfer open so a test can inspect what remains usable. */
+export async function pauseRequests(page: Page, pattern: RegExp) {
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => { release = resolve; });
+  const requests: string[] = [];
+  await page.route(pattern, async (route) => {
+    requests.push(route.request().url());
+    await gate;
+    await route.continue();
+  });
+  return { release, requests };
+}
+
 export async function visit(page: Page, path: string, adopted = true) {
   const response = await page.goto(path, { waitUntil: "domcontentloaded" });
   expect(response?.status(), path).toBe(200);

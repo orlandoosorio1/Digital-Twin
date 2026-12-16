@@ -1,6 +1,6 @@
 import type { Employee } from "./model";
 import { recentSince } from "./queries";
-import { company } from "./snapshot";
+import { accountIndex, company } from "./snapshot";
 
 /** The public brief defines which accounts to inspect. No scenario results are loaded. */
 export type PreviewScope = {
@@ -22,9 +22,10 @@ export type StaffGroup = {
 export function buildPreview({ systemIds, officeId }: PreviewScope, inactiveOnly = false) {
   const systems = company.systems.filter(({ systemId }) => !systemIds || systemIds.includes(systemId));
   const office = officeId ? company.officeById.get(officeId) : undefined;
+  const { accountsBySystem } = accountIndex();
   const accounts = new Set(
     systems.flatMap(({ systemId }) =>
-      (company.accountsBySystem.get(systemId) ?? [])
+      (accountsBySystem.get(systemId) ?? [])
         .filter((a) => !inactiveOnly || a.lastActiveDate === null || a.lastActiveDate < recentSince)
         .map((a) => a.employeeId),
     ),

@@ -175,7 +175,7 @@ export interface Dependency {
   note: string;
 }
 
-export interface Account {
+interface Account {
   employeeId: string;
   systemId: string;
   /** Null when the account has never been used. */
@@ -236,6 +236,22 @@ function groupBy<T>(items: readonly T[], key: (item: T) => string | null): Map<s
 function indexBy<T>(items: readonly T[], key: (item: T) => string): Map<string, T> {
   return new Map(items.map((item) => [key(item), item]));
 }
+
+/** Build both access lookups together, only for views that show accounts. */
+export function buildAccountIndex(source: string) {
+  const accounts: Account[] = parseCsv(source).map((r) => ({
+    employeeId: text(r.employeeId),
+    systemId: text(r.systemId),
+    lastActiveDate: optional(r.lastActiveDate),
+  }));
+  return {
+    accounts,
+    accountsByEmployee: groupBy(accounts, (a) => a.employeeId),
+    accountsBySystem: groupBy(accounts, (a) => a.systemId),
+  };
+}
+
+export type AccountIndex = ReturnType<typeof buildAccountIndex>;
 
 export type Company = ReturnType<typeof buildCompany>;
 
@@ -388,12 +404,6 @@ export function buildCompany(files: SnapshotFiles) {
     note: text(r.note),
   }));
 
-  const accounts: Account[] = rows(files, "system_access.csv").map((r) => ({
-    employeeId: text(r.employeeId),
-    systemId: text(r.systemId),
-    lastActiveDate: optional(r.lastActiveDate),
-  }));
-
   const engagementSystems: EngagementSystem[] = rows(files, "engagement_systems.csv").map((r) => ({
     engagementId: text(r.engagementId),
     workstreamId: optional(r.workstreamId),
@@ -453,7 +463,6 @@ export function buildCompany(files: SnapshotFiles) {
     invoices,
     systems,
     dependencies,
-    accounts,
     engagementSystems,
 
     employed,
@@ -484,8 +493,6 @@ export function buildCompany(files: SnapshotFiles) {
     plannedByEngagement: groupBy(staffingPlan, (p) => p.engagementId),
     milestonesByEngagement: groupBy(milestones, (m) => m.engagementId),
     invoicesByEngagement: groupBy(invoices, (i) => i.engagementId),
-    accountsByEmployee: groupBy(accounts, (a) => a.employeeId),
-    accountsBySystem: groupBy(accounts, (a) => a.systemId),
     systemsByOwner: groupBy(systems, (s) => s.ownerEmployeeId),
     systemsByDepartment: groupBy(systems, (s) => s.ownerDepartmentId),
     dependenciesOf: groupBy(dependencies, (d) => d.systemId),

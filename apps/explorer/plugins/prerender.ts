@@ -21,6 +21,7 @@ const escapeHtml = (text: string) =>
  */
 export function prerenderPlugin(entry: string): Plugin {
   let config: ResolvedConfig;
+  let accessFile: string | undefined;
   return {
     name: "prerender-pages",
     apply: (_, env) => env.command === "build" || env.isPreview === true,
@@ -40,9 +41,19 @@ export function prerenderPlugin(entry: string): Plugin {
         next();
       });
     },
+    generateBundle(_, bundle) {
+      for (const chunk of Object.values(bundle)) {
+        if (chunk.type !== "chunk") continue;
+        if (Object.keys(chunk.modules).some((id) => id.endsWith("/system_access.csv?raw"))) {
+          if (chunk.isEntry) throw new Error("System access must be a separate chunk.");
+          accessFile = chunk.fileName;
+        }
+      }
+    },
     async closeBundle() {
       if (this.environment.name !== "client") return;
       const outDir = resolve(config.root, config.build.outDir);
+      if (!accessFile) throw new Error("Missing system access chunk.");
       const shell = readFileSync(join(outDir, "index.html"), "utf8");
       if (!shell.includes(ROOT)) throw new Error(`index.html has no ${ROOT} to render pages into.`);
       writeFileSync(join(outDir, "app.html"), shell);
@@ -60,7 +71,11 @@ export function prerenderPlugin(entry: string): Plugin {
         const routes = app.routes();
         for (const route of routes) {
           const { html, title } = app.render(route);
+          const preload = app.needsAccounts(route)
+            ? `    <link rel="modulepreload" crossorigin href="${config.base}${accessFile}" />\n`
+            : "";
           const page = shell
+            .replace("  </head>", preload + "  </head>")
             .replace(ROOT, `<div id="root" data-route="${route}">${html}</div>`)
             .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`);
           const file = join(outDir, route === "/" ? "index.html" : `${route.slice(1)}.html`);

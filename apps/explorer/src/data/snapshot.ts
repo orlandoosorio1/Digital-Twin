@@ -4,7 +4,6 @@
  * Only Part 1 inputs are imported: never the scenarios folder or its answer key.
  */
 import manifest from "@snapshot/manifest.json";
-import accessCsv from "@snapshot/system_access.csv?raw";
 import assignmentsCsv from "@snapshot/assignments.csv?raw";
 import clientsCsv from "@snapshot/clients.csv?raw";
 import departmentsCsv from "@snapshot/departments.csv?raw";
@@ -19,11 +18,11 @@ import sponsorsCsv from "@snapshot/sponsors.csv?raw";
 import staffingPlanCsv from "@snapshot/staffing_plan.csv?raw";
 import systemsCsv from "@snapshot/systems.csv?raw";
 import workstreamsCsv from "@snapshot/workstreams.csv?raw";
-import { buildCompany, type SnapshotFiles } from "./model";
+import { buildAccountIndex, buildCompany, type AccountIndex, type SnapshotFiles } from "./model";
 
 const sowFiles = import.meta.glob<string>("@snapshot/sows/*.md", { query: "?raw", import: "default", eager: true });
 
-export const snapshotFiles: SnapshotFiles = {
+const snapshotFiles: SnapshotFiles = {
   manifest,
   csv: {
     "employees.csv": employeesCsv,
@@ -39,7 +38,6 @@ export const snapshotFiles: SnapshotFiles = {
     "invoices.csv": invoicesCsv,
     "systems.csv": systemsCsv,
     "system_dependencies.csv": dependenciesCsv,
-    "system_access.csv": accessCsv,
     "engagement_systems.csv": engagementSystemsCsv,
   },
   // Glob keys are file paths; the engagements file refers to each document as "sows/ENG-xxx.md".
@@ -53,3 +51,22 @@ export const SNAPSHOT_RELEASE = "2026-12-31-r2";
 export const SNAPSHOT_FOLDER = "data/" + SNAPSHOT_RELEASE;
 
 export const company = buildCompany(snapshotFiles);
+
+let access: AccountIndex | undefined;
+let pending: Promise<void> | undefined;
+
+/** All readers share a single request. A ready index can be read synchronously
+ * by the static renderer and during the browser's first hydration pass. */
+export function prepareAccounts() {
+  if (access) return;
+  return (pending ??= import("@snapshot/system_access.csv?raw").then(({ default: csv }) => {
+    access = buildAccountIndex(csv);
+  }));
+}
+
+export function accountIndex(): AccountIndex {
+  if (!access) throw new Error("Prepare system access before rendering this page.");
+  return access;
+}
+
+if (import.meta.env.SSR) await prepareAccounts();

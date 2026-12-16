@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render, routes, sectionTitles } from "../prerender";
-import { company } from "../data/snapshot";
+import { accountIndex, company } from "../data/snapshot";
 import { buildPreview, staffGroups } from "../data/simulationPreview";
 import { recentSince } from "../data/queries";
 
@@ -146,7 +146,7 @@ describe("Interactive simulation scope", () => {
   it("counts current employees once across services and excludes former employees", () => {
     for (const systemIds of [["SYS-003", "SYS-015", "SYS-016"], ["SYS-008"]]) {
       const group = buildPreview({ systemIds });
-      const accounts = new Set(company.accounts.filter((a) => systemIds.includes(a.systemId)).map((a) => a.employeeId));
+      const accounts = new Set(accountIndex().accounts.filter((a) => systemIds.includes(a.systemId)).map((a) => a.employeeId));
       expect(group.staff).toEqual(company.employed.filter((p) => accounts.has(p.employeeId)));
       expect(group.systems.map((s) => s.systemId)).toEqual(systemIds);
     }
@@ -156,7 +156,7 @@ describe("Interactive simulation scope", () => {
     for (const { systemId } of company.systems) {
       const inactive = buildPreview({ systemIds: [systemId] }, true);
       const matches = new Set(
-        company.accounts
+        accountIndex().accounts
           .filter((a) => a.systemId === systemId && (!a.lastActiveDate || a.lastActiveDate < recentSince))
           .map((a) => a.employeeId),
       );

@@ -17,7 +17,7 @@ import { EFFECT, JOB_LEVEL } from "../data/labels";
 import type { Employee } from "../data/model";
 import { byName } from "../data/order";
 import { deliveryReports, hasLeft, sortByName, statusLabel } from "../data/queries";
-import { company } from "../data/snapshot";
+import { accountIndex, company } from "../data/snapshot";
 
 const assignmentColumns = ["Engagement", "Workstream", "Role", "Delivery manager", "Started", "Ends"] as const;
 const needColumns = ["System", "Needed by", "If it is down", "Why"] as const;
@@ -34,7 +34,7 @@ export function Person() {
   const current = company.currentAssignmentByEmployee.get(employee.employeeId);
   const delivery = deliveryReports(employee.employeeId);
   const owned = company.systemsByOwner.get(employee.employeeId) ?? [];
-  const accounts = [...(company.accountsByEmployee.get(employee.employeeId) ?? [])].sort((a, b) =>
+  const accounts = [...(accountIndex().accountsByEmployee.get(employee.employeeId) ?? [])].sort((a, b) =>
     byName(
       company.systemById.get(a.systemId)?.name ?? "",
       company.systemById.get(b.systemId)?.name ?? "",

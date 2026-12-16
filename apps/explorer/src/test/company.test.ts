@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { lastDay } from "../data/dates";
 import { activeTeam, practiceMix, statementOfWork } from "../data/queries";
 import { search } from "../data/search";
-import { company } from "../data/snapshot";
+import { accountIndex, company } from "../data/snapshot";
 
 /** The figures the README and data dictionary publish; the explorer must reproduce them from the CSVs. */
 describe("published figures", () => {
@@ -14,7 +14,7 @@ describe("published figures", () => {
     expect(company.engagements).toHaveLength(7);
     expect(company.workstreams).toHaveLength(34);
     expect(company.systems).toHaveLength(30);
-    expect(company.accounts).toHaveLength(12_483);
+    expect(accountIndex().accounts).toHaveLength(12_483);
     expect(company.invoices).toHaveLength(32);
     expect(company.engagements.reduce((sum, e) => sum + e.contractValueUsd, 0)).toBe(354_890_000);
     expect(company.systems.reduce((sum, s) => sum + s.annualCostUsd, 0)).toBe(3_393_840);
@@ -83,7 +83,7 @@ describe("references resolve", () => {
     for (const d of company.dependencies) {
       expect(company.systemById.has(d.systemId) && company.systemById.has(d.dependsOnSystemId)).toBe(true);
     }
-    for (const a of company.accounts) {
+    for (const a of accountIndex().accounts) {
       expect(employee(a.employeeId) && company.systemById.has(a.systemId)).toBe(true);
     }
     for (const n of company.engagementSystems) {

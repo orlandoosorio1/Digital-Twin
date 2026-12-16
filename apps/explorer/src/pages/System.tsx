@@ -8,7 +8,7 @@ import { EFFECT, formatCount, formatPercent, formatUsd, PRICING_MODEL, TIER } fr
 import type { Dependency } from "../data/model";
 import { byName } from "../data/order";
 import { recentSince } from "../data/queries";
-import { company } from "../data/snapshot";
+import { accountIndex, company } from "../data/snapshot";
 
 const needColumns = ["Engagement", "Workstream", "If it is down", "Why"] as const;
 
@@ -19,7 +19,7 @@ export function System() {
   if (!system) return <NotFound what="system" />;
 
   const name = (id: string) => company.employeeById.get(id)?.displayName ?? id;
-  const accounts = [...(company.accountsBySystem.get(system.systemId) ?? [])].sort((a, b) =>
+  const accounts = [...(accountIndex().accountsBySystem.get(system.systemId) ?? [])].sort((a, b) =>
     byName(name(a.employeeId), name(b.employeeId), a.employeeId, b.employeeId),
   );
   const recentlyUsed = accounts.filter((a) => a.lastActiveDate !== null && a.lastActiveDate >= recentSince).length;
