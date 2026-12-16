@@ -215,16 +215,17 @@ function Welcome({ onClose }: { onClose: () => void }) {
 }
 
 export function AboutProject() {
-  const [open, setOpen] = useState(false);
+  const [target, setTarget] = useState<HTMLElement | null>(null);
+  const open = () => setTarget(document.body);
   useLayoutEffect(() => {
-    if (firstVisit()) setOpen(true);
+    if (firstVisit()) open();
   }, []);
   return (
     <>
-      <button className="about-project" type="button" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+      <button className="about-project" type="button" aria-haspopup="dialog" onClick={open}>
         About this project
       </button>
-      {open && createPortal(<Welcome onClose={() => setOpen(false)} />, document.body)}
+      {target && createPortal(<Welcome onClose={() => setTarget(null)} />, target)}
     </>
   );
 }

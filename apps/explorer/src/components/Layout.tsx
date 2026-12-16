@@ -6,6 +6,7 @@ import { departmentColor } from "../data/departmentColors";
 import { ClosingBand } from "../pages/Overview";
 import { AboutProject } from "./AboutProject";
 import { SearchIcon } from "./Icons";
+import { RouteBoundary } from "./RouteBoundary";
 import { MASTHEAD_MOVE, useMasthead, useReducedMotion, useSlidingMark } from "./motion";
 
 const pages = ["Overview", "People", "Organization", "Departments", "Engagements", "Systems", "Documents", "Simulations"];
@@ -293,7 +294,9 @@ export function Layout() {
               stays put. A filter or other change within a page is left to the page itself. */}
           <ViewTransition key={location.pathname} enter="page-in" exit="page-out" update="none" default="none">
             <div className="page" style={{ "--folio": JSON.stringify(folio) } as React.CSSProperties}>
-              <Outlet />
+              <RouteBoundary address={location.pathname + location.search}>
+                <Outlet />
+              </RouteBoundary>
             </div>
           </ViewTransition>
         </div>

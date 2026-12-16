@@ -60,12 +60,20 @@ export function Facts({ rows }: { rows: [label: string, value: ReactNode][] }) {
 }
 
 export function NotFound({ what = "page" }: { what?: string }) {
-  usePageTitle("Not found");
+  return (
+    <Recovery title="Not found" missing>
+      There is no {what} at this address.
+    </Recovery>
+  );
+}
+
+export function Recovery({ title, missing, children }: { title: string; missing?: boolean; children: ReactNode }) {
+  usePageTitle(title);
   return (
     <div className="not-found on-field bleed">
-      <span aria-hidden="true">404</span>
-      <h1>Not found</h1>
-      <p>There is no {what} at this address.</p>
+      {missing && <span aria-hidden="true">404</span>}
+      <h1>{title}</h1>
+      <p>{children}</p>
       <Link className="button primary" to="/">
         Back to the overview{" "}
         <span className="arrow" aria-hidden="true">

@@ -278,6 +278,7 @@ function useOrbit(
     let last = 0;
     let frame = 0;
     let onScreen = true;
+    let disposed = false;
     let fontsAsked = false;
     let cursor = "";
     let fit: OrbitFit = fitOrbit(1, 1);
@@ -680,7 +681,8 @@ function useOrbit(
       ctx.globalAlpha = 1;
     }
     function start() {
-      if (!frame && onScreen) frame = requestAnimationFrame(paint);
+      // A requested font may finish loading after a route change.
+      if (!disposed && !frame && onScreen) frame = requestAnimationFrame(paint);
     }
     wake.current = start;
 
@@ -886,6 +888,8 @@ function useOrbit(
     setStage(shown);
     start();
     return () => {
+      disposed = true;
+      onScreen = false;
       cancelAnimationFrame(frame);
       visibility?.disconnect();
       resize?.disconnect();
