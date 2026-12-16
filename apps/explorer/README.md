@@ -59,11 +59,17 @@ The [production build guard](plugins/blindBoundary.ts) checks resolved modules a
 
 ## First-visit script budget
 
-The route split brought Overview from 1,057,118 B raw and 222,677 B gzip to 580,409 B raw and 153,288 B gzip. Other visits without accounts peaked at 581,399 B raw (the simulation library) and 152,608 B gzip (Organization). A direct simulation run used 955,734 B raw and 194,039 B gzip, the largest total with accounts. The limits allow roughly 3% growth from those local measurements.
+Before splitting the routes, a first visit loaded 1,057,118 B of scripts (222,677 B gzip). The table shows the local production build at `0ed9a7a` and the [limits enforced on each build](plugins/pageAssets.ts). All sizes are bytes. Gzip totals use level 9 for each file separately.
+
+| Visit | Measured raw | Raw limit | Measured gzip | Gzip limit |
+|---|---:|---:|---:|---:|
+| Overview | 583,053 | 595,000 | 154,991 | 158,000 |
+| Other pages without accounts | 583,010 | 600,000 | 154,287 | 158,000 |
+| Pages and runs with accounts | 957,345 | 980,000 | 194,781 | 200,000 |
+
+The build counts the entry, matched code and their static imports once per address, adding the account script when needed. In the second group, the simulation library has the largest raw total and Organization the largest gzip total. A direct simulation run has both maxima in the last group.
 
 The first link into another section can take longer while the browser fetches new scripts. In the Fairmont walkthrough, the links to the engagement and workstream reuse the document code. Opening María’s record loads the account data and record views together. The link to the system and subsequent visits reuse them.
-
-The build sums the entry, matched code and their static imports once per address, adding the account script where needed. It also checks an active simulation. The limits are 595,000 B raw and 158,000 B gzip on Overview, 600,000 B raw and 158,000 B gzip for other pages without accounts, and 980,000 B raw and 200,000 B gzip with accounts. Gzip sizes sum separate files compressed at level 9. Review the measured route totals before changing [these limits](plugins/pageAssets.ts).
 
 ## Portraits
 
