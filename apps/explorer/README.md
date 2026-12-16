@@ -32,6 +32,7 @@ Source Serif 4 sets headings, large figures, captions and agreements. Archivo ca
 - The reporting orbit traces a person’s managers and reports. A profile shows the permanent reporting line alongside the client delivery line when applicable. The department shelves and client constellations compare teams on a common scale within each drawing.
 - Press `Ctrl+/` to search, Enter to open results and Escape to dismiss. Below 1100 px, Menu opens the site navigation. Records with a contents list show it for three or more section headings.
 - People starts with up to 100 matches. **See more** adds the next batch and focuses its first name. Filters stay in the URL. On narrow screens, wide tables arrive as compact records with their column headings preserved for assistive technology.
+- In a simulation, hover over a group or focus it with Tab to preview its members on the globe. Moving away restores your zoom. Open the group to see its member list and fit the whole group on the globe.
 - Fixed pages are readable without JavaScript. Skip to content and the footer links work even if the main script fails. More rows, filters, searches, interactive drawings and running a simulation require it. Reduced motion keeps the masthead visible, stops automatic rotation and makes zoom changes immediate.
 
 ## Pages
@@ -61,13 +62,13 @@ The [production build guard](plugins/blindBoundary.ts) checks resolved modules a
 
 ## First-visit script budget
 
-Before splitting the routes, a first visit loaded 1,057,118 B of scripts (222,677 B gzip). The table shows the local production build at `89cd248` and the [limits enforced on each build](plugins/pageAssets.ts). All sizes are bytes. Gzip totals use level 9 for each file separately.
+Before splitting the routes, a first visit loaded 1,057,118 B of scripts (222,677 B gzip). The table shows the local production build at `b86909d` and the [limits enforced on each build](plugins/pageAssets.ts). All sizes are bytes. Gzip totals use level 9 for each file separately.
 
 | Visit | Measured raw | Raw limit | Measured gzip | Gzip limit |
 |---|---:|---:|---:|---:|
-| Overview | 583,053 | 595,000 | 154,985 | 158,000 |
-| Other pages without accounts | 583,016 | 600,000 | 154,286 | 158,000 |
-| Pages and runs with accounts | 957,351 | 980,000 | 194,775 | 200,000 |
+| Overview | 583,081 | 595,000 | 154,999 | 158,000 |
+| Other pages without accounts | 583,184 | 600,000 | 154,299 | 158,000 |
+| Pages and runs with accounts | 957,519 | 980,000 | 194,829 | 200,000 |
 
 The build counts the entry, matched code and their static imports once per address, adding the account script when needed. In the second group, the simulation library has the largest raw total and Organization the largest gzip total. A direct simulation run has both maxima in the last group.
 
