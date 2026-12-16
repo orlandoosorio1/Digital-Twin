@@ -22,8 +22,10 @@ function PageLink({ name, onClick }: { name: string; onClick?: () => void }) {
     pathname === to ||
     (to !== "/" && pathname.startsWith(to + "/")) ||
     (name === "Engagements" && pathname.startsWith("/workstreams/"));
+  // Some WebKit configurations skip ordinary links with Tab. The menu
+  // and the static footer must include every page in keyboard order.
   return (
-    <Link to={to} aria-current={active ? "page" : undefined} onClick={onClick}>
+    <Link to={to} tabIndex={0} aria-current={active ? "page" : undefined} onClick={onClick}>
       {name}
     </Link>
   );
@@ -283,7 +285,7 @@ export function Layout() {
 
   return (
     <>
-      <a href="#main" className="skip-link button">
+      <a href="#main" className="skip-link button" tabIndex={0}>
         Skip to content
       </a>
       <Masthead

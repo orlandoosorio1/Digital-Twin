@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { observe, visit } from "./visit";
 
 test.use({ viewport: { width: 390, height: 750 }, hasTouch: true });
@@ -10,11 +10,22 @@ async function skip(page: Page) {
   await expect(page.locator("main")).toBeFocused();
 }
 
+async function tabThroughPages(page: Page, links: Locator) {
+  await expect(links).toHaveCount(8);
+  await expect(links.first()).toBeFocused();
+  for (let i = 1; i < 8; i++) {
+    await page.keyboard.press("Tab");
+    await expect(links.nth(i)).toBeFocused();
+  }
+}
+
 async function read(page: Page) {
   await page.goto("/people");
   await skip(page);
   await expect(page.locator("tbody tr")).toHaveCount(100);
-  await expect(page.locator("footer nav a:visible")).toHaveCount(8);
+  const footer = page.locator("footer nav a:visible");
+  await footer.first().focus();
+  await tabThroughPages(page, footer);
   await expect(page.getByRole("button", { name: "Menu" })).toHaveCount(0);
   await page.locator('footer nav a[href="/documents"]').tap();
   await expect(page.locator("main h1")).toHaveText("Documents");
@@ -45,6 +56,12 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
     await page.getByRole("button", { name: "Explore", exact: true }).click();
     await expect(page.locator("footer nav a:visible")).toHaveCount(8);
     await page.locator(".menu-trigger").click();
+    const close = page.locator(".menu-overlay button");
+    await expect(close).toBeFocused();
+    await page.keyboard.press("Tab");
+    await tabThroughPages(page, page.locator(".menu-overlay a"));
+    await page.keyboard.press("Tab");
+    await expect(close).toBeFocused();
     await page.keyboard.press("Shift+Tab");
     await expect(page.locator('.menu-overlay a[href="/simulations"]')).toBeFocused();
     await page.locator('.menu-overlay a[href="/systems"]').tap();
