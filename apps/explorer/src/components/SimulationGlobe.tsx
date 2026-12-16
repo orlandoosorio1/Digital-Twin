@@ -3,6 +3,7 @@ import { globeGroups, globePlacement } from "./globeInputs";
 import type { Employee } from "../data/model";
 import { company } from "../data/snapshot";
 import { Avatar } from "./Avatar";
+import { drawingPaint } from "./canvas/drawingPaint";
 import { MinusIcon, PlusIcon } from "./Icons";
 import { GLOBE, PITCH_LIMIT, dotOpacity, dotRadius, projectGlobe, type Camera } from "../geometry/globe";
 import { useReducedMotion } from "./motion";
@@ -22,6 +23,7 @@ type GlobeProps = {
 
 export function SimulationGlobe({ scope, members, selected, onSelect, disconnected }: GlobeProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const palette = useRef<ReturnType<typeof drawingPaint> | null>(null);
   const [camera, setCamera] = useState(rest);
   const [hovered, setHovered] = useState<string | null>(null);
   const drag = useRef<{ id: number; x: number; y: number; camera: Camera; moved: boolean } | null>(null);
@@ -60,6 +62,7 @@ export function SimulationGlobe({ scope, members, selected, onSelect, disconnect
   useLayoutEffect(() => {
     const ctx = canvas.current?.getContext("2d");
     if (!ctx) return;
+    const { inactiveColor, inkColor } = (palette.current ??= drawingPaint(ctx.canvas));
     const scale = ctx.canvas.width / size;
     ctx.setTransform(scale, 0, 0, scale, scale * (size / 2 - GLOBE.cx), scale * (size / 2 - GLOBE.cy));
     ctx.clearRect(GLOBE.cx - size / 2, GLOBE.cy - size / 2, size, size);
@@ -69,7 +72,7 @@ export function SimulationGlobe({ scope, members, selected, onSelect, disconnect
       const color = globeGroups[point.group]!.color;
       const sparse = active && ids.size <= 12;
       ctx.globalAlpha = sparse ? 1 : dotOpacity(depth) * (active ? 1 : 0.19);
-      ctx.fillStyle = sparse ? color.strong : active ? color.light : "#85827c";
+      ctx.fillStyle = sparse ? color.strong : active ? color.light : inactiveColor;
       const radius = dotRadius(depth) * radiusScale;
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, 2 * Math.PI);
@@ -94,7 +97,7 @@ export function SimulationGlobe({ scope, members, selected, onSelect, disconnect
     for (const dot of dots) {
       if (dot.point.employeeId !== selected?.employeeId && dot.point.employeeId !== hover?.employeeId) continue;
       ctx.lineWidth = 2.5;
-      ctx.strokeStyle = "#1b1c1e";
+      ctx.strokeStyle = inkColor;
       ctx.beginPath();
       ctx.arc(dot.x, dot.y, 11 * Math.sqrt(camera.zoom), 0, 2 * Math.PI);
       ctx.stroke();

@@ -5,6 +5,7 @@ import { createFaceTiles, tileResolution } from "./canvas/faceTiles";
 import { departmentColor } from "../data/departmentColors";
 import { formatLongDate } from "../data/dates";
 import { formatCount } from "../data/labels";
+import { drawingPaint } from "./canvas/drawingPaint";
 import { Avatar } from "./Avatar";
 import { releaseContact } from "./contacts";
 import { useExpandedGlobe } from "./expandedGlobe";
@@ -164,18 +165,7 @@ function useGlobe(
     const surface = canvas.current;
     const ctx = context;
     const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    function readPaint() {
-      const style = getComputedStyle(art);
-      const token = (key: string, fallback: string) => style.getPropertyValue(key).trim() || fallback;
-      return {
-        inkColor: token("--ink", "#1b1c1e"),
-        accentColor: token("--accent", "#1b1c1e"),
-        lensColor: token("--field", "#f1efea"),
-        ringColor: token("--signal", "#1b1c1e"),
-        fontFamily: token("--font", "Arial, sans-serif"),
-      };
-    }
-    const paintStyle = readPaint();
+    const paintStyle = drawingPaint(art);
     let reduced = media?.matches ?? false;
     const camera: Camera = { ...REST };
     /** The zoom the wheel is heading for. */
@@ -259,7 +249,7 @@ function useGlobe(
     }
 
     function paint(now: number) {
-      const { inkColor, accentColor, fontFamily, lensColor, ringColor } = paintStyle;
+      const { inkColor, accentColor, fontFamily, fieldColor: lensColor, ringColor } = paintStyle;
       frame = 0;
       const arriving = knitting && seen;
       const guided =

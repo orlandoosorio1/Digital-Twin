@@ -2,6 +2,7 @@ import { memo, useEffect, useRef, useState, type RefObject } from "react";
 import { Link, useNavigate } from "react-router";
 import { departmentColor } from "../data/departmentColors";
 import { formatCount } from "../data/labels";
+import { drawingPaint, ORBIT_RING } from "./canvas/drawingPaint";
 import { describeEmployee } from "../data/queries";
 import { company } from "../data/snapshot";
 import { clamp, easeInOut, isWhole, tenth } from "../geometry/drawing";
@@ -79,7 +80,6 @@ const DIMMED = 0.16;
 const DIMMED_CLOSEST = 0.4;
 /** Strengths between dimmed and full come in this many steps, so the canvas draws each step's people in one pass. */
 const SHADES = 20;
-const RING_COLOR = "rgba(27,28,30,.3)";
 /** Straight steps in each ring the arrival draws, which perspective turns from a circle into an ellipse. */
 const RING_STEPS = 180;
 /** In the arrival, the farthest dots fade by up to this much while the levels still stand apart. */
@@ -120,7 +120,7 @@ const OrbitStill = memo(function OrbitStill() {
       aria-label={`Reporting lines of ${formatCount(layout.nodes.length)} people, from the managing partner at the centre out across ${layout.rings.length - 1} levels`}
     >
       <g className="orbit-marks">
-        <g fill="none" stroke={RING_COLOR} strokeWidth={0.7} strokeDasharray="2 5" aria-hidden="true">
+        <g fill="none" stroke={ORBIT_RING} strokeWidth={0.7} strokeDasharray="2 5" aria-hidden="true">
           {rings.map((radius) => (
             <circle key={radius} r={tenth(radius)} vectorEffect="non-scaling-stroke" />
           ))}
@@ -222,17 +222,7 @@ function useOrbit(
     const surface = canvas.current;
     const ctx = context;
     const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    function readPaint() {
-      const style = getComputedStyle(art);
-      const token = (key: string, fallback: string) => style.getPropertyValue(key).trim() || fallback;
-      return {
-        inkColor: token("--ink", "#1b1c1e"),
-        accentColor: token("--accent", "#1b1c1e"),
-        haloColor: token("--field", "#f1efea"),
-        fontFamily: token("--font", "Arial, sans-serif"),
-      };
-    }
-    const paintStyle = readPaint();
+    const paintStyle = drawingPaint(art);
     let reduced = media?.matches ?? false;
     let camera: OrbitCamera = { x: 0, y: 0, zoom: 1 };
     /** The zoom the wheel is heading for. */
@@ -310,7 +300,7 @@ function useOrbit(
 
       ctx.globalAlpha = appear;
       ctx.lineWidth = 0.7 * px;
-      ctx.strokeStyle = RING_COLOR;
+      ctx.strokeStyle = paintStyle.orbitRing;
       ctx.setLineDash([2 * px, 5 * px]);
       ctx.beginPath();
       for (let depth = 1; depth <= levels; depth++) {
@@ -380,7 +370,7 @@ function useOrbit(
     }
 
     function paint(now: number) {
-      const { inkColor, fontFamily, haloColor } = paintStyle;
+      const { inkColor, fontFamily, fieldColor: haloColor } = paintStyle;
       frame = 0;
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
@@ -493,7 +483,7 @@ function useOrbit(
       }
 
       ctx.lineWidth = 0.7 * px;
-      ctx.strokeStyle = RING_COLOR;
+      ctx.strokeStyle = paintStyle.orbitRing;
       ctx.setLineDash([2 * px, 5 * px]);
       ctx.beginPath();
       for (const radius of rings) {

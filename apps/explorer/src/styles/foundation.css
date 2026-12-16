@@ -28,6 +28,8 @@
   --field: #f1efea;
   --accent: #1b1c1e;
   --signal: #1b1c1e;
+  --orbit-ring: rgba(27, 28, 30, 0.3);
+  --inactive-dot: #85827c;
   --serif: "Source Serif 4 Variable", Georgia, serif;
   --caption-serif: "Source Serif 4 Variable", "Caption Georgia", Georgia, serif;
   --font: "Archivo Variable", Arial, sans-serif;
