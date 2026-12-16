@@ -22,6 +22,9 @@ test("the search shortcut needs Control and leaves forms and dialogs alone", asy
   await expect(field).toHaveValue("Fairmont/");
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
+  await trigger.click();
+  await expect(field).toHaveValue("Fairmont/");
+  await page.keyboard.press("Escape");
   await page.locator("main select").first().focus();
   await page.keyboard.press("Control+/");
   await expect(field).toHaveCount(0);
@@ -40,5 +43,16 @@ test("the search shortcut needs Control and leaves forms and dialogs alone", asy
   await field.press("Enter");
   await expect(page).toHaveURL("/search?q=Fairmont");
   await expect(page.locator("main")).toBeFocused();
+  await page.keyboard.press("Control+/");
+  await expect(field).toHaveValue("Fairmont");
+  await field.fill("Unsubmitted");
+  await page.goBack();
+  await expect(field).toHaveCount(0);
+  await page.keyboard.press("Control+/");
+  await expect(field).toHaveValue("");
+  await page.goForward();
+  await expect(field).toHaveCount(0);
+  await page.keyboard.press("Control+/");
+  await expect(field).toHaveValue("Fairmont");
   expect(errors).toEqual([]);
 });

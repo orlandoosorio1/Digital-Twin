@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, ViewTransition, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, ViewTransition, type ReactNode } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router";
 import { formatLongDate } from "../data/dates";
 import { company, SNAPSHOT_RELEASE } from "../data/snapshot";
@@ -33,8 +33,15 @@ function Masthead({ reduced, onMenuNavigate }: { reduced: boolean; onMenuNavigat
   const location = useLocation();
   const navigate = useNavigate();
   const hidden = useMasthead(reduced);
-  const [searching, setSearching] = useState(false);
-  const [query, setQuery] = useState("");
+  // Keep drafts on close, but discard them before a new history entry renders.
+  const [search, setSearch] = useState<{ key: string; query: string; open: boolean }>();
+  if (search && search.key !== location.key) setSearch(undefined);
+  const searching = search?.open ?? false;
+  const query = search?.query ?? new URLSearchParams(location.search).get("q") ?? "";
+  function setSearching(open: boolean) {
+    setSearch({ key: location.key, query, open });
+  }
+  const openShortcut = useEffectEvent(() => setSearching(true));
   const field = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDialogElement>(null);
@@ -51,8 +58,6 @@ function Masthead({ reduced, onMenuNavigate }: { reduced: boolean; onMenuNavigat
   }, [concealed]);
 
   useEffect(() => {
-    setSearching(false);
-    setQuery(new URLSearchParams(location.search).get("q") ?? "");
     menu.current?.close();
   }, [location.key, location.search]);
 
@@ -75,7 +80,7 @@ function Masthead({ reduced, onMenuNavigate }: { reduced: boolean; onMenuNavigat
         return;
       event.preventDefault();
       menu.current?.close();
-      setSearching(true);
+      openShortcut();
     }
     const desktop = window.matchMedia?.("(min-width: 1100px)");
     const closeMenu = () => {
@@ -159,7 +164,7 @@ function Masthead({ reduced, onMenuNavigate }: { reduced: boolean; onMenuNavigat
                 type="search"
                 ref={field}
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => setSearch({ key: location.key, query: e.target.value, open: true })}
                 aria-label="Name or ID"
                 placeholder="Name or ID"
               />
