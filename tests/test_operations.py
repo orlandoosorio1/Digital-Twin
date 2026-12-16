@@ -16,7 +16,7 @@ import warnings
 
 from brief import AS_OF, PRACTICES
 import scenario_answers
-from test_snapshot import ROOT, check, key_index, open_on, read_csv
+from test_snapshot import ROOT, key_index, open_on, read_csv
 
 
 BASELINE = ROOT / "data" / "2026-12-31"
