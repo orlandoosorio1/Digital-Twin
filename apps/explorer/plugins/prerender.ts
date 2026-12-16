@@ -3,11 +3,9 @@ import { dirname, join, resolve } from "node:path";
 import { createServer, type Plugin, type ResolvedConfig } from "vite";
 import { pageAssets } from "./pageAssets.ts";
 import { previewFiles } from "./preview.ts";
+import { discoveryFiles, pageHead } from "./discovery.ts";
 
 const ROOT = '<div id="root"></div>';
-
-const escapeHtml = (text: string) =>
-  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /**
  * Writes every page with a fixed address as its own HTML file, rendered by the app itself (src/prerender.tsx): the
@@ -20,7 +18,7 @@ const escapeHtml = (text: string) =>
  * Rendering runs through a Vite server in the same configuration, so the CSV data and the avatar folder resolve as
  * they do in the app.
  */
-export function prerenderPlugin(entry: string): Plugin {
+export function prerenderPlugin(entry: string, origin: string): Plugin {
   let config: ResolvedConfig;
   let assets: ReturnType<typeof pageAssets>;
   return {
@@ -53,6 +51,7 @@ export function prerenderPlugin(entry: string): Plugin {
       try {
         const app = (await server.ssrLoadModule(entry)) as typeof import("../src/prerender.tsx");
         const routes = app.routes();
+        const indexed: string[] = [];
         // The library has a fixed document. A direct run also needs accounts.
         const home = assets("Overview", false);
         const run = assets("Simulations", true);
@@ -65,10 +64,11 @@ export function prerenderPlugin(entry: string): Plugin {
           const preload = files.preloads
             .map((file) => `    <link rel="modulepreload" crossorigin href="${config.base}${file}" />\n`)
             .join("");
-          const page = shell
+          const info = app.metadata(route);
+          if (info.indexable) indexed.push(route);
+          const page = pageHead(shell, origin, route, { title, ...info })
             .replace("  </head>", preload + "  </head>")
-            .replace(ROOT, `<div id="root" data-route="${route}">${html}</div>`)
-            .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`);
+            .replace(ROOT, () => `<div id="root" data-route="${route}">${html}</div>`);
           const file = join(outDir, route === "/" ? "index.html" : `${route.slice(1)}.html`);
           mkdirSync(dirname(file), { recursive: true });
           writeFileSync(file, page);
@@ -76,11 +76,15 @@ export function prerenderPlugin(entry: string): Plugin {
         // This same document serves many addresses. No data-route, so a
         // working client can render the more specific missing record view.
         const missing = app.render("/404");
-        const failure = shell
-          .replace(ROOT, `<div id="root">${missing.html}</div>`)
-          .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(missing.title)}</title>`)
-          .replace("  </head>", '    <meta name="robots" content="noindex" />\n  </head>');
+        const failure = pageHead(shell, origin, null, {
+          title: missing.title,
+          description: "There is no page at this address. Return to the Osorio overview or search the explorer.",
+          indexable: false,
+        }).replace(ROOT, () => `<div id="root">${missing.html}</div>`);
         writeFileSync(join(outDir, "404.html"), failure);
+        const { robots, sitemap } = discoveryFiles(origin, indexed);
+        writeFileSync(join(outDir, "robots.txt"), robots);
+        if (sitemap) writeFileSync(join(outDir, "sitemap.xml"), sitemap);
         this.info(`rendered ${routes.length} pages and a 404`);
       } finally {
         await server.close();

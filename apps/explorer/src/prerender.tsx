@@ -7,6 +7,7 @@ import { statementOfWork } from "./data/queries";
 import { company } from "./data/snapshot";
 
 export { matchedPage } from "./App";
+export { metadata } from "./metadata";
 
 /**
  * Server rendering for the build (plugins/prerender.ts), which writes each page with a fixed address as its own HTML

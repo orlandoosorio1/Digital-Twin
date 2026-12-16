@@ -29,6 +29,9 @@ jobs:
       - name: Test the data model and render every page
         run: npm test
       - name: Build and check first-visit script sizes
+        env:
+          # Use the Playwright preview origin to exercise discovery without publishing.
+          SITE_URL: http://127.0.0.1:4191
         run: npm run build
       - name: Install headless Chromium
         run: npx playwright install --with-deps chromium --only-shell

@@ -61,13 +61,13 @@ The [production build guard](plugins/blindBoundary.ts) checks resolved modules a
 
 ## First-visit script budget
 
-Before splitting the routes, a first visit loaded 1,057,118 B of scripts (222,677 B gzip). The table shows the local production build at `0ed9a7a` and the [limits enforced on each build](plugins/pageAssets.ts). All sizes are bytes. Gzip totals use level 9 for each file separately.
+Before splitting the routes, a first visit loaded 1,057,118 B of scripts (222,677 B gzip). The table shows the local production build at `f558f57` and the [limits enforced on each build](plugins/pageAssets.ts). All sizes are bytes. Gzip totals use level 9 for each file separately.
 
 | Visit | Measured raw | Raw limit | Measured gzip | Gzip limit |
 |---|---:|---:|---:|---:|
-| Overview | 583,053 | 595,000 | 154,991 | 158,000 |
-| Other pages without accounts | 583,010 | 600,000 | 154,287 | 158,000 |
-| Pages and runs with accounts | 957,345 | 980,000 | 194,781 | 200,000 |
+| Overview | 583,053 | 595,000 | 154,984 | 158,000 |
+| Other pages without accounts | 583,010 | 600,000 | 154,281 | 158,000 |
+| Pages and runs with accounts | 957,345 | 980,000 | 194,772 | 200,000 |
 
 The build counts the entry, matched code and their static imports once per address, adding the account script when needed. In the second group, the simulation library has the largest raw total and Organization the largest gzip total. A direct simulation run has both maxima in the last group.
 
@@ -83,7 +83,11 @@ The first link into another section can take longer while the browser fetches ne
 
 Set the [Vercel](https://vercel.com) project root to `apps/explorer`, use Node 24 and include source files outside that directory so the build can read release 2. [Hosting settings](vercel.json) define clean paths, trailing slash redirects and immutable caching for fingerprinted assets and portraits.
 
-[The page template](index.html) supplies the [share image](public/og-image.png). The build uses `SITE_URL` if provided, then Vercel’s production domain, then a site-relative path for local builds. Rebuild after a domain change. To regenerate the picture, run the dev server and open [the card source](social/preview-card.html) at `/social/preview-card.html`. Capture the viewport at 1200 × 627, scale 1, after the local mark, SVG globe and fonts finish loading. Save it as `public/og-image.png`.
+[Page metadata](src/metadata.ts) describes each fictional record. The build uses `SITE_URL` first, then Vercel’s `VERCEL_PROJECT_PRODUCTION_URL` for each page’s canonical URL, preview and [share image](public/og-image.png). Rebuild after a domain change. With neither set, local builds use a relative image and omit absolute canonicals, `og:url` and the sitemap.
+
+With a configured origin, `robots.txt` points to `sitemap.xml` with 99 fixed addresses. The 1,035 individual employees and the unfiltered search form remain accessible with explicit `noindex` and stay out of the sitemap. Crawlers can still fetch those pages to read the directive. Filters and campaign tags share their fixed page’s canonical address. [The build helper](plugins/discovery.ts) escapes metadata for HTML and XML.
+
+To regenerate the picture, run the dev server and open [the card source](social/preview-card.html) at `/social/preview-card.html`. Capture the viewport at 1200 × 627, scale 1, after the local mark, SVG globe and fonts finish loading. Save it as `public/og-image.png`.
 
 [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) can refresh a published preview.
 
