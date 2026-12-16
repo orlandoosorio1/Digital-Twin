@@ -77,6 +77,46 @@ for (const width of [390, 1440]) {
   }
 }
 
+for (const width of [390, 1440]) {
+  test(`previewing a team only fits the camera temporarily at ${width}px`, async ({ page }) => {
+    const errors = await observe(page);
+    await page.setViewportSize({ width, height: 750 });
+    await visit(page, "/simulations?run=S2", false);
+    const zoomIn = page.getByRole("button", { name: "Zoom in" });
+    const zoomOut = page.getByRole("button", { name: "Zoom out" });
+    const group = page.locator(".simulation-groups button").first();
+    const title = page.locator("#simulation-scope > span").last();
+    const name = await group.locator("span").first().innerText();
+    await zoomIn.click();
+    await zoomIn.click();
+    await expect(zoomIn).toBeDisabled();
+
+    // A group can pass under a stationary pointer while the list scrolls.
+    await group.hover();
+    await expect(title).toHaveText(name);
+    await expect(zoomOut).toBeDisabled();
+    await page.mouse.move(1, 1);
+    await expect(title).toHaveText("Firm-wide");
+    await expect(zoomIn).toBeDisabled();
+
+    await page.locator(".simulation-grouping button").last().focus();
+    await page.keyboard.press("Tab");
+    await expect(group).toBeFocused();
+    await expect(title).toHaveText(name);
+    await expect(zoomOut).toBeDisabled();
+    await page.keyboard.press("Shift+Tab");
+    await expect(title).toHaveText("Firm-wide");
+    await expect(zoomIn).toBeDisabled();
+
+    await group.click();
+    await expect(page.locator(".simulation-back")).toBeFocused();
+    await expect(zoomOut).toBeDisabled();
+    await page.locator(".simulation-back").click();
+    await expect(zoomOut).toBeDisabled();
+    expect(errors).toEqual([]);
+  });
+}
+
 test("S7 resets zoom for a new system, filter, team and explicit reset", async ({ page }) => {
   const errors = await observe(page);
   await visit(page, "/simulations?run=S7", false);

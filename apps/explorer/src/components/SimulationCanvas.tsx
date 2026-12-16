@@ -18,6 +18,7 @@ type CanvasProps = {
   reset: number;
   employee: Employee | null;
   groupName?: string;
+  previewingGroup: boolean;
   onSelect: (person: Employee | null) => void;
   onSystem: (id: string) => void;
   onToggle: () => void;
@@ -82,6 +83,7 @@ export function SimulationCanvas({
   reset,
   employee,
   groupName,
+  previewingGroup,
   onSelect,
   onSystem,
   onToggle,
@@ -166,6 +168,7 @@ export function SimulationCanvas({
         <SimulationGlobe
           key={reset}
           scope={scope}
+          previewingGroup={previewingGroup}
           members={members}
           selected={employee}
           onSelect={onSelect}

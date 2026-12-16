@@ -222,8 +222,9 @@ function SimulationExplorer({ scenario }: { scenario: Scenario }) {
     [scenario, systemId, inactiveOnly],
   );
   const groups = useMemo(() => staffGroups(preview, by), [preview, by]);
-  const group = groups.find((item) => item.id === opened) ?? hover;
-  const members = group?.members ?? preview.staff;
+  const group = groups.find((item) => item.id === opened);
+  const visibleGroup = group ?? hover;
+  const members = visibleGroup?.members ?? preview.staff;
 
   // Keep focus in the inspector when its groups are replaced by names, and restore the original row on return.
   useLayoutEffect(() => {
@@ -266,7 +267,8 @@ function SimulationExplorer({ scenario }: { scenario: Scenario }) {
         scope={`${scenario.id}:${systemId}:${inactiveOnly}:${group ? by + "/" + group.id : ""}`}
         reset={reset}
         employee={hover ? null : employee}
-        groupName={group?.name}
+        groupName={visibleGroup?.name}
+        previewingGroup={hover !== null}
         onSelect={setEmployee}
         onSystem={(id) => {
           changeScope();

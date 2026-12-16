@@ -15,16 +15,23 @@ const pitch = (value: number) => Math.max(-PITCH_LIMIT, Math.min(PITCH_LIMIT, va
 
 type GlobeProps = {
   scope: string;
+  previewingGroup: boolean;
   members: Employee[];
   selected: Employee | null;
   onSelect: (employee: Employee) => void;
   disconnected: boolean;
 };
 
-export function SimulationGlobe({ scope, members, selected, onSelect, disconnected }: GlobeProps) {
+export function SimulationGlobe({ scope, previewingGroup, members, selected, onSelect, disconnected }: GlobeProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const palette = useRef<ReturnType<typeof drawingPaint> | null>(null);
-  const [camera, setCamera] = useState(rest);
+  const [savedCamera, setCamera] = useState(rest);
+  // Hovering or tabbing through teams shows each full group. Keep the
+  // visitor's zoom until they actually open a different group.
+  const camera = useMemo(
+    () => previewingGroup && savedCamera.zoom !== 1 ? { ...savedCamera, zoom: 1 } : savedCamera,
+    [previewingGroup, savedCamera],
+  );
   const [hovered, setHovered] = useState<string | null>(null);
   const drag = useRef<{ id: number; x: number; y: number; camera: Camera; moved: boolean } | null>(null);
   const reduced = useReducedMotion();
@@ -40,7 +47,7 @@ export function SimulationGlobe({ scope, members, selected, onSelect, disconnect
   const [shownScope, setShownScope] = useState(scope);
   if (scope !== shownScope) {
     setShownScope(scope);
-    if (camera.zoom !== 1) setCamera({ ...camera, zoom: 1 });
+    if (savedCamera.zoom !== 1) setCamera({ ...savedCamera, zoom: 1 });
   }
 
   // Take one reading per turn. Each frame updates the camera and must
