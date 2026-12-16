@@ -6,7 +6,7 @@ import { documentTitle, takeServerTitle } from "./components/Page";
 import { statementOfWork } from "./data/queries";
 import { company } from "./data/snapshot";
 
-export { needsAccounts } from "./requirements";
+export { matchedPage } from "./App";
 
 /**
  * Server rendering for the build (plugins/prerender.ts), which writes each page with a fixed address as its own HTML

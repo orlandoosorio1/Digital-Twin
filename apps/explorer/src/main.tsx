@@ -1,9 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
-import { App } from "./App";
+import { App, matchedPage } from "./App";
 import { canAdopt } from "./entry";
-import { prepareAccess } from "./requirements";
 import { adoptPrerenderedSections } from "./components/OnThisPage";
 
 // Match the original production cascade, including the three feature sheets ahead of the base rules.
@@ -41,7 +40,7 @@ export async function mountExplorer() {
   // matches the path and query. A filter, selection or unknown parameter needs a fresh view.
   const here = window.location.pathname.replace(/(.)\/+$/, "$1");
   const adopt = canAdopt(root.dataset.route, here, window.location.search);
-  const pending = prepareAccess(here, window.location.search);
+  const pending = matchedPage(here, window.location.search)?.prepare();
   if (pending) {
     try {
       await pending;

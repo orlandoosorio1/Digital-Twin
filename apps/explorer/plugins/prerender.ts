@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { createServer, type Plugin, type ResolvedConfig } from "vite";
+import { pageAssets } from "./pageAssets.ts";
 
 const ROOT = '<div id="root"></div>';
 
@@ -21,7 +22,7 @@ const escapeHtml = (text: string) =>
  */
 export function prerenderPlugin(entry: string): Plugin {
   let config: ResolvedConfig;
-  let accessFile: string | undefined;
+  let assets: ReturnType<typeof pageAssets>;
   return {
     name: "prerender-pages",
     apply: (_, env) => env.command === "build" || env.isPreview === true,
@@ -42,18 +43,11 @@ export function prerenderPlugin(entry: string): Plugin {
       });
     },
     generateBundle(_, bundle) {
-      for (const chunk of Object.values(bundle)) {
-        if (chunk.type !== "chunk") continue;
-        if (Object.keys(chunk.modules).some((id) => id.endsWith("/system_access.csv?raw"))) {
-          if (chunk.isEntry) throw new Error("System access must be a separate chunk.");
-          accessFile = chunk.fileName;
-        }
-      }
+      assets = pageAssets(bundle);
     },
     async closeBundle() {
       if (this.environment.name !== "client") return;
       const outDir = resolve(config.root, config.build.outDir);
-      if (!accessFile) throw new Error("Missing system access chunk.");
       const shell = readFileSync(join(outDir, "index.html"), "utf8");
       if (!shell.includes(ROOT)) throw new Error(`index.html has no ${ROOT} to render pages into.`);
       writeFileSync(join(outDir, "app.html"), shell);
@@ -71,9 +65,12 @@ export function prerenderPlugin(entry: string): Plugin {
         const routes = app.routes();
         for (const route of routes) {
           const { html, title } = app.render(route);
-          const preload = app.needsAccounts(route)
-            ? `    <link rel="modulepreload" crossorigin href="${config.base}${accessFile}" />\n`
-            : "";
+          const match = app.matchedPage(route);
+          if (!match) throw new Error(`No view for ${route}.`);
+          const files = assets(match.file, match.accounts);
+          const preload = files.preloads
+            .map((file) => `    <link rel="modulepreload" crossorigin href="${config.base}${file}" />\n`)
+            .join("");
           const page = shell
             .replace("  </head>", preload + "  </head>")
             .replace(ROOT, `<div id="root" data-route="${route}">${html}</div>`)

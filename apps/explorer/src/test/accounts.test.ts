@@ -1,7 +1,8 @@
 import { expect, it } from "vitest";
 import { accountIndex, prepareAccounts } from "../data/snapshot";
-import { needsAccounts } from "../requirements";
-import { routes } from "../prerender";
+import { matchedPage, routes } from "../prerender";
+
+const needsAccounts = (path: string, search = "") => matchedPage(path, search)?.accounts ?? false;
 
 it("prepares both sides of every account for the initial record render", () => {
   const index = accountIndex();
