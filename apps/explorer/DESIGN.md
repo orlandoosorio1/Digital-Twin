@@ -52,7 +52,7 @@ Section headings use 2.3vw or 4svh, whichever is smaller, bounded by 24 and 34 p
 ### Navigation and records
 
 - Records with three or more headings have an index above the sections. It tracks the current heading and moves focus on selection. Below 1100 px the index collapses behind a button. Directory filters stay in the URL. People starts with 100 records and moves focus to the first added name after each request for more.
-- Fitting tables keep their column headings below the masthead. Below 1100 px, tables with four or more columns reflow into ruled records. The labels come from the table header, which stays available to assistive technology. Before scripts load, wider tables scroll locally.
+- Fitting tables keep their column headings below the masthead. Below 1100 px, tables with four or more columns reflow into ruled records. The labels come from the table header, which stays available to assistive technology. The HTML includes the same column counts and visible captions before scripts load. Two- and three-column tables keep their ordinary layout.
 - Statements of work keep the title across the page. The five opening fields become a ruled list. The document and its related records share a spread until the columns stack below 961 px.
 
 ## What to look for

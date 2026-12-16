@@ -7,6 +7,19 @@ import { activeTeam, deliveryPeriod, progress } from "../data/queries";
 import { departmentStyle } from "../data/departmentColors";
 import { company } from "../data/snapshot";
 
+const engagementColumns = [
+  "Engagement",
+  "Code",
+  "Client",
+  "Industry",
+  "Lead practice",
+  "Delivery period",
+  "Team",
+  "Billing",
+  "Contract value",
+  "Progress",
+] as const;
+
 export function Engagements() {
   usePageTitle("Engagements");
   return (
@@ -27,25 +40,7 @@ export function Engagements() {
           })}
         </div>
       </header>
-      <Table>
-        <thead>
-          <tr>
-            <th scope="col">Engagement</th>
-            <th scope="col">Code</th>
-            <th scope="col">Client</th>
-            <th scope="col">Industry</th>
-            <th scope="col">Lead practice</th>
-            <th scope="col">Delivery period</th>
-            <th scope="col" align="right">
-              Team
-            </th>
-            <th scope="col">Billing</th>
-            <th scope="col" align="right">
-              Contract value
-            </th>
-            <th scope="col">Progress</th>
-          </tr>
-        </thead>
+      <Table columns={engagementColumns} alignRight={[6, 8]}>
         <tbody>
           {company.engagements.map((engagement) => {
             const client = company.clientById.get(engagement.clientId);
@@ -54,19 +49,19 @@ export function Engagements() {
                 <td>
                   <EngagementLink id={engagement.engagementId} />
                 </td>
-                <td>{engagement.engagementCode}</td>
-                <td>{client?.name}</td>
-                <td>{client?.industry}</td>
-                <td>
+                <td data-label={engagementColumns[1]}>{engagement.engagementCode}</td>
+                <td data-label={engagementColumns[2]}>{client?.name}</td>
+                <td data-label={engagementColumns[3]}>{client?.industry}</td>
+                <td data-label={engagementColumns[4]}>
                   <DepartmentLink id={engagement.leadDepartmentId} />
                 </td>
-                <td>{deliveryPeriod(engagement)}</td>
-                <td className="team-size" align="right">
+                <td data-label={engagementColumns[5]}>{deliveryPeriod(engagement)}</td>
+                <td data-label={engagementColumns[6]} className="team-size" align="right">
                   {activeTeam(engagement.engagementId).length}
                 </td>
-                <td>{BILLING_TYPE[engagement.billingType]}</td>
-                <td align="right">{formatUsd(engagement.contractValueUsd)}</td>
-                <td>{progress(engagement) ?? "—"}</td>
+                <td data-label={engagementColumns[7]}>{BILLING_TYPE[engagement.billingType]}</td>
+                <td data-label={engagementColumns[8]} align="right">{formatUsd(engagement.contractValueUsd)}</td>
+                <td data-label={engagementColumns[9]}>{progress(engagement) ?? "—"}</td>
               </tr>
             );
           })}

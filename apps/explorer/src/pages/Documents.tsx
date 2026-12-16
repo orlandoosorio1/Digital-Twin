@@ -10,6 +10,8 @@ import { formatDate } from "../data/dates";
 import { statementOfWork } from "../data/queries";
 import { company, SNAPSHOT_FOLDER } from "../data/snapshot";
 
+const documentColumns = ["Statement of work", "Client", "Agreed", "Delivery period"] as const;
+
 export function Documents() {
   usePageTitle("Documents");
   const agreed = company.engagements.filter((e) => statementOfWork(e.engagementId));
@@ -23,15 +25,7 @@ export function Documents() {
           {agreed.length} statements of work agreed with clients.
         </p>
       </header>
-      <Table>
-        <thead>
-          <tr>
-            <th scope="col">Statement of work</th>
-            <th scope="col">Client</th>
-            <th scope="col">Agreed</th>
-            <th scope="col">Delivery period</th>
-          </tr>
-        </thead>
+      <Table columns={documentColumns}>
         <tbody>
           {company.engagements.map((engagement) => {
             const sow = statementOfWork(engagement.engagementId);
@@ -47,9 +41,9 @@ export function Documents() {
                     <CellText value={engagement.name} />
                   </Link>
                 </td>
-                <td>{company.clientById.get(engagement.clientId)?.name}</td>
-                <td>{formatDate(sow.agreementDate)}</td>
-                <td>
+                <td data-label={documentColumns[1]}>{company.clientById.get(engagement.clientId)?.name}</td>
+                <td data-label={documentColumns[2]}>{formatDate(sow.agreementDate)}</td>
+                <td data-label={documentColumns[3]}>
                   {formatDate(sow.deliveryStart)} – {formatDate(sow.deliveryLastDay)}
                 </td>
               </tr>

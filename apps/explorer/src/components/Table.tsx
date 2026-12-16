@@ -1,26 +1,17 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MASTHEAD_MOVE } from "./motion";
 
+interface TableProps {
+  children: ReactNode;
+  /** Reflowing tables share these headings with their visible narrow-screen captions. */
+  columns?: readonly string[];
+  /** Zero-based numeric columns with right-aligned headings. */
+  alignRight?: readonly number[];
+}
+
 /** Let a fitting table use the page scrollport for its sticky headings. Wide tables scroll locally. */
-export function Table({ children }: { children: ReactNode }) {
+export function Table({ children, columns, alignRight }: TableProps) {
   const box = useRef<HTMLDivElement>(null);
-  // Mirror the actual column headings when narrow rows reflow. The thead remains
-  // in the accessibility tree, including for the rows added by “See more”.
-  useLayoutEffect(() => {
-    const table = box.current?.querySelector("table");
-    const headers = table?.tHead?.rows[0]?.cells;
-    if (!table || !headers) return;
-    const labels = Array.from(headers, (cell) => cell.textContent ?? "");
-    for (const body of table.tBodies) {
-      for (const row of body.rows) {
-        for (const cell of row.cells) {
-          const label = labels[cell.cellIndex];
-          if (label && label !== cell.dataset.label) cell.dataset.label = label;
-        }
-      }
-    }
-    table.dataset.columns = String(labels.length);
-  }, [children]);
   const [wide, setWide] = useState<boolean>();
   useEffect(() => {
     const container = box.current;
@@ -77,7 +68,20 @@ export function Table({ children }: { children: ReactNode }) {
       role={wide ? "group" : undefined}
       aria-label={wide ? "Scrollable table" : undefined}
     >
-      <table>{children}</table>
+      <table data-columns={columns?.length}>
+        {columns && (
+          <thead>
+            <tr>
+              {columns.map((label, index) => (
+                <th key={label} scope="col" align={alignRight?.includes(index) ? "right" : undefined}>
+                  {label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+        )}
+        {children}
+      </table>
     </div>
   );
 }

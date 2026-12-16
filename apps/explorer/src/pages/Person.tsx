@@ -19,6 +19,9 @@ import { byName } from "../data/order";
 import { deliveryReports, hasLeft, sortByName, statusLabel } from "../data/queries";
 import { company } from "../data/snapshot";
 
+const assignmentColumns = ["Engagement", "Workstream", "Role", "Delivery manager", "Started", "Ends"] as const;
+const needColumns = ["System", "Needed by", "If it is down", "Why"] as const;
+
 export function Person() {
   const { employeeId = "" } = useParams();
   const employee = company.employeeById.get(employeeId);
@@ -91,34 +94,24 @@ export function Person() {
         {assignments.length === 0 ? (
           <None>No client assignments.</None>
         ) : (
-          <Table>
-            <thead>
-              <tr>
-                <th scope="col">Engagement</th>
-                <th scope="col">Workstream</th>
-                <th scope="col">Role</th>
-                <th scope="col">Delivery manager</th>
-                <th scope="col">Started</th>
-                <th scope="col">Ends</th>
-              </tr>
-            </thead>
+          <Table columns={assignmentColumns}>
             <tbody>
               {assignments.map((assignment) => (
                 <tr key={assignment.assignmentId}>
                   <td>
                     <EngagementLink id={assignment.engagementId} />
                   </td>
-                  <td>
+                  <td data-label={assignmentColumns[1]}>
                     {assignment.workstreamId ? <WorkstreamLink id={assignment.workstreamId} /> : "Whole engagement"}
                   </td>
-                  <td>
+                  <td data-label={assignmentColumns[2]}>
                     <CellText value={assignment.projectRole} />
                   </td>
-                  <td>
+                  <td data-label={assignmentColumns[3]}>
                     <PersonLink id={assignment.deliveryManagerId} />
                   </td>
-                  <td>{formatDate(assignment.startDate)}</td>
-                  <td>{assignment.endDate ? `Last day ${formatDate(lastDay(assignment.endDate))}` : "Open-ended"}</td>
+                  <td data-label={assignmentColumns[4]}>{formatDate(assignment.startDate)}</td>
+                  <td data-label={assignmentColumns[5]}>{assignment.endDate ? `Last day ${formatDate(lastDay(assignment.endDate))}` : "Open-ended"}</td>
                 </tr>
               ))}
             </tbody>
@@ -175,24 +168,16 @@ export function Person() {
         {needs.length === 0 ? (
           <None>{current ? "No systems recorded for this work." : "Not on client work."}</None>
         ) : (
-          <Table>
-            <thead>
-              <tr>
-                <th scope="col">System</th>
-                <th scope="col">Needed by</th>
-                <th scope="col">If it is down</th>
-                <th scope="col">Why</th>
-              </tr>
-            </thead>
+          <Table columns={needColumns}>
             <tbody>
               {needs.map((need) => (
                 <tr key={`${need.systemId}-${need.workstreamId}`}>
                   <td>
                     <SystemLink id={need.systemId} />
                   </td>
-                  <td>{need.workstreamId ? <WorkstreamLink id={need.workstreamId} /> : "Whole engagement"}</td>
-                  <td>{EFFECT[need.effect]}</td>
-                  <td>
+                  <td data-label={needColumns[1]}>{need.workstreamId ? <WorkstreamLink id={need.workstreamId} /> : "Whole engagement"}</td>
+                  <td data-label={needColumns[2]}>{EFFECT[need.effect]}</td>
+                  <td data-label={needColumns[3]}>
                     <CellText value={need.reason} />
                   </td>
                 </tr>

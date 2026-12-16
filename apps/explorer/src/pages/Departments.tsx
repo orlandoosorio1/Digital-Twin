@@ -24,6 +24,9 @@ function Headcount({ count, scale }: { count: number; scale: number }) {
   );
 }
 
+const departmentColumns = ["Department", "Kind", "Head", "Headcount"] as const;
+const systemColumns = ["System", "Owner", "Tier", "Annual cost"] as const;
+
 export function Departments() {
   usePageTitle("Departments");
   const size = (departmentId: string) =>
@@ -40,17 +43,7 @@ export function Departments() {
         <p>{company.departments.length} departments across client practices and internal operations.</p>
         <DepartmentGlobes active={active} onActive={setActive} />
       </header>
-      <Table>
-        <thead>
-          <tr>
-            <th scope="col">Department</th>
-            <th scope="col">Kind</th>
-            <th scope="col">Head</th>
-            <th scope="col" align="right">
-              Headcount
-            </th>
-          </tr>
-        </thead>
+      <Table columns={departmentColumns} alignRight={[3]}>
         <tbody>
           {listed.map((department) => (
             <tr
@@ -66,11 +59,11 @@ export function Departments() {
               <td>
                 <DepartmentLink id={department.departmentId} />
               </td>
-              <td>{kindLabel(department.kind)}</td>
-              <td>
+              <td data-label={departmentColumns[1]}>{kindLabel(department.kind)}</td>
+              <td data-label={departmentColumns[2]}>
                 <PersonLink id={department.headEmployeeId} />
               </td>
-              <td align="right">
+              <td data-label={departmentColumns[3]} align="right">
                 <Headcount count={size(department.departmentId)} scale={largest} />
               </td>
             </tr>
@@ -212,28 +205,18 @@ export function Department() {
       {systems.length === 0 ? (
         <None>Owns no systems.</None>
       ) : (
-        <Table>
-          <thead>
-            <tr>
-              <th scope="col">System</th>
-              <th scope="col">Owner</th>
-              <th scope="col">Tier</th>
-              <th scope="col" align="right">
-                Annual cost
-              </th>
-            </tr>
-          </thead>
+        <Table columns={systemColumns} alignRight={[3]}>
           <tbody>
             {systems.map((system) => (
               <tr key={system.systemId}>
                 <td>
                   <SystemLink id={system.systemId} />
                 </td>
-                <td>
+                <td data-label={systemColumns[1]}>
                   <PersonLink id={system.ownerEmployeeId} />
                 </td>
-                <td>{TIER[system.tier]}</td>
-                <td align="right">{formatUsd(system.annualCostUsd)}</td>
+                <td data-label={systemColumns[2]}>{TIER[system.tier]}</td>
+                <td data-label={systemColumns[3]} align="right">{formatUsd(system.annualCostUsd)}</td>
               </tr>
             ))}
           </tbody>

@@ -10,6 +10,8 @@ import { byName } from "../data/order";
 import { recentSince } from "../data/queries";
 import { company } from "../data/snapshot";
 
+const needColumns = ["Engagement", "Workstream", "If it is down", "Why"] as const;
+
 export function System() {
   const { systemId = "" } = useParams();
   const system = company.systemById.get(systemId);
@@ -79,24 +81,16 @@ export function System() {
         {neededBy.length === 0 ? (
           <None>No engagement records a need for it.</None>
         ) : (
-          <Table>
-            <thead>
-              <tr>
-                <th scope="col">Engagement</th>
-                <th scope="col">Workstream</th>
-                <th scope="col">If it is down</th>
-                <th scope="col">Why</th>
-              </tr>
-            </thead>
+          <Table columns={needColumns}>
             <tbody>
               {neededBy.map((need) => (
                 <tr key={`${need.engagementId}-${need.workstreamId}`}>
                   <td>
                     <EngagementLink id={need.engagementId} />
                   </td>
-                  <td>{need.workstreamId ? <WorkstreamLink id={need.workstreamId} /> : "Whole team"}</td>
-                  <td>{EFFECT[need.effect]}</td>
-                  <td>
+                  <td data-label={needColumns[1]}>{need.workstreamId ? <WorkstreamLink id={need.workstreamId} /> : "Whole team"}</td>
+                  <td data-label={needColumns[2]}>{EFFECT[need.effect]}</td>
+                  <td data-label={needColumns[3]}>
                     <CellText value={need.reason} />
                   </td>
                 </tr>

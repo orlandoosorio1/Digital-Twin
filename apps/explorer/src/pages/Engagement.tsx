@@ -20,6 +20,11 @@ import { activeTeam, deliveryPeriod, practiceMix, progress } from "../data/queri
 import { departmentStyle } from "../data/departmentColors";
 import { company } from "../data/snapshot";
 
+const teamColumns = ["Workstream", "Practice", "Lead", "Team"] as const;
+const milestoneColumns = ["Milestone", "Planned", "Amount", "Status", "Accepted"] as const;
+const invoiceColumns = ["Invoice", "For", "Hours", "Amount", "Issued", "Due", "Paid", "Status"] as const;
+const needColumns = ["System", "Needed by", "If it is down", "Why"] as const;
+
 export function Engagement() {
   const { engagementId = "" } = useParams();
   const engagement = company.engagementById.get(engagementId);
@@ -100,30 +105,20 @@ export function Engagement() {
 
       <section className="record-section">
         <h2 className="detail-heading">Workstreams</h2>
-        <Table>
-          <thead>
-            <tr>
-              <th scope="col">Workstream</th>
-              <th scope="col">Practice</th>
-              <th scope="col">Lead</th>
-              <th scope="col" align="right">
-                Team
-              </th>
-            </tr>
-          </thead>
+        <Table columns={teamColumns} alignRight={[3]}>
           <tbody>
             {workstreams.map((workstream) => (
               <tr key={workstream.workstreamId}>
                 <td>
                   <WorkstreamLink id={workstream.workstreamId} />
                 </td>
-                <td>
+                <td data-label={teamColumns[1]}>
                   <DepartmentLink id={workstream.departmentId} />
                 </td>
-                <td>
+                <td data-label={teamColumns[2]}>
                   <PersonLink id={workstream.leadEmployeeId} />
                 </td>
-                <td align="right">{activeTeam(engagement.engagementId, workstream.workstreamId).length}</td>
+                <td data-label={teamColumns[3]} align="right">{activeTeam(engagement.engagementId, workstream.workstreamId).length}</td>
               </tr>
             ))}
           </tbody>
@@ -182,28 +177,17 @@ export function Engagement() {
         {milestones.length > 0 && (
           <>
             <h3>Milestones</h3>
-            <Table>
-              <thead>
-                <tr>
-                  <th scope="col">Milestone</th>
-                  <th scope="col">Planned</th>
-                  <th scope="col" align="right">
-                    Amount
-                  </th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Accepted</th>
-                </tr>
-              </thead>
+            <Table columns={milestoneColumns} alignRight={[2]}>
               <tbody>
                 {milestones.map((milestone) => (
                   <tr key={milestone.milestoneId}>
                     <td>
                       <CellText value={milestone.name} />
                     </td>
-                    <td>{formatDate(milestone.plannedDate)}</td>
-                    <td align="right">{formatUsd(milestone.amountUsd)}</td>
-                    <td>{MILESTONE_STATUS[milestone.status]}</td>
-                    <td>{formatDate(milestone.achievedDate)}</td>
+                    <td data-label={milestoneColumns[1]}>{formatDate(milestone.plannedDate)}</td>
+                    <td data-label={milestoneColumns[2]} align="right">{formatUsd(milestone.amountUsd)}</td>
+                    <td data-label={milestoneColumns[3]}>{MILESTONE_STATUS[milestone.status]}</td>
+                    <td data-label={milestoneColumns[4]}>{formatDate(milestone.achievedDate)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -215,34 +199,18 @@ export function Engagement() {
         {invoices.length === 0 ? (
           <None>No invoices yet.</None>
         ) : (
-          <Table>
-            <thead>
-              <tr>
-                <th scope="col">Invoice</th>
-                <th scope="col">For</th>
-                <th scope="col" align="right">
-                  Hours
-                </th>
-                <th scope="col" align="right">
-                  Amount
-                </th>
-                <th scope="col">Issued</th>
-                <th scope="col">Due</th>
-                <th scope="col">Paid</th>
-                <th scope="col">Status</th>
-              </tr>
-            </thead>
+          <Table columns={invoiceColumns} alignRight={[2, 3]}>
             <tbody>
               {invoices.map((invoice) => (
                 <tr key={invoice.invoiceId}>
                   <td>{invoice.invoiceId}</td>
-                  <td>{invoiceBasis(invoice)}</td>
-                  <td align="right">{invoice.billedHours?.toLocaleString("en-US") ?? "—"}</td>
-                  <td align="right">{formatUsdCents(invoice.amountUsd)}</td>
-                  <td>{formatDate(invoice.issueDate)}</td>
-                  <td>{formatDate(invoice.dueDate)}</td>
-                  <td>{formatDate(invoice.paidDate)}</td>
-                  <td>{INVOICE_STATUS[invoice.status]}</td>
+                  <td data-label={invoiceColumns[1]}>{invoiceBasis(invoice)}</td>
+                  <td data-label={invoiceColumns[2]} align="right">{invoice.billedHours?.toLocaleString("en-US") ?? "—"}</td>
+                  <td data-label={invoiceColumns[3]} align="right">{formatUsdCents(invoice.amountUsd)}</td>
+                  <td data-label={invoiceColumns[4]}>{formatDate(invoice.issueDate)}</td>
+                  <td data-label={invoiceColumns[5]}>{formatDate(invoice.dueDate)}</td>
+                  <td data-label={invoiceColumns[6]}>{formatDate(invoice.paidDate)}</td>
+                  <td data-label={invoiceColumns[7]}>{INVOICE_STATUS[invoice.status]}</td>
                 </tr>
               ))}
             </tbody>
@@ -255,24 +223,16 @@ export function Engagement() {
         {needs.length === 0 ? (
           <None>No systems recorded.</None>
         ) : (
-          <Table>
-            <thead>
-              <tr>
-                <th scope="col">System</th>
-                <th scope="col">Needed by</th>
-                <th scope="col">If it is down</th>
-                <th scope="col">Why</th>
-              </tr>
-            </thead>
+          <Table columns={needColumns}>
             <tbody>
               {needs.map((need) => (
                 <tr key={`${need.systemId}-${need.workstreamId}`}>
                   <td>
                     <SystemLink id={need.systemId} />
                   </td>
-                  <td>{need.workstreamId ? <WorkstreamLink id={need.workstreamId} /> : "Whole team"}</td>
-                  <td>{EFFECT[need.effect]}</td>
-                  <td>
+                  <td data-label={needColumns[1]}>{need.workstreamId ? <WorkstreamLink id={need.workstreamId} /> : "Whole team"}</td>
+                  <td data-label={needColumns[2]}>{EFFECT[need.effect]}</td>
+                  <td data-label={needColumns[3]}>
                     <CellText value={need.reason} />
                   </td>
                 </tr>

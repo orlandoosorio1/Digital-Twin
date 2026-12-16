@@ -11,6 +11,9 @@ import { byName } from "../data/order";
 import { activeTeam, hasLeft } from "../data/queries";
 import { company } from "../data/snapshot";
 
+const rosterColumns = ["Name", "Role", "Delivery manager", "Started"] as const;
+const needColumns = ["System", "Recorded for", "If it is down", "Why"] as const;
+
 export function Workstream() {
   const { workstreamId = "" } = useParams();
   const workstream = company.workstreamById.get(workstreamId);
@@ -63,15 +66,7 @@ export function Workstream() {
 
       <section className="record-section">
         <h2 className="detail-heading">Team</h2>
-        <Table>
-          <thead>
-            <tr>
-              <th scope="col">Name</th>
-              <th scope="col">Role</th>
-              <th scope="col">Delivery manager</th>
-              <th scope="col">Started</th>
-            </tr>
-          </thead>
+        <Table columns={rosterColumns}>
           <tbody>
             {roster.map((assignment) => (
               <tr key={assignment.assignmentId}>
@@ -81,13 +76,13 @@ export function Workstream() {
                     <PersonLink id={assignment.employeeId} />
                   </div>
                 </td>
-                <td>
+                <td data-label={rosterColumns[1]}>
                   <CellText value={assignment.projectRole} />
                 </td>
-                <td>
+                <td data-label={rosterColumns[2]}>
                   <PersonLink id={assignment.deliveryManagerId} />
                 </td>
-                <td>{formatDate(assignment.startDate)}</td>
+                <td data-label={rosterColumns[3]}>{formatDate(assignment.startDate)}</td>
               </tr>
             ))}
           </tbody>
@@ -129,24 +124,16 @@ export function Workstream() {
         {needs.length === 0 ? (
           <None>No systems recorded.</None>
         ) : (
-          <Table>
-            <thead>
-              <tr>
-                <th scope="col">System</th>
-                <th scope="col">Recorded for</th>
-                <th scope="col">If it is down</th>
-                <th scope="col">Why</th>
-              </tr>
-            </thead>
+          <Table columns={needColumns}>
             <tbody>
               {needs.map((need) => (
                 <tr key={`${need.systemId}-${need.workstreamId}`}>
                   <td>
                     <SystemLink id={need.systemId} />
                   </td>
-                  <td>{need.workstreamId ? "This workstream" : "The whole engagement team"}</td>
-                  <td>{EFFECT[need.effect]}</td>
-                  <td>
+                  <td data-label={needColumns[1]}>{need.workstreamId ? "This workstream" : "The whole engagement team"}</td>
+                  <td data-label={needColumns[2]}>{EFFECT[need.effect]}</td>
+                  <td data-label={needColumns[3]}>
                     <CellText value={need.reason} />
                   </td>
                 </tr>

@@ -29,6 +29,8 @@ function matches(employee: Employee, params: URLSearchParams): boolean {
   return !status || employee.staffingStatus === status;
 }
 
+const peopleColumns = ["Name", "Job title", "Department", "Level", "Office", "Status", "Engagement"] as const;
+
 export function People() {
   usePageTitle("People");
   const [params, setParams] = useSearchParams();
@@ -142,18 +144,7 @@ function PeopleTable({ rows, shown }: { rows: Employee[]; shown: RefObject<Set<s
 
   return (
     <>
-      <Table>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Job title</th>
-            <th scope="col">Department</th>
-            <th scope="col">Level</th>
-            <th scope="col">Office</th>
-            <th scope="col">Status</th>
-            <th scope="col">Engagement</th>
-          </tr>
-        </thead>
+      <Table columns={peopleColumns}>
         <tbody ref={body}>
           {visible.map((employee) => {
             const assignment = company.currentAssignmentByEmployee.get(employee.employeeId);

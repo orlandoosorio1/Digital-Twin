@@ -9,6 +9,16 @@ import { company } from "../data/snapshot";
 
 type Filter = "department" | "capability" | "tier";
 
+const systemColumns = [
+  "System",
+  "Capability",
+  "Owner",
+  "Owning department",
+  "Tier",
+  "Vendor",
+  "Annual cost",
+] as const;
+
 export function Systems() {
   usePageTitle("Systems");
   const [params, setParams] = useSearchParams();
@@ -101,36 +111,23 @@ export function Systems() {
         )}
       </form>
 
-      <Table>
-        <thead>
-          <tr>
-            <th scope="col">System</th>
-            <th scope="col">Capability</th>
-            <th scope="col">Owner</th>
-            <th scope="col">Owning department</th>
-            <th scope="col">Tier</th>
-            <th scope="col">Vendor</th>
-            <th scope="col" align="right">
-              Annual cost
-            </th>
-          </tr>
-        </thead>
+      <Table columns={systemColumns} alignRight={[6]}>
         <tbody>
           {rows.map((system) => (
             <tr key={system.systemId} {...settle(system.systemId)}>
               <td>
                 <SystemLink id={system.systemId} />
               </td>
-              <td>{system.capability}</td>
-              <td>
+              <td data-label={systemColumns[1]}>{system.capability}</td>
+              <td data-label={systemColumns[2]}>
                 <PersonLink id={system.ownerEmployeeId} />
               </td>
-              <td>
+              <td data-label={systemColumns[3]}>
                 <DepartmentLink id={system.ownerDepartmentId} />
               </td>
-              <td>{TIER[system.tier]}</td>
-              <td>{system.vendor}</td>
-              <td align="right">{formatUsd(system.annualCostUsd)}</td>
+              <td data-label={systemColumns[4]}>{TIER[system.tier]}</td>
+              <td data-label={systemColumns[5]}>{system.vendor}</td>
+              <td data-label={systemColumns[6]} align="right">{formatUsd(system.annualCostUsd)}</td>
             </tr>
           ))}
         </tbody>
