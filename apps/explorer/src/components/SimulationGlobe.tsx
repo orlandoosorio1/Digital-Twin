@@ -17,13 +17,14 @@ const rest: Camera = { yaw: 0, pitch: GLOBE.tilt, zoom: 1 };
 const pitch = (value: number) => Math.max(-PITCH_LIMIT, Math.min(PITCH_LIMIT, value));
 
 type GlobeProps = {
+  scope: string;
   members: Employee[];
   selected: Employee | null;
   onSelect: (employee: Employee) => void;
   disconnected: boolean;
 };
 
-export function SimulationGlobe({ members, selected, onSelect, disconnected }: GlobeProps) {
+export function SimulationGlobe({ scope, members, selected, onSelect, disconnected }: GlobeProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [camera, setCamera] = useState(rest);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -39,7 +40,7 @@ export function SimulationGlobe({ members, selected, onSelect, disconnected }: G
   // A change of team can otherwise leave every matching dot outside the zoomed viewport.
   useLayoutEffect(() => {
     setCamera((current) => (current.zoom === 1 ? current : { ...current, zoom: 1 }));
-  }, [members]);
+  }, [scope]);
 
   // Bring a person chosen from either the list or the drawing to the front.
   useLayoutEffect(() => {

@@ -4,6 +4,7 @@ import { departmentStyle } from "../data/departmentColors";
 import { formatCount, people } from "../data/labels";
 import type { Employee } from "../data/model";
 import { sortByName } from "../data/queries";
+import { normalize } from "../data/search";
 import { company } from "../data/snapshot";
 import { Avatar } from "./Avatar";
 import { SimulationCanvas } from "./SimulationCanvas";
@@ -137,9 +138,9 @@ function PeopleList({
     setLimit(40);
   }
   const sorted = useMemo(() => sortByName(members), [members]);
-  const term = query.trim().toLowerCase();
+  const term = normalize(query.trim());
   const results = sorted.filter((p) =>
-    (p.displayName + " " + p.employeeId + " " + p.jobTitle).toLowerCase().includes(term),
+    normalize(p.displayName + " " + p.employeeId + " " + p.jobTitle).includes(term),
   );
   return (
     <>
@@ -209,6 +210,7 @@ function SimulationExplorer({ scenario }: { scenario: Scenario }) {
   const details = useRef<HTMLElement>(null);
   const workspace = useRef<HTMLDivElement>(null);
   const returnGroup = useRef<string | null>(null);
+  const inactiveOnly = reviewing && applied;
   const preview = useMemo(
     () =>
       buildPreview(
@@ -216,9 +218,9 @@ function SimulationExplorer({ scenario }: { scenario: Scenario }) {
           officeId: scenario.officeId,
           systemIds: systemId ? [systemId] : scenario.systemIds,
         },
-        reviewing && applied,
+        inactiveOnly,
       ),
-    [scenario, systemId, reviewing, applied],
+    [scenario, systemId, inactiveOnly],
   );
   const groups = useMemo(() => staffGroups(preview, by), [preview, by]);
   const group = groups.find((item) => item.id === opened) ?? hover;
@@ -262,6 +264,7 @@ function SimulationExplorer({ scenario }: { scenario: Scenario }) {
         reviewing={reviewing}
         applied={applied}
         members={members}
+        scope={`${scenario.id}:${systemId}:${inactiveOnly}:${group ? by + "/" + group.id : ""}`}
         reset={reset}
         employee={hover ? null : employee}
         groupName={group?.name}

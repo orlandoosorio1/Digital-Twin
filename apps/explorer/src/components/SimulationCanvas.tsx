@@ -14,6 +14,7 @@ type CanvasProps = {
   reviewing: boolean;
   applied: boolean;
   members: Employee[];
+  scope: string;
   reset: number;
   employee: Employee | null;
   groupName?: string;
@@ -77,6 +78,7 @@ export function SimulationCanvas({
   reviewing,
   applied,
   members,
+  scope,
   reset,
   employee,
   groupName,
@@ -163,6 +165,7 @@ export function SimulationCanvas({
         </div>
         <SimulationGlobe
           key={reset}
+          scope={scope}
           members={members}
           selected={employee}
           onSelect={onSelect}
