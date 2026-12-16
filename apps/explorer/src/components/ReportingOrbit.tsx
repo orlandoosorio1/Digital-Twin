@@ -4,7 +4,7 @@ import { departmentColor } from "../data/departmentColors";
 import { formatCount } from "../data/labels";
 import { company } from "../data/snapshot";
 import { releaseContact } from "./contacts";
-import { MinusIcon, OrbitIcon, PlusIcon } from "./Icons";
+import { ZoomControls } from "./ZoomControls";
 import { PersonPanel, PersonSearch } from "./OrbitPanel";
 import {
   ARRIVAL,
@@ -956,32 +956,14 @@ export function ReportingOrbit() {
                 <span data-touch="">Tap to zoom · drag to move · tap a person</span>
                 <span data-keys="">+ and − zoom · arrows move · Enter opens · Esc clears</span>
               </p>
-              <div className="orbit-controls" role="group" aria-label="Orbit zoom">
-                <button
-                  type="button"
-                  aria-label="Zoom in"
-                  aria-disabled={stage.closest}
-                  onClick={() => controls.current.zoomIn()}
-                >
-                  <PlusIcon />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Zoom out"
-                  aria-disabled={!stage.zoomed}
-                  onClick={() => controls.current.zoomOut()}
-                >
-                  <MinusIcon />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Show the whole orbit"
-                  aria-disabled={!stage.zoomed}
-                  onClick={() => controls.current.reset()}
-                >
-                  <OrbitIcon />
-                </button>
-              </div>
+              <ZoomControls
+                drawing="orbit"
+                zoomed={stage.zoomed}
+                closest={stage.closest}
+                zoomIn={() => controls.current.zoomIn()}
+                zoomOut={() => controls.current.zoomOut()}
+                reset={() => controls.current.reset()}
+              />
             </>
           )}
         </div>

@@ -37,7 +37,7 @@ import {
   type Vector,
 } from "../geometry/globe";
 import { globeGroups as groups, globePlacement } from "./globeInputs";
-import { GlobeIcon, MinusIcon, PlusIcon } from "./Icons";
+import { ZoomControls } from "./ZoomControls";
 
 const { points } = globePlacement();
 const largest = groups.reduce((a, b) => (a.members.length >= b.members.length ? a : b));
@@ -1183,32 +1183,14 @@ export function EmployeeField() {
                   <span data-touch="">{touchHint}</span>
                   <span data-keys="">+ and − zoom · arrows turn · Enter opens · Esc {expanded ? "closes" : "shows all"}</span>
                 </p>
-                <div className="globe-controls" role="group" aria-label="Globe zoom">
-                  <button
-                    type="button"
-                    aria-label="Zoom in"
-                    aria-disabled={stage.closest}
-                    onClick={() => controls.current.zoomIn()}
-                  >
-                    <PlusIcon />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Zoom out"
-                    aria-disabled={!stage.zoomed}
-                    onClick={() => controls.current.zoomOut()}
-                  >
-                    <MinusIcon />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Show the whole globe"
-                    aria-disabled={!stage.zoomed}
-                    onClick={() => controls.current.reset()}
-                  >
-                    <GlobeIcon />
-                  </button>
-                </div>
+                <ZoomControls
+                  drawing="globe"
+                  zoomed={stage.zoomed}
+                  closest={stage.closest}
+                  zoomIn={() => controls.current.zoomIn()}
+                  zoomOut={() => controls.current.zoomOut()}
+                  reset={() => controls.current.reset()}
+                />
               </>
             )}
           </div>
