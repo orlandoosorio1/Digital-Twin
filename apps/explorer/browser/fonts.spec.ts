@@ -2,12 +2,15 @@ import { expect, test } from "@playwright/test";
 import { observe, visit } from "./visit";
 
 const cases = [
-  ["/", "normal", ".cover-total span", ".department-register"],
-  ["/people/EMP-000006", "italic", ".lines figcaption", ".lines-drawing"],
+  ["/", "normal", ".cover-total span", ".department-register", 980, 720],
+  ["/", "normal", ".cover-total span", ".department-register", 1440, 800],
+  ["/", "normal", ".cover-total span", ".department-register", 2133, 1012],
+  ["/people/EMP-000006", "italic", ".lines figcaption", ".lines-drawing", 1440, 800],
 ] as const;
 
-for (const [path, face, label, below] of cases) {
-  test(`late ${face} serif leaves the caption and drawing stable on ${path}`, async ({ page }) => {
+for (const [path, face, label, below, width, height] of cases) {
+  test(`late ${face} serif leaves the caption and drawing stable on ${path} at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
     const errors = await observe(page);
     let release!: () => void;
     const gate = new Promise<void>((resolve) => {

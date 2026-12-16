@@ -35,9 +35,32 @@
   max-width: 14em;
 }
 .cover-total span {
-  font-family: var(--caption-serif);
   display: block;
   max-width: 13em;
+}
+/* Below 25px the two-column caption takes two lines. Reserve both even
+   when the available serif is narrower than Georgia. */
+@media (width > 760px) and ((width < 1087px) or (height < 625px)) {
+  .cover-total span {
+    min-block-size: 2lh;
+  }
+}
+/* At 13em the count wraps with regular Georgia. That matches the smaller
+   sizes of Source Serif and WebKit's wider roman face. In the other engines
+   the line fits as --type-section (2.3vw or 4svh) grows past 25px. */
+@supports not (-webkit-font-kerning: normal) {
+  @media (min-width: 1087px) and (min-height: 625px) {
+    .cover-total span {
+      font-family: var(--caption-serif);
+    }
+  }
+  /* At 25.7px it also fits in Firefox. Omit unscaled Georgia while
+     Firefox resolves the local face to avoid a temporary second line. */
+  @media (min-width: 1118px) and (min-height: 643px) {
+    .cover-total span {
+      font-family: "Source Serif 4 Variable", "Caption Georgia", serif;
+    }
+  }
 }
 .cover-total {
   max-width: none;
