@@ -141,8 +141,9 @@ class ReleaseTwo(unittest.TestCase):
                     hours[self.people[a["employeeId"]]["jobLevel"]] += self.days.count(first, last) * 8
         return hours
 
-    def fees(self, hours, discount=0):
-        return sum(Decimal(h) * int(self.rates[level]["billRateUsd"]) for level, h in hours.items()) * (100 - discount) / 100
+    def fees(self, hours: Counter[str], discount: int = 0) -> Decimal:
+        charges = (Decimal(h) * int(self.rates[level]["billRateUsd"]) for level, h in hours.items())
+        return sum(charges, Decimal(0)) * (100 - discount) / 100
 
     def test_01_baseline_unchanged(self):
         for name in UNCHANGED:
@@ -218,6 +219,10 @@ class ReleaseTwo(unittest.TestCase):
             self.assertIn(p["officeId"], offices)
             if p["departmentId"] == "EXEC":
                 self.assertEqual(p["officeId"], headquarters)
+
+    def test_no_billable_hours(self) -> None:
+        estimate = self.fees(Counter(), discount=10) * Decimal("1.05")
+        self.assertEqual(estimate, Decimal(0))
 
     def test_04_rates_and_commercial_terms(self):
         self.assertEqual(set(self.rates), set(LEVELS))
