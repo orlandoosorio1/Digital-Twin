@@ -15,6 +15,7 @@ import { departmentColor } from "../data/departmentColors";
 import { formatCount } from "../data/labels";
 import type { Employee } from "../data/model";
 import { company } from "../data/snapshot";
+import { releaseContact } from "./contacts";
 import { MinusIcon, OrbitIcon, PlusIcon } from "./Icons";
 import { DepartmentLink, PersonLink } from "./links";
 import { useReducedMotion } from "./motion";
@@ -812,10 +813,13 @@ function useOrbit(
         tap = null;
         return;
       }
-      if (!pressed.delete(event.pointerId)) return;
+      const released = releaseContact(pressed, event);
+      if (!released) return;
       const ended = drag;
-      if (pressed.size < 2) pinch = null;
-      if (pressed.size === 0) drag = null;
+      const { remaining, resume } = released;
+      if (resume && pinch) drag = { ...resume, start: { ...camera }, moved: true };
+      if (remaining < 2) pinch = null;
+      if (remaining === 0) drag = null;
       const spot = local(event);
       // A click without a drag chooses the person under it, or elsewhere comes one stop closer to the spot.
       if (event.type === "pointerup" && ended && !ended.moved && spot) {
@@ -876,6 +880,7 @@ function useOrbit(
     art.addEventListener("pointermove", move);
     art.addEventListener("pointerup", release);
     art.addEventListener("pointercancel", release);
+    art.addEventListener("lostpointercapture", release);
     art.addEventListener("pointerleave", leave);
     surface.addEventListener("keydown", key);
     setStage(shown);
@@ -890,6 +895,7 @@ function useOrbit(
       art.removeEventListener("pointermove", move);
       art.removeEventListener("pointerup", release);
       art.removeEventListener("pointercancel", release);
+      art.removeEventListener("lostpointercapture", release);
       art.removeEventListener("pointerleave", leave);
       surface.removeEventListener("keydown", key);
       delete art.dataset.live;

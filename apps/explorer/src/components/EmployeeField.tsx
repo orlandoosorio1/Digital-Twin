@@ -6,6 +6,7 @@ import { departmentColor } from "../data/departmentColors";
 import { formatLongDate } from "../data/dates";
 import { formatCount } from "../data/labels";
 import { Avatar } from "./Avatar";
+import { releaseContact } from "./contacts";
 import { useExpandedGlobe } from "./expandedGlobe";
 import { company } from "../data/snapshot";
 import {
@@ -994,10 +995,13 @@ function useGlobe(
         }
         return;
       }
-      if (!pressed.delete(event.pointerId)) return;
+      const released = releaseContact(pressed, event);
+      if (!released) return;
       const ended = drag;
-      if (pressed.size < 2) pinch = null;
-      if (pressed.size === 0) drag = null;
+      const { remaining, resume } = released;
+      if (resume && pinch) drag = { ...resume, held: heldAt(resume), moved: true };
+      if (remaining < 2) pinch = null;
+      if (remaining === 0) drag = null;
       const spot = local(event);
       if (event.type === "pointerup" && ended && !ended.moved && inside(spot)) clickAt(spot);
       start();
@@ -1074,6 +1078,7 @@ function useGlobe(
     art.addEventListener("pointermove", move);
     art.addEventListener("pointerup", release);
     art.addEventListener("pointercancel", release);
+    art.addEventListener("lostpointercapture", release);
     art.addEventListener("pointerleave", leave);
     surface.addEventListener("keydown", key);
     surface.addEventListener("focus", focus);
@@ -1095,6 +1100,7 @@ function useGlobe(
       art.removeEventListener("pointermove", move);
       art.removeEventListener("pointerup", release);
       art.removeEventListener("pointercancel", release);
+      art.removeEventListener("lostpointercapture", release);
       art.removeEventListener("pointerleave", leave);
       surface.removeEventListener("keydown", key);
       surface.removeEventListener("focus", focus);
