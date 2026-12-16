@@ -61,6 +61,7 @@ function Masthead({ reduced, onMenuNavigate }: { reduced: boolean; onMenuNavigat
       const target = event.target as HTMLElement | null;
       if (
         event.key !== "/" ||
+        document.querySelector('dialog[open], [aria-modal="true"]') ||
         event.ctrlKey ||
         event.metaKey ||
         event.altKey ||

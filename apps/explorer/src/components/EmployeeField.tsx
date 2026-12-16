@@ -6,6 +6,7 @@ import { departmentColor } from "../data/departmentColors";
 import { formatLongDate } from "../data/dates";
 import { formatCount } from "../data/labels";
 import { Avatar } from "./Avatar";
+import { useExpandedGlobe } from "./expandedGlobe";
 import { company } from "../data/snapshot";
 import {
   bandPitches,
@@ -624,7 +625,7 @@ function useGlobe(
       const changed = pick !== featured;
       if (changed) {
         // Focus inside a card that is going away returns to the globe.
-        if (!pick && card.current?.contains(document.activeElement)) surface.focus();
+        if (!pick && card.current?.contains(document.activeElement)) surface.focus({ preventScroll: true });
         featured = pick;
         onFeature(pick);
         cardSince = now;
@@ -1016,7 +1017,6 @@ function useGlobe(
       };
       if (event.key === "+" || event.key === "=") step(1);
       else if (event.key === "-" || event.key === "_") step(-1);
-      else if (event.key === "Escape" && exploring) close();
       else if (event.key === "Escape" && (!isWhole(camera.zoom) || flight)) flyTo(1);
       else if (event.key === "Enter" && featured && detailShown(DETAIL.card, camera.zoom) > 0.5) {
         open.current(featured);
@@ -1182,6 +1182,9 @@ export function EmployeeField() {
     navigate("/people/" + id),
   );
 
+  const expanded = Boolean(stage?.exploring);
+  useExpandedGlobe(expanded, art, canvas, controls);
+
   // Until scripts run the canvas is a blank layer; after, it is the globe itself, which takes keyboard focus.
   const surface = stage
     ? {
@@ -1189,7 +1192,8 @@ export function EmployeeField() {
         role: "application",
         "aria-roledescription": "globe",
         "aria-label":
-          "Employee globe. Plus and minus zoom in and out, the arrow keys turn it, Enter opens the person in the card, and Escape shows all of it.",
+          "Employee globe. Plus and minus zoom in and out, the arrow keys turn it, Enter opens the person in the card, " +
+          (expanded ? "and Escape closes the globe." : "and Escape shows all of it."),
       }
     : { "aria-hidden": true };
   const hint = !stage?.zoomed
@@ -1214,7 +1218,14 @@ export function EmployeeField() {
           <p className="cover-total">
             <strong>{formatCount(points.length)}</strong> <span>people across {groups.length} departments.</span>
           </p>
-          <div className="field-art" ref={art} data-zoomed={stage?.zoomed ? "" : undefined}>
+          <div
+            className="field-art"
+            ref={art}
+            data-zoomed={stage?.zoomed ? "" : undefined}
+            role={expanded ? "dialog" : undefined}
+            aria-modal={expanded || undefined}
+            aria-label={expanded ? "Employee globe" : undefined}
+          >
             <GlobeStill />
             <span className="band-note" aria-hidden="true">
               {largest.departmentId} · {largest.members.length}
@@ -1234,7 +1245,7 @@ export function EmployeeField() {
                 <p className="globe-hint" aria-hidden="true">
                   <span data-pointer="">{hint}</span>
                   <span data-touch="">{touchHint}</span>
-                  <span data-keys="">+ and − zoom · arrows turn · Enter opens · Esc shows all</span>
+                  <span data-keys="">+ and − zoom · arrows turn · Enter opens · Esc {expanded ? "closes" : "shows all"}</span>
                 </p>
                 <div className="globe-controls" role="group" aria-label="Globe zoom">
                   <button
