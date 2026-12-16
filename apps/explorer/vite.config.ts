@@ -44,8 +44,8 @@ export default defineConfig({
     prerenderPlugin("/src/prerender.tsx"),
   ],
   build: {
-    // The bundled release 2 CSVs contribute about 611 KB of raw text before compression.
-    chunkSizeWarningLimit: 1200,
+    // The static renderer checks every page's combined script sizes.
+    chunkSizeWarningLimit: 650,
   },
   resolve: {
     alias: { "@snapshot": snapshot },

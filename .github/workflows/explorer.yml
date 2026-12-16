@@ -28,7 +28,7 @@ jobs:
         run: npm run typecheck
       - name: Test the data model and render every page
         run: npm test
-      - name: Build
+      - name: Build and check first-visit script sizes
         run: npm run build
       - name: Install headless Chromium
         run: npx playwright install --with-deps chromium --only-shell

@@ -54,6 +54,14 @@ The [build plugin](plugins/prerender.ts) uses [server rendering](src/prerender.t
 
 The [production build guard](plugins/blindBoundary.ts) checks resolved modules against the release allowlist and scans every generated JavaScript chunk for scoring fields. The hand-written exercises show account holders. They exclude propagated outage impact, estimated savings, the scoring engine and the answer keys. See the [scenario guide](../../docs/scenarios.md) for blind-test distribution.
 
+## First-visit script budget
+
+The route split brought Overview from 1,057,118 B raw and 222,677 B gzip to 580,409 B raw and 153,288 B gzip. Other visits without accounts peaked at 581,399 B raw (the simulation library) and 152,608 B gzip (Organization). A direct simulation run used 955,734 B raw and 194,039 B gzip, the largest total with accounts. The limits allow roughly 3% growth from those local measurements.
+
+The first link into another section can take longer while the browser fetches new scripts. In the Fairmont walkthrough, the links to the engagement and workstream reuse the document code. Opening María’s record loads the account data and record views together. The link to the system and subsequent visits reuse them.
+
+The build sums the entry, matched code and their static imports once per address, adding the account script where needed. It also checks an active simulation. The limits are 595,000 B raw and 158,000 B gzip on Overview, 600,000 B raw and 158,000 B gzip for other pages without accounts, and 980,000 B raw and 200,000 B gzip with accounts. Gzip sizes sum separate files compressed at level 9. Review the measured route totals before changing [these limits](plugins/pageAssets.ts).
+
 ## Portraits
 
 [The avatar plugin](plugins/avatars.ts) uses [Pablo Stanley’s Avataaars through DiceBear](https://www.dicebear.com/styles/avataaars/) to generate 1,035 local SVGs. The browser requests portraits for visible records, three faces for the guide and groups of faces as the globe approaches portrait zoom. A fingerprint in `avatars/<version>/` changes when the set changes.

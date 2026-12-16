@@ -42,7 +42,8 @@ export function prerenderPlugin(entry: string): Plugin {
         next();
       });
     },
-    generateBundle(_, bundle) {
+    // Measure final code, after the bundler writes its dynamic preload helpers.
+    writeBundle(_, bundle) {
       assets = pageAssets(bundle);
     },
     async closeBundle() {
@@ -63,6 +64,10 @@ export function prerenderPlugin(entry: string): Plugin {
       try {
         const app = (await server.ssrLoadModule(entry)) as typeof import("../src/prerender.tsx");
         const routes = app.routes();
+        // The library has a fixed document. A direct run also needs accounts.
+        const home = assets("Overview", false);
+        const run = assets("Simulations", true);
+        this.info(`script bytes (raw/gzip) · Overview ${home.raw}/${home.gzip} · active run ${run.raw}/${run.gzip}`);
         for (const route of routes) {
           const { html, title } = app.render(route);
           const match = app.matchedPage(route);

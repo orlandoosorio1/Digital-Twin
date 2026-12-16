@@ -1,12 +1,27 @@
 import { gzipSync } from "node:zlib";
 import { normalizePath, type Rolldown } from "vite";
 
-type Chunk = Rolldown.OutputChunk;
+type Chunk = Pick<Rolldown.OutputChunk, "type" | "fileName" | "imports" | "isEntry" | "code"> & {
+  modules: Record<string, unknown>;
+};
 type Size = { raw: number; gzip: number };
+
+// Sum unique files per visit. Keep separate limits for accounts, the
+// landing page and all other views. See README for the measured baseline.
+export function checkScriptSize(view: string, accounts: boolean, bytes: Size) {
+  const limit = accounts ? { raw: 980_000, gzip: 200_000 }
+    : view === "Overview" ? { raw: 595_000, gzip: 158_000 }
+    : { raw: 600_000, gzip: 158_000 };
+  if (bytes.raw > limit.raw || bytes.gzip > limit.gzip) {
+    throw new Error(
+      `${view} needs ${bytes.raw} B raw and ${bytes.gzip} B gzip. Limits are ${limit.raw} and ${limit.gzip} B.`,
+    );
+  }
+}
 
 /** Use emitted dependencies, including transitive shared chunks. Only follow
  * static imports here. Each dynamic page and the access table opt in separately. */
-export function pageAssets(bundle: Rolldown.OutputBundle) {
+export function pageAssets(bundle: Record<string, Chunk | { type: "asset" }>) {
   const chunks = new Map<string, Chunk>();
   const files = new Map<string, string>();
   const sizes = new Map<string, Size>();
@@ -36,6 +51,8 @@ export function pageAssets(bundle: Rolldown.OutputBundle) {
   }
   for (const chunk of chunks.values()) if (chunk.isEntry) include(chunk.fileName, initial);
 
+  if (!initial.size) throw new Error("No client entry script.");
+
   function required(name: string) {
     const file = files.get(name);
     if (!file) throw new Error(`Missing client chunk for ${name}.`);
@@ -54,6 +71,7 @@ export function pageAssets(bundle: Rolldown.OutputBundle) {
       raw += size.raw;
       gzip += size.gzip;
     }
+    if (view) checkScriptSize(view, accounts, { raw, gzip });
     return { raw, gzip, preloads: [...scripts].filter((file) => !initial.has(file)) };
   };
 }
