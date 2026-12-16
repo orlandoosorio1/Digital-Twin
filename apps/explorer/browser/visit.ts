@@ -1,12 +1,16 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 /** Save the parser's main element before a module script can hydrate or replace it. */
-export async function observe(page: Page, seen = true) {
+export async function observe(page: Page, seen = true, baseURL = test.info().project.use.baseURL) {
+  // Firefox can preload a script while page.url() is still about:blank.
+  // Compare even the first request with the server we chose for this test.
+  if (!baseURL) throw new Error("Missing browser test origin.");
+  const origin = new URL(baseURL).origin;
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(`${page.url()} ${error.message}`));
   page.on("request", (request) => {
     const url = new URL(request.url());
-    if (url.protocol !== "data:" && url.origin !== new URL(page.url()).origin && !request.isNavigationRequest()) {
+    if (url.protocol !== "data:" && url.origin !== origin) {
       errors.push(`External request: ${url.href}`);
     }
   });

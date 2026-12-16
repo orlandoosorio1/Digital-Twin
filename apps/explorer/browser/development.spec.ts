@@ -11,11 +11,12 @@ test("Strict Mode retries route and account loads without React errors", async (
     await server.listen();
     const address = server.httpServer?.address();
     if (!address || typeof address === "string") throw new Error("Missing development port.");
-    const errors = await observe(page);
+    const origin = `http://127.0.0.1:${address.port}`;
+    const errors = await observe(page, true, origin);
     page.on("console", (line) => {
       if (line.type() === "error") errors.push(line.text());
     });
-    await page.goto(`http://127.0.0.1:${address.port}/people`);
+    await page.goto(`${origin}/people`);
     const heading = page.locator("main h1");
     await expect(heading).toHaveText("People");
     for (const path of ["organization", "departments", "people", "organization", "simulations"]) {
