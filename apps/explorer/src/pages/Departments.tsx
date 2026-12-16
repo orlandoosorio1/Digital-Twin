@@ -129,17 +129,14 @@ export function Department() {
         {kindLabel(department.kind)} · {department.departmentId}
       </RecordLead>
       <Facts
-        rows={[
-          ["Head", <PersonLink id={department.headEmployeeId} />],
-          [
-            "Left this quarter",
-            leftCount > 0 ? (
-              <Link to={`/people?department=${department.departmentId}&status=left`}>{leftCount}</Link>
-            ) : (
-              "None"
-            ),
-          ],
-        ]}
+        rows={{
+          Head: <PersonLink id={department.headEmployeeId} />,
+          "Left this quarter": leftCount > 0 ? (
+            <Link to={`/people?department=${department.departmentId}&status=left`}>{leftCount}</Link>
+          ) : (
+            "None"
+          ),
+        }}
       />
       <OnThisPage />
 

@@ -40,31 +40,31 @@ export function System() {
         {system.purpose}
       </RecordLead>
       <Facts
-        rows={[
-          ["ID", system.systemId],
-          ["Capability", system.capability],
-          ["Tier", TIER[system.tier]],
-        ]}
+        rows={{
+          ID: system.systemId,
+          Capability: system.capability,
+          Tier: TIER[system.tier],
+        }}
       />
       <OnThisPage />
 
       <section className="record-section">
         <h2 className="detail-heading">Owner</h2>
         <Facts
-          rows={[
-            ["Business owner", <PersonLink id={system.ownerEmployeeId} />],
-            ["Owning department", <DepartmentLink id={system.ownerDepartmentId} />],
-          ]}
+          rows={{
+            "Business owner": <PersonLink id={system.ownerEmployeeId} />,
+            "Owning department": <DepartmentLink id={system.ownerDepartmentId} />,
+          }}
         />
       </section>
 
       <section className="record-section account-use">
         <h2 className="detail-heading">Accounts</h2>
         <Facts
-          rows={[
-            [`Used since ${formatDate(recentSince)}`, formatCount(recentlyUsed)],
-            ["Never used", formatCount(neverUsed)],
-          ]}
+          rows={{
+            [`Used since ${formatDate(recentSince)}`]: formatCount(recentlyUsed),
+            "Never used": formatCount(neverUsed),
+          }}
         />
         {accounts.length > 0 && (
           <div className="usage">
@@ -103,15 +103,15 @@ export function System() {
       <section className="record-section">
         <h2 className="detail-heading">Contract</h2>
         <Facts
-          rows={[
-            ["Vendor", system.vendor],
-            ["Pricing", PRICING_MODEL[system.pricingModel]],
-            ["Annual cost", formatUsd(system.annualCostUsd)],
-            ["Seats bought", system.seatsPurchased === null ? "Not sold by seat" : formatCount(system.seatsPurchased)],
-            ["Renews", system.renewalDate ? formatDate(system.renewalDate) : "No contract to renew"],
-            ["Cancellation notice", system.noticeDays === null ? undefined : `${system.noticeDays} days`],
-            ["Last day to give notice", system.cancelByDate ? formatDate(system.cancelByDate) : undefined],
-          ]}
+          rows={{
+            Vendor: system.vendor,
+            Pricing: PRICING_MODEL[system.pricingModel],
+            "Annual cost": formatUsd(system.annualCostUsd),
+            "Seats bought": system.seatsPurchased === null ? "Not sold by seat" : formatCount(system.seatsPurchased),
+            Renews: system.renewalDate ? formatDate(system.renewalDate) : "No contract to renew",
+            "Cancellation notice": system.noticeDays === null ? undefined : `${system.noticeDays} days`,
+            "Last day to give notice": system.cancelByDate ? formatDate(system.cancelByDate) : undefined,
+          }}
         />
       </section>
 

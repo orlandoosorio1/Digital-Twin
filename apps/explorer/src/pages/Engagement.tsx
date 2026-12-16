@@ -63,23 +63,23 @@ export function Engagement() {
       <section className="record-section">
         <h2 className="detail-heading">Client</h2>
         <Facts
-          rows={[
-            ["Client", client?.name],
-            ["Industry", client?.industry],
-            ["Sponsor", sponsor ? `${sponsor.displayName}, ${sponsor.jobTitle}` : undefined],
-            ["Working environment", WORK_ENVIRONMENT[engagement.workEnvironment]],
-          ]}
+          rows={{
+            Client: client?.name,
+            Industry: client?.industry,
+            Sponsor: sponsor ? `${sponsor.displayName}, ${sponsor.jobTitle}` : undefined,
+            "Working environment": WORK_ENVIRONMENT[engagement.workEnvironment],
+          }}
         />
       </section>
 
       <section className="record-section">
         <h2 className="detail-heading">Leadership</h2>
         <Facts
-          rows={[
-            ["Accountable partner", <PersonLink id={engagement.partnerEmployeeId} />],
-            ["Delivery lead", <PersonLink id={engagement.deliveryLeadEmployeeId} />],
-            ["Lead practice", <DepartmentLink id={engagement.leadDepartmentId} />],
-          ]}
+          rows={{
+            "Accountable partner": <PersonLink id={engagement.partnerEmployeeId} />,
+            "Delivery lead": <PersonLink id={engagement.deliveryLeadEmployeeId} />,
+            "Lead practice": <DepartmentLink id={engagement.leadDepartmentId} />,
+          }}
         />
       </section>
 
@@ -94,12 +94,12 @@ export function Engagement() {
       <section className="record-section">
         <h2 className="detail-heading">Status</h2>
         <Facts
-          rows={[
-            [`Position at ${formatDate(engagement.statusDate)}`, engagement.decemberPosition],
-            ["Progress", progress(engagement) ?? undefined],
-            ["Next milestone", `${engagement.nextMilestone} (${formatDate(engagement.nextMilestoneDate)})`],
-            ["Schedule elapsed", formatPercent(Math.min(Math.max(elapsed, 0), 1))],
-          ]}
+          rows={{
+            [`Position at ${formatDate(engagement.statusDate)}`]: engagement.decemberPosition,
+            Progress: progress(engagement) ?? undefined,
+            "Next milestone": `${engagement.nextMilestone} (${formatDate(engagement.nextMilestoneDate)})`,
+            "Schedule elapsed": formatPercent(Math.min(Math.max(elapsed, 0), 1)),
+          }}
         />
       </section>
 
@@ -157,21 +157,17 @@ export function Engagement() {
       <section className="record-section">
         <h2 className="detail-heading">Commercial terms</h2>
         <Facts
-          rows={[
-            ["Billing", BILLING_TYPE[engagement.billingType]],
-            [isFixedFee ? "Fixed fee" : "Not-to-exceed value", formatUsd(engagement.contractValueUsd)],
-            [
-              "Rate discount",
+          rows={{
+            Billing: BILLING_TYPE[engagement.billingType],
+            [isFixedFee ? "Fixed fee" : "Not-to-exceed value"]: formatUsd(engagement.contractValueUsd),
+            "Rate discount":
               engagement.rateDiscountPct === null
                 ? undefined
                 : `${engagement.rateDiscountPct}% off the standard rate card`,
-            ],
-            ["Payment terms", `Net ${engagement.paymentTermsDays} days`],
-            [
-              "Invoiced in 2026",
+            "Payment terms": `Net ${engagement.paymentTermsDays} days`,
+            "Invoiced in 2026":
               `${formatUsdCents(issued.reduce((sum, i) => sum + i.amountUsd, 0))} across ${issued.length} invoices`,
-            ],
-          ]}
+          }}
         />
 
         {milestones.length > 0 && (

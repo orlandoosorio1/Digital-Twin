@@ -54,13 +54,13 @@ export function Workstream() {
         {workstream.purpose}
       </RecordLead>
       <Facts
-        rows={[
-          ["Engagement", <EngagementLink id={workstream.engagementId} />],
-          ["Practice", <DepartmentLink id={workstream.departmentId} />],
-          ["Lead", <PersonLink id={workstream.leadEmployeeId} />],
-          ["Contributor role", workstream.contributorRole],
-          ["Specialties it accepts", workstream.eligibleSpecialties.join(", ")],
-        ]}
+        rows={{
+          Engagement: <EngagementLink id={workstream.engagementId} />,
+          Practice: <DepartmentLink id={workstream.departmentId} />,
+          Lead: <PersonLink id={workstream.leadEmployeeId} />,
+          "Contributor role": workstream.contributorRole,
+          "Specialties it accepts": workstream.eligibleSpecialties.join(", "),
+        }}
       />
       <OnThisPage />
 

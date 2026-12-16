@@ -44,10 +44,10 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
 }
 
 /** A labelled list of facts, omitting missing values. */
-export function Facts({ rows }: { rows: [label: string, value: ReactNode][] }) {
+export function Facts({ rows }: { rows: Record<string, ReactNode> }) {
   return (
     <dl className="facts">
-      {rows
+      {Object.entries(rows)
         .filter(([, value]) => value !== undefined)
         .map(([label, value]) => (
           <div key={label}>

@@ -77,12 +77,12 @@ export function Document() {
         <aside>
           <h2>Related</h2>
           <Facts
-            rows={[
-              ["Engagement", <EngagementLink id={engagement.engagementId} />],
-              ["Accountable partner", <PersonLink id={engagement.partnerEmployeeId} />],
-              ["Delivery lead", <PersonLink id={engagement.deliveryLeadEmployeeId} />],
-              ["Source file", `${SNAPSHOT_FOLDER}/${engagement.sowPath}`],
-            ]}
+            rows={{
+              Engagement: <EngagementLink id={engagement.engagementId} />,
+              "Accountable partner": <PersonLink id={engagement.partnerEmployeeId} />,
+              "Delivery lead": <PersonLink id={engagement.deliveryLeadEmployeeId} />,
+              "Source file": `${SNAPSHOT_FOLDER}/${engagement.sowPath}`,
+            }}
           />
         </aside>
       </div>

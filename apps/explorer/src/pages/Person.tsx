@@ -67,14 +67,14 @@ export function Person() {
       </div>
 
       <Facts
-        rows={[
-          ["Department", <DepartmentLink id={employee.departmentId} />],
-          ["Level", JOB_LEVEL[employee.jobLevel]],
-          ["Specialty", employee.specialty],
-          ["Office", <OfficeName id={employee.officeId} />],
-          ["Started", `${formatDate(employee.employmentStart)} (${duration(employee.employmentStart, tenureEnd)})`],
-          ["Last day", employee.employmentEnd ? formatDate(lastDay(employee.employmentEnd)) : undefined],
-        ]}
+        rows={{
+          Department: <DepartmentLink id={employee.departmentId} />,
+          Level: JOB_LEVEL[employee.jobLevel],
+          Specialty: employee.specialty,
+          Office: <OfficeName id={employee.officeId} />,
+          Started: `${formatDate(employee.employmentStart)} (${duration(employee.employmentStart, tenureEnd)})`,
+          "Last day": employee.employmentEnd ? formatDate(lastDay(employee.employmentEnd)) : undefined,
+        }}
       />
 
       <section className="record-section">
@@ -82,10 +82,10 @@ export function Person() {
         <ReportingLines employee={employee} />
         <h3>Line management</h3>
         <Facts
-          rows={[
-            ["Manager", employee.managerId ? <PersonLink id={employee.managerId} /> : "None: heads the firm"],
-            ["Manager's manager", manager?.managerId ? <PersonLink id={manager.managerId} /> : undefined],
-          ]}
+          rows={{
+            Manager: employee.managerId ? <PersonLink id={employee.managerId} /> : "None: heads the firm",
+            "Manager's manager": manager?.managerId ? <PersonLink id={manager.managerId} /> : undefined,
+          }}
         />
         <p>{reports.length === 0 ? "No direct reports." : `${reports.length} direct reports:`}</p>
         {reports.length > 0 && <PeopleList people={reports} />}
