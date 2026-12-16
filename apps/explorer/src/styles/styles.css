@@ -422,6 +422,11 @@ body:has(.menu-overlay[open]) {
 
 /* Going from page to page (Layout.tsx): the old page fades out, the new one rises in, and the masthead stays as it is,
    its hairline sliding to the new page. Clicks pass straight through to the new page while it settles. */
+/* Keep the vertical scrollbar in both snapshots. WebKit can crash when a
+   short page (Search or a 404) gains one halfway through a transition. */
+html:active-view-transition body {
+  overflow-y: scroll;
+}
 html:active-view-transition .masthead {
   view-transition-name: masthead;
 }

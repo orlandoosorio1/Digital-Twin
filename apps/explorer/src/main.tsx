@@ -27,7 +27,7 @@ export async function mountExplorer() {
     window.history.replaceState(null, "", window.location.hash.slice(1));
   }
 
-  // Clean URLs (/people/EMP-000006). The host must answer every path with HTML: see vercel.json.
+  // Clean URLs (/people/EMP-000006). The host serves fixed pages and a separate 404 document.
   const app = (
     <StrictMode>
       <BrowserRouter>

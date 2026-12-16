@@ -5,7 +5,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "rewrites": [{ "source": "/((?!assets/|avatars/).*)", "destination": "/app" }],
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/assets/(.*)",

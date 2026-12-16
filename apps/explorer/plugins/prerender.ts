@@ -1,7 +1,8 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { createServer, type Plugin, type ResolvedConfig } from "vite";
 import { pageAssets } from "./pageAssets.ts";
+import { previewFiles } from "./preview.ts";
 
 const ROOT = '<div id="root"></div>';
 
@@ -14,8 +15,7 @@ const escapeHtml = (text: string) =>
  * title. The browser then adopts the HTML in place (main.tsx).
  *
  * Files follow the address: /people/EMP-000006 is people/EMP-000006.html, which Vercel serves at that address with
- * `cleanUrls` (vercel.json). The page shell the build made is kept as app.html, for addresses with no file: unknown
- * ones, which the app answers with Not found.
+ * `cleanUrls` (vercel.json). Unmatched requests get a readable 404 document.
  *
  * Rendering runs through a Vite server in the same configuration, so the CSV data and the avatar folder resolve as
  * they do in the app.
@@ -29,18 +29,8 @@ export function prerenderPlugin(entry: string): Plugin {
     configResolved(resolved) {
       config = resolved;
     },
-    // `vite preview` serves people/EMP-000006.html at /people/EMP-000006 as Vercel does, but falls back to index.html,
-    // the overview, for unknown addresses. Answer those with the shell instead, as vercel.json does.
     configurePreviewServer(server) {
-      const outDir = resolve(config.root, config.build.outDir);
-      server.middlewares.use((req, _res, next) => {
-        const path = decodeURIComponent((req.url ?? "/").split("?")[0]!).replace(/\/+$/, "") || "/";
-        const candidates = [path, `${path}.html`, join(path, "index.html")];
-        if (!candidates.some((candidate) => existsSync(join(outDir, candidate)) && candidate !== "/")) {
-          req.url = "/app.html";
-        }
-        next();
-      });
+      server.middlewares.use(previewFiles(resolve(config.root, config.build.outDir)));
     },
     // Measure final code, after the bundler writes its dynamic preload helpers.
     writeBundle(_, bundle) {
@@ -51,7 +41,6 @@ export function prerenderPlugin(entry: string): Plugin {
       const outDir = resolve(config.root, config.build.outDir);
       const shell = readFileSync(join(outDir, "index.html"), "utf8");
       if (!shell.includes(ROOT)) throw new Error(`index.html has no ${ROOT} to render pages into.`);
-      writeFileSync(join(outDir, "app.html"), shell);
 
       const server = await createServer({
         configFile: config.configFile,
@@ -84,7 +73,15 @@ export function prerenderPlugin(entry: string): Plugin {
           mkdirSync(dirname(file), { recursive: true });
           writeFileSync(file, page);
         }
-        this.info(`rendered ${routes.length} pages`);
+        // This same document serves many addresses. No data-route, so a
+        // working client can render the more specific missing record view.
+        const missing = app.render("/404");
+        const failure = shell
+          .replace(ROOT, `<div id="root">${missing.html}</div>`)
+          .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(missing.title)}</title>`)
+          .replace("  </head>", '    <meta name="robots" content="noindex" />\n  </head>');
+        writeFileSync(join(outDir, "404.html"), failure);
+        this.info(`rendered ${routes.length} pages and a 404`);
       } finally {
         await server.close();
       }
