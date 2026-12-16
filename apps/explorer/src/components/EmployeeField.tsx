@@ -4,11 +4,10 @@ import { Link, useNavigate } from "react-router";
 import { sizeCanvas } from "./canvas/canvasSize";
 import { drawingFrames, type FrameResult } from "./canvas/drawingFrames";
 import { createGlobePainter, faceRadius, MARK_SCALE } from "./canvas/globePainter";
-import { departmentColor } from "../data/departmentColors";
+import { PersonCard, placeCard } from "./GlobeCard";
 import { formatLongDate } from "../data/dates";
 import { formatCount } from "../data/labels";
 import { drawingPaint } from "./canvas/drawingPaint";
-import { Avatar } from "./Avatar";
 import { canvasPoint, listenToDrawing, pinchPair, releaseContact, wheelPixels, type Spot } from "./contacts";
 import { useExpandedGlobe } from "./expandedGlobe";
 import { describeEmployee } from "../data/queries";
@@ -360,7 +359,11 @@ function useGlobe(
           // flashes up whole where the last one stood.
           const rise = reduced ? 1 : 1 - (1 - clamp((now - cardSince) / (1000 * CARD_SECONDS), 0, 1)) ** 3;
           rising = rise < 1;
-          placeCard(panel, chosen, faceRadius(zoom, chosen.depth, facesShown));
+          placeCard(panel, surface, art, {
+            x: view.left + chosen.x * view.scale,
+            y: view.top + chosen.y * view.scale,
+            r: faceRadius(zoom, chosen.depth, facesShown) * view.scale,
+          });
           panel.style.opacity = String(cardShown * rise);
           panel.style.translate = rising ? `0 ${((1 - rise) * CARD_RISE).toFixed(2)}px` : "";
           panel.style.pointerEvents = cardShown > 0.5 ? "auto" : "none";
@@ -423,53 +426,6 @@ function useGlobe(
         }
       }
       return found;
-    }
-    /**
-     * Lays the card beside its person's face: to the right, else the left, else below, else above, taking the first
-     * place inside the picture that covers neither the face nor a control. Where none is clear, the least covered.
-     */
-    function placeCard(panel: HTMLElement, dot: DrawnPoint, radius: number) {
-      const w = panel.offsetWidth;
-      const h = panel.offsetHeight;
-      const x0 = view.left + dot.x * view.scale;
-      const y0 = view.top + dot.y * view.scale;
-      const r = radius * view.scale;
-      // The canvas is the card's frame: the art in the page, the screen when explored.
-      const frame = surface.getBoundingClientRect();
-      const blocked = [...art.querySelectorAll<HTMLElement>(".globe-controls button, .globe-close")]
-        .map((control) => control.getBoundingClientRect())
-        .filter((b) => b.width > 0)
-        .map((b) => ({
-          left: b.left - frame.left - 6,
-          top: b.top - frame.top - 6,
-          right: b.right - frame.left + 6,
-          bottom: b.bottom - frame.top + 6,
-        }));
-      blocked.push({ left: x0 - r, top: y0 - r, right: x0 + r, bottom: y0 + r });
-      const places: [number, number][] = [
-        [x0 + r + 14, y0 - h / 2],
-        [x0 - r - 14 - w, y0 - h / 2],
-        [x0 - w / 2, y0 + r + 10],
-        [x0 - w / 2, y0 - r - 10 - h],
-      ];
-      let best = places[0]!;
-      let least = Infinity;
-      for (const [px, py] of places) {
-        const x = clamp(px, 4, surface.clientWidth - w - 4);
-        const y = clamp(py, 4, surface.clientHeight - h - 4);
-        let covered = 0;
-        for (const b of blocked) {
-          covered +=
-            Math.max(0, Math.min(x + w, b.right) - Math.max(x, b.left)) *
-            Math.max(0, Math.min(y + h, b.bottom) - Math.max(y, b.top));
-        }
-        if (covered < least) {
-          least = covered;
-          best = [x, y];
-          if (!covered) break;
-        }
-      }
-      panel.style.transform = `translate(${best[0].toFixed(1)}px, ${best[1].toFixed(1)}px)`;
     }
     wake.current = start;
     /** Someone reached for the globe while it was still arriving: it is whole at once. */
@@ -827,35 +783,6 @@ export const GlobeStill = memo(function GlobeStill() {
     </svg>
   );
 });
-
-/** The card about one person, laid beside their face once the view is close enough. The globe places it each frame. */
-function PersonCard({ id, ref }: { id: string; ref: RefObject<HTMLDivElement | null> }) {
-  const person = company.employeeById.get(id);
-  if (!person) return null;
-  const color = departmentColor(person.departmentId);
-  const office = company.officeById.get(person.officeId);
-  return (
-    <div className="globe-card" ref={ref}>
-      <span className="globe-card-face">
-        <Avatar employee={person} />
-      </span>
-      <div>
-        <p className="globe-card-name">{person.displayName}</p>
-        <p>{person.jobTitle}</p>
-        <p className="globe-card-place">
-          <i style={{ background: color.light }} />
-          {company.departmentById.get(person.departmentId)?.name ?? person.departmentId}
-        </p>
-        {office && (
-          <p className="globe-card-place">{office.kind === "remote" ? "Works remotely" : office.name + " office"}</p>
-        )}
-        <Link to={"/people/" + id}>
-          View profile<span className="visually-hidden">: {person.displayName}</span>
-        </Link>
-      </div>
-    </div>
-  );
-}
 
 export function EmployeeField() {
   const art = useRef<HTMLDivElement>(null);
