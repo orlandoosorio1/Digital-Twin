@@ -200,6 +200,7 @@ export function DepartmentGlobes({
         const strength = other ? FADED : 1;
         s.strength += (strength - s.strength) * (1 - Math.exp(-14 * dt));
         if (
+          spin > 0 || // After a wake, dt = 0. Schedule the second frame even when starting at rest.
           s.spin > 1e-3 ||
           Math.abs(s.pitch - tilt) + Math.abs(s.tipping) > 1e-4 ||
           Math.abs(s.strength - strength) > 1e-3
