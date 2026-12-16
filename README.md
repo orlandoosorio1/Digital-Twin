@@ -53,6 +53,6 @@ The [data workflow](.github/workflows/verify.yml) runs the Python suite, replays
 - [Scenario guide](docs/scenarios.md) explains how to administer a blind exercise. The repository contains [scoring materials](scenarios/). Share only the intended data and questions with a participant.
 - [Design notes](apps/explorer/DESIGN.md) explain the drawings, typography, keyboard controls and motion. The [deployment guide](apps/explorer/README.md#deploy) covers static hosting.
 
-The [six working briefs](docs/briefs/explorer/), [original audit](docs/audit-report.md) and [historical files](docs/archive.md) document the development process. Keep them out of blind exercises.
+The [six working briefs](docs/briefs/explorer/), [original audit](docs/audit-report.md) and [archived design studies, screenshots and name catalogue](docs/archive.md) document the development process. Keep them out of blind exercises.
 
 [MIT license](LICENSE)
