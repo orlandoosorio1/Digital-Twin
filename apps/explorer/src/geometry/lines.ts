@@ -9,13 +9,12 @@
  * Positions are abstract, rows and columns, and every segment is horizontal or vertical, so the picture can be
  * drawn with CSS at any width and in the server-rendered HTML.
  */
-import { company } from "../data/snapshot";
 
 export type LineKind = "reporting" | "delivery";
 /** Left (line management only), centre (shared, or a stretch with one line), right (client work only). */
-export type Column = -1 | 0 | 1;
+type Column = -1 | 0 | 1;
 
-export interface LineNode {
+interface LineNode {
   employeeId: string;
   row: number;
   column: Column;
@@ -48,70 +47,7 @@ export interface LinesLayout {
 }
 
 /** How far each line sits from the centre where the two run together, in pixels. */
-export const LINE_OFFSET = 5;
-
-/** The person's line managers from the top of the firm down, ending with the person. */
-export function reportingLine(employeeId: string): string[] {
-  const line: string[] = [];
-  const seen = new Set<string>();
-  let id: string | null = employeeId;
-  while (id !== null && !seen.has(id)) {
-    const employee = company.employeeById.get(id);
-    if (!employee) break;
-    seen.add(id);
-    line.push(id);
-    id = employee.managerId;
-  }
-  return line.reverse();
-}
-
-export type DeliveryRole = "Accountable partner" | "Delivery lead" | "Workstream lead" | "Delivery manager";
-
-export interface DeliveryLine {
-  engagementId: string;
-  workstreamId: string | null;
-  /** From the accountable partner down, ending with the person. */
-  people: string[];
-  /** Each person's roles on this work, apart from the person themselves. One person can hold several. */
-  roles: Map<string, DeliveryRole[]>;
-}
-
-/**
- * Who directs the person's current client work: the engagement's accountable partner, its delivery lead, the lead
- * of their workstream and their delivery manager, in that order, each once. The line stops where it reaches the
- * person, so a workstream lead's line ends at them. Null when they are not on client work, or lead it themselves.
- */
-export function deliveryLine(employeeId: string): DeliveryLine | null {
-  const assignment = company.currentAssignmentByEmployee.get(employeeId);
-  if (!assignment) return null;
-  const engagement = company.engagementById.get(assignment.engagementId);
-  if (!engagement) return null;
-  const workstream = assignment.workstreamId ? company.workstreamById.get(assignment.workstreamId) : undefined;
-  const chain: [string | null | undefined, DeliveryRole][] = [
-    [engagement.partnerEmployeeId, "Accountable partner"],
-    [engagement.deliveryLeadEmployeeId, "Delivery lead"],
-    [workstream?.leadEmployeeId, "Workstream lead"],
-    [assignment.deliveryManagerId, "Delivery manager"],
-  ];
-  const people: string[] = [];
-  const roles = new Map<string, DeliveryRole[]>();
-  for (const [id, role] of chain) {
-    if (!id || !company.employeeById.has(id)) continue;
-    if (id === employeeId) break;
-    if (!roles.has(id)) {
-      people.push(id);
-      roles.set(id, []);
-    }
-    roles.get(id)?.push(role);
-  }
-  if (people.length === 0) return null;
-  return {
-    engagementId: engagement.engagementId,
-    workstreamId: assignment.workstreamId,
-    people: [...people, employeeId],
-    roles,
-  };
-}
+const LINE_OFFSET = 5;
 
 /** The longest run of people both lines contain in the same order. */
 function sharedPeople(a: string[], b: string[]): string[] {

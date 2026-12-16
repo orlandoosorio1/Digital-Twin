@@ -1,12 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  deliveryLine,
-  layOutLines,
-  type LineKind,
-  type LinesLayout,
-  type Point,
-  reportingLine,
-} from "../geometry/lines";
+import { deliveryLine, reportingLine } from "../data/peopleLines";
+import { layOutLines, type LineKind, type LinesLayout, type Point } from "../geometry/lines";
 import { company } from "../data/snapshot";
 
 const name = (id: string) => company.employeeById.get(id)?.displayName;
@@ -78,6 +72,18 @@ describe("a person's lines", () => {
         expect(deliveryLine(engagement.partnerEmployeeId)).toBeNull();
       }
     }
+  });
+
+  it("retain former employees in reporting history without assigning them current delivery work", () => {
+    expect(company.leavers).toHaveLength(35);
+    for (const { employeeId, managerId } of company.leavers) {
+      const chain = reportingLine(employeeId);
+      expect(chain.at(-1)).toBe(employeeId);
+      expect(chain.at(-2) ?? null).toBe(managerId);
+      expect(deliveryLine(employeeId)).toBeNull();
+    }
+    expect(reportingLine("unknown")).toEqual([]);
+    expect(deliveryLine("unknown")).toBeNull();
   });
 
   it("list each person once, with all their roles, even when they hold several", () => {

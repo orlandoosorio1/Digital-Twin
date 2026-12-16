@@ -3,7 +3,8 @@ import { Link } from "react-router";
 import type { Employee } from "../data/model";
 import { company } from "../data/snapshot";
 import { Avatar } from "./Avatar";
-import { deliveryLine, layOutLines, type Point, reportingLine, type Segment } from "../geometry/lines";
+import { deliveryLine, reportingLine } from "../data/peopleLines";
+import { layOutLines, type Point, type Segment } from "../geometry/lines";
 import { EngagementLink } from "./links";
 
 /** Each column's centre, as a percentage of the drawing's width. */
