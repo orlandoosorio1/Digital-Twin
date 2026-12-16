@@ -85,25 +85,25 @@ const SETTLING_ROWS = 20;
 /** The attributes that make a row settle in (directories.css), merged with any style of its own. */
 export type Settle = (id: string, style?: CSSProperties) => { "data-settle"?: ""; style?: CSSProperties };
 
-/**
- * Marks the rows that are new to a list, so that they settle in, a few milliseconds apart (directories.css), while
- * rows that were already shown stay still. On arrival every row is new; after a filter or "See more", only those not
- * shown before. `ids` are the rows shown, in order. Pass `memory` to remember them across a remount of the list.
- * The first render marks rows the same way on the server and in the browser, so hydration matches.
- */
-export function useSettling(ids: readonly string[], memory?: RefObject<Set<string>>): Settle {
-  const own = useRef(new Set<string>());
-  const shown = memory ?? own;
+/** Give the first new rows a short stagger. The initial server and client lists
+ * both start with no previous rows. Only a committed render advances the list. */
+function rowChanges(ids: readonly string[], previous: readonly string[]) {
+  const shown = new Set(previous);
   const order = new Map<string, number>();
   for (const id of ids) {
     if (order.size === SETTLING_ROWS) break;
-    if (!shown.current.has(id)) order.set(id, order.size);
+    if (!shown.has(id)) order.set(id, order.size);
   }
-  useEffect(() => {
-    shown.current = new Set(ids);
-  });
+  return { ids, order };
+}
+
+export function useSettling(ids: readonly string[]): Settle {
+  const [rows, setRows] = useState(() => rowChanges(ids, []));
+  if (rows.ids.length !== ids.length || ids.some((id, index) => id !== rows.ids[index])) {
+    setRows(rowChanges(ids, rows.ids));
+  }
   return (id, style) => {
-    const place = order.get(id);
+    const place = rows.order.get(id);
     if (place === undefined) return style ? { style } : {};
     return { "data-settle": "", style: { ...style, "--settle": place } as CSSProperties };
   };

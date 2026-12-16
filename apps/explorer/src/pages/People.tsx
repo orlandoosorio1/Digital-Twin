@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { DepartmentLink, EngagementLink, OfficeName, PersonLink } from "../components/links";
 import { useSettling } from "../components/motion";
@@ -35,8 +35,7 @@ export function People() {
   usePageTitle("People");
   const [params, setParams] = useSearchParams();
   const rows = sortByName(company.employees.filter((employee) => matches(employee, params)));
-  // The people the list showed last, kept here because a change of filter builds the list afresh.
-  const shown = useRef(new Set<string>());
+  const filter = JSON.stringify(["department", "office", "status"].map((key) => params.get(key)));
 
   function setFilter(name: Filter, value: string) {
     const next = new URLSearchParams(params);
@@ -115,21 +114,20 @@ export function People() {
         )}
       </form>
 
-      <PeopleTable
-        key={JSON.stringify(["department", "office", "status"].map((key) => params.get(key)))}
-        rows={rows}
-        shown={shown}
-      />
+      <PeopleTable filter={filter} rows={rows} />
     </>
   );
 }
 
 /** The first batch of rows, with "See more" adding the next batch in place. */
-function PeopleTable({ rows, shown }: { rows: Employee[]; shown: RefObject<Set<string>> }) {
-  const [limit, setLimit] = useState(BATCH);
+function PeopleTable({ rows, filter }: { rows: Employee[]; filter: string }) {
+  // Reset pagination on filter changes, keeping the previous list for the row animation.
+  const [page, setPage] = useState({ filter, limit: BATCH });
+  const limit = page.filter === filter ? page.limit : BATCH;
+  if (page.filter !== filter) setPage({ filter, limit });
   const visible = rows.slice(0, limit);
   // Rows new to the list settle in; those it already showed stay still.
-  const settle = useSettling(visible.map((employee) => employee.employeeId), shown);
+  const settle = useSettling(visible.map((employee) => employee.employeeId));
   const body = useRef<HTMLTableSectionElement>(null);
   // The first row a "See more" added, which takes keyboard focus once it is drawn.
   const firstAdded = useRef<number | null>(null);
@@ -176,7 +174,7 @@ function PeopleTable({ rows, shown }: { rows: Employee[]; shown: RefObject<Set<s
             type="button"
             onClick={() => {
               firstAdded.current = limit;
-              setLimit(limit + BATCH);
+              setPage({ filter, limit: limit + BATCH });
             }}
           >
             See more ↓
