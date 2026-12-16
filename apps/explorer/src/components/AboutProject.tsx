@@ -7,7 +7,6 @@ import { activeTeam, practiceMix } from "../data/queries";
 import { company } from "../data/snapshot";
 import { Avatar } from "./Avatar";
 import { discBox, dotsPath, wedges } from "../geometry/constellation";
-import "./welcome.css";
 
 const SEEN = "osorio.welcome.seen";
 const titles = ["Welcome to the digital twin", "Meet Osorio Consulting Group", "Where would you like to start?"];

@@ -72,5 +72,5 @@ Set the [Vercel](https://vercel.com) project root to `apps/explorer`, use Node 2
 
 - [Pages](src/pages/) contain the route views, including Simulations. [Components](src/components/) include the masthead, guide, shelves, reporting diagrams, simulation scene and shared tables.
 - [Data](src/data/) contains the parser, model, lookups, labels and simulation previews. [Geometry](src/geometry/) contains the sphere, orbit, constellation and reporting layouts. [Tests](src/test/) exercise these together with the rendered pages.
-- [The entry](src/main.tsx) loads seven stylesheets. The guide, simulation library and simulation workspace load three more.
+- [The entry](src/main.tsx) imports the ten [stylesheets](src/styles/) in cascade order. The welcome guide, simulation workspace and library rules precede the foundation and page styles.
 - [Plugins](plugins/) build the HTML and portraits. [Public files](public/) include the concentric-circle favicon and share image. [Social](social/preview-card.html) contains its source.

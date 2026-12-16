@@ -4,13 +4,18 @@ import { BrowserRouter } from "react-router";
 import { App } from "./App";
 import { canAdopt } from "./entry";
 import { adoptPrerenderedSections } from "./components/OnThisPage";
-import "./foundation.css";
-import "./styles.css";
-import "./overview.css";
-import "./directories.css";
-import "./records.css";
-import "./orbit.css";
-import "./department-globes.css";
+
+// Match the original production cascade, including the three feature sheets ahead of the base rules.
+import "./styles/welcome.css";
+import "./styles/simulation-environment.css";
+import "./styles/simulations.css";
+import "./styles/foundation.css";
+import "./styles/styles.css";
+import "./styles/overview.css";
+import "./styles/directories.css";
+import "./styles/records.css";
+import "./styles/orbit.css";
+import "./styles/department-globes.css";
 
 export function mountExplorer() {
   const root = document.getElementById("root");

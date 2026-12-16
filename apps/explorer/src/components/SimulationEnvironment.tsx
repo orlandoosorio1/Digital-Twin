@@ -16,7 +16,6 @@ import {
   type PreviewScope,
   type StaffGroup,
 } from "../data/simulationPreview";
-import "./simulation-environment.css";
 
 type Scenario = PreviewScope & {
   id: string;

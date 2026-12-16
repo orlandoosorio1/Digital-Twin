@@ -5,7 +5,6 @@ import { useReducedMotion } from "../components/motion";
 import { usePageTitle } from "../components/Page";
 import { SimulationEnvironment } from "../components/SimulationEnvironment";
 import { company } from "../data/snapshot";
-import "./simulations.css";
 
 // Only the public prompts belong here. The scoring assumptions and expected answers stay outside the app.
 const categories = [

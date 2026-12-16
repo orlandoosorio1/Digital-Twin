@@ -26,7 +26,7 @@ Source Serif 4, with its optical-size axis, sets page titles, section headings, 
 
 The twelve-column reading area grows to 1552 px with a 4% outer margin and a 24 px gutter. The gutter drops to 16 px at 1100 px and the margin becomes 5% at 760 px. The sections share an 8 px spacing scale from 8 to 48 px, with 4 px half steps for close labels and rows. Section breaks use the smaller of 4vw and 5svh, bounded by 24 and 48 px. Field padding uses the smaller of 3vw and 4svh, bounded by 16 and 40 px. Compact headers reserve two or three steps. A 1 px ink rule marks each division. Primary controls target a minimum height of 44 px. Focus outlines are 2 px with a 2 px offset.
 
-The seven type tokens live in [foundation.css](src/foundation.css). At 1440 × 800 they resolve as follows.
+The seven type tokens live in [foundation.css](src/styles/foundation.css). At 1440 × 800 they resolve as follows.
 
 | Token | CSS px | Use |
 | --- | ---: | --- |
