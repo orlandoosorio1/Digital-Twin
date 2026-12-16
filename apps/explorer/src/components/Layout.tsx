@@ -10,7 +10,7 @@ import { MASTHEAD_MOVE, useMasthead, useReducedMotion, useSlidingMark } from "./
 
 const pages = ["Overview", "People", "Organization", "Departments", "Engagements", "Systems", "Documents", "Simulations"];
 /** The repository's README, which describes the firm and how the data is organized. GitHub renders the Markdown. */
-const README_URL = "https://github.com/orlandoosorio1/Digital-Twin#readme";
+const README_URL = "https://github.com/orlandoosorio1/Digital-Twin/blob/main/README.md";
 const pathFor = (name: string) => (name === "Overview" ? "/" : "/" + name.toLowerCase());
 const snapshotLabel = "As of " + formatLongDate(company.snapshotDate);
 

@@ -1,4 +1,4 @@
-# Register · Osorio Explorer
+# Osorio Explorer · Design notes
 
 One thousand people appear twice on the cover. The figure gives the total at a glance. The globe shows who makes it up, down to a face, name and job.
 
@@ -16,7 +16,7 @@ One thousand people appear twice on the cover. The figure gives the total at a g
 
 The six client practices take muted, earthen hues: slate for Technology Consulting, ochre for Finance & Accounting Advisory, sage for Strategy & Operations, umber for Legal Operations & Regulatory Advisory, mauve for People & Change Consulting and steel for Data & Analytics. Internal departments take warm greys, so client work reads first. Each department has a dark mark for text on paper, a drawing mark for the stone plate and a pale tint behind its portraits. Names and counts accompany the marks. Colour alone cannot reliably identify a tiny or partly transparent dot. Hover or focus the corresponding name to isolate a group.
 
-Ink reaches 16.3∶1 on paper and 14.8∶1 on stone, and muted labels 5.4∶1 and 5.2∶1. Every department's dark mark reaches at least 5.5∶1 on paper and 4.6∶1 on its own tint. Every drawing mark reaches at least 3∶1 on stone.
+Ink reaches 16.3∶1 on paper and 14.8∶1 on stone, and muted labels 5.4∶1 and 5.2∶1. Every department's dark mark reaches at least 5.46∶1 on paper and 4.64∶1 on its own tint. Every drawing mark reaches at least 3∶1 on stone.
 
 People are shown by an illustrated portrait (Avataaars, through DiceBear, made at build time as one small SVG per person by `plugins/avatars.ts`) in a circle on the department's tint. The globe draws the same portraits on its canvas when it zooms in to people.
 
@@ -24,7 +24,7 @@ People are shown by an illustrated portrait (Avataaars, through DiceBear, made a
 
 Source Serif 4, with its optical-size axis, sets page titles, section headings, the large figures and every count that reads as a number rather than a table cell. Its regular weight carries the hierarchy by size alone, and its italic slows down the plate captions. Its roman also carries the statement of work. Archivo Variable at normal width sets the masthead links, body copy, tables and labels. Lining tabular figures keep columns aligned. Each page title remains plain text in an h1. CSS adds the section number outside the heading text.
 
-The twelve-column reading area grows to 1552 px with a 4% outer margin and a 24 px gutter. The gutter drops to 16 px at 1100 px and the margin becomes 5% at 760 px. The sections share an 8 px spacing scale from 8 to 48 px, with 4 px half steps for close labels and rows. Section breaks use the smaller of 4vw and 5svh, bounded by 24 and 48 px. Field padding uses the smaller of 3vw and 4svh, bounded by 16 and 40 px. Compact headers reserve two or three steps. A 1 px ink rule marks each division. Buttons, selects and inputs have a minimum height of 44 px. Focus outlines are 2 px with a 2 px offset.
+The twelve-column reading area grows to 1552 px with a 4% outer margin and a 24 px gutter. The gutter drops to 16 px at 1100 px and the margin becomes 5% at 760 px. The sections share an 8 px spacing scale from 8 to 48 px, with 4 px half steps for close labels and rows. Section breaks use the smaller of 4vw and 5svh, bounded by 24 and 48 px. Field padding uses the smaller of 3vw and 4svh, bounded by 16 and 40 px. Compact headers reserve two or three steps. A 1 px ink rule marks each division. Primary controls target a minimum height of 44 px. Focus outlines are 2 px with a 2 px offset.
 
 The seven type tokens live in [foundation.css](src/foundation.css). At 1440 × 800 they resolve as follows.
 
@@ -45,7 +45,7 @@ Section headings use 2.3vw or 4svh, whichever is smaller, bounded by 24 and 34 p
 - The masthead takes 64 px, or 56 below 1100 px. The globe uses the width of its column up to the remaining height after the masthead and field padding. The dateline, workforce and caption share its height on desktop.
 - Organization puts its title and explanation side by side. The orbit reserves room for the masthead, introduction, hint and zoom controls. Desktop search sits beside it. On phones the hint and controls sit above and below the circle.
 - A person starts with a 112–148 px desktop portrait, name, role and facts followed by the first reporting card. The engagement plate uses at most 36svh and 340 px on desktop, leaving room for Client. Mobile plates use the available width up to 52svh. All teams share one coordinate scale within each presentation.
-- Directories show the title, count, filters if present and at least eight complete rows on desktop, or all seven for Engagements and Documents. A three-line phone People row pairs the name with level and office, job with department, and status with engagement. Longer values wrap onto extra lines. Record links within this text run inline. The column headers stay in the table for assistive technology.
+- Directories show their title, count and filters where applicable. The Departments table follows the two shelves. A three-line phone People row pairs the name with level and office, job with department, and status with engagement. Longer values wrap onto extra lines. Record links within this text run inline. The column headers stay in the table for assistive technology.
 - Department, system and workstream headers leave room for the facts and first section. Statements reach Scope on desktop. Search shows the query and first result group. The complete missing-page recovery and footer fit on desktop.
 - Totals appear once in the main reading sequence. Leader labels identify positions in the drawings, while linked indexes, accessible descriptions and record tables retain their identifying names and values.
 
@@ -72,6 +72,7 @@ Section headings use 2.3vw or 4svh, whichever is smaller, bounded by 24 and 34 p
 | System | The account total leads into a usage bar showing the share active since the stated date. |
 | Documents | Practice-coloured edges identify individual agreements beside their serif titles. |
 | Statement of work | The practice rule opens into a reading column and a tinted margin for related records. |
+| Simulations | Eight briefs lead to an interactive account-holder globe with a keyboard-accessible list and controls. |
 | Search | The query is written directly on the stone plate above an ink rule. Results return to paper. |
 | Not found | A wide 404 and two ways back occupy a single field. |
 
@@ -88,7 +89,7 @@ The strip beneath the footer links compresses the workforce into department shar
 
 ## Interaction and motion
 
-Press `/` to search, Enter to open the results or Escape to return. The mobile menu traps focus while open and returns it to the trigger on dismissal. Navigating to a record focuses the main landmark. The masthead hides on downward scroll past 120 px and returns on upward scroll or focus. Sticky table headings follow it over 300 ms. Going to another page, the old page fades out over 0.16 s and the new one rises 10 px as it fades in over 0.36 s, while the masthead stays still; a filter or other change within a page does not. One hairline marks the current page in the masthead and the current section in a page's contents list, and slides and stretches to the next over 300 ms. Reduced motion keeps the masthead visible, stops automatic globe rotation and makes zoom changes immediate.
+Press `/` to search, Enter to open the results or Escape to return. The mobile menu contains focus while open. Dismissal or selection returns focus to Menu. Ordinary record navigation focuses the main landmark. The masthead hides on downward scroll past 120 px and returns on upward scroll or focus. Sticky table headings follow it over 300 ms. Going to another page, the old page fades out over 0.16 s and the new one rises 10 px as it fades in over 0.36 s, while the masthead stays still; a filter or other change within a page does not. One hairline marks the current page in the masthead and the current section in a page's contents list, and slides and stretches to the next over 300 ms. Reduced motion keeps the masthead visible, stops automatic globe rotation and makes zoom changes immediate.
 
 The first time the globe comes into view, its dots knit together from the north pole down, one department's band after another, over 1.5 seconds while it turns. The band note follows once it is whole. Any zoom, drag, tap or key finishes the arrival at once. The globe pauses under the pointer and off screen. Drag to turn it. Wheel, click or use the zoom controls to move closer. The stops at 2.7×, 4.7× and 8.3× successively show faces, names and a profile card. A new person's card rises 6 px as it fades in over 0.2 s. Pointing at a department in the key tips the globe until that department's band faces the viewer, settling in about 0.6 s, and leaving the key tips it back. On a phone, tap the globe to open it full screen, then drag, pinch or use the buttons. The globe grows out of its place in the page over 0.4 s while the screen behind fades in, and Close shrinks it back. Tap a face for its card and again for its profile. Close returns to the same page position.
 
@@ -106,6 +107,12 @@ Both drawings accept plus and minus for zoom, arrows for movement, Enter for the
 
 ## Browser checks
 
-See the [proportion report](../design-studies/proportion-report.md) and its [Playwright script](../design-studies/proportion.mjs). Chrome at 1× checked 15 live page types at 1280 × 720, 1536 × 730, 1440 × 800, 1920 × 960, 2133 × 1012, 390 × 750 and 360 × 640 in all three colourways of the earlier palette. The comparison uses reduced motion for stable measurements. A separate layout sweep loaded all 1,134 pre-rendered main regions in batches with the table labels applied after mount. It checked widths and reporting-card heights at the same sizes. The live checks included a Fairmont search and a missing address.
+### December 15–16, 2026 · Paper, stone and ink
+
+The audit covered 1,135 fixed addresses including the Simulations library. At 1440 × 800, People and Systems each showed 11 complete rows. Engagements and Documents showed all seven. Departments showed five below the shelves, increasing to eight at 2133 × 1012. These counts describe those viewports with the tested fonts loaded.
+
+### December 14, 2026 · Historical palette comparison
+
+The earlier [proportion report](https://github.com/orlandoosorio1/Digital-Twin/blob/cfc45a5741de486c9ab9c44f7dd98053f6614a0b/apps/design-studies/proportion-report.md) and [Playwright script](https://github.com/orlandoosorio1/Digital-Twin/blob/cfc45a5741de486c9ab9c44f7dd98053f6614a0b/apps/design-studies/proportion.mjs) describe an earlier Explorer. Chrome at 1× checked 15 live page types at 1280 × 720, 1536 × 730, 1440 × 800, 1920 × 960, 2133 × 1012, 390 × 750 and 360 × 640 in all three colourways of the earlier palette. The comparison uses reduced motion for stable measurements. A separate layout sweep loaded all 1,134 pre-rendered main regions in batches with the table labels applied after mount. It checked widths and reporting-card heights at the same sizes. The live checks included a Fairmont search and a missing address.
 
 Keyboard checks included the skip link, site search, mobile menu wrap and dismissal, People pagination, section focus, both canvas controls, a reporting choice, team and practice focus, and palette changes while zoomed. The reduced-motion pass checked a stationary globe and immediate zoom stops. Phone touch and full-screen behaviour were checked in emulation. Physical phones, other browser engines and screen readers remain untested.

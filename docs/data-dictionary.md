@@ -4,6 +4,8 @@ How the Osorio records fit together, the date rules they follow and how every fi
 
 ## How the records fit together
 
+The first table links to the nine [release 1](../data/2026-12-31/) CSVs. All nine also appear in [release 2](../data/2026-12-31-r2/). Use the corresponding release 2 files for the full firm, including the 30-service catalogue.
+
 Each CSV header gives its complete field list. IDs are text and can be joined across files without a database. Employee and sponsor IDs belong to separate populations.
 
 | Export | Record and join keys | Business owner |
@@ -37,7 +39,7 @@ In release 1, assignment records measure headcount only. Release 2 adds rates, c
 
 ## Release 2: operating layer
 
-[Release 2](../data/2026-12-31-r2/) adds what outage and cost scenarios need. Every release 1 value is unchanged, and release 1 stays in `data/2026-12-31` as the baseline. Release 2 holds the full set of files, so it can be used on its own.
+[Release 2](../data/2026-12-31-r2/) adds what outage and cost scenarios need. The baseline CSV values are preserved. The statements of work gain commercial terms. Release 2 holds the full set of files, so it can be used on its own.
 
 | Export | What release 2 adds | Joins |
 |---|---|---|
@@ -60,5 +62,5 @@ Every figure can be recalculated from the CSVs with these rules:
 - A working day has 8 hours, recorded as `hoursPerWorkingDay` in the manifest. Billed hours are working days on assignment times 8. Individual leave is not modeled.
 - A time invoice covers one calendar month. It equals billed hours times the bill rate for each person's level, less the engagement discount, and goes out on the third working day of the next month.
 - A milestone invoice equals the milestone amount and goes out two working days after acceptance. Fixed fee milestones add up to the contract value.
-- Contract values are the roster estimate plus 5%, rounded to three significant figures. Time and materials ceilings round up; fixed fees round to the nearest.
+- Use discounted roster fees for time and materials and undiscounted roster fees for fixed contracts. Add 5% to each estimate. Round to three significant figures, up for time and materials ceilings and to the nearest for fixed fees.
 - Systems that depend on Identity and access with effect `stops` use firm sign-in. Staff in the Remote location reach all of them through Remote access, so their Remote access use is at least as recent as their use of any firm sign-in system. Everyone else is assumed to work from their home office.

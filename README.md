@@ -1,64 +1,56 @@
-# Digital Twin: Osorio Consulting Group
+# Osorio Consulting Group · An enterprise digital twin
 
-A synthetic but realistic 1,000-person consulting firm, built as the foundation for an enterprise digital twin. The data describes the firm on December 31, 2026: its people and reporting lines, seven client engagements and the teams delivering them, its contracts and billing, and the 30 systems it runs on, with who owns them, who uses them and what depends on them.
+I built a model of a fictional **1,000-person consulting firm** to answer a practical question. When a client depends on a team, which people and systems does the work depend on?
 
-The project has two parts:
+A Python generator publishes two snapshots that [acceptance tests](tests/) rebuild and check byte for byte. The [React and TypeScript Explorer](apps/explorer/) turns the latest snapshot into **1,135 pre-rendered pages**. A separate evaluator scores **eight outage and cost scenarios**. The interactive previews show who holds accounts, while the evaluator calculates business impact.
 
-1. **[Company explorer](apps/explorer/)** (in progress): a web app to browse the firm, following a client agreement down to the people and systems doing the work. Its pages are plain HTML with a clean off-white design and a sidebar for finding your way around.
-2. **Scenarios** (later): outage and cost simulations, such as "What happens if identity and access goes down for one office?", with visualizations of the impact.
+[Read the release 2 review](docs/release-2-data-review.md) · [Run the Explorer](apps/explorer/README.md#run-it) · [Inspect the data model](docs/data-dictionary.md)
 
-Every name, company and figure is fictional.
+## Follow a loan balance from contract to system
 
-## The firm at a glance
+Open [Fairmont Harbor Bancshares’ agreement](data/2026-12-31-r2/sows/ENG-003.md). The bank wants acquired loans reconciled before conversion. In the Explorer, start at `/documents/ENG-003` and follow the links in the page.
 
-| | |
+1. Open **Commercial loan integration** (`ENG-003`) to see who is responsible for delivery.
+2. Choose **Loan balance reconciliation** (`WS-003-BAL`) to find the team that checks principal, accrued interest and fees.
+3. Select **María Elena García** (`EMP-000006`). Her profile separates her line manager from the people directing the client work.
+4. Follow **Client file transfer** (`SYS-025`) to see who owns the service, who has access and which systems it needs.
+
+## The firm on December 31, 2026
+
+| Area | Snapshot |
 |---|---|
-| People | 1,000 employees in 6 client practices and 7 internal departments, across 4 offices and remote; 35 left this quarter |
-| Clients | 7 engagements with 34 workstreams and 650 people on client work |
-| Money | $355M in contract value; 32 invoices issued or scheduled; one overdue |
-| Systems | 30 systems costing $3.39M a year, with owners, dependencies and 12,483 user accounts |
+| People | 1,000 current employees across four offices and remote, plus 35 who left this quarter |
+| Clients | 650 people on seven engagements across 34 workstreams |
+| Contracts | $355 million in fees and ceilings, 32 invoices issued or scheduled, one overdue |
+| Systems | 30 services costing $3.39 million a year, with 12,483 accounts |
 
-## Repository layout
+Every person, organization and figure is fictional.
 
-| Folder | Contents |
-|---|---|
-| [`apps/explorer/`](apps/explorer/) | The company explorer: a React and TypeScript web app that reads release 2 directly. |
-| [`data/`](data/) | The published data. [`2026-12-31/`](data/2026-12-31/) is release 1, the organization and staffing baseline. [`2026-12-31-r2/`](data/2026-12-31-r2/) is release 2, which adds offices, leavers, billing and systems. Use release 2. |
-| [`config/`](config/) | Approved company settings: headcounts, the baseline system list and the working calendar. |
-| [`scripts/`](scripts/) | The generator that builds both releases, plus command-line tools to verify and explore them. |
-| [`tests/`](tests/) | Acceptance tests that recalculate the data independently, and the scenario evaluator. |
-| [`scenarios/`](scenarios/) | Outage and savings scenarios with their answer key. |
-| [`docs/`](docs/) | The [data dictionary](docs/data-dictionary.md), [scenarios](docs/scenarios.md), [development guide](docs/development.md) and the [release 1 verification report](docs/verification.md). |
+## Run and verify
 
-## Quick start
-
-Python 3.11 or newer is the only requirement. Everything uses the standard library.
+For the site, use Node.js 24 and run these commands from the repository root.
 
 ```sh
-python3 -B scripts/verify.py                          # rebuild both releases and run every test
-python3 -B scripts/explore.py ENG-003 --roster        # follow an engagement to its team
+cd apps/explorer
+npm ci
+npm run dev
+```
+
+For the data tools, use Python 3.12 to match CI. Only the standard library is required. Run these commands from the repository root. On Windows, replace `python3` with `.\scripts\python.cmd` and set `PYTHON` to the interpreter path if needed.
+
+```sh
+python3 -B scripts/verify.py
+python3 -B scripts/explore.py ENG-003 --roster --snapshot data/2026-12-31-r2
 python3 -B scripts/explore.py EMP-000006 --snapshot data/2026-12-31-r2
 ```
 
-On Windows, replace `python3` with `.\scripts\python.cmd`.
+The [data workflow](.github/workflows/verify.yml) runs the Python suite, replays both releases with different hash seeds and checks the generated review and answer keys on pushes to main and pull requests. The [Explorer workflow](.github/workflows/explorer.yml) tests and builds the site for changes to the app, release 2 or its workflow.
 
-`verify.py` runs all acceptance tests, then rebuilds each release twice in fresh folders and checks every byte against the published files. The same check runs on every push and pull request, alongside the explorer's type check, tests and build.
+## Repository guide
 
-To browse the firm in a web browser (Node.js 22.22 or newer):
+- [Release 2](data/2026-12-31-r2/) is self-contained. [Release 1](data/2026-12-31/) preserves the original organization and staffing baseline. [The identity register](data/names.csv) keeps employee IDs paired with names.
+- [Configuration](config/) and [generation scripts](scripts/) define the firm. The [development guide](docs/development.md) covers reproducibility and CLI lookups. See also the [baseline verification report](docs/verification.md).
+- [Scenario guide](docs/scenarios.md) explains how to administer a blind exercise. The repository contains [scoring materials](scenarios/). Share only the intended data and questions with a participant.
+- [Design notes](apps/explorer/DESIGN.md) explain the drawings, typography, keyboard controls and motion. The [deployment guide](apps/explorer/README.md#deploy) covers static hosting.
 
-```sh
-cd apps/explorer && npm install && npm run dev
-```
-
-The explorer is published as a static site on Vercel; [its README](apps/explorer/README.md#deploy) explains the setup.
-
-## Documentation
-
-- [Release 2 data review](docs/release-2-data-review.md) traces all seven client agreements to their delivery teams, acceptance criteria and open items.
-- [Data dictionary](docs/data-dictionary.md): every file, its join keys, the date rules and how to recalculate any figure.
-- [Scenarios](docs/scenarios.md): the eight test scenarios and how to test a system without showing it the answers.
-- [Development](docs/development.md): how the generator works and how to rebuild, verify and explore the data.
-
-## License
-
-[MIT](LICENSE)
+[MIT license](LICENSE)

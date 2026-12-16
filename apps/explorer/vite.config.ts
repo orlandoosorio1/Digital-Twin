@@ -42,8 +42,7 @@ export default defineConfig({
     prerenderPlugin("/src/prerender.tsx"),
   ],
   build: {
-    // The release 2 CSVs are bundled into the app (about 600 KB of text, 190 KB gzipped with the code),
-    // so the single chunk is larger than Vite's 500 KB default by design.
+    // The bundled release 2 CSVs contribute about 611 KB of raw text before compression.
     chunkSizeWarningLimit: 1200,
   },
   resolve: {

@@ -37,7 +37,7 @@ const NEUTRAL: DepartmentColor = { tint: "#e8e7e4", strong: "#66655f", light: "#
 export function departmentColor(departmentId: string): DepartmentColor {
   return DEPARTMENT_COLORS[departmentId] ?? NEUTRAL;
 }
-/** A record's department colour, for its marks and its monogram. */
+/** Department colours for a record’s marks and portrait backgrounds. */
 export function departmentStyle(id: string) {
   const { strong, light, tint } = departmentColor(id);
   return { "--department": strong, "--mark": light, "--tint": tint } as CSSProperties;
