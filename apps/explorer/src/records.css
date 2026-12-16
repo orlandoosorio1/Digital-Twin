@@ -527,7 +527,9 @@ a.line-card:hover {
   display: none;
 }
 .lines figcaption p:not(.lines-key) {
-  font: italic 400 var(--type-table)/1.55 var(--serif);
+  /* Bound the fallback's wider zero. The loaded face still determines the 65ch measure. */
+  max-width: min(65ch, 35.25em);
+  font: italic 400 var(--type-table)/1.55 var(--caption-serif);
 }
 .lines-key {
   font-weight: 620;

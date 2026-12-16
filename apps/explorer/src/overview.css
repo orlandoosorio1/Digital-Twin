@@ -35,6 +35,7 @@
   max-width: 14em;
 }
 .cover-total span {
+  font-family: var(--caption-serif);
   display: block;
   max-width: 13em;
 }

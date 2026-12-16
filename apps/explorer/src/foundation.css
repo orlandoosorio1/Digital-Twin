@@ -2,6 +2,23 @@
 @import "@fontsource-variable/source-serif-4/opsz.css";
 @import "@fontsource-variable/source-serif-4/opsz-italic.css";
 
+/* Only the count and reporting captions use these local faces. At 32px the
+   count is 410px in Source Serif and 419px in Georgia. The italic adjustment
+   keeps the reporting captions close to their loaded line lengths too. */
+@font-face {
+  font-family: "Caption Georgia";
+  src: local("Georgia");
+  size-adjust: 98%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Caption Georgia";
+  src: local("Georgia Italic"), local("Georgia-Italic");
+  font-style: italic;
+  size-adjust: 98%;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   /* Paper, stone and ink. Colour belongs to the data: departments carry it, the page does not. */
@@ -12,6 +29,7 @@
   --accent: #1b1c1e;
   --signal: #1b1c1e;
   --serif: "Source Serif 4 Variable", Georgia, serif;
+  --caption-serif: "Source Serif 4 Variable", "Caption Georgia", Georgia, serif;
   --font: "Archivo Variable", Arial, sans-serif;
   --type-small: 13px;
   --type-table: 15px;
