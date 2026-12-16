@@ -16,9 +16,12 @@ const READING_LINE = 120;
 export const ServerSections = createContext<string[] | null>(null);
 
 /** Capture the server labels before hydration. Read live heading elements only in effects. */
-let initialLabels: string[] | null = null;
-export function adoptPrerenderedSections() {
-  initialLabels = readHeadings().map((heading) => heading.textContent ?? "");
+let initialIndex: { path: string; labels: string[] } | null = null;
+export function adoptPrerenderedSections(path: string) {
+  // Some views have many h2s but no index. They must never seed a later page's first render.
+  initialIndex = document.querySelector("main nav.contents")
+    ? { path, labels: readHeadings().map((heading) => heading.textContent ?? "") }
+    : null;
 }
 
 function readHeadings() {
@@ -35,7 +38,10 @@ export function OnThisPage() {
   const { pathname, search } = useLocation();
   // When adopting pre-rendered HTML, the headings are already on the page, so the first render matches the HTML.
   const [headings, setHeadings] = useState<HTMLHeadingElement[]>([]);
-  const [labels, setLabels] = useState(serverSections ?? initialLabels ?? []);
+  const [labels, setLabels] = useState(() => {
+    const path = pathname.replace(/(.)\/+$/, "$1");
+    return serverSections ?? (initialIndex?.path === path ? initialIndex.labels : []);
+  });
   const [expanded, setExpanded] = useState(false);
   const [current, setCurrent] = useState(0);
   const list = useRef<HTMLElement>(null);
@@ -45,7 +51,7 @@ export function OnThisPage() {
   useSlidingMark(list, mark, "button[aria-current]", `${pathname}|${labels.join("|")}|${current}`, listed);
 
   useLayoutEffect(() => {
-    initialLabels = null;
+    initialIndex = null;
   }, []);
 
   useEffect(() => {

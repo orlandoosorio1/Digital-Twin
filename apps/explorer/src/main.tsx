@@ -35,7 +35,7 @@ export function mountExplorer() {
   // host sent the nearest page or the empty shell, and the app renders afresh, replacing whatever HTML was there.
   const here = window.location.pathname.replace(/(.)\/+$/, "$1");
   if (root.dataset.route === here && !window.location.search) {
-    adoptPrerenderedSections();
+    adoptPrerenderedSections(here);
     hydrateRoot(root, app);
   } else {
     createRoot(root).render(app);
