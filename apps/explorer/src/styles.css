@@ -383,7 +383,7 @@ body:has(.menu-overlay[open]) {
   .contents {
     display: block;
     margin-block: var(--space-1);
-    border-bottom: 1px solid var(--rule);
+    border-bottom: var(--hairline);
   }
   .contents strong {
     display: none;

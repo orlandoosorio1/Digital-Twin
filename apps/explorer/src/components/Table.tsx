@@ -92,7 +92,7 @@ const LONG_TEXT = 18;
 export function CellText({ value }: { value: string }) {
   const long = value.length > LONG_TEXT;
   return (
-    <span className={long ? "cell-text long-text" : "cell-text"} title={long ? value : undefined}>
+    <span className="cell-text" title={long ? value : undefined}>
       {value}
     </span>
   );

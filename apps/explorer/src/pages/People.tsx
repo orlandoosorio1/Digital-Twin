@@ -57,7 +57,7 @@ export function People() {
       <form className="filters" onSubmit={(event) => event.preventDefault()}>
         <div className="filter">
           <label htmlFor="filter-department">Department</label>
-          <div className="select-wrap" data-default="All">
+          <div>
             <select
               id="filter-department"
               value={params.get("department") ?? ""}
@@ -74,7 +74,7 @@ export function People() {
         </div>{" "}
         <div className="filter">
           <label htmlFor="filter-office">Office</label>
-          <div className="select-wrap" data-default="All">
+          <div>
             <select
               id="filter-office"
               value={params.get("office") ?? ""}
@@ -91,7 +91,7 @@ export function People() {
         </div>{" "}
         <div className="filter">
           <label htmlFor="filter-status">Status</label>
-          <div className="select-wrap" data-default="Employed">
+          <div>
             <select
               id="filter-status"
               value={params.get("status") ?? ""}

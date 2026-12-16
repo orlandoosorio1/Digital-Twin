@@ -26,12 +26,12 @@ thead th {
   font-size: var(--type-small);
   font-weight: 500;
   color: var(--muted);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: var(--heavy);
 }
 td,
 tbody th {
   height: 44px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: var(--hairline);
 }
 tr > :first-child {
   padding-left: 5px;
@@ -94,11 +94,6 @@ caption {
   background-color: var(--bg);
   padding-right: 18px;
 }
-.filters + p,
-.search-count {
-  font-size: var(--type-small);
-  color: var(--muted);
-}
 .more {
   display: flex;
   justify-content: start;
@@ -109,7 +104,7 @@ caption {
   display: flex;
   align-items: center;
   gap: var(--gutter);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: var(--heavy);
   margin: var(--space-4) 0 var(--space-2);
 }
 .search-page input {
@@ -139,7 +134,7 @@ caption {
   min-height: 52px;
   align-items: baseline;
   padding: 13px 4px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: var(--hairline);
 }
 .result-group li:hover {
   background: var(--surface);

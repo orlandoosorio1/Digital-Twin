@@ -228,7 +228,7 @@ export function EngagementConstellations() {
             </ul>
           </div>
         </div>
-        <div className="constellation-frame">
+        <div>
           <ol className="constellation-row" ref={row}>
             {drawn.map((team) => {
               const id = team.engagement.engagementId;

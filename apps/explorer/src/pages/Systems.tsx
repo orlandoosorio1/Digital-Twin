@@ -59,7 +59,7 @@ export function Systems() {
       <form className="filters" onSubmit={(event) => event.preventDefault()}>
         <div className="filter">
           <label htmlFor="filter-owning-department">Owning department</label>
-          <div className="select-wrap" data-default="All">
+          <div>
             <select
               id="filter-owning-department"
               value={department ?? ""}
@@ -76,7 +76,7 @@ export function Systems() {
         </div>{" "}
         <div className="filter">
           <label htmlFor="filter-capability">Capability</label>
-          <div className="select-wrap" data-default="All">
+          <div>
             <select
               id="filter-capability"
               value={capability ?? ""}
@@ -93,7 +93,7 @@ export function Systems() {
         </div>{" "}
         <div className="filter">
           <label htmlFor="filter-tier">Tier</label>
-          <div className="select-wrap" data-default="All">
+          <div>
             <select id="filter-tier" value={tier ?? ""} onChange={(e) => setFilter("tier", e.target.value)}>
               <option value="">All tiers</option>
               {([1, 2, 3] as const).map((t) => (

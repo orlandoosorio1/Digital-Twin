@@ -435,7 +435,7 @@
 .orbit-panel {
   padding: var(--space-3);
   background: var(--bg);
-  border-top: 1px solid var(--ink);
+  border-top: var(--heavy);
 }
 .orbit-person .orbit-location {
   color: var(--muted);
