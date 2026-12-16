@@ -77,6 +77,7 @@ const FACE_MAX = 40;
 const FACES_FROM = DETAIL.face.at - DETAIL.face.fade - 0.15;
 /** How many faces stay loaded and drawn; the least recently seen are let go beyond this. */
 const FACES_KEPT = 300;
+const TILE_LIMIT = 256;
 /** The avatars' own drawing size, from their viewBox. */
 const AVATAR_SIZE = 280;
 const TURN = 2 * Math.PI;
@@ -301,16 +302,15 @@ function useGlobe(
       !!spot && Math.hypot(spot.x - GLOBE.cx, spot.y - GLOBE.cy) <= GLOBE.radius + 4;
     const heldAt = (spot: Spot) => toGlobe(viewDirection(spot.x, spot.y, camera.zoom), camera.yaw, camera.pitch);
 
-    /** The face's tile, at least `need` device pixels across, once its avatar has arrived. */
-    function faceTile(dot: DrawnPoint, need: number) {
+    /** The face's tile at the requested size or larger, once its avatar has arrived. */
+    function faceTile(dot: DrawnPoint, size: number) {
       const id = dot.point.employeeId;
       const face = faceCache.get(id) ?? loadFace(id);
       faceCache.delete(id);
       faceCache.set(id, face);
       if (faceCache.size > FACES_KEPT) faceCache.delete(faceCache.keys().next().value!);
       if (!face.image) return null;
-      if (!face.tile || face.size < need) {
-        const size = clamp(2 ** Math.ceil(Math.log2(need)), 32, 256);
+      if (!face.tile || face.size < size) {
         const tile = document.createElement("canvas");
         tile.width = tile.height = size;
         const draw = tile.getContext("2d");
@@ -508,8 +508,10 @@ function useGlobe(
         }
       }
       const need = 2 * faceRadius(zoom, 1, 1) * scale * ratio;
+      // All faces use the same resolution. Above the cap, keep using the largest tile.
+      const tileSize = clamp(2 ** Math.ceil(Math.log2(need)), 32, TILE_LIMIT);
       for (const dot of front) {
-        const tile = faceTile(dot, need);
+        const tile = faceTile(dot, tileSize);
         if (!facesShown) continue;
         const color = groups[dot.point.group]!.color;
         const r = faceRadius(zoom, dot.depth, facesShown);
