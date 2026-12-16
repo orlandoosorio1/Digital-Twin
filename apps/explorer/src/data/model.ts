@@ -210,7 +210,7 @@ const text = (value: string | undefined): string => value ?? "";
 const optional = (value: string | undefined): string | null => (value ? value : null);
 const number = (value: string | undefined): number => {
   const parsed = Number(value);
-  if (value === undefined || value === "" || Number.isNaN(parsed)) throw new Error(`Expected a number, got "${value}".`);
+  if (!value?.trim() || !Number.isFinite(parsed)) throw new Error(`Expected a number, got "${value}".`);
   return parsed;
 };
 const optionalNumber = (value: string | undefined): number | null => (value ? number(value) : null);

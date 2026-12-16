@@ -50,6 +50,15 @@ const snapshotFiles: SnapshotFiles = {
 export const SNAPSHOT_RELEASE = "2026-12-31-r2";
 export const SNAPSHOT_FOLDER = "data/" + SNAPSHOT_RELEASE;
 
+const accessCsv = () => import("@snapshot/system_access.csv?raw");
+
+// Reject inconsistent exports before building any pages. Keep the schema
+// and the extra validation pass out of the browser.
+if (import.meta.env.SSR) {
+  const [{ validateSnapshot }, { default: csv }] = await Promise.all([import("./validateSnapshot"), accessCsv()]);
+  validateSnapshot(snapshotFiles, csv);
+}
+
 export const company = buildCompany(snapshotFiles);
 
 let access: AccountIndex | undefined;
@@ -59,7 +68,7 @@ let pending: Promise<void> | undefined;
  * by the static renderer and during the browser's first hydration pass. */
 export function prepareAccounts() {
   if (access) return;
-  return (pending ??= import("@snapshot/system_access.csv?raw").then(({ default: csv }) => {
+  return (pending ??= accessCsv().then(({ default: csv }) => {
     access = buildAccountIndex(csv);
   }));
 }
