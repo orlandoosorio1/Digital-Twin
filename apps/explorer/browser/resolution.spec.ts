@@ -2,15 +2,16 @@ import { expect, test } from "@playwright/test";
 import { observe, visit } from "./visit";
 
 for (const [path, selector] of [
-  ["/", ".field-art canvas"],
-  ["/organization", ".orbit-art canvas"],
-  ["/departments", ".department-globes canvas"],
+  ["/", ".field-art"],
+  ["/organization", ".orbit-art"],
+  ["/departments", ".department-globes"],
 ] as const) {
   test(`a settled drawing follows density and size changes on ${path}`, async ({ page }) => {
     const errors = await observe(page);
     const cdp = await page.context().newCDPSession(page);
     await visit(page, path);
-    const drawing = page.locator(selector);
+    const art = page.locator(selector);
+    const drawing = art.locator("canvas");
     await drawing.scrollIntoViewIfNeeded();
     await page.evaluate(() => document.fonts.ready);
     const dimensions = () => drawing.evaluate((node) => {
@@ -18,6 +19,14 @@ for (const [path, selector] of [
       return [box.width, box.height];
     });
     const initial = await dimensions();
+    await expect(art).toHaveAttribute("data-live", "");
+    // Once the canvas has replaced its still, repaints should leave that switch alone.
+    const writes = await art.evaluateHandle((node) => {
+      const count = { changes: 0 };
+      new MutationObserver((records) => { count.changes += records.length; })
+        .observe(node, { attributeFilter: ["data-live"] });
+      return count;
+    });
     for (const [width, height, deviceScaleFactor] of [
       [1440, 800, 1], [1440, 800, 2], [1440, 800, 1.5], [1440, 800, 1], [1024, 770, 2], [1440, 800, 1],
     ] as const) {
@@ -32,6 +41,7 @@ for (const [path, selector] of [
       }, deviceScaleFactor)).toBe(true);
       if (width === 1440) expect(await dimensions()).toEqual(initial);
     }
+    expect(await writes.jsonValue()).toEqual({ changes: 0 });
     await cdp.send("Emulation.clearDeviceMetricsOverride");
     expect(errors).toEqual([]);
   });

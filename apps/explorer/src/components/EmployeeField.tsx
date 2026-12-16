@@ -298,7 +298,7 @@ function useGlobe(
         featured,
         knitting ? knitted : null,
       );
-      art.dataset.live = "";
+      art.toggleAttribute("data-live", true);
       art.toggleAttribute("data-arriving", knitting);
 
       const steady = over && !drag?.moved && !pinch;

@@ -239,7 +239,7 @@ export function DepartmentGlobes({
         }
       });
       ctx!.globalAlpha = 1;
-      frame!.dataset.live = "";
+      frame!.toggleAttribute("data-live", true);
       return moving;
     }
 

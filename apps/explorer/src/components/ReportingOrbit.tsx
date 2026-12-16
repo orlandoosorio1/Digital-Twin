@@ -240,7 +240,7 @@ function useOrbit(
         arrival = reduced ? 1 : Math.min(1, arrival + dt / ARRIVAL.seconds);
         if (arrival < 1) {
           painter.drawArrival(arrival, fit, ratio);
-          art.dataset.live = "";
+          art.toggleAttribute("data-live", true);
           return true;
         }
         // The swing's last frame is the resting orbit itself, drawn below.
@@ -307,7 +307,7 @@ function useOrbit(
           );
         }
       }
-      art.dataset.live = "";
+      art.toggleAttribute("data-live", true);
 
       const look = !pointer
         ? ""
