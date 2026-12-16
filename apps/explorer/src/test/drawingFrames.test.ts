@@ -1,4 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
+import { sizeCanvas } from "../components/canvas/canvasSize";
 import { drawingFrames, type FrameResult } from "../components/canvas/drawingFrames";
 
 afterEach(() => {
@@ -39,6 +40,47 @@ function clock() {
     },
   };
 }
+
+it("replaces the density listener on each display change and removes it on cleanup", () => {
+  const { tick, queued, media } = clock();
+  const density = () => ({ addEventListener: vi.fn(), removeEventListener: vi.fn() });
+  const old = density();
+  const next = density();
+  const matchMedia = vi.fn().mockReturnValueOnce(media).mockReturnValueOnce(old).mockReturnValueOnce(next);
+  const screen = { matchMedia, devicePixelRatio: 1 };
+  vi.stubGlobal("window", screen);
+  const paint = vi.fn();
+  const loop = drawingFrames({} as Element, paint, vi.fn());
+  tick(1);
+  expect(matchMedia).toHaveBeenCalledWith("(resolution: 1dppx)");
+  const change = old.addEventListener.mock.calls[0]![1];
+  screen.devicePixelRatio = 1.5;
+  change();
+  expect(old.removeEventListener).toHaveBeenCalledWith("change", change);
+  expect(matchMedia).toHaveBeenLastCalledWith("(resolution: 1.5dppx)");
+  tick(2);
+  expect(paint).toHaveBeenCalledTimes(2);
+  loop.dispose();
+  expect(next.removeEventListener).toHaveBeenCalledWith("change", change);
+  change();
+  expect(matchMedia).toHaveBeenCalledTimes(3);
+  expect(queued.size).toBe(0);
+});
+
+it("leaves an unchanged or empty canvas alone and rounds only the dimensions that change", () => {
+  const writes: number[] = [];
+  const canvas = {
+    get width() { return 150; },
+    set width(value: number) { writes.push(value); },
+    get height() { return 300; },
+    set height(value: number) { writes.push(value); },
+  } as HTMLCanvasElement;
+  expect(sizeCanvas(canvas, 0, 200, 2)).toBe(false);
+  expect(sizeCanvas(canvas, 100, 200, 1.5)).toBe(true);
+  expect(writes).toEqual([]);
+  expect(sizeCanvas(canvas, 101, 200, 1.5)).toBe(true);
+  expect(writes).toEqual([152]);
+});
 
 it("coalesces wakeups, skips without advancing and resets the clock at rest", () => {
   const { queued, tick } = clock();

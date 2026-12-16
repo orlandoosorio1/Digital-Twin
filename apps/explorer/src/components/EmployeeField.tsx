@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef, useState, type RefObject } from "react";
 import { flushSync } from "react-dom";
 import { Link, useNavigate } from "react-router";
+import { sizeCanvas } from "./canvas/canvasSize";
 import { drawingFrames, type FrameResult } from "./canvas/drawingFrames";
 import { createFaceTiles, tileResolution } from "./canvas/faceTiles";
 import { departmentColor } from "../data/departmentColors";
@@ -322,12 +323,8 @@ function useGlobe(
 
       const width = surface.clientWidth;
       const height = surface.clientHeight;
-      if (!width || !height) return;
       const ratio = window.devicePixelRatio || 1;
-      if (surface.width !== Math.round(width * ratio) || surface.height !== Math.round(height * ratio)) {
-        surface.width = Math.round(width * ratio);
-        surface.height = Math.round(height * ratio);
-      }
+      if (!sizeCanvas(surface, width, height, ratio)) return;
       // In the page the drawing fits as the SVG does, with the controls in its corner; explored, the globe fills the
       // screen.
       const fitted = fitGlobe(width, height, shown.exploring, cover);

@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef, useState, type RefObject } from "react";
 import { Link, useNavigate } from "react-router";
+import { sizeCanvas } from "./canvas/canvasSize";
 import { drawingFrames, type FrameResult } from "./canvas/drawingFrames";
 import { departmentColor } from "../data/departmentColors";
 import { formatCount } from "../data/labels";
@@ -368,12 +369,8 @@ function useOrbit(
 
       const width = surface.clientWidth;
       const height = surface.clientHeight;
-      if (!width || !height) return;
       const ratio = window.devicePixelRatio || 1;
-      if (surface.width !== Math.round(width * ratio) || surface.height !== Math.round(height * ratio)) {
-        surface.width = Math.round(width * ratio);
-        surface.height = Math.round(height * ratio);
-      }
+      if (!sizeCanvas(surface, width, height, ratio)) return;
       fit = fitOrbit(width, height);
       closest = closestZoom(layout.spacing, fit);
       stops = zoomStops(closest);

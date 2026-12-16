@@ -1,5 +1,6 @@
 import { memo, useEffect, useId, useRef, type CSSProperties } from "react";
 import { Link } from "react-router";
+import { sizeCanvas } from "./canvas/canvasSize";
 import { drawingFrames, type FrameResult } from "./canvas/drawingFrames";
 import { departmentStyle } from "../data/departmentColors";
 import { formatCount, JOB_LEVEL, JOB_LEVELS } from "../data/labels";
@@ -147,9 +148,9 @@ export function DepartmentGlobes({
     // Each globe's dots as drawn, kept from frame to frame, with their places in the layout for the arrival.
     const turned = drawn.map((d) => turnGlobe(d.globe.dots, d.yaw, GLOBES.tilt));
     let places: { x: number; y: number; unit: number }[] = [];
-    let measured = false;
+    let measuredRatio = 0;
 
-    function measure() {
+    function measure(ratio: number) {
       const outer = frame!.getBoundingClientRect();
       places = stills.map((svg, i) => {
         const r = svg.getBoundingClientRect();
@@ -159,19 +160,14 @@ export function DepartmentGlobes({
           unit: r.width / (2 * drawn[i]!.globe.radius),
         };
       });
-      const ratio = window.devicePixelRatio || 1;
-      const width = Math.round(outer.width * ratio);
-      const height = Math.round(outer.height * ratio);
-      if (canvas!.width !== width || canvas!.height !== height) {
-        canvas!.width = width;
-        canvas!.height = height;
-      }
-      measured = true;
+      measuredRatio = sizeCanvas(canvas!, outer.width, outer.height, ratio) ? ratio : 0;
     }
 
     function paint(now: number, last: number): FrameResult {
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
-      if (!measured) measure();
+      const ratio = window.devicePixelRatio || 1;
+      if (measuredRatio !== ratio) measure(ratio);
+      if (!measuredRatio) return;
       const aim = pointed.current;
       let moving = false;
       drawn.forEach((d, i) => {
@@ -206,7 +202,6 @@ export function DepartmentGlobes({
         moving = true;
       }
 
-      const ratio = window.devicePixelRatio || 1;
       ctx!.setTransform(1, 0, 0, 1, 0, 0);
       ctx!.clearRect(0, 0, canvas!.width, canvas!.height);
       ctx!.lineWidth = 1;
@@ -273,14 +268,14 @@ export function DepartmentGlobes({
       typeof ResizeObserver === "undefined"
         ? null
         : new ResizeObserver(() => {
-            measured = false;
+            measuredRatio = 0;
             start();
           });
     arrival?.observe(frame);
     resize?.observe(frame);
     for (const still of stills) resize?.observe(still);
     document.fonts?.ready.then(() => {
-      measured = false;
+      measuredRatio = 0;
       start();
     });
     start();

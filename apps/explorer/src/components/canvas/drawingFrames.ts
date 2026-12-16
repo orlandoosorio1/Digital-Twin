@@ -50,8 +50,19 @@ export function drawingFrames(
           }
         });
 
+  // A window moved to another display can keep exactly the same CSS size.
+  let density: MediaQueryList | undefined;
+  function watchDensity() {
+    if (!live) return;
+    density?.removeEventListener("change", watchDensity);
+    density = window.matchMedia?.(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+    density?.addEventListener("change", watchDensity);
+    wake();
+  }
+
   visibility?.observe(surface);
   media?.addEventListener("change", motion);
+  watchDensity();
   return {
     reduced: media?.matches ?? false,
     wake,
@@ -66,6 +77,7 @@ export function drawingFrames(
       cancel();
       visibility?.disconnect();
       media?.removeEventListener("change", motion);
+      density?.removeEventListener("change", watchDensity);
     },
   };
 }
