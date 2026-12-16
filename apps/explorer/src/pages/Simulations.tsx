@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
+import { useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { SystemLink } from "../components/links";
 import { useReducedMotion } from "../components/motion";
@@ -283,9 +283,10 @@ export function Simulations() {
     }
   }
 
-  // Escape is available from the start of the transition, before the scene mounts.
+  // Install Escape before the first paint, in the same commit that focuses
+  // a shared run's heading. It also works during the fade from the library.
   const exitOnEscape = useEffectEvent(exit);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!requested) return;
     function escape(event: KeyboardEvent) {
       if (event.key !== "Escape" || event.defaultPrevented || event.repeat) return;

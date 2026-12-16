@@ -1,6 +1,26 @@
 import { expect, test } from "@playwright/test";
 import { observe, visit } from "./visit";
 
+test("a shared run responds to Escape as soon as its heading has focus", async ({ page }) => {
+  const errors = await observe(page);
+  // Fire at the first opportunity after focus. A round trip to the test runner
+  // can hide a gap between the heading appearing and the listener attaching.
+  await page.addInitScript(() => {
+    document.addEventListener("focusin", (event) => {
+      const heading = event.target;
+      if (!(heading instanceof HTMLElement) || heading.id !== "simulation-title") return;
+      queueMicrotask(() => {
+        heading.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+      });
+    });
+  });
+  await page.goto("/simulations?run=S1");
+  await expect(page).toHaveURL("/simulations?scenario=S1");
+  await expect(page.locator("#S1")).toBeVisible();
+  await expect(page.locator("main")).toBeFocused();
+  expect(errors).toEqual([]);
+});
+
 for (const width of [390, 1440]) {
   for (const motion of ["reduce", "no-preference"] as const) {
     test(`S2 keeps its view and matches names at ${width}px with ${motion}`, async ({ page }) => {
