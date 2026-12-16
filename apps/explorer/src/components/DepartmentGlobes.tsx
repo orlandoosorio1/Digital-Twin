@@ -41,7 +41,7 @@ const drawn = shelves.flatMap((shelf) => shelf.departments).map((department, ind
     color: departmentColor(id).light,
     // Each globe rests turned a little differently from the one before, so the thirteen do not turn as one.
     yaw: index * 0.9,
-    label: `${department.name}: ${formatCount(people.length)} people. ${described}.`,
+    label: `${id} ${formatCount(people.length)} people in ${department.name}. ${described}.`,
   };
 });
 
@@ -352,7 +352,7 @@ export function DepartmentGlobes({
                     >
                       <GlobeStill globe={globe} yaw={yaw} />
                       <span className="globe-label" aria-hidden="true">
-                        <b>{id}</b>
+                        <b>{id}</b>{" "}
                         <span>{formatCount(size)}</span>
                       </span>
                     </Link>

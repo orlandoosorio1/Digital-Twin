@@ -252,6 +252,15 @@ body:has(.menu-overlay[open]) {
   padding: 0;
   list-style: none;
 }
+.contents-links button {
+  position: relative;
+}
+/* Use the gap on each side without moving the heading or its sliding mark. */
+.contents-links button::after {
+  content: "";
+  position: absolute;
+  inset: 0 -6px;
+}
 .contents button:is([aria-current], :hover) {
   color: var(--accent);
   text-decoration: underline;

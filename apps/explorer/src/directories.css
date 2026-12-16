@@ -424,6 +424,26 @@ tbody tr:is(:hover, :focus-within) {
       inset: 0 0 auto;
       min-height: 44px;
     }
+    /* Let adjoining links meet at the line between their two cells. Use the space
+       above and below for touch padding while keeping the text in place. */
+    & tbody td:is(:nth-child(3), :nth-child(7)):has(a) {
+      display: flow-root;
+      align-self: stretch;
+    }
+    & tbody td:is(:nth-child(3), :nth-child(7)) > a {
+      display: block;
+      --extra: max(0px, 25px - 1lh);
+      padding-bottom: var(--extra);
+      margin-bottom: calc(-1 * var(--extra));
+    }
+    & tbody td:nth-child(3) > a {
+      padding-block: var(--extra) 0;
+      margin-block: calc(-1 * var(--extra)) 0;
+    }
+    & tbody td:is(:nth-child(4), :nth-child(5)) {
+      position: relative;
+      width: fit-content;
+    }
     & td:nth-child(2) {
       grid-area: role;
     }
