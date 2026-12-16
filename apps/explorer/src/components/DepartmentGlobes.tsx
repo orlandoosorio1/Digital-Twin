@@ -1,5 +1,6 @@
 import { memo, useEffect, useId, useRef, type CSSProperties } from "react";
 import { Link } from "react-router";
+import { drawingFrames, type FrameResult } from "./canvas/drawingFrames";
 import { departmentStyle } from "../data/departmentColors";
 import { formatCount, JOB_LEVEL, JOB_LEVELS } from "../data/labels";
 import { globeGroups } from "./globeInputs";
@@ -131,8 +132,9 @@ export function DepartmentGlobes({
     const canvas = surface.current;
     const ctx = canvas?.getContext("2d");
     if (!frame || !canvas || !ctx) return;
-    const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    let reduced = media?.matches ?? false;
+    const frames = drawingFrames(frame, paint, motion);
+    const start = frames.wake;
+    let reduced = frames.reduced;
     const stills = [...frame.querySelectorAll<SVGSVGElement>(".globe-still")];
     // The page holds the still globes back while an arrival may yet play (department-globes.css). If they already
     // show, because motion is unwelcome or scripts came late, the globes stay whole rather than knitting over them.
@@ -140,15 +142,12 @@ export function DepartmentGlobes({
     let arriving = !reduced && waiting;
     let elapsed = 0;
     let seen = typeof IntersectionObserver === "undefined";
-    let onScreen = true;
     const ending = arrivalSeconds(drawn.length);
     const state = drawn.map((d) => ({ yaw: d.yaw, pitch: GLOBES.tilt as number, tipping: 0, spin: reduced ? 0 : 1, strength: 1 }));
     // Each globe's dots as drawn, kept from frame to frame, with their places in the layout for the arrival.
     const turned = drawn.map((d) => turnGlobe(d.globe.dots, d.yaw, GLOBES.tilt));
     let places: { x: number; y: number; unit: number }[] = [];
     let measured = false;
-    let request = 0;
-    let last = 0;
 
     function measure() {
       const outer = frame!.getBoundingClientRect();
@@ -170,10 +169,8 @@ export function DepartmentGlobes({
       measured = true;
     }
 
-    function paint(now: number) {
-      request = 0;
+    function paint(now: number, last: number): FrameResult {
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
-      last = now;
       if (!measured) measure();
       const aim = pointed.current;
       let moving = false;
@@ -248,29 +245,16 @@ export function DepartmentGlobes({
       });
       ctx!.globalAlpha = 1;
       frame!.dataset.live = "";
-      if (onScreen && moving) request = requestAnimationFrame(paint);
+      return moving;
     }
 
-    function start() {
-      if (request || !onScreen) return;
-      last = 0;
-      request = requestAnimationFrame(paint);
-    }
     wake.current = start;
 
-    function motion() {
-      reduced = media?.matches ?? false;
+    function motion(matches: boolean) {
+      reduced = matches;
       if (reduced) arriving = false;
-      start();
     }
 
-    const visibility =
-      typeof IntersectionObserver === "undefined"
-        ? null
-        : new IntersectionObserver(([entry]) => {
-            onScreen = entry?.isIntersecting ?? true;
-            start();
-          });
     // The arrival waits until a fair share of the globes is in view, so on a phone, should they sit below the fold, it
     // plays when scrolled to rather than unseen.
     const arrival =
@@ -292,11 +276,9 @@ export function DepartmentGlobes({
             measured = false;
             start();
           });
-    visibility?.observe(frame);
     arrival?.observe(frame);
     resize?.observe(frame);
     for (const still of stills) resize?.observe(still);
-    media?.addEventListener("change", motion);
     document.fonts?.ready.then(() => {
       measured = false;
       start();
@@ -304,14 +286,10 @@ export function DepartmentGlobes({
     start();
 
     return () => {
-      cancelAnimationFrame(request);
-      request = 0;
-      visibility?.disconnect();
+      frames.dispose();
       arrival?.disconnect();
       resize?.disconnect();
-      media?.removeEventListener("change", motion);
       wake.current = () => {};
-      onScreen = false;
       delete frame.dataset.live;
     };
   }, []);

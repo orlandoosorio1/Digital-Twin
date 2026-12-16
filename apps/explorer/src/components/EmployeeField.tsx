@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef, useState, type RefObject } from "react";
 import { flushSync } from "react-dom";
 import { Link, useNavigate } from "react-router";
+import { drawingFrames, type FrameResult } from "./canvas/drawingFrames";
 import { createFaceTiles, tileResolution } from "./canvas/faceTiles";
 import { departmentColor } from "../data/departmentColors";
 import { formatLongDate } from "../data/dates";
@@ -164,9 +165,10 @@ function useGlobe(
     const art = box.current;
     const surface = canvas.current;
     const ctx = context;
-    const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     const paintStyle = drawingPaint(art);
-    let reduced = media?.matches ?? false;
+    const frames = drawingFrames(surface, paint, motion);
+    const start = frames.wake;
+    let reduced = frames.reduced;
     const camera: Camera = { ...REST };
     /** The zoom the wheel is heading for. */
     let goal = 1;
@@ -194,9 +196,6 @@ function useGlobe(
     let growth: Animation | null = null;
     /** Close was pressed: the globe is shrinking back into the page, and holds still for it. */
     let closing = false;
-    let last = 0;
-    let frame = 0;
-    let onScreen = true;
     let alive = true;
     let pointed: number | null = null;
     /** The person whose face is under the pointer, and the person the card is about. */
@@ -248,9 +247,8 @@ function useGlobe(
       return text;
     }
 
-    function paint(now: number) {
+    function paint(now: number, last: number): FrameResult {
       const { inkColor, accentColor, fontFamily, fieldColor: lensColor, ringColor } = paintStyle;
-      frame = 0;
       const arriving = knitting && seen;
       const guided =
         arriving ||
@@ -263,12 +261,10 @@ function useGlobe(
       // The spin moves the nearest dots about half a pixel in a thirtieth of a second, so it draws at most that often.
       // The arrival, tipping, a card rising, zooming and turning by hand draw every frame.
       if (!guided && last && now - last < 1000 / 30 - 4) {
-        frame = requestAnimationFrame(paint);
-        return;
+        return "skip";
       }
       const passed = last ? (now - last) / 1000 : 0;
       const dt = Math.min(0.05, passed);
-      last = now;
       // The arrival keeps its own clock from the frames it draws: a long frame while the page settles moves it on by
       // at most a tenth of a second, so none of it is skipped, yet a slow phone still finishes it on time. The frame
       // it ends on shows the whole globe, as it rests.
@@ -596,8 +592,7 @@ function useGlobe(
         anchor !== null;
       const again = changed || relayout;
       relayout = false;
-      if (onScreen && (moving || again)) frame = requestAnimationFrame(paint);
-      else last = 0;
+      return moving || again;
     }
     /** The person whose face is drawn at `spot`, once faces show; from the last frame drawn. */
     function faceAt(spot: Spot) {
@@ -661,9 +656,6 @@ function useGlobe(
       }
       panel.style.transform = `translate(${best[0].toFixed(1)}px, ${best[1].toFixed(1)}px)`;
     }
-    function start() {
-      if (!frame && onScreen) frame = requestAnimationFrame(paint);
-    }
     wake.current = start;
     /** Someone reached for the globe while it was still arriving: it is whole at once. */
     function arrive() {
@@ -700,9 +692,7 @@ function useGlobe(
     function relayOut() {
       shown = { ...shown, exploring };
       flushSync(() => setStage(shown));
-      cancelAnimationFrame(frame);
-      frame = 0;
-      paint(performance.now());
+      frames.drawNow(performance.now());
     }
     /** Eases the canvas between where its globe is drawn and circle `onto`, in either direction. */
     function grow(drawn: Circle, onto: Circle, outward: boolean) {
@@ -949,19 +939,10 @@ function useGlobe(
       keyboard = false;
       start();
     }
-    function motion() {
-      reduced = media?.matches ?? false;
+    function motion(matches: boolean) {
+      reduced = matches;
       if (reduced) arrive();
-      start();
     }
-
-    const visibility =
-      typeof IntersectionObserver === "undefined"
-        ? null
-        : new IntersectionObserver(([entry]) => {
-            onScreen = entry?.isIntersecting ?? true;
-            start();
-          });
     // The arrival waits until a fair share of the globe is in view, so on a phone, where it sits below the fold, it
     // plays when scrolled to rather than unseen.
     const arrival =
@@ -978,10 +959,8 @@ function useGlobe(
           );
     const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => start());
     // The canvas, not the art: explored, the canvas fills the screen while the art keeps its place in the page.
-    visibility?.observe(surface);
     arrival?.observe(surface);
     resize?.observe(surface);
-    media?.addEventListener("change", motion);
     art.addEventListener("wheel", wheel, { passive: false });
     art.addEventListener("pointerdown", down);
     art.addEventListener("pointermove", move);
@@ -997,13 +976,11 @@ function useGlobe(
     return () => {
       alive = false;
       faces.dispose();
-      cancelAnimationFrame(frame);
+      frames.dispose();
       growth?.cancel();
       art.removeAttribute("data-closing");
-      visibility?.disconnect();
       arrival?.disconnect();
       resize?.disconnect();
-      media?.removeEventListener("change", motion);
       art.removeEventListener("wheel", wheel);
       art.removeEventListener("pointerdown", down);
       art.removeEventListener("pointermove", move);

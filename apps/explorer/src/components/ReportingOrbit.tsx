@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef, useState, type RefObject } from "react";
 import { Link, useNavigate } from "react-router";
+import { drawingFrames, type FrameResult } from "./canvas/drawingFrames";
 import { departmentColor } from "../data/departmentColors";
 import { formatCount } from "../data/labels";
 import { drawingPaint, ORBIT_RING } from "./canvas/drawingPaint";
@@ -221,9 +222,10 @@ function useOrbit(
     const art = box.current;
     const surface = canvas.current;
     const ctx = context;
-    const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     const paintStyle = drawingPaint(art);
-    let reduced = media?.matches ?? false;
+    const frames = drawingFrames(surface, paint, motion);
+    const start = frames.wake;
+    let reduced = frames.reduced;
     let camera: OrbitCamera = { x: 0, y: 0, zoom: 1 };
     /** The zoom the wheel is heading for. */
     let goal = 1;
@@ -241,10 +243,6 @@ function useOrbit(
     let hovered: OrbitNode | null = null;
     /** The reporting line of the person chosen, kept between frames. */
     let line: { of: OrbitNode | null; people: Set<OrbitNode> | null } = { of: null, people: null };
-    let last = 0;
-    let frame = 0;
-    let onScreen = true;
-    let disposed = false;
     let fontsAsked = false;
     let cursor = "";
     let fit: OrbitFit = fitOrbit(1, 1);
@@ -369,11 +367,9 @@ function useOrbit(
       return found;
     }
 
-    function paint(now: number) {
+    function paint(now: number, last: number): FrameResult {
       const { inkColor, fontFamily, fieldColor: haloColor } = paintStyle;
-      frame = 0;
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
-      last = now;
 
       const width = surface.clientWidth;
       const height = surface.clientHeight;
@@ -392,9 +388,7 @@ function useOrbit(
         if (arrival < 1) {
           drawArrival(arrival, ratio);
           art.dataset.live = "";
-          if (onScreen) frame = requestAnimationFrame(paint);
-          else last = 0;
-          return;
+          return true;
         }
         // The swing's last frame is the resting orbit itself, drawn below.
         settle();
@@ -592,8 +586,7 @@ function useOrbit(
       const tracing = traces.some(
         (tracing) => tracing.fading !== null || tracing.elapsed < tracing.seconds + Math.max(TRACE.light, DIM_SECONDS),
       );
-      if (onScreen && (flight || anchor || easing || tracing)) frame = requestAnimationFrame(paint);
-      else last = 0;
+      return !!(flight || anchor || easing || tracing);
     }
 
     /**
@@ -645,10 +638,6 @@ function useOrbit(
         ctx.stroke();
       }
       ctx.globalAlpha = 1;
-    }
-    function start() {
-      // A requested font may finish loading after a route change.
-      if (!disposed && !frame && onScreen) frame = requestAnimationFrame(paint);
     }
     wake.current = start;
 
@@ -827,22 +816,12 @@ function useOrbit(
       } else return;
       event.preventDefault();
     }
-    function motion() {
-      reduced = media?.matches ?? false;
-      start();
+    function motion(matches: boolean) {
+      reduced = matches;
     }
 
-    const visibility =
-      typeof IntersectionObserver === "undefined"
-        ? null
-        : new IntersectionObserver(([entry]) => {
-            onScreen = entry?.isIntersecting ?? true;
-            start();
-          });
     const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => start());
-    visibility?.observe(surface);
     resize?.observe(surface);
-    media?.addEventListener("change", motion);
     art.addEventListener("wheel", wheel, { passive: false });
     art.addEventListener("pointerdown", down);
     art.addEventListener("pointermove", move);
@@ -854,12 +833,8 @@ function useOrbit(
     setStage(shown);
     start();
     return () => {
-      disposed = true;
-      onScreen = false;
-      cancelAnimationFrame(frame);
-      visibility?.disconnect();
+      frames.dispose();
       resize?.disconnect();
-      media?.removeEventListener("change", motion);
       art.removeEventListener("wheel", wheel);
       art.removeEventListener("pointerdown", down);
       art.removeEventListener("pointermove", move);
