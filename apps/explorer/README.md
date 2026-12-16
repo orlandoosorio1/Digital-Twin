@@ -61,7 +61,9 @@ The hand-written exercises show account holders. They exclude propagated outage 
 
 Set the [Vercel](https://vercel.com) project root to `apps/explorer`, use Node 24 and include source files outside that directory so the build can read release 2. [Hosting settings](vercel.json) define clean paths, the shell fallback and immutable caching for fingerprinted assets and portraits.
 
-[The page template](index.html) supplies the [share image](public/og-image.png). The build uses `SITE_URL` if provided, then Vercel’s production domain, then a site-relative path for local builds. Rebuild after a domain change. [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) can refresh a published preview.
+[The page template](index.html) supplies the [share image](public/og-image.png). The build uses `SITE_URL` if provided, then Vercel’s production domain, then a site-relative path for local builds. Rebuild after a domain change. To regenerate the picture, run the dev server and open [the card source](social/preview-card.html) at `/social/preview-card.html`. Capture the viewport at 1200 × 627, scale 1, after the local mark, SVG globe and fonts finish loading. Save it as `public/og-image.png`.
+
+[LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) can refresh a published preview.
 
 ## Code map
 

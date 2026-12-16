@@ -1,59 +1,61 @@
 <!doctype html>
-<!-- With the Explorer's Vite dev server running, capture /social/preview-card.html
-     at 1200 by 627 CSS pixels, scale 1, after the local fonts and SVG have loaded.
-     Save the viewport as public/og-image.png. -->
+<!-- With npm run dev running, capture /social/preview-card.html at 1200 × 627 CSS pixels,
+     scale 1, after the local fonts, mark and globe have loaded. Save as public/og-image.png. -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <title>Osorio Explorer share image</title>
     <style>
-      body {
+      body.on-field {
         width: 1200px;
         height: 627px;
-        padding: 44px 50px;
+        padding: 44px 52px;
         display: grid;
-        grid-template-columns: 1fr 542px;
-        gap: 20px;
+        grid-template-columns: 1fr 539px;
+        column-gap: 24px;
       }
-      body.on-field { background: var(--field); color: white; }
-      main img { filter: brightness(0) invert(1); }
       main {
         display: flex;
         flex-direction: column;
         align-items: start;
+        justify-content: space-between;
       }
       #name {
-        font-size: var(--type-section);
-        margin: 20px 0 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font: 500 29px/1.2 var(--font);
+        letter-spacing: -0.035em;
+        margin: 0;
       }
       #total {
-        font-size: var(--type-display);
-        font-stretch: 119%;
-        font-weight: 800;
-        color: var(--signal);
-        letter-spacing: -0.055em;
-        line-height: 1.06;
-        margin: 20px 0 0 -0.04em;
-      }
-      #scope {
-        font-size: var(--type-section);
+        display: block;
+        font: 400 152px/1 var(--serif);
         letter-spacing: -0.04em;
+        margin-left: -0.035em;
       }
+      #scope { font: 400 36px/1.3 var(--serif); }
       #note {
-        font-size: var(--type-sub);
-        letter-spacing: -0.02em;
-        margin-top: auto;
+        border-top: var(--heavy);
+        padding-top: 17px;
+        font: italic 25px/1.3 var(--serif);
         width: 100%;
       }
+      #facts { font: 400 22px/1.5 var(--font); }
+      #globe svg { display: block; width: 100%; height: 100%; }
     </style>
   </head>
   <body class="on-field">
     <main>
-      <img src="/osorio.svg" width="223" height="48" alt="Osorio" />
-      <h1 id="name"></h1>
-      <strong id="total"></strong>
-      <div id="scope"></div>
-      <div id="note" class="plate-caption"></div>
+      <h1 id="name"><img src="/favicon.svg" width="38" height="38" alt="" /></h1>
+      <div>
+        <strong id="total"></strong>
+        <div id="scope"></div>
+      </div>
+      <div id="note">
+        A digital twin of a fictional consulting firm
+        <div id="facts"></div>
+      </div>
     </main>
     <div id="globe"></div>
     <script type="module">
@@ -63,11 +65,11 @@
       import { GlobeStill } from "/src/components/EmployeeField";
       import { company } from "/src/data/snapshot";
       import { formatCount } from "/src/data/labels";
-      document.querySelector("#name").textContent = "A digital twin of " + company.manifest.companyName;
+      document.querySelector("#name").append(company.manifest.companyName);
       document.querySelector("#total").textContent = formatCount(company.employed.length);
-      document.querySelector("#scope").textContent = `people across ${company.departments.length} departments.`;
-      document.querySelector("#note").textContent =
-        `A fictional firm · ${company.engagements.length} engagements · ${company.systems.length} systems`;
+      document.querySelector("#scope").textContent = `people across ${company.departments.length} departments`;
+      document.querySelector("#facts").textContent =
+        `${company.engagements.length} client engagements · ${company.systems.length} systems`;
       createRoot(document.querySelector("#globe")).render(createElement(GlobeStill));
     </script>
   </body>
