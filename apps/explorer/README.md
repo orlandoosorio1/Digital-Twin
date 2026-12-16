@@ -4,13 +4,13 @@ Explore a fictional consulting firm from a statement of work down to the people 
 
 ## Run it
 
-Use Node.js 24, as in CI. The app has its own lockfile. From the repository root, run the following commands, stopping each server before starting the next one.
+Use Node.js 24.x to match CI and the package engine. The app has its own lockfile. From the repository root, run the following commands, stopping each server before starting the next one.
 
 ```sh
 cd apps/explorer
 npm ci
 npm run dev        # development server, normally http://localhost:5173
-npm run typecheck
+npm run typecheck  # optional standalone check, also included in the build
 npm test           # model, rendering, drawings, records and build contracts
 npm run build      # check types and write the static site to dist/
 npx playwright install chromium --only-shell

@@ -1,6 +1,6 @@
 # Development
 
-Use Python 3.12 to match CI. The generator uses only the standard library and supports Python 3.11 or newer. On Windows set `PYTHON` to the installed interpreter path if `scripts\python.cmd` cannot find it. On macOS or Linux use `python3`. The [Explorer](../apps/explorer/README.md#run-it) has its own Node 24 installation steps.
+Use Python 3.12 to match CI. The generator uses only the standard library and supports Python 3.11 or newer. To check the supported minimum, repeat the verification with Python 3.11. On Windows set `PYTHON` to the installed interpreter path if `scripts\python.cmd` cannot find it. On macOS or Linux use `python3`. The [Explorer](../apps/explorer/README.md#run-it) has its own Node 24 installation steps.
 
 ## Generate and verify
 
