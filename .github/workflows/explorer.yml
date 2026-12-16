@@ -3,9 +3,9 @@ name: Explorer
 on:
   push:
     branches: [main]
-    paths: ["apps/explorer/**", "data/2026-12-31-r2/**", ".gitattributes", ".github/workflows/explorer.yml"]
+    paths: ["apps/explorer/**", "data/2026-12-31-r2/**", ".gitattributes", "LICENSE", ".github/workflows/explorer.yml"]
   pull_request:
-    paths: ["apps/explorer/**", "data/2026-12-31-r2/**", ".gitattributes", ".github/workflows/explorer.yml"]
+    paths: ["apps/explorer/**", "data/2026-12-31-r2/**", ".gitattributes", "LICENSE", ".github/workflows/explorer.yml"]
 
 permissions:
   contents: read

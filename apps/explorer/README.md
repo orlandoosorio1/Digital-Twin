@@ -79,9 +79,13 @@ The first link into another section can take longer while the browser fetches ne
 
 [First-name groups](plugins/firstNames.ts) guide illustration choices only. The snapshot records no gender. Hair, hair colour, skin tone and clothing combinations are unique. Other features vary by employee ID. Appending later IDs keeps earlier assignments stable with the same name mapping, options and artwork versions. [Department colours](src/data/departmentColors.ts) provide the portrait backgrounds.
 
+## Distribution notices
+
+Every page links to `/third-party-licenses.txt`. The [build](plugins/notices.ts) combines the [project license](../../LICENSE), Vite’s list of bundled packages, the installed font licenses and the portrait credit. The Source Serif 4 files identify Adobe and version 4.004. The notice preserves that credit and the reserved name Source alongside Fontsource’s package text. Check the font metadata against [Adobe’s release](https://github.com/adobe-fonts/source-serif/blob/4.004R/LICENSE.md) when updating the files. The artwork uses [Pablo Stanley’s Avataaars](https://www.dicebear.com/styles/avataaars/).
+
 ## Deploy
 
-Set the [Vercel](https://vercel.com) project root to `apps/explorer`, use Node 24 and include source files outside that directory so the build can read release 2. [Hosting settings](vercel.json) define clean paths, trailing slash redirects and immutable caching for fingerprinted assets and portraits.
+Set the [Vercel](https://vercel.com) project root to `apps/explorer`, use Node 24 and include source files outside that directory so the build can read release 2 and the root license. [Hosting settings](vercel.json) define clean paths, trailing slash redirects and immutable caching for fingerprinted assets and portraits.
 
 [Page metadata](src/metadata.ts) describes each fictional record. The build uses `SITE_URL` first, then Vercel’s `VERCEL_PROJECT_PRODUCTION_URL` for each page’s canonical URL, preview and [share image](public/og-image.png). Rebuild after a domain change. With neither set, local builds use a relative image and omit absolute canonicals, `og:url` and the sitemap.
 

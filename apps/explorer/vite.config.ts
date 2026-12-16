@@ -1,9 +1,10 @@
 import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
-import { siteOrigin } from "./plugins/discovery.ts";
 import { defineConfig } from "vitest/config";
 import { avatarsPlugin } from "./plugins/avatars.ts";
 import { blindBoundary } from "./plugins/blindBoundary.ts";
+import { siteOrigin } from "./plugins/discovery.ts";
+import { distributionNotices, licenseFile } from "./plugins/notices.ts";
 import { prerenderPlugin } from "./plugins/prerender.ts";
 
 const repositoryRoot = fileURLToPath(new URL("../..", import.meta.url));
@@ -19,8 +20,10 @@ export default defineConfig({
     blindBoundary(repositoryRoot),
     avatarsPlugin(`${snapshot}/employees.csv`),
     prerenderPlugin("/src/prerender.tsx", origin),
+    distributionNotices(),
   ],
   build: {
+    license: { fileName: licenseFile },
     // The static renderer checks every page's combined script sizes.
     chunkSizeWarningLimit: 650,
   },
