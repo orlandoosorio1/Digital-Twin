@@ -8,6 +8,9 @@
 .skip-link:focus {
   clip-path: none;
 }
+:root:not([data-enhanced]) :is(.menu-trigger, .search-trigger, .about-project, .more button) {
+  visibility: hidden;
+}
 .masthead {
   position: sticky;
   top: 0;
@@ -347,14 +350,14 @@ body:has(.menu-overlay[open]) {
   .footer-columns > :first-child {
     margin-bottom: var(--space-4);
   }
-  .footer-group strong,
-  .footer-group > [data-expanded="false"] {
+  [data-enhanced] .footer-group strong,
+  [data-enhanced] .footer-group > [data-expanded="false"] {
     display: none;
   }
   .footer-group {
     border-top: var(--hairline);
   }
-  .footer-group button {
+  [data-enhanced] .footer-group button {
     display: flex;
     justify-content: space-between;
     width: 100%;

@@ -29,7 +29,7 @@ Source Serif 4 sets headings, large figures, captions and agreements. Archivo ca
 - The reporting orbit traces a person’s managers and reports. A profile shows the permanent reporting line alongside the client delivery line when applicable. The department shelves and client constellations compare teams on a common scale within each drawing.
 - Press `/` to search, Enter to open results and Escape to dismiss. Below 1100 px, Menu opens the site navigation. Records with a contents list show it for three or more section headings.
 - People starts with up to 100 matches. **See more** adds the next batch and focuses its first name. Filters stay in the URL. On narrow screens, wide tables arrive as compact records with their column headings preserved for assistive technology.
-- Fixed pages are readable without JavaScript. More rows, filters, searches, interactive drawings and running a simulation require it. Reduced motion keeps the masthead visible, stops automatic rotation and makes zoom changes immediate.
+- Fixed pages are readable without JavaScript. Skip to content and the footer links work even if the main script fails. More rows, filters, searches, interactive drawings and running a simulation require it. Reduced motion keeps the masthead visible, stops automatic rotation and makes zoom changes immediate.
 
 ## Pages
 

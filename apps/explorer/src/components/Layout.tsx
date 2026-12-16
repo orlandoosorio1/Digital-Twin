@@ -254,6 +254,12 @@ export function Layout() {
   );
   const folio = String(pageIndex < 0 ? pages.length + 1 : pageIndex + 1).padStart(2, "0");
   const main = useRef<HTMLElement>(null);
+  // The static footer is already navigable. Collapse its groups only once the controls have handlers.
+  useLayoutEffect(() => {
+    const doc = document.documentElement;
+    doc.setAttribute("data-enhanced", "");
+    return () => doc.removeAttribute("data-enhanced");
+  }, []);
   const returningToMenu = useRef(false);
   const lastPath = useRef(location.pathname);
   const reduced = useReducedMotion();
@@ -269,9 +275,9 @@ export function Layout() {
 
   return (
     <>
-      <button className="skip-link" onClick={() => main.current?.focus()}>
+      <a href="#main" className="skip-link button">
         Skip to content
-      </button>
+      </a>
       <Masthead
         reduced={reduced}
         onMenuNavigate={() => {
