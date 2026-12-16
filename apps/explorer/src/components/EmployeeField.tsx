@@ -8,7 +8,7 @@ import { formatLongDate } from "../data/dates";
 import { formatCount } from "../data/labels";
 import { drawingPaint } from "./canvas/drawingPaint";
 import { Avatar } from "./Avatar";
-import { releaseContact } from "./contacts";
+import { canvasPoint, listenToDrawing, pinchPair, releaseContact, wheelPixels, type Spot } from "./contacts";
 import { useExpandedGlobe } from "./expandedGlobe";
 import { describeEmployee } from "../data/queries";
 import { company } from "../data/snapshot";
@@ -99,11 +99,6 @@ interface Controls {
 }
 
 const NO_CONTROLS: Controls = { zoomIn() {}, zoomOut() {}, reset() {}, close() {} };
-
-interface Spot {
-  x: number;
-  y: number;
-}
 
 interface GlobeParts {
   box: RefObject<HTMLDivElement | null>;
@@ -793,13 +788,9 @@ function useGlobe(
       if (next !== undefined) flyTo(next, spot);
     }
 
-    function local(event: { clientX: number; clientY: number }): Spot | null {
-      const rect = surface.getBoundingClientRect();
-      if (!rect.width || !rect.height) return null;
-      return {
-        x: (((event.clientX - rect.left) / rect.width) * surface.clientWidth - view.left) / view.scale,
-        y: (((event.clientY - rect.top) / rect.height) * surface.clientHeight - view.top) / view.scale,
-      };
+    function local(event: Pick<PointerEvent, "clientX" | "clientY">): Spot | null {
+      const spot = canvasPoint(surface, event);
+      return spot && { x: (spot.x - view.left) / view.scale, y: (spot.y - view.top) / view.scale };
     }
 
     // Over the globe, or its card, the wheel zooms toward the cursor. With the whole globe in view, scrolling down is
@@ -810,7 +801,7 @@ function useGlobe(
       const spot = local(event);
       const onCard = !!card.current?.contains(event.target as Node);
       if (!spot || !((event.target === surface && inside(spot)) || onCard)) return;
-      const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 400 : 1);
+      const delta = wheelPixels(event);
       if (!delta || (isWhole(goal) && delta > 0 && !flight)) return;
       event.preventDefault();
       arrive();
@@ -846,9 +837,8 @@ function useGlobe(
       goal = camera.zoom;
       if (pressed.size === 1) drag = { ...spot, held: heldAt(spot), moved: false };
       else if (pressed.size === 2) {
-        const [a, b] = [...pressed.values()] as [Spot, Spot];
-        const middle = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-        pinch = { ...middle, held: heldAt(middle), distance: Math.hypot(a.x - b.x, a.y - b.y) || 1, zoom: camera.zoom };
+        const { middle, distance } = pinchPair(pressed);
+        pinch = { ...middle, held: heldAt(middle), distance: distance || 1, zoom: camera.zoom };
         drag = null;
       }
       start();
@@ -869,8 +859,8 @@ function useGlobe(
       if (held && spot) {
         pressed.set(event.pointerId, spot);
         if (pinch && pressed.size >= 2) {
-          const [a, b] = [...pressed.values()] as [Spot, Spot];
-          camera.zoom = goal = clamp((pinch.zoom * Math.hypot(a.x - b.x, a.y - b.y)) / pinch.distance, 1, ZOOM.max);
+          const { distance } = pinchPair(pressed);
+          camera.zoom = goal = clamp((pinch.zoom * distance) / pinch.distance, 1, ZOOM.max);
           Object.assign(camera, turnToward(pinch.held, viewDirection(pinch.x, pinch.y, camera.zoom), camera.pitch));
         } else if (drag) {
           if (!drag.moved && Math.hypot(spot.x - drag.x, spot.y - drag.y) > 4 / view.scale) drag.moved = true;
@@ -961,14 +951,7 @@ function useGlobe(
     // The canvas, not the art: explored, the canvas fills the screen while the art keeps its place in the page.
     arrival?.observe(surface);
     resize?.observe(surface);
-    art.addEventListener("wheel", wheel, { passive: false });
-    art.addEventListener("pointerdown", down);
-    art.addEventListener("pointermove", move);
-    art.addEventListener("pointerup", release);
-    art.addEventListener("pointercancel", release);
-    art.addEventListener("lostpointercapture", release);
-    art.addEventListener("pointerleave", leave);
-    surface.addEventListener("keydown", key);
+    const stopInput = listenToDrawing(art, surface, { wheel, down, move, release, leave, key });
     surface.addEventListener("focus", focus);
     surface.addEventListener("blur", blur);
     setStage(shown);
@@ -981,14 +964,7 @@ function useGlobe(
       art.removeAttribute("data-closing");
       arrival?.disconnect();
       resize?.disconnect();
-      art.removeEventListener("wheel", wheel);
-      art.removeEventListener("pointerdown", down);
-      art.removeEventListener("pointermove", move);
-      art.removeEventListener("pointerup", release);
-      art.removeEventListener("pointercancel", release);
-      art.removeEventListener("lostpointercapture", release);
-      art.removeEventListener("pointerleave", leave);
-      surface.removeEventListener("keydown", key);
+      stopInput();
       surface.removeEventListener("focus", focus);
       surface.removeEventListener("blur", blur);
       delete art.dataset.live;

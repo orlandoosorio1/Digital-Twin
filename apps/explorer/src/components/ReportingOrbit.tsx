@@ -7,7 +7,7 @@ import { drawingPaint, ORBIT_RING } from "./canvas/drawingPaint";
 import { describeEmployee } from "../data/queries";
 import { company } from "../data/snapshot";
 import { clamp, easeInOut, isWhole, tenth } from "../geometry/drawing";
-import { releaseContact } from "./contacts";
+import { canvasPoint, listenToDrawing, pinchPair, releaseContact, wheelPixels, type Spot } from "./contacts";
 import { ZoomControls } from "./ZoomControls";
 import { PersonPanel, PersonSearch } from "./OrbitPanel";
 import {
@@ -172,11 +172,6 @@ interface Controls {
 }
 
 const NO_CONTROLS: Controls = { zoomIn() {}, zoomOut() {}, reset() {}, show() {} };
-
-interface Spot {
-  x: number;
-  y: number;
-}
 
 /**
  * Takes over the orbit once scripts run: draws it on a canvas laid over the server's SVG, the same at the whole view,
@@ -668,14 +663,7 @@ function useOrbit(
     }
     controls.current = { zoomIn: () => step(1), zoomOut: () => step(-1), reset, show };
 
-    function local(event: { clientX: number; clientY: number }): Spot | null {
-      const rect = surface.getBoundingClientRect();
-      if (!rect.width || !rect.height) return null;
-      return {
-        x: ((event.clientX - rect.left) / rect.width) * surface.clientWidth,
-        y: ((event.clientY - rect.top) / rect.height) * surface.clientHeight,
-      };
-    }
+    const local = (event: Pick<PointerEvent, "clientX" | "clientY">) => canvasPoint(surface, event);
 
     // Over the orbit the wheel zooms toward the cursor. At the whole view, scrolling down is the page's.
     function wheel(event: WheelEvent) {
@@ -686,7 +674,7 @@ function useOrbit(
       }
       const spot = local(event);
       if (!spot) return;
-      const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 400 : 1);
+      const delta = wheelPixels(event);
       if (!delta || (isWhole(goal) && delta > 0 && !flight)) return;
       event.preventDefault();
       if (flight) {
@@ -721,11 +709,10 @@ function useOrbit(
       goal = camera.zoom;
       if (pressed.size === 1) drag = { ...spot, start: { ...camera }, moved: false };
       else if (pressed.size === 2) {
-        const [a, b] = [...pressed.values()] as [Spot, Spot];
-        const middle = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        const { middle, distance } = pinchPair(pressed);
         pinch = {
           held: toDrawing(middle.x, middle.y, camera, fit),
-          distance: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+          distance: distance || 1,
           zoom: camera.zoom,
         };
         drag = null;
@@ -745,9 +732,9 @@ function useOrbit(
       if (held && spot) {
         pressed.set(event.pointerId, spot);
         if (pinch && pressed.size >= 2) {
-          const [a, b] = [...pressed.values()] as [Spot, Spot];
-          const zoom = clamp((pinch.zoom * Math.hypot(a.x - b.x, a.y - b.y)) / pinch.distance, 1, closest);
-          camera = keepInView(holding(pinch.held, (a.x + b.x) / 2, (a.y + b.y) / 2, zoom, fit));
+          const { middle, distance } = pinchPair(pressed);
+          const zoom = clamp((pinch.zoom * distance) / pinch.distance, 1, closest);
+          camera = keepInView(holding(pinch.held, middle.x, middle.y, zoom, fit));
           goal = zoom;
         } else if (drag) {
           if (!drag.moved && Math.hypot(spot.x - drag.x, spot.y - drag.y) > 4) drag.moved = true;
@@ -822,27 +809,13 @@ function useOrbit(
 
     const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => start());
     resize?.observe(surface);
-    art.addEventListener("wheel", wheel, { passive: false });
-    art.addEventListener("pointerdown", down);
-    art.addEventListener("pointermove", move);
-    art.addEventListener("pointerup", release);
-    art.addEventListener("pointercancel", release);
-    art.addEventListener("lostpointercapture", release);
-    art.addEventListener("pointerleave", leave);
-    surface.addEventListener("keydown", key);
+    const stopInput = listenToDrawing(art, surface, { wheel, down, move, release, leave, key });
     setStage(shown);
     start();
     return () => {
       frames.dispose();
       resize?.disconnect();
-      art.removeEventListener("wheel", wheel);
-      art.removeEventListener("pointerdown", down);
-      art.removeEventListener("pointermove", move);
-      art.removeEventListener("pointerup", release);
-      art.removeEventListener("pointercancel", release);
-      art.removeEventListener("lostpointercapture", release);
-      art.removeEventListener("pointerleave", leave);
-      surface.removeEventListener("keydown", key);
+      stopInput();
       delete art.dataset.live;
       delete art.dataset.arriving;
       delete art.dataset.arrived;

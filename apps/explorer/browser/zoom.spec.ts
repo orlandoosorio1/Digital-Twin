@@ -5,6 +5,32 @@ for (const [path, drawing, label] of [
   ["/", "globe", "Globe zoom"],
   ["/organization", "orbit", "Orbit zoom"],
 ] as const) {
+  test(`${drawing} returns the wheel to the page at the whole view`, async ({ page }) => {
+    const errors = await observe(page);
+    await visit(page, path);
+    const canvas = page.locator("main canvas");
+    const out = page.getByRole("group", { name: label }).getByRole("button", { name: "Zoom out" });
+    await canvas.scrollIntoViewIfNeeded();
+    const wheel = (deltaY: number, deltaMode: number) => canvas.evaluate((node, delta) => {
+      const box = node.getBoundingClientRect();
+      const event = new WheelEvent("wheel", {
+        ...delta, bubbles: true, cancelable: true,
+        clientX: box.left + box.width / 2, clientY: box.top + box.height / 2,
+      });
+      node.dispatchEvent(event);
+      return event.defaultPrevented;
+    }, { deltaY, deltaMode });
+
+    await expect(out).toBeDisabled();
+    expect(await wheel(10, 0)).toBe(false);
+    expect(await wheel(-10, 1)).toBe(true);
+    await expect(out).toBeEnabled();
+    expect(await wheel(1, 2)).toBe(true);
+    await expect(out).toBeDisabled();
+    expect(await wheel(10, 0)).toBe(false);
+    expect(errors).toEqual([]);
+  });
+
   test(`${drawing} zoom buttons stay in the tab order at both limits`, async ({ page }) => {
     const errors = await observe(page);
     await visit(page, path);
