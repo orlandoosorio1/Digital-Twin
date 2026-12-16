@@ -29,7 +29,7 @@ for (const motion of ["reduce", "no-preference"] as const) {
         await expect(surface).toBeFocused();
       }
       await page.keyboard.press("/");
-      await page.keyboard.press("Control+k");
+      await page.keyboard.press("Control+/");
       await expect(surface).toBeFocused();
       await expect(page.locator(".mast-search")).toHaveCount(0);
       await page.keyboard.press("Escape");

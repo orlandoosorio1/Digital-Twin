@@ -62,7 +62,10 @@ function Masthead({ reduced, onMenuNavigate }: { reduced: boolean; onMenuNavigat
       if (
         event.key !== "/" ||
         document.querySelector('dialog[open], [aria-modal="true"]') ||
-        event.ctrlKey ||
+        event.defaultPrevented ||
+        event.isComposing ||
+        !event.ctrlKey ||
+        event.shiftKey ||
         event.metaKey ||
         event.altKey ||
         target?.isContentEditable ||
@@ -121,13 +124,13 @@ function Masthead({ reduced, onMenuNavigate }: { reduced: boolean; onMenuNavigat
             className="search-trigger"
             ref={trigger}
             aria-label="Open search"
-            aria-keyshortcuts="/"
+            aria-keyshortcuts="Control+/"
             aria-expanded={searching}
             onClick={() => setSearching(true)}
           >
             <SearchIcon />
             <span>Search</span>
-            <kbd>/</kbd>
+            <kbd>Ctrl+/</kbd>
           </button>
           {searching && (
             <form
