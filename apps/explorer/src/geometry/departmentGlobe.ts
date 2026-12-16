@@ -18,7 +18,7 @@ export const GLOBES = {
 } as const;
 
 /** The two shelves the globes stand on, left to right, or top to bottom where there is room for only one across. */
-export const SHELVES = [
+const SHELVES = [
   { kind: "practice", label: "Client practices" },
   { kind: "internal", label: "Internal departments" },
 ] as const;
@@ -41,7 +41,7 @@ export const shelfUnits = (radii: readonly number[]) =>
 /** The arrival: each globe knits from its pole down, one a beat after the one before, all in seconds. */
 export const ARRIVAL = { stagger: 0.07, knit: 1, dot: 0.24 } as const;
 
-export interface GlobeDot {
+interface GlobeDot {
   /** On the unit sphere, with y toward the north pole. */
   x: number;
   y: number;
@@ -84,22 +84,35 @@ export function layOutGlobe(counts: readonly number[]): DepartmentGlobe {
 /** A dot's radius in units, larger at the front, from depth -1 (the back) to 1 (the front). */
 export const dotRadius = (depth: number) => 0.3 + 0.1 * (depth + 1);
 
-export interface TurnedDot {
+interface TurnedDot {
+  index: number;
   x: number;
   y: number;
   depth: number;
 }
 
 /**
- * Where a point on the unit sphere is drawn, the globe turned by `yaw` about its poles and its north pole tipped toward
- * the viewer by `pitch`: x to the right and y down the page, and its depth from -1 (the back) to 1 (the front). Pass
- * `into` to reuse an object from frame to frame.
+ * Rotate all dots by the same angles. The north pole tips toward the viewer.
+ * Screen y runs down the page, depth from -1 at the back to 1 at the front.
+ * Each result remembers its source even after a depth sort between frames.
  */
-export function turn(dot: GlobeDot, yaw: number, pitch: number, into: TurnedDot = { x: 0, y: 0, depth: 0 }) {
-  const z = -dot.x * Math.sin(yaw) + dot.z * Math.cos(yaw);
-  into.x = dot.x * Math.cos(yaw) + dot.z * Math.sin(yaw);
-  into.y = z * Math.sin(pitch) - dot.y * Math.cos(pitch);
-  into.depth = dot.y * Math.sin(pitch) + z * Math.cos(pitch);
+export function turnGlobe(
+  dots: readonly GlobeDot[],
+  yaw: number,
+  pitch: number,
+  into: TurnedDot[] = dots.map((_, index) => ({ x: 0, y: 0, depth: 0, index })),
+) {
+  const sinYaw = Math.sin(yaw);
+  const cosYaw = Math.cos(yaw);
+  const sinPitch = Math.sin(pitch);
+  const cosPitch = Math.cos(pitch);
+  for (const point of into) {
+    const dot = dots[point.index]!;
+    const z = -dot.x * sinYaw + dot.z * cosYaw;
+    point.x = dot.x * cosYaw + dot.z * sinYaw;
+    point.y = z * sinPitch - dot.y * cosPitch;
+    point.depth = dot.y * sinPitch + z * cosPitch;
+  }
   return into;
 }
 

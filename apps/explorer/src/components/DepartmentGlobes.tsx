@@ -1,8 +1,8 @@
 import { memo, useEffect, useId, useRef, type CSSProperties } from "react";
 import { Link } from "react-router";
-import { departmentColor, departmentStyle } from "../data/departmentColors";
+import { departmentStyle } from "../data/departmentColors";
 import { formatCount, JOB_LEVEL, JOB_LEVELS } from "../data/labels";
-import { company } from "../data/snapshot";
+import { globeGroups } from "./globeInputs";
 import {
   arrivalSeconds,
   arrivalShown,
@@ -12,22 +12,18 @@ import {
   layOutGlobe,
   shelfUnits,
   shelve,
-  turn,
+  turnGlobe,
   type DepartmentGlobe,
-  type TurnedDot,
 } from "../geometry/departmentGlobe";
 import { dotOpacity, springStep } from "../geometry/globe";
 
-const members = (departmentId: string) =>
-  company.employeesByDepartment.get(departmentId)?.filter(company.isEmployed) ?? [];
-
 /** The shelves, client practices then internal departments, each largest first, as the table below lists them. */
-const shelves = shelve(company.departments, (department) => members(department.departmentId).length);
+const shelves = shelve(globeGroups, (department) => department.members.length);
 
 /** Each department in shelf order, its current people counted by level and spread over a globe. */
 const drawn = shelves.flatMap((shelf) => shelf.departments).map((department, index) => {
   const id = department.departmentId;
-  const people = members(id);
+  const people = department.members;
   const counts = JOB_LEVELS.map((level) => people.filter((e) => e.jobLevel === level).length);
   const described = JOB_LEVELS.flatMap((level, i) => {
     const count = counts[i]!;
@@ -38,7 +34,7 @@ const drawn = shelves.flatMap((shelf) => shelf.departments).map((department, ind
     kind: department.kind,
     size: people.length,
     globe: layOutGlobe(counts),
-    color: departmentColor(id).light,
+    color: department.color.light,
     // Each globe rests turned a little differently from the one before, so the thirteen do not turn as one.
     yaw: index * 0.9,
     label: `${id} ${formatCount(people.length)} people in ${department.name}. ${described}.`,
@@ -72,8 +68,7 @@ const hundredth = (value: number) => Math.round(value * 100) / 100;
 const GlobeStill = memo(function GlobeStill({ globe, yaw }: { globe: DepartmentGlobe; yaw: number }) {
   const r = globe.radius;
   const shades = new Map<number, string[]>();
-  globe.dots
-    .map((dot) => turn(dot, yaw, GLOBES.tilt))
+  turnGlobe(globe.dots, yaw, GLOBES.tilt)
     .sort((a, b) => a.depth - b.depth)
     .forEach((dot) => {
       const size = hundredth(dotRadius(dot.depth));
@@ -149,7 +144,7 @@ export function DepartmentGlobes({
     const ending = arrivalSeconds(drawn.length);
     const state = drawn.map((d) => ({ yaw: d.yaw, pitch: GLOBES.tilt as number, tipping: 0, spin: reduced ? 0 : 1, strength: 1 }));
     // Each globe's dots as drawn, kept from frame to frame, with their places in the layout for the arrival.
-    const turned = drawn.map((d) => d.globe.dots.map((_, index) => ({ x: 0, y: 0, depth: 0, index })));
+    const turned = drawn.map((d) => turnGlobe(d.globe.dots, d.yaw, GLOBES.tilt));
     let places: { x: number; y: number; unit: number }[] = [];
     let measured = false;
     let request = 0;
@@ -240,7 +235,7 @@ export function DepartmentGlobes({
         }
 
         const dots = turned[i]!;
-        for (const dot of dots) turn(d.globe.dots[dot.index]!, s.yaw, s.pitch, dot as TurnedDot);
+        turnGlobe(d.globe.dots, s.yaw, s.pitch, dots);
         dots.sort((a, b) => a.depth - b.depth);
         for (const dot of dots) {
           const shown = arriving ? arrivalShown(i, dot.index, count, elapsed) : 1;

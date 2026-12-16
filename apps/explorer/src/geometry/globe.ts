@@ -84,13 +84,13 @@ export interface Camera {
 export type Vector = [number, number, number];
 
 /** A person's place on the unit sphere, with y pointing to the north pole. */
-export interface GlobePoint {
-  employeeId: string;
+interface GlobePoint {
+  readonly employeeId: string;
   /** Index of the person's group, which here is their department. */
-  group: number;
-  x: number;
-  y: number;
-  z: number;
+  readonly group: number;
+  readonly x: number;
+  readonly y: number;
+  readonly z: number;
 }
 
 /** A point as drawn: its position in the drawing box and how near it is to the viewer, from -1 (back) to 1 (front). */
@@ -108,7 +108,7 @@ const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
  * last. Equal heights on a sphere enclose equal areas, so each group's run of people forms a band whose height
  * matches the group's share of everyone.
  */
-export function placeOnGlobe(groups: readonly (readonly { employeeId: string }[])[]): GlobePoint[] {
+export function placeOnGlobe(groups: readonly (readonly { employeeId: string }[])[]): readonly GlobePoint[] {
   const total = groups.reduce((sum, members) => sum + members.length, 0);
   const points: GlobePoint[] = [];
   groups.forEach((members, group) => {

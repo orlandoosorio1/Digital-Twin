@@ -26,6 +26,8 @@ import {
   type Vector,
 } from "../geometry/globe";
 import { company } from "../data/snapshot";
+import { departmentColor } from "../data/departmentColors";
+import { globeGroups, globePlacement } from "../components/globeInputs";
 
 const groups = company.departments.map((department) =>
   (company.employeesByDepartment.get(department.departmentId) ?? []).filter(company.isEmployed),
@@ -39,6 +41,22 @@ function drawAt(w: Vector, yaw: number, pitch: number, zoom: number) {
 }
 
 describe("employee globe", () => {
+  it("keeps all positions, bands and colours across independent views", () => {
+    const { points: globePoints, pointFor } = globePlacement();
+    expect(globePoints).toHaveLength(1000);
+    expect(globePoints.map(({ employeeId }) => pointFor(employeeId))).toEqual(points);
+    expect(globePoints).toEqual(points);
+    expect(globeGroups.map((group) => group.members)).toEqual(groups);
+    expect(globeGroups.map((group) => group.color)).toEqual(
+      company.departments.map((department) => departmentColor(department.departmentId)),
+    );
+    const first = projectGlobe(globePoints, { yaw: 0, pitch: GLOBE.tilt, zoom: 1 });
+    const second = projectGlobe(globePoints, { yaw: 0.5, pitch: -0.2, zoom: 2 });
+    expect(first[0]).not.toBe(second[0]);
+    expect(first).toEqual(projectGlobe(points, { yaw: 0, pitch: GLOBE.tilt, zoom: 1 }));
+    expect(globePoints).toEqual(points);
+  });
+
   it("places every current employee exactly once, on the sphere", () => {
     expect(points.map((point) => point.employeeId).sort()).toEqual(
       company.employed.map((employee) => employee.employeeId).sort(),

@@ -22,7 +22,6 @@ import {
   knitShown,
   layCircle,
   OPACITY_STEPS,
-  placeOnGlobe,
   pointerReach,
   projectGlobe,
   smoothstep,
@@ -37,15 +36,11 @@ import {
   type DrawnPoint,
   type Vector,
 } from "../geometry/globe";
+import { globeGroups as groups, globePlacement } from "./globeInputs";
 import { GlobeIcon, MinusIcon, PlusIcon } from "./Icons";
 
-const groups = company.departments.map((department) => ({
-  ...department,
-  color: departmentColor(department.departmentId),
-  members: (company.employeesByDepartment.get(department.departmentId) ?? []).filter(company.isEmployed),
-}));
+const { points } = globePlacement();
 const largest = groups.reduce((a, b) => (a.members.length >= b.members.length ? a : b));
-const points = placeOnGlobe(groups.map((group) => group.members));
 /** Each dot's place in the order the globe was laid out, from the north pole down: the order it arrives in. */
 const placed = new Map(points.map((point, index) => [point, index]));
 /** The share of the globe's canvas that must be in view before its arrival starts. */

@@ -9,7 +9,7 @@ import type { CSSProperties } from "react";
  * A colour is an accent shown beside the department’s name,
  * never the only way to tell departments apart; charts over all departments label them instead.
  */
-export interface DepartmentColor {
+interface DepartmentColor {
   tint: string;
   strong: string;
   /** Marks in drawings, on the stone plate. */

@@ -1,17 +1,13 @@
 import { useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from "react";
-import { departmentColor } from "../data/departmentColors";
+import { globeGroups, globePlacement } from "./globeInputs";
 import type { Employee } from "../data/model";
 import { company } from "../data/snapshot";
 import { Avatar } from "./Avatar";
 import { MinusIcon, PlusIcon } from "./Icons";
-import { GLOBE, PITCH_LIMIT, dotOpacity, dotRadius, placeOnGlobe, projectGlobe, type Camera } from "../geometry/globe";
+import { GLOBE, PITCH_LIMIT, dotOpacity, dotRadius, projectGlobe, type Camera } from "../geometry/globe";
 import { useReducedMotion } from "./motion";
 
-// Use the same positions as the overview. Filtering never moves a person to a different dot.
-const positions = placeOnGlobe(
-  company.departments.map((d) => (company.employeesByDepartment.get(d.departmentId) ?? []).filter(company.isEmployed)),
-);
-const colors = company.departments.map((d) => departmentColor(d.departmentId));
+const { points: positions, pointFor } = globePlacement();
 const size = 2 * (GLOBE.radius + 12);
 const rest: Camera = { yaw: 0, pitch: GLOBE.tilt, zoom: 1 };
 const pitch = (value: number) => Math.max(-PITCH_LIMIT, Math.min(PITCH_LIMIT, value));
@@ -45,7 +41,7 @@ export function SimulationGlobe({ scope, members, selected, onSelect, disconnect
   // Bring a person chosen from either the list or the drawing to the front.
   useLayoutEffect(() => {
     if (!selected) return;
-    const point = positions.find((p) => p.employeeId === selected.employeeId)!;
+    const point = pointFor(selected.employeeId)!;
     const from = camera;
     const delta = Math.atan2(-point.x, point.z) - from.yaw;
     const yaw = Math.atan2(Math.sin(delta), Math.cos(delta));
@@ -70,7 +66,7 @@ export function SimulationGlobe({ scope, members, selected, onSelect, disconnect
     const radiusScale = 1.55 * Math.sqrt(camera.zoom);
     for (const { x, y, depth, point } of dots) {
       const active = ids.has(point.employeeId);
-      const color = colors[point.group]!;
+      const color = globeGroups[point.group]!.color;
       const sparse = active && ids.size <= 12;
       ctx.globalAlpha = sparse ? 1 : dotOpacity(depth) * (active ? 1 : 0.19);
       ctx.fillStyle = sparse ? color.strong : active ? color.light : "#85827c";
